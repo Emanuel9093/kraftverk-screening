@@ -112,6 +112,10 @@
    "jrc_lat": "66.8853089999999",
    "jrc_lon": "19.818399",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI BODENS KRV (2131) × 0.40",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -258,7 +262,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h48",
    "namn": "Stornorrfors",
    "alv": "Umeälven",
@@ -288,48 +294,52 @@
    "jrc_lat": "63.85198",
    "jrc_lon": "20.051344",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI STORNORRFORS KRV (1734) × 1.00",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
-   "skal": "P(hastighet) = 0.95; djupet saknar lokalt underlag (Manning ger medeldjup 1.2 m vid Q95 över hela bredden)",
+   "skal": "P(hastighet) = 0.94; djupet saknar lokalt underlag (Manning ger medeldjup 1.2 m vid Q95 över hela bredden)",
    "nasta_matning": {
     "parameter": "kh",
     "matning": "Ekolod/multibeam: finns en 10 × 20 m-zon djupare än medeldjupet?",
     "darfor": "Djupkriteriet kan inte bedömas utan bottenprofil.",
     "darefter": {
-     "parameter": "kv",
-     "matning": "ADCP-mätning av hastighetsfältet i den djupaste fåran"
+     "parameter": "n",
+     "matning": "ADCP-mätning av hastighetsfältet (lokal hastighet)"
     }
    },
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.9522,
+    "P_hastighet": 0.9408,
     "P_lamplig": 0.0,
     "h95_nominell": 1.1901208115254676,
     "v50_nominell": 1.4352298510459536,
     "h95_p05_p95": [
-     1.1890218727674937,
-     3.1579137041496925
+     1.1708323385261181,
+     3.2958066519934124
     ],
     "v50_p05_p95": [
-     1.3032011179072793,
-     2.3040555931064617
+     1.2814062589596882,
+     2.3659328490813216
     ],
     "kanslighet": {
-     "B": 0.09177155048216917,
-     "S": 0.15405813005388772,
-     "Q": 0.035615539765934824,
-     "n": 0.31958348915195844,
-     "kh": 0.0318145870755347,
-     "kv": 0.36715670347051516
+     "B": 0.18558053116689138,
+     "S": 0.11809173376079266,
+     "Q": 0.03211410251739585,
+     "n": 0.3388648038179898,
+     "kh": 0.024372472585522192,
+     "kv": 0.30097635615140816
     },
     "kanslighet_ra": {
-     "B": 0.026311233443977768,
-     "S": 0.04416901972881124,
-     "Q": 0.010211103289541314,
-     "n": 0.09162573524953005,
-     "kh": 0.009121356488695184,
-     "kv": 0.10526514682141075
+     "B": 0.05853557639271923,
+     "S": 0.03724834528405952,
+     "Q": 0.010129389593675287,
+     "n": 0.10688430777716487,
+     "kh": 0.007687534473248739,
+     "kv": 0.09493358154072437
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -440,10 +450,11 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 8
+   "rank": 12
   },
   {
    "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
     "Mycket brant sträcka i SWORD – utloppet kan ligga i en tunnel/kanal medan SWORD följer en torrlagd naturfåra."
    ],
    "id": "h68",
@@ -475,6 +486,10 @@
    "jrc_lat": "66.954281",
    "jrc_lon": "19.796076",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI PORJUS KRAFTVERK (1702) × 1.00",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -487,12 +502,12 @@
     "h95_nominell": 0.40807644171315427,
     "v50_nominell": 4.139720513433366,
     "h95_p05_p95": [
-     0.4115665876718284,
-     1.091494978992378
+     0.4060345564397084,
+     1.1471081611768867
     ],
     "v50_p05_p95": [
-     3.749130443346384,
-     6.593172723461133
+     3.704082868187442,
+     6.73150496378054
     ],
     "kanslighet": {
      "B": 0.0,
@@ -651,6 +666,10 @@
    "jrc_lat": "66.691226",
    "jrc_lon": "20.345341",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI BODENS KRV (2131) × 0.43",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
@@ -838,6 +857,10 @@
    "jrc_lat": "66.503203",
    "jrc_lon": "20.380167",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI LETSI KRV (2039) × 1.00",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -1014,6 +1037,10 @@
    "jrc_lat": "61.3816449999999",
    "jrc_lon": "13.731379",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI SPJUTMO KRV (2436) × 0.85",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -1160,7 +1187,10 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt."
+   ],
    "id": "h127",
    "namn": "Vietas",
    "alv": "Indalsälven",
@@ -1190,6 +1220,10 @@
    "jrc_lat": "67.493432",
    "jrc_lon": "18.353512",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "3",
+   "B_rel": 0.35,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -1233,6 +1267,10 @@
    "jrc_lat": "67.729796",
    "jrc_lon": "17.4849399999999",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -1246,7 +1284,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h162",
    "namn": "Kilforsen",
    "alv": "Ångermanälven",
@@ -1276,10 +1316,14 @@
    "jrc_lat": "63.5493995",
    "jrc_lon": "16.7128525",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI KILFORSENS KRV (1944) × 1.00",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
-   "skal": "P(hastighet) = 0.95; djupet saknar lokalt underlag (Manning ger medeldjup 0.3 m vid Q95 över hela bredden)",
+   "skal": "P(hastighet) = 0.94; djupet saknar lokalt underlag (Manning ger medeldjup 0.3 m vid Q95 över hela bredden)",
    "nasta_matning": {
     "parameter": "kh",
     "matning": "Ekolod/multibeam: finns en 10 × 20 m-zon djupare än medeldjupet?",
@@ -1291,33 +1335,33 @@
    },
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.9472,
+    "P_hastighet": 0.9354,
     "P_lamplig": 0.0,
     "h95_nominell": 0.2932459064100418,
     "v50_nominell": 1.4122475391799678,
     "h95_p05_p95": [
-     0.2973110019536869,
-     0.781495741957956
+     0.2920966542723906,
+     0.8245342179769993
     ],
     "v50_p05_p95": [
-     1.2942432483379016,
-     2.2675932065744457
+     1.2762891775664726,
+     2.328069811262529
     ],
     "kanslighet": {
-     "B": 0.04967043844060014,
-     "S": 0.16057408948777366,
-     "Q": 0.03527320990709284,
-     "n": 0.35347445616718776,
-     "kh": 0.006928666231750364,
-     "kv": 0.39407913976559517
+     "B": 0.16031502384071497,
+     "S": 0.12194051510058974,
+     "Q": 0.023401834036865937,
+     "n": 0.3348969842929166,
+     "kh": 0.006023033526970179,
+     "kv": 0.3534226092019426
     },
     "kanslighet_ra": {
-     "B": 0.014127764127764108,
-     "S": 0.04567209254709254,
-     "Q": 0.010032760032760015,
-     "n": 0.10053874897624891,
-     "kh": 0.0019707207207207127,
-     "kv": 0.11208794021294018
+     "B": 0.048118352705519604,
+     "S": 0.03660029218804094,
+     "Q": 0.007024031043158948,
+     "n": 0.10051890848503742,
+     "kh": 0.001807805935243332,
+     "kv": 0.10607935149347539
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -1428,7 +1472,7 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 18
+   "rank": 20
   },
   {
    "varningar": [],
@@ -1461,6 +1505,10 @@
    "jrc_lat": "66.428961",
    "jrc_lon": "20.653796",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI BODENS KRV (2131) × 0.93",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
@@ -1616,7 +1664,9 @@
    "rank": 2
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h202",
    "namn": "Krångede",
    "alv": "Indalsälven",
@@ -1646,6 +1696,10 @@
    "jrc_lat": "63.14623",
    "jrc_lon": "16.0706",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HAMMARFORSEN (558) × 0.89",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
@@ -1662,12 +1716,12 @@
     "h95_nominell": 0.6426190174402243,
     "v50_nominell": 2.38830529825599,
     "h95_p05_p95": [
-     0.6436254011854862,
-     1.73294364928652
+     0.6306406583552222,
+     1.8093859627469524
     ],
     "v50_p05_p95": [
-     2.168004324766576,
-     3.866215998766705
+     2.1282089817902725,
+     3.9481984350946093
     ],
     "kanslighet": {
      "B": 0.0,
@@ -1794,7 +1848,7 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 16
+   "rank": 17
   },
   {
    "varningar": [
@@ -1830,6 +1884,10 @@
    "jrc_lat": "66.976846",
    "jrc_lon": "18.573706",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI SEITEVARE KRV (1969) × 1.00",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
@@ -1978,7 +2036,7 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 26
+   "rank": 25
   },
   {
    "varningar": [],
@@ -2011,6 +2069,10 @@
    "jrc_lat": "65.127297",
    "jrc_lon": "19.467367",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -2024,7 +2086,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h234",
    "namn": "Harrsele",
    "alv": "Umeälven",
@@ -2054,10 +2118,14 @@
    "jrc_lat": "64.000342",
    "jrc_lon": "19.566667",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HARRSELE KRV (1733) × 1.00",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
-   "skal": "P(hastighet) = 0.49; djupet saknar lokalt underlag (Manning ger medeldjup 0.4 m vid Q95 över hela bredden)",
+   "skal": "P(hastighet) = 0.50; djupet saknar lokalt underlag (Manning ger medeldjup 0.4 m vid Q95 över hela bredden)",
    "nasta_matning": {
     "parameter": "kh",
     "matning": "Ekolod/multibeam: finns en 10 × 20 m-zon djupare än medeldjupet?",
@@ -2069,33 +2137,33 @@
    },
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.4856,
+    "P_hastighet": 0.5002,
     "P_lamplig": 0.0,
     "h95_nominell": 0.3599785821114573,
     "v50_nominell": 1.0685935681979617,
     "h95_p05_p95": [
-     0.361573280051345,
-     0.9545213510006594
+     0.3558264449019084,
+     0.9986866995781674
     ],
     "v50_p05_p95": [
-     0.974717072238088,
-     1.7032139964628812
+     0.9590400421752001,
+     1.7479937520111142
     ],
     "kanslighet": {
-     "B": 0.07286539295920046,
-     "S": 0.10109554302128995,
-     "Q": 0.02454031329014497,
-     "n": 0.5059209443588324,
-     "kh": 0.005707745477939529,
-     "kv": 0.2898700608925927
+     "B": 0.1919168840565641,
+     "S": 0.08978585536393886,
+     "Q": 0.022610838068242347,
+     "n": 0.4321861902446117,
+     "kh": 0.004389389699862254,
+     "kv": 0.25911084256678085
     },
     "kanslighet_ra": {
-     "B": 0.049912759639355264,
-     "S": 0.06925039905098886,
-     "Q": 0.016810102971808936,
-     "n": 0.34655560708273875,
-     "kh": 0.003909802946956326,
-     "kv": 0.19856085431500312
+     "B": 0.12969266075082567,
+     "S": 0.060675049708007946,
+     "Q": 0.015279842444774783,
+     "n": 0.2920606867297099,
+     "kh": 0.002966240474598478,
+     "kv": 0.17510066801610688
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -2206,10 +2274,13 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 25
+   "rank": 18
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt."
+   ],
    "id": "h275",
    "namn": "Laxede",
    "alv": "Luleälven",
@@ -2239,6 +2310,10 @@
    "jrc_lat": "66.2682205",
    "jrc_lon": "20.8259525",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "3",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI BODENS KRV (2131) × 0.95",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -2246,33 +2321,33 @@
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.0654,
+    "P_hastighet": 0.089,
     "P_lamplig": 0.0,
     "h95_nominell": 0.6769423592264959,
     "v50_nominell": 0.8229743376300517,
     "h95_p05_p95": [
-     0.6656997120239975,
-     1.819286547441193
+     0.654064316895856,
+     1.8931321778977064
     ],
     "v50_p05_p95": [
-     0.7472002227568918,
-     1.3351804094178852
+     0.7377225515356984,
+     1.3622488425519756
     ],
     "kanslighet": {
-     "B": 0.06804711488952278,
-     "S": 0.10269925922585155,
-     "Q": 0.04504590845369503,
-     "n": 0.49785397240606916,
-     "kh": 0.013550792451695588,
-     "kv": 0.272802952573166
+     "B": 0.1830044962997873,
+     "S": 0.0897158287584863,
+     "Q": 0.03713586977289228,
+     "n": 0.4384147040466698,
+     "kh": 0.010183545835509305,
+     "kv": 0.24154555528665503
     },
     "kanslighet_ra": {
-     "B": 0.023697197316093294,
-     "S": 0.03576469941514498,
-     "Q": 0.015687098308913655,
-     "n": 0.17337610621495997,
-     "kh": 0.004719021563788594,
-     "kv": 0.09500278455647676
+     "B": 0.0708814859581396,
+     "S": 0.03474882521984732,
+     "Q": 0.014383502509897757,
+     "n": 0.1698072250521097,
+     "kh": 0.003944301237065085,
+     "kv": 0.09355566792881019
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -2415,6 +2490,10 @@
    "jrc_lat": "62.983391",
    "jrc_lon": "17.866538",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -2428,7 +2507,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h3287",
    "namn": "Faxälven",
    "alv": "Ångermanälven",
@@ -2458,6 +2539,10 @@
    "jrc_lat": "63.1837",
    "jrc_lon": "17.0968",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HJÄLTA KRV (1557) × 1.00",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -2470,12 +2555,12 @@
     "h95_nominell": 0.7788413530187693,
     "v50_nominell": 1.9030539783484102,
     "h95_p05_p95": [
-     0.7844388649038802,
-     2.093710475466869
+     0.771626548377137,
+     2.203748966908336
     ],
     "v50_p05_p95": [
-     1.7195638419815809,
-     3.044990451916784
+     1.7031601866986839,
+     3.123063794423809
     ],
     "kanslighet": {
      "B": 0.0,
@@ -2604,7 +2689,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt."
+   ],
    "id": "h285",
    "namn": "Ligga",
    "alv": "Luleälven",
@@ -2634,6 +2721,10 @@
    "jrc_lat": "66.80939",
    "jrc_lon": "19.896293",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "3",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI BODENS KRV (2131) × 0.41",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -2780,7 +2871,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h305",
    "namn": "Hojum",
    "alv": "",
@@ -2810,6 +2903,10 @@
    "jrc_lat": "58.2802",
    "jrc_lon": "12.2785164999999",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.35,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -2823,7 +2920,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h307",
    "namn": "Bergeforsen",
    "alv": "Indalsälven",
@@ -2853,40 +2952,44 @@
    "jrc_lat": "62.5193564999999",
    "jrc_lon": "17.3850874999999",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI BERGEFORSENS KRV (2185) × 1.00",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
-   "skal": "P(hastighet) = 0.02",
+   "skal": "P(hastighet) = 0.03",
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.018,
+    "P_hastighet": 0.0306,
     "P_lamplig": 0.0,
     "h95_nominell": 0.7771929123891257,
     "v50_nominell": 0.7578141061959426,
     "h95_p05_p95": [
-     0.7848151416131,
-     2.0754243556350476
+     0.7689551146017612,
+     2.1754014865688918
     ],
     "v50_p05_p95": [
-     0.6995634257120653,
-     1.2165283191201293
+     0.6898487715336878,
+     1.2501821659866112
     ],
     "kanslighet": {
-     "B": 0.089873417721519,
-     "S": 0.0807594936708861,
-     "Q": 0.03468354430379747,
-     "n": 0.5415189873417721,
-     "kh": 0.02050632911392405,
-     "kv": 0.2326582278481013
+     "B": 0.21868237854413713,
+     "S": 0.07277459720796804,
+     "Q": 0.022325127051055355,
+     "n": 0.4471888021960358,
+     "kh": 0.016389895267889157,
+     "kv": 0.22263919973291454
     },
     "kanslighet_ra": {
-     "B": 0.016066983480425432,
-     "S": 0.01443765557818511,
-     "Q": 0.00620049785019235,
-     "n": 0.09680923285811266,
-     "kh": 0.0036659877800407324,
-     "kv": 0.04159312061552387
+     "B": 0.047696102029285696,
+     "S": 0.015872630600964683,
+     "Q": 0.004869260818968947,
+     "n": 0.09753489457126639,
+     "kh": 0.003574746726969448,
+     "kv": 0.04855911142395202
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -2999,7 +3102,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h319",
    "namn": "Sällsjö",
    "alv": "Skellefteälven",
@@ -3029,10 +3134,14 @@
    "jrc_lat": "64.7506673477997",
    "jrc_lon": "20.9527945518493",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI KVISTFORSENS KRV (1870) × 1.01",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
-   "skal": "P(hastighet) = 0.34; djupet saknar lokalt underlag (Manning ger medeldjup 0.7 m vid Q95 över hela bredden)",
+   "skal": "P(hastighet) = 0.36; djupet saknar lokalt underlag (Manning ger medeldjup 0.7 m vid Q95 över hela bredden)",
    "nasta_matning": {
     "parameter": "kh",
     "matning": "Ekolod/multibeam: finns en 10 × 20 m-zon djupare än medeldjupet?",
@@ -3044,33 +3153,33 @@
    },
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.3416,
+    "P_hastighet": 0.3648,
     "P_lamplig": 0.0,
     "h95_nominell": 0.7273275087740363,
     "v50_nominell": 1.005304985032743,
     "h95_p05_p95": [
-     0.71914624301756,
-     1.95734826908379
+     0.7164747105012742,
+     2.0595649887419345
     ],
     "v50_p05_p95": [
-     0.9087907239498488,
-     1.627996824329348
+     0.8965019983089103,
+     1.6678845910269637
     ],
     "kanslighet": {
-     "B": 0.07350064840295997,
-     "S": 0.07827272299283974,
-     "Q": 0.030616175406910303,
-     "n": 0.5376758498786651,
-     "kh": 0.00692699795849365,
-     "kv": 0.27300760536013113
+     "B": 0.18364811388368077,
+     "S": 0.06817495733674504,
+     "Q": 0.028982263175296185,
+     "n": 0.4500495941086717,
+     "kh": 0.0061053120116315125,
+     "kv": 0.26303975948397484
     },
     "kanslighet_ra": {
-     "B": 0.04886873578983613,
-     "S": 0.052041568375253616,
-     "Q": 0.0203559263675193,
-     "n": 0.3574871735041446,
-     "kh": 0.004605587030940097,
-     "kv": 0.1815159025783889
+     "B": 0.12349750320385346,
+     "S": 0.04584548588094923,
+     "Q": 0.019489648238985375,
+     "n": 0.30264400768924826,
+     "kh": 0.004105627734323213,
+     "kv": 0.17688585443457508
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -3181,7 +3290,7 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 22
+   "rank": 23
   },
   {
    "varningar": [],
@@ -3214,6 +3323,10 @@
    "jrc_lat": "62.46369",
    "jrc_lon": "13.08091",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -3227,7 +3340,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt."
+   ],
    "id": "h320",
    "namn": "Midskog Vermunt",
    "alv": "Indalsälven",
@@ -3257,6 +3372,10 @@
    "jrc_lat": "63.2411585",
    "jrc_lon": "15.2339025",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "3",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI HAMMARFORSEN (558) × 0.86",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -3403,7 +3522,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h326",
    "namn": "Forsmo",
    "alv": "Ångermanälven",
@@ -3433,40 +3554,44 @@
    "jrc_lat": "63.266912",
    "jrc_lon": "17.204441",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI SOLLEFTEÅ KRV (2133) × 0.78",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
    "skal": "Magasin direkt nedströms (dämning)",
    "nasta_matning": null,
    "mc": {
-    "P_djup": 0.0004,
-    "P_hastighet": 0.9944,
-    "P_lamplig": 0.0004,
+    "P_djup": 0.0032,
+    "P_hastighet": 0.9914,
+    "P_lamplig": 0.0032,
     "h95_nominell": 1.3610985533432003,
     "v50_nominell": 1.6458209531727535,
     "h95_p05_p95": [
-     1.3562793162097966,
-     3.6820505433469277
+     1.3279452464982584,
+     3.8848547108076
     ],
     "v50_p05_p95": [
-     1.4664876400870381,
-     2.6521301541126605
+     1.4471967166486528,
+     2.707877904913517
     ],
     "kanslighet": {
-     "B": 0.12162162162162163,
-     "S": 0.12162162162162163,
-     "Q": 0.2567567567567568,
-     "n": 0.2567567567567568,
-     "kh": 0.12162162162162161,
-     "kv": 0.12162162162162161
+     "B": 0.3203883495145631,
+     "S": 0.0938511326860842,
+     "Q": 0.15048543689320384,
+     "n": 0.1262135922330097,
+     "kh": 0.27184466019417475,
+     "kv": 0.03721682847896441
     },
     "kanslighet_ra": {
-     "B": 0.0036014405762304917,
-     "S": 0.0036014405762304917,
-     "Q": 0.007603041216486594,
-     "n": 0.007603041216486594,
-     "kh": 0.0036014405762304913,
-     "kv": 0.0036014405762304913
+     "B": 0.019863563402889237,
+     "S": 0.0058186195826645274,
+     "Q": 0.009329855537720701,
+     "n": 0.007825040128410912,
+     "kh": 0.016853932584269656,
+     "kv": 0.0023073836276083465
     },
     "kanslighet_avser": "båda kriterierna"
    },
@@ -3609,6 +3734,10 @@
    "jrc_lat": "63.197917",
    "jrc_lon": "13.50875",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -3622,7 +3751,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h336",
    "namn": "Ramsele",
    "alv": "Ångermanälven",
@@ -3652,10 +3783,14 @@
    "jrc_lat": "63.541981",
    "jrc_lon": "16.45496",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HJÄLTA KRV (1557) × 0.69",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
-   "skal": "P(hastighet) = 0.25; djupet saknar lokalt underlag (Manning ger medeldjup 0.4 m vid Q95 över hela bredden)",
+   "skal": "P(hastighet) = 0.28; djupet saknar lokalt underlag (Manning ger medeldjup 0.4 m vid Q95 över hela bredden)",
    "nasta_matning": {
     "parameter": "kh",
     "matning": "Ekolod/multibeam: finns en 10 × 20 m-zon djupare än medeldjupet?",
@@ -3667,33 +3802,33 @@
    },
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.2536,
+    "P_hastighet": 0.2772,
     "P_lamplig": 0.0,
     "h95_nominell": 0.410493215240775,
     "v50_nominell": 0.9557621984269837,
     "h95_p05_p95": [
-     0.399200174929707,
-     1.1120892010841987
+     0.39373923668613536,
+     1.162329878092072
     ],
     "v50_p05_p95": [
-     0.8526342444319364,
-     1.5509492764406172
+     0.8392382612894204,
+     1.5906679666139656
     ],
     "kanslighet": {
-     "B": 0.05454060541405522,
-     "S": 0.09194837089389699,
-     "Q": 0.07929390585411387,
-     "n": 0.51818575810108,
-     "kh": 0.005853558252211409,
-     "kv": 0.2501778014846424
+     "B": 0.169869476291836,
+     "S": 0.08637958042977065,
+     "Q": 0.07382421974613448,
+     "n": 0.4250880826858323,
+     "kh": 0.004659144726228081,
+     "kv": 0.2401794961201984
     },
     "kanslighet_ra": {
-     "B": 0.0331889600048688,
-     "S": 0.05595227227389685,
-     "Q": 0.048251797904389014,
-     "n": 0.3153255500218081,
-     "kh": 0.0035619976940840766,
-     "kv": 0.15223778659120035
+     "B": 0.10426104670708986,
+     "S": 0.05301732639862136,
+     "Q": 0.04531120358458487,
+     "n": 0.26090695874868536,
+     "kh": 0.0028596503416647287,
+     "kv": 0.1474153344656942
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -3837,6 +3972,10 @@
    "jrc_lat": "66.6313945",
    "jrc_lon": "19.8198109999999",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI LETSI KRV (2039) × 0.97",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
@@ -3985,10 +4124,12 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 15
+   "rank": 7
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h360",
    "namn": "Hölleforsen",
    "alv": "Indalsälven",
@@ -4018,40 +4159,44 @@
    "jrc_lat": "62.950833",
    "jrc_lon": "16.667778",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HAMMARFORSEN (558) × 1.02",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
-   "skal": "P(hastighet) = 0.00",
+   "skal": "P(hastighet) = 0.01",
    "nasta_matning": null,
    "mc": {
-    "P_djup": 0.867,
-    "P_hastighet": 0.003,
-    "P_lamplig": 0.0026,
+    "P_djup": 0.8638,
+    "P_hastighet": 0.005,
+    "P_lamplig": 0.0044,
     "h95_nominell": 4.246807379325546,
     "v50_nominell": 0.6827858361884663,
     "h95_p05_p95": [
-     4.292758917051256,
-     11.505468614468963
+     4.207624813626608,
+     12.150283160170336
     ],
     "v50_p05_p95": [
-     0.6141514518223666,
-     1.0969463593288449
+     0.6091786336383052,
+     1.1144913657607607
     ],
     "kanslighet": {
-     "B": 0.0888456549935149,
-     "S": 0.1320795503674881,
-     "Q": 0.09749243406830953,
-     "n": 0.5038910505836577,
-     "kh": 0.06290531776913098,
-     "kv": 0.11478599221789881
+     "B": 0.12732198142414863,
+     "S": 0.10410216718266256,
+     "Q": 0.042182662538699685,
+     "n": 0.5452786377708978,
+     "kh": 0.046052631578947366,
+     "kv": 0.13506191950464397
     },
     "kanslighet_ra": {
-     "B": 0.006339559778501027,
-     "S": 0.00942450370964508,
-     "Q": 0.006956548564729837,
-     "n": 0.03595502151748394,
-     "kh": 0.004488593419814595,
-     "kv": 0.008190526137187458
+     "B": 0.012016509003250667,
+     "S": 0.009825048394755105,
+     "Q": 0.003981153438766937,
+     "n": 0.05146279995617078,
+     "kh": 0.0043463968735161975,
+     "kv": 0.012746995872749186
     },
     "kanslighet_avser": "båda kriterierna"
    },
@@ -4164,7 +4309,10 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt."
+   ],
    "id": "h361",
    "namn": "Lasele",
    "alv": "Ångermanälven",
@@ -4194,6 +4342,10 @@
    "jrc_lat": "63.5554079999999",
    "jrc_lon": "16.8403049999999",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "3",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI LASELE KRV (1736) × 1.00",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -4201,33 +4353,33 @@
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.9338,
+    "P_hastighet": 0.9236,
     "P_lamplig": 0.0,
     "h95_nominell": 0.537295107404757,
     "v50_nominell": 1.396538519262599,
     "h95_p05_p95": [
-     0.541368232155088,
-     1.4392621562443155
+     0.530405270176986,
+     1.5094486341528588
     ],
     "v50_p05_p95": [
-     1.2745887792288337,
-     2.2456732989037085
+     1.2560031693049418,
+     2.2984267556017617
     ],
     "kanslighet": {
-     "B": 0.09964820181203365,
-     "S": 0.1303817907385811,
-     "Q": 0.027260459365749164,
-     "n": 0.33912058253411703,
-     "kh": 0.01540384637885774,
-     "kv": 0.38818511917066123
+     "B": 0.2090371400094423,
+     "S": 0.10156454912658028,
+     "Q": 0.018681477207155187,
+     "n": 0.3199850495724703,
+     "kh": 0.012124272150238657,
+     "kv": 0.3386075119341133
     },
     "kanslighet_ra": {
-     "B": 0.033064391412407725,
-     "S": 0.04326214104859523,
-     "Q": 0.009045326279458442,
-     "n": 0.11252401421214296,
-     "kh": 0.005111169059406405,
-     "kv": 0.12880417797143726
+     "B": 0.07228486754538917,
+     "S": 0.03512093583269654,
+     "Q": 0.006460039136635824,
+     "n": 0.11065056154043251,
+     "kh": 0.004192563132200644,
+     "kv": 0.11709019339302844
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -4340,7 +4492,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h378",
    "namn": "Kvistforsen",
    "alv": "Skellefteälven",
@@ -4370,6 +4524,10 @@
    "jrc_lat": "64.744883",
    "jrc_lon": "20.863433",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI KVISTFORSENS KRV (1870) × 1.00",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
@@ -4385,33 +4543,33 @@
    },
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.991,
+    "P_hastighet": 0.9866,
     "P_lamplig": 0.0,
     "h95_nominell": 0.9643354699403153,
     "v50_nominell": 1.5705166847474854,
     "h95_p05_p95": [
-     0.9722714836469276,
-     2.5803519541174067
+     0.9534605315396335,
+     2.728136245615839
     ],
     "v50_p05_p95": [
-     1.4268409564437847,
-     2.530727138650969
+     1.4053177365648082,
+     2.5874930816619846
     ],
     "kanslighet": {
-     "B": 0.07396211205159216,
-     "S": 0.21906489318823077,
-     "Q": 0.0642885933091496,
-     "n": 0.2480854494155584,
-     "kh": 0.023982265215638874,
-     "kv": 0.37061668681983023
+     "B": 0.15986173618521793,
+     "S": 0.1542940657913053,
+     "Q": 0.04850832830696426,
+     "n": 0.2266737809121702,
+     "kh": 0.04201271284739948,
+     "kv": 0.36864937595694275
     },
     "kanslighet_ra": {
-     "B": 0.008229622154950121,
-     "S": 0.02437492992487952,
-     "Q": 0.007153268303621497,
-     "n": 0.02760399147886539,
-     "kh": 0.002668460589752219,
-     "kv": 0.041237806929027905
+     "B": 0.020849532995876118,
+     "S": 0.02012338469824004,
+     "Q": 0.006326567043154399,
+     "n": 0.029563312567509156,
+     "kh": 0.005479394029245634,
+     "kv": 0.04808009415722923
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -4522,7 +4680,7 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 12
+   "rank": 15
   },
   {
    "varningar": [],
@@ -4555,6 +4713,10 @@
    "jrc_lat": "63.36827",
    "jrc_lon": "16.98765",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI SOLLEFTEÅ KRV (2133) × 0.78",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
@@ -4707,10 +4869,11 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 5
+   "rank": 4
   },
   {
    "varningar": [
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel.",
     "Mycket brant sträcka i SWORD – utloppet kan ligga i en tunnel/kanal medan SWORD följer en torrlagd naturfåra."
    ],
    "id": "h388",
@@ -4742,6 +4905,10 @@
    "jrc_lat": "62.990118",
    "jrc_lon": "16.65472",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HAMMARFORSEN (558) × 1.02",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -4754,12 +4921,12 @@
     "h95_nominell": 0.9224909073792216,
     "v50_nominell": 3.9063825551108358,
     "h95_p05_p95": [
-     0.9119897823227003,
-     2.489961867050972
+     0.8943804589408676,
+     2.5994808093634285
     ],
     "v50_p05_p95": [
-     3.5464687227724974,
-     6.28386482864658
+     3.511235012634805,
+     6.442669425142363
     ],
     "kanslighet": {
      "B": 0.0,
@@ -4888,7 +5055,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h392",
    "namn": "Vargfors",
    "alv": "Skellefteälven",
@@ -4918,48 +5087,52 @@
    "jrc_lat": "65.0222165",
    "jrc_lon": "19.682859",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI KVISTFORSENS KRV (1870) × 0.77",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
-   "skal": "P(hastighet) = 0.99; djupet saknar lokalt underlag (Manning ger medeldjup 0.7 m vid Q95 över hela bredden)",
+   "skal": "P(hastighet) = 0.98; djupet saknar lokalt underlag (Manning ger medeldjup 0.7 m vid Q95 över hela bredden)",
    "nasta_matning": {
     "parameter": "kh",
     "matning": "Ekolod/multibeam: finns en 10 × 20 m-zon djupare än medeldjupet?",
     "darfor": "Djupkriteriet kan inte bedömas utan bottenprofil.",
     "darefter": {
-     "parameter": "kv",
-     "matning": "ADCP-mätning av hastighetsfältet i den djupaste fåran"
+     "parameter": "n",
+     "matning": "ADCP-mätning av hastighetsfältet (lokal hastighet)"
     }
    },
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.9884,
+    "P_hastighet": 0.9848,
     "P_lamplig": 0.0,
     "h95_nominell": 0.7475191071069682,
     "v50_nominell": 1.6030081698509735,
     "h95_p05_p95": [
-     0.73868971505212,
-     2.033826144431733
+     0.7240505311246583,
+     2.137324194090841
     ],
     "v50_p05_p95": [
-     1.428896768999342,
-     2.5726490972144007
+     1.4114445596331742,
+     2.626429163377545
     ],
     "kanslighet": {
-     "B": 0.08935719331292687,
-     "S": 0.18000941841299758,
-     "Q": 0.23416529314810428,
-     "n": 0.21650576877796116,
-     "kh": 0.019896397457028505,
-     "kv": 0.2600659288909816
+     "B": 0.15124441608168462,
+     "S": 0.15762603701340158,
+     "Q": 0.1935226547543075,
+     "n": 0.23899170389278876,
+     "kh": 0.029195915762603733,
+     "kv": 0.2294192724952137
     },
     "kanslighet_ra": {
-     "B": 0.010591830753987655,
-     "S": 0.021337166301511362,
-     "Q": 0.02775645766756443,
-     "n": 0.02566321048298195,
-     "kh": 0.002358391827962995,
-     "kv": 0.03082655353828549
+     "B": 0.020265936978921713,
+     "S": 0.021121039805036594,
+     "Q": 0.02593099320193254,
+     "n": 0.03202360083800079,
+     "kh": 0.003912095429475401,
+     "kv": 0.030740946598828523
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -5070,10 +5243,12 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 14
+   "rank": 16
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h395",
    "namn": "Korsselbränna",
    "alv": "Ångermanälven",
@@ -5103,6 +5278,10 @@
    "jrc_lat": "64.4674469999999",
    "jrc_lon": "15.532646",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI BORGA NEDRE (1581) × 1.66",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
@@ -5118,33 +5297,33 @@
    },
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.6292,
+    "P_hastighet": 0.629,
     "P_lamplig": 0.0,
     "h95_nominell": 0.13124321178957496,
     "v50_nominell": 1.153966400570193,
     "h95_p05_p95": [
-     0.1282365312850619,
-     0.3588515271868669
+     0.12727739696931312,
+     0.37170617319719024
     ],
     "v50_p05_p95": [
-     1.029193873059933,
-     1.8738944039520724
+     1.0153102788245478,
+     1.9302729442404816
     ],
     "kanslighet": {
-     "B": 0.06567536517995638,
-     "S": 0.08169475849598117,
-     "Q": 0.10094913609330028,
-     "n": 0.4580208946805246,
-     "kh": 0.009477881831830594,
-     "kv": 0.28418196371840704
+     "B": 0.17801537854167918,
+     "S": 0.0768025078369906,
+     "Q": 0.08441595791686383,
+     "n": 0.40870919078333307,
+     "kh": 0.006137559774211014,
+     "kv": 0.24591940514692234
     },
     "kanslighet_ra": {
-     "B": 0.043438663915274685,
-     "S": 0.05403412905619437,
-     "Q": 0.06676926094401822,
-     "n": 0.302941836039806,
-     "kh": 0.006268812094054816,
-     "kv": 0.18796218001866719
+     "B": 0.11670859062645968,
+     "S": 0.05035246122926479,
+     "Q": 0.05534391216966134,
+     "n": 0.26795366795366804,
+     "kh": 0.00402384309154565,
+     "kv": 0.16122712215941964
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -5255,10 +5434,11 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 20
+   "rank": 22
   },
   {
    "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
     "Mycket brant sträcka i SWORD – utloppet kan ligga i en tunnel/kanal medan SWORD följer en torrlagd naturfåra.",
     "Q95 nära noll – stationen kan mäta spill i naturfåran, inte tappningen."
    ],
@@ -5291,6 +5471,10 @@
    "jrc_lat": "64.945753",
    "jrc_lon": "15.827496",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI MALGOMAJS KRV (2369) × 0.67",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
@@ -5306,33 +5490,33 @@
    },
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.9978,
+    "P_hastighet": 0.9958,
     "P_lamplig": 0.0,
     "h95_nominell": 0.0027868161724747967,
     "v50_nominell": 1.7326099631067955,
     "h95_p05_p95": [
-     0.002753911597099197,
-     0.007620173306526698
+     0.0027022413935533026,
+     0.007993334663337768
     ],
     "v50_p05_p95": [
-     1.56764117903464,
-     2.7964584778077657
+     1.5448153122289725,
+     2.8715931008449327
     ],
     "kanslighet": {
-     "B": 0.10403618649965206,
-     "S": 0.20146137787056365,
-     "Q": 0.24321503131524014,
-     "n": 0.17362560890744608,
-     "kh": 0.062282533054975636,
-     "kv": 0.21537926235212249
+     "B": 0.134257935373177,
+     "S": 0.16857306262510724,
+     "Q": 0.27151844438089795,
+     "n": 0.1628538747497855,
+     "kh": 0.02559336574206463,
+     "kv": 0.2372033171289677
     },
     "kanslighet_ra": {
-     "B": 0.005448350006377677,
-     "S": 0.010550483791614296,
-     "Q": 0.01273711255671571,
-     "n": 0.009092731281546692,
-     "kh": 0.003261721241276268,
-     "kv": 0.0112793600466481
+     "B": 0.008980575560210041,
+     "S": 0.011275930335982575,
+     "Q": 0.01816199466330018,
+     "n": 0.01089337120668715,
+     "kh": 0.0017119521035970154,
+     "kv": 0.015866639887527643
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -5476,6 +5660,10 @@
    "jrc_lat": "60.9509664999999",
    "jrc_lon": "12.545216",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI HÖLJES KRV (2224) × 1.00",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
@@ -5628,10 +5816,12 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 13
+   "rank": 6
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h450",
    "namn": "Älvkarleby",
    "alv": "Dalälven",
@@ -5661,50 +5851,54 @@
    "jrc_lat": "60.5636805",
    "jrc_lon": "17.44205",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI ÄLVKARLEBY KRV (2423) × 1.00",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
-   "skal": "P(hastighet) = 0.98; djupet saknar lokalt underlag (Manning ger medeldjup 1.3 m vid Q95 över hela bredden)",
+   "skal": "P(hastighet) = 0.97; djupet saknar lokalt underlag (Manning ger medeldjup 1.3 m vid Q95 över hela bredden)",
    "nasta_matning": {
     "parameter": "kh",
     "matning": "Ekolod/multibeam: finns en 10 × 20 m-zon djupare än medeldjupet?",
     "darfor": "Djupkriteriet kan inte bedömas utan bottenprofil.",
     "darefter": {
-     "parameter": "kv",
-     "matning": "ADCP-mätning av hastighetsfältet i den djupaste fåran"
+     "parameter": "B",
+     "matning": "Ekolod eller ADCP-mätning av bottenprofilen (djup/bredd)"
     }
    },
    "mc": {
-    "P_djup": 0.0,
-    "P_hastighet": 0.9774,
-    "P_lamplig": 0.0,
+    "P_djup": 0.0008,
+    "P_hastighet": 0.972,
+    "P_lamplig": 0.0008,
     "h95_nominell": 1.3261350258884037,
     "v50_nominell": 1.5158009125854837,
     "h95_p05_p95": [
-     1.3341699554399105,
-     3.559193814859945
+     1.3038940623160324,
+     3.766469492246279
     ],
     "v50_p05_p95": [
-     1.3689433283084333,
-     2.421470944653385
+     1.3512089149381488,
+     2.465477821091938
     ],
     "kanslighet": {
-     "B": 0.08757719670377119,
-     "S": 0.1502731214686613,
-     "Q": 0.06430086535393165,
-     "n": 0.3173371126086384,
-     "kh": 0.019625326150207463,
-     "kv": 0.36088637771479004
+     "B": 0.3877551020408163,
+     "S": 0.1326530612244898,
+     "Q": 0.08163265306122448,
+     "n": 0.13265306122448978,
+     "kh": 0.13265306122448978,
+     "kv": 0.1326530612244898
     },
     "kanslighet_ra": {
-     "B": 0.016896914515845733,
-     "S": 0.028993301716129644,
-     "Q": 0.012406040225919953,
-     "n": 0.06122618976479043,
-     "kh": 0.0037864589275140373,
-     "kv": 0.06962847069432904
+     "B": 0.015212169735788634,
+     "S": 0.0052041633306645334,
+     "Q": 0.0032025620496397124,
+     "n": 0.005204163330664532,
+     "kh": 0.005204163330664532,
+     "kv": 0.0052041633306645334
     },
-    "kanslighet_avser": "hastighetskriteriet"
+    "kanslighet_avser": "båda kriterierna"
    },
    "varaktighet": {
     "overskridande_pct": [
@@ -5813,7 +6007,7 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 6
+   "rank": 10
   },
   {
    "varningar": [],
@@ -5846,6 +6040,10 @@
    "jrc_lat": "63.74985",
    "jrc_lon": "13.54035",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -5859,7 +6057,10 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt."
+   ],
    "id": "h465",
    "namn": "Järpströmmen",
    "alv": "Indalsälven",
@@ -5889,6 +6090,10 @@
    "jrc_lat": "63.344498",
    "jrc_lon": "13.4603049999999",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "3",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI ÖSTRA NORN (1328) × 1.49",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -5901,12 +6106,12 @@
     "h95_nominell": 0.5874603659277964,
     "v50_nominell": 0.1165403859301942,
     "h95_p05_p95": [
-     0.5742743433921509,
-     1.5889535987733308
+     0.5617951323596861,
+     1.6660676321030847
     ],
     "v50_p05_p95": [
-     0.10389995971385746,
-     0.18821048774445573
+     0.1024619621705647,
+     0.19298646234172862
     ],
     "kanslighet": {
      "B": 0.0,
@@ -6065,6 +6270,10 @@
    "jrc_lat": "63.5322",
    "jrc_lon": "17.2946",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -6108,6 +6317,10 @@
    "jrc_lat": "64.0448895",
    "jrc_lon": "17.6922204999999",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -6121,7 +6334,10 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h676",
    "namn": "Storfinfors Storfinnforsen",
    "alv": "Ångermanälven",
@@ -6151,6 +6367,10 @@
    "jrc_lat": "63.597923",
    "jrc_lon": "16.1205894999999",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "1",
+   "sword_typ": "6",
+   "B_rel": 0.5,
    "kalla_flode": "SMHI HJÄLTA KRV (1557) × 0.31",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -6163,12 +6383,12 @@
     "h95_nominell": 0.4896941605815588,
     "v50_nominell": 0.24233200588114928,
     "h95_p05_p95": [
-     0.4820064344638853,
-     1.3446368753860387
+     0.46149485627212333,
+     1.5246744269839871
     ],
     "v50_p05_p95": [
-     0.21663766313023364,
-     0.38910592242710995
+     0.20918938458372863,
+     0.4207879036795089
     ],
     "kanslighet": {
      "B": 0.0,
@@ -6297,7 +6517,10 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h497",
    "namn": "Torpshammar",
    "alv": "Ljungan",
@@ -6327,24 +6550,28 @@
    "jrc_lat": "62.472822",
    "jrc_lon": "16.325252",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.5,
    "kalla_flode": "SMHI SKALLBÖLE KRV (1650) × 0.95",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
    "skal": "Magasin direkt nedströms (dämning)",
    "nasta_matning": null,
    "mc": {
-    "P_djup": 0.0024,
+    "P_djup": 0.0208,
     "P_hastighet": 0.0,
     "P_lamplig": 0.0,
     "h95_nominell": 1.4564703863187987,
     "v50_nominell": 0.36300046608791064,
     "h95_p05_p95": [
-     1.4617833469722534,
-     3.957419545777728
+     1.40294466017897,
+     4.4116426796023935
     ],
     "v50_p05_p95": [
-     0.327659146461939,
-     0.5861812415803526
+     0.31829357428604044,
+     0.6256558787329354
     ],
     "kanslighet": {
      "B": 0.0,
@@ -6473,7 +6700,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h502",
    "namn": "Tuggen",
    "alv": "Umeälven",
@@ -6503,40 +6732,44 @@
    "jrc_lat": "64.479423",
    "jrc_lon": "18.878073",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HARRSELE KRV (1733) × 0.93",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
-   "skal": "P(hastighet) = 0.03",
+   "skal": "P(hastighet) = 0.04",
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.0278,
+    "P_hastighet": 0.0372,
     "P_lamplig": 0.0,
     "h95_nominell": 1.2199321487845491,
     "v50_nominell": 0.7749133738395649,
     "h95_p05_p95": [
-     1.19637993250524,
-     3.273265025976888
+     1.178246969273821,
+     3.42158491147598
     ],
     "v50_p05_p95": [
-     0.7035287523887538,
-     1.237396381944223
+     0.6944781991408314,
+     1.2674219203467476
     ],
     "kanslighet": {
-     "B": 0.07992615334676818,
-     "S": 0.07911465166290217,
-     "Q": 0.058286108443675,
-     "n": 0.49271000987327057,
-     "kh": 0.027178543895478573,
-     "kv": 0.26278453277790553
+     "B": 0.19769897732325478,
+     "S": 0.06541796353935082,
+     "Q": 0.03818363717207647,
+     "n": 0.44114050689195206,
+     "kh": 0.020397954646509557,
+     "kv": 0.23716096042685636
     },
     "kanslighet_ra": {
-     "B": 0.017492033939193026,
-     "S": 0.01731443481298072,
-     "Q": 0.01275605724019838,
-     "n": 0.10783078947251586,
-     "kh": 0.0059480907353935825,
-     "kv": 0.057511037045697766
+     "B": 0.04767010198748275,
+     "S": 0.01577388530763767,
+     "Q": 0.009207017167669564,
+     "n": 0.10636986209576908,
+     "kh": 0.004918450219118967,
+     "kv": 0.05718535990457938
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -6649,7 +6882,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h517",
    "namn": "Olidan",
    "alv": "",
@@ -6679,6 +6914,10 @@
    "jrc_lat": "58.275",
    "jrc_lon": "12.2726",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.35,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -6722,6 +6961,10 @@
    "jrc_lat": "65.095",
    "jrc_lon": "17.101667",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -6765,6 +7008,10 @@
    "jrc_lat": "62.3833333",
    "jrc_lon": "17.3166667",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -6808,6 +7055,10 @@
    "jrc_lat": "64.9687",
    "jrc_lon": "17.54421",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -6851,6 +7102,10 @@
    "jrc_lat": "65.403606",
    "jrc_lon": "18.673154",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -6864,7 +7119,10 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt."
+   ],
    "id": "h533",
    "namn": "Langbjörn",
    "alv": "Ångermanälven",
@@ -6894,6 +7152,10 @@
    "jrc_lat": "63.6366334999999",
    "jrc_lon": "16.7869399999999",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "3",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI RÖÅN (1378) × 1.00",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -6906,12 +7168,12 @@
     "h95_nominell": 0.033711987405727076,
     "v50_nominell": 0.3460642414923129,
     "h95_p05_p95": [
-     0.03399826982311611,
-     0.09031330340658361
+     0.033472307319843825,
+     0.09468670450705904
     ],
     "v50_p05_p95": [
-     0.31586989254135495,
-     0.5517922056296022
+     0.30967971403025224,
+     0.5673165018261432
     ],
     "kanslighet": {
      "B": 0.0,
@@ -7070,6 +7332,10 @@
    "jrc_lat": "59.049013",
    "jrc_lon": "17.465807",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -7083,7 +7349,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h577",
    "namn": "Järkvissle",
    "alv": "Indalsälven",
@@ -7113,6 +7381,10 @@
    "jrc_lat": "62.80183",
    "jrc_lon": "16.637707",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI BERGEFORSENS KRV (2185) × 0.97",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
@@ -7128,33 +7400,33 @@
    },
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.6406,
+    "P_hastighet": 0.643,
     "P_lamplig": 0.0,
     "h95_nominell": 1.1217672116716613,
     "v50_nominell": 1.157574155540554,
     "h95_p05_p95": [
-     1.1151137534457853,
-     2.9711090433064204
+     1.1014583336304495,
+     3.097485353060883
     ],
     "v50_p05_p95": [
-     1.0512559378910669,
-     1.85382032533991
+     1.0330299569228096,
+     1.9069078820043235
     ],
     "kanslighet": {
-     "B": 0.06722135077425208,
-     "S": 0.09459413827689675,
-     "Q": 0.027692259800887777,
-     "n": 0.46578348800435593,
-     "kh": 0.005606198026394585,
-     "kv": 0.3391025651172129
+     "B": 0.17526121425576965,
+     "S": 0.08433488829135302,
+     "Q": 0.025718222381248646,
+     "n": 0.4069828919014903,
+     "kh": 0.008863794756222282,
+     "kv": 0.2988389884139161
     },
     "kanslighet_ra": {
-     "B": 0.04427037048426533,
-     "S": 0.062297432272992545,
-     "Q": 0.01823745858736011,
-     "n": 0.3067538414789557,
-     "kh": 0.0036921076529707214,
-     "kv": 0.22332482190545144
+     "B": 0.11437196962766444,
+     "S": 0.05503526449460033,
+     "Q": 0.016783198504907407,
+     "n": 0.26558891052532996,
+     "kh": 0.0057843355071422065,
+     "kv": 0.19501635802065773
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -7265,7 +7537,7 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 10
+   "rank": 13
   },
   {
    "varningar": [],
@@ -7298,6 +7570,10 @@
    "jrc_lat": "62.532083",
    "jrc_lon": "13.092083",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -7311,7 +7587,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h584",
    "namn": "Mittan",
    "alv": "Ljusnan",
@@ -7341,6 +7619,10 @@
    "jrc_lat": "62.455954",
    "jrc_lon": "13.197702",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HALVFARI KRV (2383) × 0.95",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
@@ -7353,12 +7635,12 @@
     "h95_nominell": 0.34629595979732697,
     "v50_nominell": 0.4370209278480962,
     "h95_p05_p95": [
-     0.3469598501950415,
-     0.9401667178746791
+     0.3404628982372477,
+     0.9783399893627572
     ],
     "v50_p05_p95": [
-     0.39635462834378965,
-     0.7002737669031197
+     0.3899867424423312,
+     0.7215697960598653
     ],
     "kanslighet": {
      "B": 0.0,
@@ -7487,7 +7769,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt."
+   ],
    "id": "h590",
    "namn": "Randi",
    "alv": "Luleälven",
@@ -7517,6 +7801,10 @@
    "jrc_lat": "66.706406",
    "jrc_lon": "19.516481",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "3",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI LETSI KRV (2039) × 0.53",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -7663,7 +7951,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h594",
    "namn": "Hammarforsens",
    "alv": "Indalsälven",
@@ -7693,42 +7983,46 @@
    "jrc_lat": "63.112909",
    "jrc_lon": "16.354573",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HAMMARFORSEN (558) × 1.00",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
    "skal": "Magasin direkt nedströms (dämning)",
    "nasta_matning": null,
    "mc": {
-    "P_djup": 0.0,
-    "P_hastighet": 0.9234,
-    "P_lamplig": 0.0,
+    "P_djup": 0.002,
+    "P_hastighet": 0.9122,
+    "P_lamplig": 0.002,
     "h95_nominell": 1.361517603836678,
     "v50_nominell": 1.3681995483554976,
     "h95_p05_p95": [
-     1.3775899030269863,
-     3.6654629011653355
+     1.3519738131399248,
+     3.831463748413661
     ],
     "v50_p05_p95": [
-     1.2622590979319845,
-     2.198708238375567
+     1.238096979970185,
+     2.2432881086664778
     ],
     "kanslighet": {
-     "B": 0.07490296155636601,
-     "S": 0.13089891591564431,
-     "Q": 0.016964563804241866,
-     "n": 0.39058350329713026,
-     "kh": 0.011338176045654102,
-     "kv": 0.3753118793809635
+     "B": 0.17796610169491528,
+     "S": 0.11016949152542374,
+     "Q": 0.07627118644067796,
+     "n": 0.16101694915254236,
+     "kh": 0.4152542372881356,
+     "kv": 0.05932203389830508
     },
     "kanslighet_ra": {
-     "B": 0.025295889693611583,
-     "S": 0.04420659035656056,
-     "Q": 0.0057291958258473665,
-     "n": 0.13190609570375347,
-     "kh": 0.0038290775774170887,
-     "kv": 0.12674863188658558
+     "B": 0.008416833667334672,
+     "S": 0.005210420841683368,
+     "Q": 0.003607214428857716,
+     "n": 0.007615230460921845,
+     "kh": 0.019639278557114233,
+     "kv": 0.00280561122244489
     },
-    "kanslighet_avser": "hastighetskriteriet"
+    "kanslighet_avser": "båda kriterierna"
    },
    "varaktighet": {
     "overskridande_pct": [
@@ -7869,6 +8163,10 @@
    "jrc_lat": "63.879154",
    "jrc_lon": "17.21992",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI LASELE KRV (1736) × 0.92",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -8015,7 +8313,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h628",
    "namn": "Svarthalsforsens",
    "alv": "Indalsälven",
@@ -8045,6 +8345,10 @@
    "jrc_lat": "63.028896",
    "jrc_lon": "16.5693579999999",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HAMMARFORSEN (558) × 1.01",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -8057,12 +8361,12 @@
     "h95_nominell": 1.0773968765135407,
     "v50_nominell": 2.603284236004903,
     "h95_p05_p95": [
-     1.0702591422132461,
-     2.909811342621535
+     1.0528793194411636,
+     3.0447775153377674
     ],
     "v50_p05_p95": [
-     2.376916999381976,
-     4.185354867819583
+     2.341940358685844,
+     4.271712590807062
     ],
     "kanslighet": {
      "B": 0.0,
@@ -8221,6 +8525,10 @@
    "jrc_lat": "60.0650492615305",
    "jrc_lon": "15.9236633777618",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -8234,7 +8542,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h641",
    "namn": "Gammelänge",
    "alv": "Indalsälven",
@@ -8264,6 +8574,10 @@
    "jrc_lat": "63.141944",
    "jrc_lon": "16.161111",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HAMMARFORSEN (558) × 0.90",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -8276,12 +8590,12 @@
     "h95_nominell": 0.6860997455627763,
     "v50_nominell": 2.491454646003387,
     "h95_p05_p95": [
-     0.69205598069475,
-     1.8394672743630476
+     0.6837231891870335,
+     1.929805232820145
     ],
     "v50_p05_p95": [
-     2.2624289392978,
-     4.009476934173717
+     2.2320489990656007,
+     4.090859222383823
     ],
     "kanslighet": {
      "B": 0.0,
@@ -8440,6 +8754,10 @@
    "jrc_lat": "65.509167",
    "jrc_lon": "15.625556",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -8483,6 +8801,10 @@
    "jrc_lat": "59.6333333",
    "jrc_lon": "16.2",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -8526,6 +8848,10 @@
    "jrc_lat": "63.821222",
    "jrc_lon": "17.1450079999999",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI LASELE KRV (1736) × 0.93",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -8702,6 +9028,10 @@
    "jrc_lat": "65.8173745",
    "jrc_lon": "21.682987",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI BODENS KRV (2131) × 1.00",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
@@ -8857,7 +9187,9 @@
    "rank": 1
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt."
+   ],
    "id": "h707",
    "namn": "Näverede",
    "alv": "Indalsälven",
@@ -8887,6 +9219,10 @@
    "jrc_lat": "63.223555",
    "jrc_lon": "15.320856",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "3",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI HAMMARFORSEN (558) × 0.86",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -9063,6 +9399,10 @@
    "jrc_lat": "66.4990459999999",
    "jrc_lon": "17.107241",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -9076,7 +9416,10 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h716",
    "namn": "Solleftea",
    "alv": "Ångermanälven",
@@ -9106,42 +9449,46 @@
    "jrc_lat": "63.167911",
    "jrc_lon": "17.277051",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.5,
    "kalla_flode": "SMHI SOLLEFTEÅ KRV (2133) × 1.00",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
-   "skal": "P(hastighet) = 0.00",
+   "skal": "P(hastighet) = 0.01",
    "nasta_matning": null,
    "mc": {
-    "P_djup": 0.0504,
-    "P_hastighet": 0.0004,
-    "P_lamplig": 0.0,
+    "P_djup": 0.1062,
+    "P_hastighet": 0.0106,
+    "P_lamplig": 0.0012,
     "h95_nominell": 1.85679444153006,
     "v50_nominell": 0.6667092714548821,
     "h95_p05_p95": [
-     1.8512326777480035,
-     5.005327345955091
+     1.772378394254344,
+     5.699596622891911
     ],
     "v50_p05_p95": [
-     0.6068071233893879,
-     1.0679192156967905
+     0.5858374720479301,
+     1.146190815640803
     ],
     "kanslighet": {
-     "B": 0.140625,
-     "S": 0.140625,
-     "Q": 0.140625,
-     "n": 0.29687500000000006,
-     "kh": 0.140625,
-     "kv": 0.140625
+     "B": 0.3297101449275362,
+     "S": 0.07608695652173915,
+     "Q": 0.11231884057971014,
+     "n": 0.22101449275362323,
+     "kh": 0.11231884057971017,
+     "kv": 0.14855072463768118
     },
     "kanslighet_ra": {
-     "B": 0.0036014405762304917,
-     "S": 0.0036014405762304913,
-     "Q": 0.0036014405762304913,
-     "n": 0.007603041216486594,
-     "kh": 0.0036014405762304913,
-     "kv": 0.0036014405762304913
+     "B": 0.01214791082632492,
+     "S": 0.002803364036844213,
+     "Q": 0.0041382992924843135,
+     "n": 0.008143105059404618,
+     "kh": 0.004138299292484314,
+     "kv": 0.005473234548124415
     },
-    "kanslighet_avser": "hastighetskriteriet"
+    "kanslighet_avser": "båda kriterierna"
    },
    "varaktighet": {
     "overskridande_pct": [
@@ -9282,6 +9629,10 @@
    "jrc_lat": "65.795329",
    "jrc_lon": "22.570443",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -9325,6 +9676,10 @@
    "jrc_lat": "64.221215",
    "jrc_lon": "20.271177",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -9368,6 +9723,10 @@
    "jrc_lat": "65.476969",
    "jrc_lon": "15.856519",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -9381,7 +9740,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h737",
    "namn": "Edsele",
    "alv": "Ångermanälven",
@@ -9411,10 +9772,14 @@
    "jrc_lat": "63.356465",
    "jrc_lon": "16.597823",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HJÄLTA KRV (1557) × 0.93",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
-   "skal": "P(hastighet) = 0.99; djupet saknar lokalt underlag (Manning ger medeldjup 1.0 m vid Q95 över hela bredden)",
+   "skal": "P(hastighet) = 0.98; djupet saknar lokalt underlag (Manning ger medeldjup 1.0 m vid Q95 över hela bredden)",
    "nasta_matning": {
     "parameter": "kh",
     "matning": "Ekolod/multibeam: finns en 10 × 20 m-zon djupare än medeldjupet?",
@@ -9426,33 +9791,33 @@
    },
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.9894,
+    "P_hastighet": 0.9844,
     "P_lamplig": 0.0,
     "h95_nominell": 1.0179170190523488,
     "v50_nominell": 1.5704521087823573,
     "h95_p05_p95": [
-     1.015425767985271,
-     2.760185848016441
+     0.9912595091618202,
+     2.915354052387085
     ],
     "v50_p05_p95": [
-     1.4209587364593665,
-     2.5381743325440436
+     1.4043785784941913,
+     2.6007472682991017
     ],
     "kanslighet": {
-     "B": 0.05916459931921772,
-     "S": 0.13531990999826932,
-     "Q": 0.05570299428835175,
-     "n": 0.28647666301275043,
-     "kh": 0.019933075636069938,
-     "kv": 0.4434027577453409
+     "B": 0.13746363395926997,
+     "S": 0.11366040729965632,
+     "Q": 0.05547474213171127,
+     "n": 0.2822665961385875,
+     "kh": 0.013819095477386956,
+     "kv": 0.39731552499338796
     },
     "kanslighet_ra": {
-     "B": 0.007822541582281631,
-     "S": 0.017891537085559794,
-     "Q": 0.007364859968496262,
-     "n": 0.03787696755418765,
-     "kh": 0.0026354832927140944,
-     "kv": 0.05862520071245771
+     "B": 0.021660988341199627,
+     "S": 0.017910167849217038,
+     "Q": 0.008741495535481732,
+     "n": 0.04447847966742722,
+     "kh": 0.002177559674512136,
+     "kv": 0.06260744537867657
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -9563,10 +9928,12 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 11
+   "rank": 14
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h757",
    "namn": "Edensforsen",
    "alv": "Ångermanälven",
@@ -9596,6 +9963,10 @@
    "jrc_lat": "63.690491",
    "jrc_lon": "16.872475",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI LASELE KRV (1736) × 0.97",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
@@ -9603,33 +9974,33 @@
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.0,
+    "P_hastighet": 0.0008,
     "P_lamplig": 0.0,
     "h95_nominell": 0.6519133641850999,
     "v50_nominell": 0.6446704005776033,
     "h95_p05_p95": [
-     0.6381168366740023,
-     1.7446204956576032
+     0.6330825622520309,
+     1.835944394911845
     ],
     "v50_p05_p95": [
-     0.5865283048296362,
-     1.0419032258524275
+     0.5767377244469611,
+     1.0731310660143079
     ],
     "kanslighet": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.1326530612244898,
+     "S": 0.08163265306122448,
+     "Q": 0.18367346938775508,
+     "n": 0.3877551020408163,
+     "kh": 0.08163265306122448,
+     "kv": 0.13265306122448978
     },
     "kanslighet_ra": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.0052041633306645334,
+     "S": 0.003202562049639712,
+     "Q": 0.007205764611689352,
+     "n": 0.015212169735788634,
+     "kh": 0.0032025620496397124,
+     "kv": 0.005204163330664532
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -9774,6 +10145,10 @@
    "jrc_lat": "64.29432",
    "jrc_lon": "17.246873",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI MALGOMAJS KRV (2369) × 2.02",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
@@ -9950,6 +10325,10 @@
    "jrc_lat": "59.593787",
    "jrc_lon": "14.354892",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -9993,6 +10372,10 @@
    "jrc_lat": "59.974327",
    "jrc_lon": "12.757321",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -10036,6 +10419,10 @@
    "jrc_lat": "63.326439",
    "jrc_lon": "14.579856",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI HISSMOFORS KRV (1357) × 1.01",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -10182,7 +10569,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h831",
    "namn": "Krangfors",
    "alv": "Skellefteälven",
@@ -10212,10 +10601,14 @@
    "jrc_lat": "64.75",
    "jrc_lon": "20.4666667",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI KVISTFORSENS KRV (1870) × 0.93",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
-   "skal": "P(hastighet) = 0.76; djupet saknar lokalt underlag (Manning ger medeldjup 0.3 m vid Q95 över hela bredden)",
+   "skal": "P(hastighet) = 0.75; djupet saknar lokalt underlag (Manning ger medeldjup 0.3 m vid Q95 över hela bredden)",
    "nasta_matning": {
     "parameter": "kh",
     "matning": "Ekolod/multibeam: finns en 10 × 20 m-zon djupare än medeldjupet?",
@@ -10227,33 +10620,33 @@
    },
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.7596,
+    "P_hastighet": 0.7494,
     "P_lamplig": 0.0,
     "h95_nominell": 0.3382384887009636,
     "v50_nominell": 1.2255205511124834,
     "h95_p05_p95": [
-     0.3410592884750641,
-     0.90922381584481
+     0.33454113088386433,
+     0.9573775691341202
     ],
     "v50_p05_p95": [
-     1.1086267895799007,
-     1.967557678627225
+     1.090620072998176,
+     2.027445131432328
     ],
     "kanslighet": {
-     "B": 0.06642321299681707,
-     "S": 0.08840208015334922,
-     "Q": 0.05007957355673089,
-     "n": 0.4338371019843101,
-     "kh": 0.00717197354253192,
-     "kv": 0.35408605776626073
+     "B": 0.172850023718465,
+     "S": 0.08258308841048857,
+     "Q": 0.045828465469298085,
+     "n": 0.40413205174440486,
+     "kh": 0.008958669404907678,
+     "kv": 0.28564770125243577
     },
     "kanslighet_ra": {
-     "B": 0.03934902247351484,
-     "S": 0.052369273958883716,
-     "Q": 0.029667072344758027,
-     "n": 0.2570045185354583,
-     "kh": 0.004248667527089748,
-     "kv": 0.20976010668545228
+     "B": 0.1022900789373185,
+     "S": 0.048871446185945855,
+     "Q": 0.027120605768999346,
+     "n": 0.23915935089119444,
+     "kh": 0.005301607606915545,
+     "kv": 0.16904207058117898
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -10364,10 +10757,12 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 17
+   "rank": 19
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h839",
    "namn": "Pengfors krv",
    "alv": "Umeälven",
@@ -10397,40 +10792,44 @@
    "jrc_lat": "63.921437",
    "jrc_lon": "19.667553",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HARRSELE KRV (1733) × 1.02",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
-   "skal": "P(hastighet) = 0.04",
+   "skal": "P(hastighet) = 0.06",
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.0432,
+    "P_hastighet": 0.0568,
     "P_lamplig": 0.0,
     "h95_nominell": 0.3890289278134764,
     "v50_nominell": 0.7936921264113036,
     "h95_p05_p95": [
-     0.3836414026968216,
-     1.0508678235767293
+     0.37666597048072115,
+     1.1026208072041872
     ],
     "v50_p05_p95": [
-     0.7185369031262756,
-     1.2836712268478048
+     0.7095614824994984,
+     1.3142759854384658
     ],
     "kanslighet": {
-     "B": 0.06981101772043471,
-     "S": 0.108223138283634,
-     "Q": 0.042373788746720924,
-     "n": 0.49368274532897904,
-     "kh": 0.012393597087638524,
-     "kv": 0.27351571283259274
+     "B": 0.210849500124729,
+     "S": 0.07710168288143075,
+     "Q": 0.04294513844913937,
+     "n": 0.45263178093757794,
+     "kh": 0.007637249822501105,
+     "kv": 0.2088346477846219
     },
     "kanslighet_ra": {
-     "B": 0.0201907593211941,
-     "S": 0.03130032206119161,
-     "Q": 0.012255357364053017,
-     "n": 0.14278304223956395,
-     "kh": 0.0035844791279573884,
-     "kv": 0.0791062801932367
+     "B": 0.06563213035635353,
+     "S": 0.02399980886165166,
+     "Q": 0.013367738236031958,
+     "n": 0.14089285500961654,
+     "kh": 0.0023772832073014837,
+     "kv": 0.06500495765090966
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -10573,6 +10972,10 @@
    "jrc_lat": "65.054381",
    "jrc_lon": "17.231956",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -10586,7 +10989,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h888",
    "namn": "Frykfors Fryken",
    "alv": "Göta Älv",
@@ -10616,6 +11021,10 @@
    "jrc_lat": "59.54375",
    "jrc_lon": "13.299583",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI EDSVALLA KRV (2036) × 0.95",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -10628,12 +11037,12 @@
     "h95_nominell": 0.9841004255210707,
     "v50_nominell": 0.15801933134180107,
     "h95_p05_p95": [
-     0.9832467129939534,
-     2.6015482361572397
+     0.967315864052649,
+     2.732661769056602
     ],
     "v50_p05_p95": [
-     0.14325763978920092,
-     0.25525160508628675
+     0.14152513098657893,
+     0.2610510623116881
     ],
     "kanslighet": {
      "B": 0.0,
@@ -10762,7 +11171,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h895",
    "namn": "Skallböle",
    "alv": "Ljungan",
@@ -10792,6 +11203,10 @@
    "jrc_lat": "62.364099",
    "jrc_lon": "16.962161",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI SKALLBÖLE KRV (1650) × 1.00",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -10799,33 +11214,33 @@
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.4,
+    "P_hastighet": 0.4164,
     "P_lamplig": 0.0,
     "h95_nominell": 0.4794489370704489,
     "v50_nominell": 1.0349965781613797,
     "h95_p05_p95": [
-     0.47535936271377927,
-     1.286158701407607
+     0.46614031114710874,
+     1.3513847225994637
     ],
     "v50_p05_p95": [
-     0.9471839121367265,
-     1.6526437154279334
+     0.9301729898023561,
+     1.6927343095238028
     ],
     "kanslighet": {
-     "B": 0.06737305077968812,
-     "S": 0.08019792083166732,
-     "Q": 0.02289084366253499,
-     "n": 0.5329268292682927,
-     "kh": 0.007487005197920832,
-     "kv": 0.289124350259896
+     "B": 0.18599263407296873,
+     "S": 0.07271570934750426,
+     "Q": 0.021578872171797547,
+     "n": 0.4478382432899024,
+     "kh": 0.005733794762095639,
+     "kv": 0.2661407463557314
     },
     "kanslighet_ra": {
-     "B": 0.04493333333333334,
-     "S": 0.05348666666666666,
-     "Q": 0.01526666666666667,
-     "n": 0.3554266666666667,
-     "kh": 0.004993333333333334,
-     "kv": 0.19282666666666667
+     "B": 0.12342418681883757,
+     "S": 0.048253939409501734,
+     "Q": 0.014319678645052507,
+     "n": 0.29718419377160815,
+     "kh": 0.003804930014702214,
+     "kv": 0.17661024783071586
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -10938,7 +11353,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h901",
    "namn": "Kvarnsveden",
    "alv": "Dalälven",
@@ -10968,48 +11385,52 @@
    "jrc_lat": "60.485803502429",
    "jrc_lon": "15.4371428489685",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI LÅNGHAG (1643) × 0.98",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
-   "skal": "P(hastighet) = 0.61; djupet saknar lokalt underlag (Manning ger medeldjup 1.5 m vid Q95 över hela bredden)",
+   "skal": "P(hastighet) = 0.62; djupet saknar lokalt underlag (Manning ger medeldjup 1.5 m vid Q95 över hela bredden)",
    "nasta_matning": {
     "parameter": "kh",
     "matning": "Ekolod/multibeam: finns en 10 × 20 m-zon djupare än medeldjupet?",
     "darfor": "Djupkriteriet kan inte bedömas utan bottenprofil.",
     "darefter": {
-     "parameter": "Q",
-     "matning": "Tappningsdata från kraftbolaget"
+     "parameter": "B",
+     "matning": "Ekolod eller ADCP-mätning av bottenprofilen (djup/bredd)"
     }
    },
    "mc": {
-    "P_djup": 0.0008,
-    "P_hastighet": 0.6106,
-    "P_lamplig": 0.0006,
+    "P_djup": 0.0042,
+    "P_hastighet": 0.6156,
+    "P_lamplig": 0.0024,
     "h95_nominell": 1.4660802637438053,
     "v50_nominell": 1.1417975955700368,
     "h95_p05_p95": [
-     1.4731358440213906,
-     3.935831143024978
+     1.4468666779025567,
+     4.120873484783967
     ],
     "v50_p05_p95": [
-     1.0400847243503089,
-     1.8331547732490188
+     1.0270930610045337,
+     1.8820352044680995
     ],
     "kanslighet": {
-     "B": 0.11971830985915492,
-     "S": 0.21361502347417835,
-     "Q": 0.21361502347417843,
-     "n": 0.21361502347417843,
-     "kh": 0.11971830985915492,
-     "kv": 0.11971830985915492
+     "B": 0.25692695214105793,
+     "S": 0.06801007556675062,
+     "Q": 0.18136020151133503,
+     "n": 0.18136020151133503,
+     "kh": 0.19395465994962222,
+     "kv": 0.11838790931989925
     },
     "kanslighet_ra": {
-     "B": 0.0034020412247348407,
-     "S": 0.006070308851977852,
-     "Q": 0.006070308851977854,
-     "n": 0.006070308851977854,
-     "kh": 0.0034020412247348407,
-     "kv": 0.0034020412247348407
+     "B": 0.013632718524458702,
+     "S": 0.0036086607858861267,
+     "Q": 0.009623095429029673,
+     "n": 0.009623095429029673,
+     "kh": 0.010291365944934513,
+     "kv": 0.006281742849505481
     },
     "kanslighet_avser": "båda kriterierna"
    },
@@ -11120,10 +11541,12 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 4
+   "rank": 9
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h938",
    "namn": "Rusfors",
    "alv": "Umeälven",
@@ -11153,6 +11576,10 @@
    "jrc_lat": "64.717559",
    "jrc_lon": "18.242239",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HARRSELE KRV (1733) × 0.88",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
@@ -11165,12 +11592,12 @@
     "h95_nominell": 0.3827890250257354,
     "v50_nominell": 0.5343337924092408,
     "h95_p05_p95": [
-     0.38673564359595003,
-     1.0164732815177324
+     0.38119341434839993,
+     1.0688167394729025
     ],
     "v50_p05_p95": [
-     0.4869441648606655,
-     0.860961360824268
+     0.48120002006277307,
+     0.8837900279281407
     ],
     "kanslighet": {
      "B": 0.0,
@@ -11329,6 +11756,10 @@
    "jrc_lat": "60.0650492615305",
    "jrc_lon": "15.9236633777618",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -11342,7 +11773,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h940",
    "namn": "Untra",
    "alv": "Dalälven",
@@ -11372,50 +11805,54 @@
    "jrc_lat": "60.56421",
    "jrc_lon": "17.439184",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI ÄLVKARLEBY KRV (2423) × 1.00",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
-   "skal": "P(hastighet) = 0.99; djupet saknar lokalt underlag (Manning ger medeldjup 1.3 m vid Q95 över hela bredden)",
+   "skal": "P(hastighet) = 0.98; djupet saknar lokalt underlag (Manning ger medeldjup 1.3 m vid Q95 över hela bredden)",
    "nasta_matning": {
     "parameter": "kh",
     "matning": "Ekolod/multibeam: finns en 10 × 20 m-zon djupare än medeldjupet?",
     "darfor": "Djupkriteriet kan inte bedömas utan bottenprofil.",
     "darefter": {
-     "parameter": "kv",
-     "matning": "ADCP-mätning av hastighetsfältet i den djupaste fåran"
+     "parameter": "B",
+     "matning": "Ekolod eller ADCP-mätning av bottenprofilen (djup/bredd)"
     }
    },
    "mc": {
-    "P_djup": 0.0,
-    "P_hastighet": 0.9858,
-    "P_lamplig": 0.0,
+    "P_djup": 0.0014,
+    "P_hastighet": 0.9784,
+    "P_lamplig": 0.0014,
     "h95_nominell": 1.3261350258884037,
     "v50_nominell": 1.5158009125854837,
     "h95_p05_p95": [
-     1.3393186693067891,
-     3.5416778316559108
+     1.3112249158557232,
+     3.7157770254046754
     ],
     "v50_p05_p95": [
-     1.3901692498458915,
-     2.451049730296994
+     1.3715066982024093,
+     2.4982312875778874
     ],
     "kanslighet": {
-     "B": 0.0861552777440629,
-     "S": 0.15978880932151945,
-     "Q": 0.0440789739855161,
-     "n": 0.31352914997774806,
-     "kh": 0.022231662418578334,
-     "kv": 0.3742161265525751
+     "B": 0.3434670116429497,
+     "S": 0.16235446313065968,
+     "Q": 0.11060802069857695,
+     "n": 0.11060802069857698,
+     "kh": 0.18822768434670117,
+     "kv": 0.08473479948253557
     },
     "kanslighet_ra": {
-     "B": 0.012169997056798103,
-     "S": 0.022571215485242546,
-     "Q": 0.006226443669115536,
-     "n": 0.04428804517100576,
-     "kh": 0.003140367871664972,
-     "kv": 0.05286047794170176
+     "B": 0.015192698349117344,
+     "S": 0.007181482647134557,
+     "Q": 0.004892563875139481,
+     "n": 0.004892563875139482,
+     "kh": 0.0083259420331321,
+     "kv": 0.0037481044891419417
     },
-    "kanslighet_avser": "hastighetskriteriet"
+    "kanslighet_avser": "båda kriterierna"
    },
    "varaktighet": {
     "overskridande_pct": [
@@ -11524,10 +11961,12 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 7
+   "rank": 11
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h972",
    "namn": "Batfors",
    "alv": "Skellefteälven",
@@ -11557,6 +11996,10 @@
    "jrc_lat": "64.832573",
    "jrc_lon": "20.223732",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI KVISTFORSENS KRV (1870) × 0.88",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -11564,33 +12007,33 @@
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.81,
+    "P_hastighet": 0.8006,
     "P_lamplig": 0.0,
     "h95_nominell": 0.431879091249319,
     "v50_nominell": 1.2601743678195256,
     "h95_p05_p95": [
-     0.43521906514546393,
-     1.1596409780272785
+     0.4278719410994098,
+     1.2094675888590072
     ],
     "v50_p05_p95": [
-     1.1495234372330907,
-     2.033615160986785
+     1.1284545972662583,
+     2.0928760197774214
     ],
     "kanslighet": {
-     "B": 0.0672583940480321,
-     "S": 0.08464399984580395,
-     "Q": 0.031215064955090386,
-     "n": 0.430197370957172,
-     "kh": 0.008413322539609098,
-     "kv": 0.37827184765429245
+     "B": 0.1630111539763492,
+     "S": 0.09032986339386379,
+     "Q": 0.031841660348784405,
+     "n": 0.38262167401965574,
+     "kh": 0.007260202563894531,
+     "kv": 0.3249354456974523
     },
     "kanslighet_ra": {
-     "B": 0.0362781026640676,
-     "S": 0.04565562053281352,
-     "Q": 0.016836907082521113,
-     "n": 0.2320415854450942,
-     "kh": 0.004538011695906425,
-     "kv": 0.20403378817413909
+     "B": 0.0876000472063204,
+     "S": 0.04854207889719621,
+     "Q": 0.017111288900425983,
+     "n": 0.2056158482943208,
+     "kh": 0.003901537237242575,
+     "kv": 0.17461602895120537
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -11733,6 +12176,10 @@
    "jrc_lat": "64.1833333",
    "jrc_lon": "20.3833333",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -11746,7 +12193,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h1033",
    "namn": "Sikfors",
    "alv": "Piteälven",
@@ -11776,40 +12225,44 @@
    "jrc_lat": "65.525764",
    "jrc_lon": "21.183168",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI SIKFORS KRV (1788) × 1.00",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
-   "skal": "P(hastighet) = 0.05",
+   "skal": "P(hastighet) = 0.06",
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.0458,
+    "P_hastighet": 0.0592,
     "P_lamplig": 0.0,
     "h95_nominell": 0.5783820577249216,
     "v50_nominell": 0.8042471854607257,
     "h95_p05_p95": [
-     0.5776322779527968,
-     1.5357959231953555
+     0.5632844255609342,
+     1.6046984762770842
     ],
     "v50_p05_p95": [
-     0.7303961612970975,
-     1.2923102073541672
+     0.7160777402678106,
+     1.3214132831065526
     ],
     "kanslighet": {
-     "B": 0.06977311301429992,
-     "S": 0.08720094682559809,
-     "Q": 0.019570546960858907,
-     "n": 0.5349922290069387,
-     "kh": 0.013327740819498364,
-     "kv": 0.27513542337280605
+     "B": 0.19176971799125322,
+     "S": 0.06820238274770021,
+     "Q": 0.03436510330266929,
+     "n": 0.4679347006484692,
+     "kh": 0.01202684361333132,
+     "kv": 0.22570125169657673
     },
     "kanslighet_ra": {
-     "B": 0.019641044556861456,
-     "S": 0.024546958104779693,
-     "Q": 0.005509084635246244,
-     "n": 0.1505996472501714,
-     "kh": 0.00375174246882777,
-     "kv": 0.07745027957300246
+     "B": 0.05844939327082184,
+     "S": 0.020787369001654718,
+     "Q": 0.01047412208126494,
+     "n": 0.1426215756572899,
+     "kh": 0.0036656554513697357,
+     "kv": 0.06879136789851076
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -11952,6 +12405,10 @@
    "jrc_lat": "59.386351",
    "jrc_lon": "13.569723",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -11965,7 +12422,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h974",
    "namn": "Skagern – gullspang",
    "alv": "Göta Älv",
@@ -11995,10 +12454,14 @@
    "jrc_lat": "58.986325",
    "jrc_lon": "14.106716",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI GULLSPÅNGS KRV (1610) × 1.00",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
-   "skal": "P(hastighet) = 0.81; djupet saknar lokalt underlag (Manning ger medeldjup 0.3 m vid Q95 över hela bredden)",
+   "skal": "P(hastighet) = 0.80; djupet saknar lokalt underlag (Manning ger medeldjup 0.3 m vid Q95 över hela bredden)",
    "nasta_matning": {
     "parameter": "kh",
     "matning": "Ekolod/multibeam: finns en 10 × 20 m-zon djupare än medeldjupet?",
@@ -12010,33 +12473,33 @@
    },
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.8052,
+    "P_hastighet": 0.8022,
     "P_lamplig": 0.0,
     "h95_nominell": 0.2709364243617024,
     "v50_nominell": 1.2571482535677405,
     "h95_p05_p95": [
-     0.2698101322944738,
-     0.7245347877936407
+     0.26438956746238723,
+     0.760142998114197
     ],
     "v50_p05_p95": [
-     1.1543397970052525,
-     2.0202493541932927
+     1.1361334498427957,
+     2.0602808565533053
     ],
     "kanslighet": {
-     "B": 0.04666493037058082,
-     "S": 0.10587657302506193,
-     "Q": 0.02133079202724406,
-     "n": 0.4443753872137577,
-     "kh": 0.005329245145276673,
-     "kv": 0.3764230722180788
+     "B": 0.16417446605352531,
+     "S": 0.09993774502886052,
+     "Q": 0.020587678920486782,
+     "n": 0.3956188314281511,
+     "kh": 0.007075747885382788,
+     "kv": 0.3126055306835936
     },
     "kanslighet_ra": {
-     "B": 0.02412552495024639,
-     "S": 0.05473763453364224,
-     "Q": 0.011027907920896102,
-     "n": 0.22973975116567766,
-     "kh": 0.0027551918688687753,
-     "kv": 0.19460875969442976
+     "B": 0.08269952272302739,
+     "S": 0.05034159095853443,
+     "Q": 0.010370621337328412,
+     "n": 0.19928487861616154,
+     "kh": 0.0035642629886114482,
+     "kv": 0.15746862962041447
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -12147,7 +12610,7 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 19
+   "rank": 21
   },
   {
    "varningar": [],
@@ -12180,6 +12643,10 @@
    "jrc_lat": "62.106128",
    "jrc_lon": "14.995905",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI SVEGS KRV (2434) × 1.08",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -12358,6 +12825,10 @@
    "jrc_lat": "61.489482",
    "jrc_lon": "16.381977",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI DÖNJE KRV (2384) × 0.97",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -12534,6 +13005,10 @@
    "jrc_lat": "61.389765",
    "jrc_lon": "16.388557",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI DÖNJE KRV (2384) × 1.00",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -12710,6 +13185,10 @@
    "jrc_lat": "60.398171",
    "jrc_lon": "15.808669",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI LÅNGHAG (1643) × 1.01",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
@@ -12886,6 +13365,10 @@
    "jrc_lat": "63.829583",
    "jrc_lon": "15.642083",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -12929,6 +13412,10 @@
    "jrc_lat": "65.295466",
    "jrc_lon": "19.11352",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -12972,6 +13459,10 @@
    "jrc_lat": "60.7122069999999",
    "jrc_lon": "12.667535",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -12985,7 +13476,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h1058",
    "namn": "Rengard",
    "alv": "Skellefteälven",
@@ -13015,6 +13508,10 @@
    "jrc_lat": "64.933513",
    "jrc_lon": "20.046481",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI KVISTFORSENS KRV (1870) × 0.84",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
@@ -13022,33 +13519,33 @@
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.0064,
+    "P_hastighet": 0.014,
     "P_lamplig": 0.0,
     "h95_nominell": 0.676525073929642,
     "v50_nominell": 0.7163237317058871,
     "h95_p05_p95": [
-     0.6681758861916971,
-     1.81941901587473
+     0.6598811770017368,
+     1.912993631535597
     ],
     "v50_p05_p95": [
-     0.6494419277167103,
-     1.1565277348461618
+     0.6369242215334977,
+     1.1889275483005552
     ],
     "kanslighet": {
-     "B": 0.07111756168359941,
-     "S": 0.12433478471214322,
-     "Q": 0.06144170295113692,
-     "n": 0.38316400580551524,
-     "kh": 0.03241412675374939,
-     "kv": 0.3275278180938557
+     "B": 0.20105177993527504,
+     "S": 0.08859223300970875,
+     "Q": 0.06593851132686086,
+     "n": 0.398462783171521,
+     "kh": 0.02305825242718447,
+     "kv": 0.2228964401294499
     },
     "kanslighet_ra": {
-     "B": 0.007397342995169082,
-     "S": 0.012932769726247989,
-     "Q": 0.006390901771336555,
-     "n": 0.03985507246376812,
-     "kh": 0.003371578099838969,
-     "kv": 0.03406803542673107
+     "B": 0.028803245436105473,
+     "S": 0.012691973341060566,
+     "Q": 0.009446537235583892,
+     "n": 0.057084902926687914,
+     "kh": 0.0033033903216459003,
+     "kv": 0.03193277310924371
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -13161,7 +13658,10 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt."
+   ],
    "id": "h1063",
    "namn": "Sveg",
    "alv": "Ljusnan",
@@ -13191,6 +13691,10 @@
    "jrc_lat": "62.01812",
    "jrc_lon": "14.2453105",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "3",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI SVEGS KRV (2434) × 1.00",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -13203,12 +13707,12 @@
     "h95_nominell": 0.08407840575936754,
     "v50_nominell": 0.32368538182918466,
     "h95_p05_p95": [
-     0.08537824289995405,
-     0.22347447921452473
+     0.08396586256672621,
+     0.23369106647316357
     ],
     "v50_p05_p95": [
-     0.2944078088669342,
-     0.5163165662991376
+     0.29035621725831495,
+     0.5301326251655023
     ],
     "kanslighet": {
      "B": 0.0,
@@ -13337,7 +13841,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h1064",
    "namn": "Vargön",
    "alv": "Göta Älv",
@@ -13367,40 +13873,44 @@
    "jrc_lat": "58.355556",
    "jrc_lon": "12.374444",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI VARGÖNS KRV (1954) × 1.00",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
    "skal": "Magasin direkt nedströms (dämning)",
    "nasta_matning": null,
    "mc": {
-    "P_djup": 0.0034,
-    "P_hastighet": 0.0006,
+    "P_djup": 0.0136,
+    "P_hastighet": 0.0042,
     "P_lamplig": 0.0,
     "h95_nominell": 1.5874724918561065,
     "v50_nominell": 0.6799193136293492,
     "h95_p05_p95": [
-     1.617200029092941,
-     4.2565352245027395
+     1.5829371238870646,
+     4.465988761194499
     ],
     "v50_p05_p95": [
-     0.6161762297218748,
-     1.0903348363165468
+     0.6057451303238867,
+     1.123184480115417
     ],
     "kanslighet": {
-     "B": 0.23575129533678757,
-     "S": 0.13212435233160624,
-     "Q": 0.13212435233160624,
-     "n": 0.23575129533678757,
-     "kh": 0.13212435233160624,
-     "kv": 0.13212435233160624
+     "B": 0.21755725190839703,
+     "S": 0.13273960983884647,
+     "Q": 0.05357647724059937,
+     "n": 0.3871925360474979,
+     "kh": 0.04792196776929601,
+     "kv": 0.16101215719536327
     },
     "kanslighet_ra": {
-     "B": 0.006070308851977852,
-     "S": 0.0034020412247348407,
-     "Q": 0.0034020412247348407,
-     "n": 0.006070308851977852,
-     "kh": 0.0034020412247348407,
-     "kv": 0.0034020412247348407
+     "B": 0.014718962499641353,
+     "S": 0.008980575560210024,
+     "Q": 0.0036247477500741198,
+     "n": 0.026195736378504,
+     "kh": 0.0032421886207786984,
+     "kv": 0.01089337120668713
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -13543,6 +14053,10 @@
    "jrc_lat": "61.083948",
    "jrc_lon": "14.3180829999999",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI SPJUTMO KRV (2436) × 1.00",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
@@ -13695,10 +14209,12 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 9
+   "rank": 5
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h1116",
    "namn": "Laforsen",
    "alv": "Ljusnan",
@@ -13728,6 +14244,10 @@
    "jrc_lat": "61.937373",
    "jrc_lon": "15.521949",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI DÖNJE KRV (2384) × 0.77",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -13735,33 +14255,33 @@
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.6628,
+    "P_hastighet": 0.6582,
     "P_lamplig": 0.0,
     "h95_nominell": 0.5384559057702155,
     "v50_nominell": 1.1718746680390433,
     "h95_p05_p95": [
-     0.5320759136327411,
-     1.460180267804328
+     0.5175346743966812,
+     1.5134365390221722
     ],
     "v50_p05_p95": [
-     1.0498503667877235,
-     1.8990975172529532
+     1.0338888531012065,
+     1.948789695830613
     ],
     "kanslighet": {
-     "B": 0.05846637368140159,
-     "S": 0.11121031027007798,
-     "Q": 0.10023983501459434,
-     "n": 0.4397535321855515,
-     "kh": 0.006117769534364271,
-     "kv": 0.2842121793140104
+     "B": 0.15470663074266885,
+     "S": 0.10349792646991858,
+     "Q": 0.08827905506938191,
+     "n": 0.39550933568583946,
+     "kh": 0.006413157795117998,
+     "kv": 0.2515938942370731
     },
     "kanslighet_ra": {
-     "B": 0.0381150172781492,
-     "S": 0.07249950066256172,
-     "Q": 0.06534769993363641,
-     "n": 0.286681256626512,
-     "kh": 0.0039882564425267955,
-     "kv": 0.18528175159698487
+     "B": 0.10027507330220778,
+     "S": 0.06708349935343283,
+     "Q": 0.05721919400375405,
+     "n": 0.256354413752136,
+     "kh": 0.004156769912944125,
+     "kv": 0.1630737872442868
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -13874,7 +14394,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h1122",
    "namn": "Karsefors",
    "alv": "Lagan",
@@ -13904,6 +14426,10 @@
    "jrc_lat": "56.501729",
    "jrc_lon": "13.11362",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI LAHOLMS KRV (2477) × 0.99",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -13911,33 +14437,33 @@
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.4994,
+    "P_hastighet": 0.5088,
     "P_lamplig": 0.0,
     "h95_nominell": 0.3606870710890451,
     "v50_nominell": 1.0801644573546454,
     "h95_p05_p95": [
-     0.3573537370551522,
-     0.9701533064167639
+     0.35255813195398994,
+     1.0152311908243876
     ],
     "v50_p05_p95": [
-     0.9813006874182894,
-     1.7315035106297632
+     0.9665564120795663,
+     1.7743427695497165
     ],
     "kanslighet": {
-     "B": 0.07338761476466293,
-     "S": 0.08232407642757372,
-     "Q": 0.03474499134516941,
-     "n": 0.5128646234923863,
-     "kh": 0.006108554342727506,
-     "kv": 0.29057013962748024
+     "B": 0.17440373814706014,
+     "S": 0.07829599245064764,
+     "Q": 0.032996073119130595,
+     "n": 0.4508835481956135,
+     "kh": 0.0054755635378457,
+     "kv": 0.25794508454970244
     },
     "kanslighet_ra": {
-     "B": 0.04961463144506929,
-     "S": 0.05565624014498581,
-     "Q": 0.02348979382530311,
-     "n": 0.3467286592892694,
-     "kh": 0.004129765946862964,
-     "kv": 0.19644364287884578
+     "B": 0.11737139696392353,
+     "S": 0.05269216192407761,
+     "Q": 0.0222059185053162,
+     "n": 0.3034386331510049,
+     "kh": 0.003684981459857009,
+     "kv": 0.1735936123573638
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -14080,6 +14606,10 @@
    "jrc_lat": "66.467003",
    "jrc_lon": "16.549485",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -14093,7 +14623,10 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h1198",
    "namn": "Parteboda",
    "alv": "Ljungan",
@@ -14123,6 +14656,10 @@
    "jrc_lat": "62.517539",
    "jrc_lon": "15.691329",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.5,
    "kalla_flode": "SMHI SKALLBÖLE KRV (1650) × 0.90",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -14130,33 +14667,33 @@
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.9758,
+    "P_hastighet": 0.9576,
     "P_lamplig": 0.0,
     "h95_nominell": 0.48610888344111225,
     "v50_nominell": 1.4930090821965027,
     "h95_p05_p95": [
-     0.4911030252263697,
-     1.3097866618326248
+     0.472571361723515,
+     1.4764699703768462
     ],
     "v50_p05_p95": [
-     1.3635173888572867,
-     2.4040395913999757
+     1.316792971898911,
+     2.5677052898547443
     ],
     "kanslighet": {
-     "B": 0.09383324337970303,
-     "S": 0.11542211466476308,
-     "Q": 0.07294078729738682,
-     "n": 0.3125076170412799,
-     "kh": 0.020709647091596044,
-     "kv": 0.3845865905252711
+     "B": 0.27576026918925794,
+     "S": 0.0918036950034918,
+     "Q": 0.038315027617294085,
+     "n": 0.28242651260237456,
+     "kh": 0.015300615833915315,
+     "kv": 0.2963938797536663
     },
     "kanslighet_ra": {
-     "B": 0.0182583817643163,
-     "S": 0.022459215494300917,
-     "Q": 0.014193058799815049,
-     "n": 0.06080876212609613,
-     "kh": 0.004029751388561882,
-     "kv": 0.07483412635362549
+     "B": 0.06846518812755159,
+     "S": 0.022792831134439855,
+     "Q": 0.00951277564981635,
+     "n": 0.07012026922652544,
+     "kh": 0.0037988051890733136,
+     "kv": 0.07358805819580393
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -14299,6 +14836,10 @@
    "jrc_lat": "56.123701",
    "jrc_lon": "13.11603",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -14312,7 +14853,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h1217",
    "namn": "Öjeforsen",
    "alv": "Ljungan",
@@ -14342,40 +14885,44 @@
    "jrc_lat": "62.486721",
    "jrc_lon": "16.067976",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI SKALLBÖLE KRV (1650) × 0.93",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
-   "skal": "P(hastighet) = 0.12",
+   "skal": "P(hastighet) = 0.14",
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.1162,
+    "P_hastighet": 0.1366,
     "P_lamplig": 0.0,
     "h95_nominell": 0.9695750184742861,
     "v50_nominell": 0.87468364583945,
     "h95_p05_p95": [
-     0.9694313431505419,
-     2.6130234263739904
+     0.951437740874032,
+     2.751045759844671
     ],
     "v50_p05_p95": [
-     0.7960302930334829,
-     1.4087393020890606
+     0.7835951952638749,
+     1.4389813016010276
     ],
     "kanslighet": {
-     "B": 0.045107395135351856,
-     "S": 0.10152422525740853,
-     "Q": 0.03626192655024926,
-     "n": 0.5367500453959515,
-     "kh": 0.00515895774490891,
-     "kv": 0.2751974499161299
+     "B": 0.16401033717375546,
+     "S": 0.08549103826465147,
+     "Q": 0.03932793363078221,
+     "n": 0.4859814837326082,
+     "kh": 0.005290898094496296,
+     "kv": 0.21989830910370642
     },
     "kanslighet_ra": {
-     "B": 0.01954437865904507,
-     "S": 0.04398897111090079,
-     "Q": 0.015711765693362138,
-     "n": 0.23256599280450285,
-     "kh": 0.0022353014034608024,
-     "kv": 0.11923905494930942
+     "B": 0.07412928084718015,
+     "S": 0.038640181433950906,
+     "Q": 0.017775412742228196,
+     "n": 0.21965358107872077,
+     "kh": 0.0023913765286953316,
+     "kv": 0.09938948845705511
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -14518,6 +15065,10 @@
    "jrc_lat": "64.098361",
    "jrc_lon": "17.306503",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI LASELE KRV (1736) × 0.87",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
@@ -14664,7 +15215,10 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt."
+   ],
    "id": "h1240",
    "namn": "Dabbsjö",
    "alv": "Ångermanälven",
@@ -14694,6 +15248,10 @@
    "jrc_lat": "64.607742",
    "jrc_lon": "15.465791",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "3",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI BORGA NEDRE (1581) × 1.44",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -14701,33 +15259,33 @@
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.0232,
+    "P_hastighet": 0.0376,
     "P_lamplig": 0.0,
     "h95_nominell": 0.12198284390313657,
     "v50_nominell": 0.7662883466412468,
     "h95_p05_p95": [
-     0.12195569613091067,
-     0.3296537428815099
+     0.11925067264547672,
+     0.343299428943471
     ],
     "v50_p05_p95": [
-     0.6899860531078998,
-     1.2386087994360149
+     0.6788384969122507,
+     1.2706211543629717
     ],
     "kanslighet": {
-     "B": 0.08676333021515435,
-     "S": 0.08871219207982536,
-     "Q": 0.10664172123479886,
-     "n": 0.5030402245088869,
-     "kh": 0.016994075459931392,
-     "kv": 0.19784845650140317
+     "B": 0.2169147975016695,
+     "S": 0.08728444042895864,
+     "Q": 0.09199827159523903,
+     "n": 0.4066465019444553,
+     "kh": 0.013827238087755822,
+     "kv": 0.18332875044192168
     },
     "kanslighet_ra": {
-     "B": 0.0157163433025502,
-     "S": 0.0160693608969471,
-     "Q": 0.019317122765398625,
-     "n": 0.09112090146572906,
-     "kh": 0.003078313423141008,
-     "kv": 0.03583834618317377
+     "B": 0.04883182115632902,
+     "S": 0.019649457915494942,
+     "Q": 0.02071063476061618,
+     "n": 0.09154418917245886,
+     "kh": 0.003112785412355634,
+     "kv": 0.04127093613484019
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -14870,6 +15428,10 @@
    "jrc_lat": "65.29",
    "jrc_lon": "17.22",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -14913,6 +15475,10 @@
    "jrc_lat": "65.292975",
    "jrc_lon": "17.2233",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -14956,6 +15522,10 @@
    "jrc_lat": "65.8460274999999",
    "jrc_lon": "21.5538235",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI BODENS KRV (2131) × 1.00",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -15102,7 +15672,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h1338",
    "namn": "Halvfari",
    "alv": "Ljusnan",
@@ -15132,6 +15704,10 @@
    "jrc_lat": "62.41656",
    "jrc_lon": "13.531137",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HALVFARI KRV (2383) × 1.02",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
@@ -15144,12 +15720,12 @@
     "h95_nominell": 0.5495707991386369,
     "v50_nominell": 0.5411753962770786,
     "h95_p05_p95": [
-     0.5509558570693073,
-     1.4807948631179018
+     0.5422278728181212,
+     1.5459043914907582
     ],
     "v50_p05_p95": [
-     0.4942807817808883,
-     0.8655082372839007
+     0.4883402848952094,
+     0.8828152737953252
     ],
     "kanslighet": {
      "B": 0.0,
@@ -15278,7 +15854,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h1351",
    "namn": "Hällforsens",
    "alv": "Umeälven",
@@ -15308,6 +15886,10 @@
    "jrc_lat": "64.58337",
    "jrc_lon": "18.69227",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HARRSELE KRV (1733) × 0.91",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
@@ -15320,12 +15902,12 @@
     "h95_nominell": 0.5164244517145589,
     "v50_nominell": 0.4461240208837934,
     "h95_p05_p95": [
-     0.5223864339640509,
-     1.3742493090730232
+     0.5097690989869261,
+     1.4364669532072982
     ],
     "v50_p05_p95": [
-     0.40842123503398015,
-     0.7162175031775355
+     0.40284939276796505,
+     0.7346925154823469
     ],
     "kanslighet": {
      "B": 0.0,
@@ -15454,7 +16036,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt."
+   ],
    "id": "h1355",
    "namn": "Näs",
    "alv": "Dalälven",
@@ -15484,6 +16068,10 @@
    "jrc_lat": "60.1749285",
    "jrc_lon": "16.476273",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "3",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI LÅNGHAG (1643) × 1.07",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -15630,7 +16218,10 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h1382",
    "namn": "Matfors",
    "alv": "Ljungan",
@@ -15660,10 +16251,14 @@
    "jrc_lat": "62.291942",
    "jrc_lon": "17.381985",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.5,
    "kalla_flode": "SMHI SKALLBÖLE KRV (1650) × 1.04",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
-   "skal": "P(hastighet) = 0.22; djupet saknar lokalt underlag (Manning ger medeldjup 0.8 m vid Q95 över hela bredden)",
+   "skal": "P(hastighet) = 0.27; djupet saknar lokalt underlag (Manning ger medeldjup 0.8 m vid Q95 över hela bredden)",
    "nasta_matning": {
     "parameter": "kh",
     "matning": "Ekolod/multibeam: finns en 10 × 20 m-zon djupare än medeldjupet?",
@@ -15675,33 +16270,33 @@
    },
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.2188,
+    "P_hastighet": 0.2692,
     "P_lamplig": 0.0,
     "h95_nominell": 0.7846245787689725,
     "v50_nominell": 0.9328623891690602,
     "h95_p05_p95": [
-     0.7728466188963401,
-     2.1336933817767423
+     0.7381870621561971,
+     2.444660487559334
     ],
     "v50_p05_p95": [
-     0.8530173315151764,
-     1.5133995674914629
+     0.8224144984966859,
+     1.6107677179314503
     ],
     "kanslighet": {
-     "B": 0.050905127685960866,
-     "S": 0.08815741185998835,
-     "Q": 0.03407437169395864,
-     "n": 0.5347102705575663,
-     "kh": 0.006060021259902307,
-     "kv": 0.2860927969426236
+     "B": 0.31337711225693426,
+     "S": 0.07288411572037735,
+     "Q": 0.026897437482031203,
+     "n": 0.36033108258793634,
+     "kh": 0.006772388109830646,
+     "kv": 0.21973786384289026
     },
     "kanslighet_ra": {
-     "B": 0.030123814578612008,
-     "S": 0.05216836985428128,
-     "Q": 0.02016398153686589,
-     "n": 0.31642221080211297,
-     "kh": 0.003586101539749002,
-     "kv": 0.169299376293538
+     "B": 0.18970925631785393,
+     "S": 0.04412189292037629,
+     "Q": 0.016282914935371765,
+     "n": 0.21813380439193836,
+     "kh": 0.004099803915349339,
+     "kv": 0.13302281852776293
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -15812,10 +16407,13 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 21
+   "rank": 26
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt."
+   ],
    "id": "h1383",
    "namn": "Volgsjöfors",
    "alv": "Ångermanälven",
@@ -15845,6 +16443,10 @@
    "jrc_lat": "64.307632",
    "jrc_lon": "15.71261",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "3",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI BORGA NEDRE (1581) × 1.90",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -15857,12 +16459,12 @@
     "h95_nominell": 0.055843265772121536,
     "v50_nominell": 0.1447414808511864,
     "h95_p05_p95": [
-     0.05505546728628292,
-     0.15273422105759046
+     0.054235517516705134,
+     0.15776580367741572
     ],
     "v50_p05_p95": [
-     0.12920671088418875,
-     0.2358540816343308
+     0.1276045398950272,
+     0.24288540020715085
     ],
     "kanslighet": {
      "B": 0.0,
@@ -15992,6 +16594,8 @@
   },
   {
    "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt.",
     "Mycket brant sträcka i SWORD – utloppet kan ligga i en tunnel/kanal medan SWORD följer en torrlagd naturfåra."
    ],
    "id": "h1389",
@@ -16023,6 +16627,10 @@
    "jrc_lat": "61.341075",
    "jrc_lon": "16.006847",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "3",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI ALFTA KRV (1890) × 1.00",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -16030,33 +16638,33 @@
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.9946,
+    "P_hastighet": 0.99,
     "P_lamplig": 0.0,
     "h95_nominell": 0.19013688055740205,
     "v50_nominell": 1.5919715658386238,
     "h95_p05_p95": [
-     0.19248592980713752,
-     0.5102677654818081
+     0.18945318361593816,
+     0.5339234555882191
     ],
     "v50_p05_p95": [
-     1.453772079119288,
-     2.551240420223448
+     1.4332980283592374,
+     2.6144121762564954
     ],
     "kanslighet": {
-     "B": 0.15511265164644716,
-     "S": 0.12430194492586173,
-     "Q": 0.05882919314461776,
-     "n": 0.29761217022915465,
-     "kh": 0.04342383978432505,
-     "kv": 0.3207202002695937
+     "B": 0.22525849335302833,
+     "S": 0.09675036927621873,
+     "Q": 0.0642540620384048,
+     "n": 0.27695716395864084,
+     "kh": 0.027326440177252616,
+     "kv": 0.3094534711964547
     },
     "kanslighet_ra": {
-     "B": 0.011998123198605829,
-     "S": 0.00961488333296097,
-     "Q": 0.004550498618465649,
-     "n": 0.023020607577213296,
-     "kh": 0.00335887868564322,
-     "kv": 0.024808037476446936
+     "B": 0.024646464646464687,
+     "S": 0.010585858585858603,
+     "Q": 0.00703030303030304,
+     "n": 0.030303030303030293,
+     "kh": 0.0029898989898989948,
+     "kv": 0.03385858585858585
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -16169,7 +16777,10 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt."
+   ],
    "id": "h1436",
    "namn": "Parki",
    "alv": "Luleälven",
@@ -16199,6 +16810,10 @@
    "jrc_lat": "66.830913",
    "jrc_lon": "18.97472",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "3",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI LETSI KRV (2039) × 0.53",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -16211,12 +16826,12 @@
     "h95_nominell": 0.24252838863378076,
     "v50_nominell": 0.16518931325968628,
     "h95_p05_p95": [
-     0.24085414551727052,
-     0.6524262169167174
+     0.2359563648512215,
+     0.6811596852772519
     ],
     "v50_p05_p95": [
-     0.1477592241752737,
-     0.2687123734745924
+     0.14538120013457467,
+     0.2754612596957921
     ],
     "kanslighet": {
      "B": 0.0,
@@ -16375,6 +16990,10 @@
    "jrc_lat": "57.0531",
    "jrc_lon": "12.778165",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -16418,6 +17037,10 @@
    "jrc_lat": "59.2",
    "jrc_lon": "17.45",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -16461,6 +17084,10 @@
    "jrc_lat": "60.0833333",
    "jrc_lon": "13.9833333",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -16504,6 +17131,10 @@
    "jrc_lat": "60.508889",
    "jrc_lon": "15.436944",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI LÅNGHAG (1643) × 0.98",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -16680,6 +17311,10 @@
    "jrc_lat": "62.9166667",
    "jrc_lon": "15.0166666999999",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -16723,6 +17358,10 @@
    "jrc_lat": "61.146912",
    "jrc_lon": "14.146147",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI SPJUTMO KRV (2436) × 0.96",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -16899,6 +17538,10 @@
    "jrc_lat": "56.584337",
    "jrc_lon": "13.756098",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -16912,7 +17555,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h1578",
    "namn": "Landafors",
    "alv": "Ljusnan",
@@ -16942,6 +17587,10 @@
    "jrc_lat": "61.25",
    "jrc_lon": "16.6333333",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI LJUSNE STRÖMMAR KRV (2257) × 0.99",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -16954,12 +17603,12 @@
     "h95_nominell": 0.7609943111164332,
     "v50_nominell": 0.2333615937015953,
     "h95_p05_p95": [
-     0.7556776258037247,
-     2.0450743958283395
+     0.7456824426118162,
+     2.143529366651996
     ],
     "v50_p05_p95": [
-     0.21236252191437366,
-     0.3793702230710019
+     0.20949033164626774,
+     0.3885678033061367
     ],
     "kanslighet": {
      "B": 0.0,
@@ -17088,7 +17737,10 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h1596",
    "namn": "Motala",
    "alv": "Motala Ström",
@@ -17118,6 +17770,10 @@
    "jrc_lat": "58.560479",
    "jrc_lon": "15.082435",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "1",
+   "sword_typ": "6",
+   "B_rel": 0.5,
    "kalla_flode": "SMHI MOTALA KRV (1950) × 1.00",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -17130,12 +17786,12 @@
     "h95_nominell": 0.06741224684437908,
     "v50_nominell": 0.10476300476931938,
     "h95_p05_p95": [
-     0.06852150469685339,
-     0.18124621066562444
+     0.06507388770133994,
+     0.20345047775857772
     ],
     "v50_p05_p95": [
-     0.09578615516876311,
-     0.166954323356571
+     0.09226736871605502,
+     0.18070445614971278
     ],
     "kanslighet": {
      "B": 0.0,
@@ -17294,6 +17950,10 @@
    "jrc_lat": "63.331136",
    "jrc_lon": "19.126693",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -17307,7 +17967,10 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.",
+    "SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt."
+   ],
    "id": "h1646",
    "namn": "Lottefors",
    "alv": "Ljusnan",
@@ -17337,6 +18000,10 @@
    "jrc_lat": "61.4166667",
    "jrc_lon": "16.4",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "3",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI DÖNJE KRV (2384) × 1.00",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -17349,12 +18016,12 @@
     "h95_nominell": 0.7887115385244428,
     "v50_nominell": 0.4148360057246253,
     "h95_p05_p95": [
-     0.7986085443320553,
-     2.0880654388359496
+     0.7819362654603494,
+     2.197192245928568
     ],
     "v50_p05_p95": [
-     0.37935048480840294,
-     0.6617704212869835
+     0.3738153219758837,
+     0.681143727560091
     ],
     "kanslighet": {
      "B": 0.0,
@@ -17483,7 +18150,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h1665",
    "namn": "Skogaby",
    "alv": "Lagan",
@@ -17513,6 +18182,10 @@
    "jrc_lat": "56.530556",
    "jrc_lon": "13.183333",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI LAHOLMS KRV (2477) × 0.98",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -17520,33 +18193,33 @@
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.646,
+    "P_hastighet": 0.645,
     "P_lamplig": 0.0,
     "h95_nominell": 0.35306311210741104,
     "v50_nominell": 1.155152758531288,
     "h95_p05_p95": [
-     0.3569704478801621,
-     0.9490109175056903
+     0.35148487066497075,
+     0.9948290584963143
     ],
     "v50_p05_p95": [
-     1.0467426646250246,
-     1.856110281773745
+     1.033668404614672,
+     1.911856586474003
     ],
     "kanslighet": {
-     "B": 0.05033414434610767,
-     "S": 0.10133232753583153,
-     "Q": 0.03289914046812082,
-     "n": 0.488759150455265,
-     "kh": 0.006762571583387346,
-     "kv": 0.31991266561128756
+     "B": 0.16210574702756173,
+     "S": 0.08922422251553087,
+     "Q": 0.03307383582302197,
+     "n": 0.4365458695003508,
+     "kh": 0.005815844581062958,
+     "kv": 0.2732344805524716
     },
     "kanslighet_ra": {
-     "B": 0.033146175508562026,
-     "S": 0.06672963565444018,
-     "Q": 0.021664830071189935,
-     "n": 0.32185898445015826,
-     "kh": 0.004453306746427387,
-     "kv": 0.21066974515051332
+     "B": 0.10534512501364778,
+     "S": 0.05798274920842887,
+     "Q": 0.021493176110929137,
+     "n": 0.28369123266732177,
+     "kh": 0.0037794519052298313,
+     "kv": 0.17756261600611423
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -17689,6 +18362,10 @@
    "jrc_lat": "63.3264934",
    "jrc_lon": "14.5811578",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI HISSMOFORS KRV (1357) × 1.01",
    "bortsorterad_i_steg": 2,
    "klass": "olamplig",
@@ -17865,6 +18542,10 @@
    "jrc_lat": "60.501506",
    "jrc_lon": "14.964287",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.2,
    "kalla_flode": "SMHI MOCKFJÄRD KRV (2203) × 1.01",
    "bortsorterad_i_steg": null,
    "klass": "osaker",
@@ -18017,10 +18698,12 @@
     ],
     "kalla": "approximation (lognormal genom Q50 och Q95)"
    },
-   "rank": 23
+   "rank": 8
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h1699",
    "namn": "Hermansboda",
    "alv": "Ljungan",
@@ -18050,6 +18733,10 @@
    "jrc_lat": "62.5418",
    "jrc_lon": "15.8434",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI SKALLBÖLE KRV (1650) × 0.91",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
@@ -18057,33 +18744,33 @@
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.0006,
+    "P_hastighet": 0.003,
     "P_lamplig": 0.0,
     "h95_nominell": 0.20531815846741813,
     "v50_nominell": 0.6663134503911788,
     "h95_p05_p95": [
-     0.20647050135373726,
-     0.5566082340189445
+     0.20282772682280917,
+     0.5848460436048124
     ],
     "v50_p05_p95": [
-     0.6085619505475682,
-     1.0654068925590467
+     0.5986256350962845,
+     1.1038507196859013
     ],
     "kanslighet": {
-     "B": 0.11971830985915492,
-     "S": 0.11971830985915492,
-     "Q": 0.11971830985915492,
-     "n": 0.4014084507042254,
-     "kh": 0.11971830985915492,
-     "kv": 0.11971830985915492
+     "B": 0.2643020594965675,
+     "S": 0.09954233409610985,
+     "Q": 0.09038901601830665,
+     "n": 0.3283752860411899,
+     "kh": 0.07208237986270025,
+     "kv": 0.1453089244851259
     },
     "kanslighet_ra": {
-     "B": 0.0034020412247348407,
-     "S": 0.0034020412247348407,
-     "Q": 0.0034020412247348407,
-     "n": 0.011406844106463879,
-     "kh": 0.0034020412247348407,
-     "kv": 0.0034020412247348407
+     "B": 0.015446339017051152,
+     "S": 0.005817452357071214,
+     "Q": 0.005282514209294551,
+     "n": 0.01919090605148779,
+     "kh": 0.004212637913741224,
+     "kv": 0.008492143095954531
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -18226,6 +18913,10 @@
    "jrc_lat": "56.841854",
    "jrc_lon": "13.008626",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -18269,6 +18960,10 @@
    "jrc_lat": "61.489883",
    "jrc_lon": "14.709516",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -18282,7 +18977,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel."
+   ],
    "id": "h1798",
    "namn": "Viforsens",
    "alv": "Ljungan",
@@ -18312,6 +19009,10 @@
    "jrc_lat": "62.311094",
    "jrc_lon": "17.172947",
    "sword_status": "ok",
+   "utlopp_kalla": "SWORD (efter egen damm)",
+   "sword_opalitlig": "1",
+   "sword_typ": "5",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI SKALLBÖLE KRV (1650) × 1.02",
    "bortsorterad_i_steg": 4,
    "klass": "olamplig",
@@ -18319,33 +19020,33 @@
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.0064,
+    "P_hastighet": 0.0112,
     "P_lamplig": 0.0,
     "h95_nominell": 0.5036196370324638,
     "v50_nominell": 0.7022613726480733,
     "h95_p05_p95": [
-     0.5098862384466988,
-     1.344834809578727
+     0.5030825642804846,
+     1.4100032344008933
     ],
     "v50_p05_p95": [
-     0.636419102224356,
-     1.130393381405628
+     0.6270333516116257,
+     1.1640414057976958
     ],
     "kanslighet": {
-     "B": 0.1356513222331048,
-     "S": 0.11851126346718902,
-     "Q": 0.08667972575905976,
-     "n": 0.4294809010773751,
-     "kh": 0.013222331047992164,
-     "kv": 0.21645445641527913
+     "B": 0.23020984832744654,
+     "S": 0.08580926656970704,
+     "Q": 0.08269270725119471,
+     "n": 0.3714938707666735,
+     "kh": 0.023478080199459808,
+     "kv": 0.2063162268855184
     },
     "kanslighet_ra": {
-     "B": 0.013939210950080518,
-     "S": 0.012177938808373591,
-     "Q": 0.008907004830917878,
-     "n": 0.04413244766505636,
-     "kh": 0.0013586956521739132,
-     "kv": 0.022242351046698874
+     "B": 0.03201571890892278,
+     "S": 0.011933656957928796,
+     "Q": 0.011500231160425332,
+     "n": 0.05166435506241328,
+     "kh": 0.0032651410078594545,
+     "kv": 0.02869278779472953
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -18488,6 +19189,10 @@
    "jrc_lat": "62.590859",
    "jrc_lon": "16.40657",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -18531,6 +19236,10 @@
    "jrc_lat": "61.490515",
    "jrc_lon": "14.712678",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -18574,6 +19283,10 @@
    "jrc_lat": "56.75",
    "jrc_lon": "13.2833333",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -18617,6 +19330,10 @@
    "jrc_lat": "65.6833333",
    "jrc_lon": "18.1666667",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -18630,7 +19347,9 @@
    }
   },
   {
-   "varningar": [],
+   "varningar": [
+    "SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv."
+   ],
    "id": "h1967",
    "namn": "Balforsens krv",
    "alv": "Umeälven",
@@ -18660,6 +19379,10 @@
    "jrc_lat": "64.655189",
    "jrc_lon": "18.48563",
    "sword_status": "ok",
+   "utlopp_kalla": "närmaste SWORD-punkt (ingen damm i SWORD)",
+   "sword_opalitlig": "0",
+   "sword_typ": "1",
+   "B_rel": 0.35,
    "kalla_flode": "SMHI HARRSELE KRV (1733) × 0.90",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -18667,33 +19390,33 @@
    "nasta_matning": null,
    "mc": {
     "P_djup": 0.0,
-    "P_hastighet": 0.2506,
+    "P_hastighet": 0.273,
     "P_lamplig": 0.0,
     "h95_nominell": 0.4628964015395166,
     "v50_nominell": 0.9547842329123796,
     "h95_p05_p95": [
-     0.46421258849307373,
-     1.2341088275611896
+     0.45756095441105354,
+     1.2887394037770044
     ],
     "v50_p05_p95": [
-     0.8635975882948577,
-     1.5451520834652794
+     0.8498526686676997,
+     1.584266635324557
     ],
     "kanslighet": {
-     "B": 0.072654987430029,
-     "S": 0.0803295046328132,
-     "Q": 0.044968438027579695,
-     "n": 0.5184847616424022,
-     "kh": 0.005679906018389698,
-     "kv": 0.27788240224878624
+     "B": 0.18332812997872522,
+     "S": 0.06986710525045302,
+     "Q": 0.03623948734619259,
+     "n": 0.4548595577041297,
+     "kh": 0.008186432440609336,
+     "kv": 0.24751928727989
     },
     "kanslighet_ra": {
-     "B": 0.04460306739672131,
-     "S": 0.04931447152933839,
-     "Q": 0.027606229703102735,
-     "n": 0.31829901271376243,
-     "kh": 0.003486907642634459,
-     "kv": 0.17059265928305295
+     "B": 0.11479662016113185,
+     "S": 0.0437494646573051,
+     "Q": 0.02269248404048954,
+     "n": 0.2848244831738642,
+     "kh": 0.005126189720412552,
+     "kv": 0.1549919131762323
     },
     "kanslighet_avser": "hastighetskriteriet"
    },
@@ -18836,6 +19559,10 @@
    "jrc_lat": "58.924253",
    "jrc_lon": "12.307601",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -18879,6 +19606,10 @@
    "jrc_lat": "58.450011",
    "jrc_lon": "15.491865",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -18922,6 +19653,10 @@
    "jrc_lat": "65.545168",
    "jrc_lon": "14.981899",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -18965,6 +19700,10 @@
    "jrc_lat": "57.509323",
    "jrc_lon": "12.683843",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",
@@ -19008,6 +19747,10 @@
    "jrc_lat": "60.668611",
    "jrc_lon": "17.076944",
    "sword_status": "ingen SWORD-älv inom 3 km (älven < 30 m bred?)",
+   "utlopp_kalla": "",
+   "sword_opalitlig": "",
+   "sword_typ": "",
+   "B_rel": 0.2,
    "kalla_flode": "saknas",
    "bortsorterad_i_steg": 1,
    "klass": "ej_bedomd",

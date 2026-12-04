@@ -108,6 +108,7 @@ function buildMap() {
     markers[s.id] = m;
   });
   map.fitBounds(L.latLngBounds(DATA.sites.map(s => [s.lat, s.lon])).pad(0.15));
+  enablePick();
 }
 
 function updateMarkers() {
@@ -201,7 +202,8 @@ function showFactsheet(id, opts = { scroll: "sheet" }) {
           <dt>Vattenytans variation</dt><dd>${s.wse_range_swot_m ? fmt(s.wse_range_swot_m, 1) + " m (SWOT p10–p90)" : "–"}</dd>
           <dt>Sjö/magasin nedströms</dt><dd>${s.sjo_inom_m !== "" && s.sjo_inom_m != null ? fmt(s.sjo_inom_m, 0) + " m" : "ingen inom 2 km"}</dd>
           <dt>Nästa damm nedströms</dt><dd>${s.damm_inom_m !== "" && s.damm_inom_m != null ? fmt(s.damm_inom_m, 0) + " m" : "ingen inom 15 km"}</dd>
-          <dt>Utlopp (SWORD)</dt><dd>${fmt(s.lat, 3)}, ${fmt(s.lon, 3)}</dd>
+          <dt>Utlopp</dt><dd>${fmt(s.lat, 4)}, ${fmt(s.lon, 4)} – ${s.utlopp_kalla || "–"}</dd>
+          <dt>Breddens osäkerhet</dt><dd>±${fmt((s.B_rel || DATA.config.osakerhet.B_rel) * 100, 0)} %</dd>
           <dt>JRC-koordinat</dt><dd>${s.jrc_lat ? fmt(s.jrc_lat, 3) + ", " + fmt(s.jrc_lon, 3) : "–"}</dd>
         </dl>
       </div>
@@ -290,7 +292,25 @@ function niceTicks(max, n) {
 }
 
 // ------------------------------------------------------------------ utloppssträcka på kartan
+// Klick på kartan medan ett kraftverk är valt: visa koordinat att lägga in som manuellt utlopp.
+let pickSite = null;
+function enablePick() {
+  map.on("click", e => {
+    if (!pickSite) return;
+    const lat = e.latlng.lat.toFixed(5), lon = e.latlng.lng.toFixed(5);
+    const row = `${pickSite.jrc_id},${lat},${lon},kontrollerat på satellitbild`;
+    L.popup().setLatLng(e.latlng).setContent(
+      `<b>Nytt utlopp för ${pickSite.namn}?</b><br>Lägg raden i <code>data/utlopp_manuellt.csv</code> och kör om pipelinen:<br>
+       <code style="user-select:all">${row}</code><br><button class="close" style="float:none;margin-top:6px">Kopiera</button>`).openOn(map);
+    setTimeout(() => {
+      const b = document.querySelector(".leaflet-popup-content button");
+      if (b) b.onclick = () => navigator.clipboard.writeText(row).then(() => { b.textContent = "Kopierad"; });
+    });
+  });
+}
+
 function clearReach() {
+  pickSite = null;
   if (reachLayer) { map.removeLayer(reachLayer); reachLayer = null; }
   if (reachLegend) { map.removeControl(reachLegend); reachLegend = null; }
 }
@@ -333,6 +353,7 @@ function drawReach(s) {
   layers.push(L.circleMarker(ll(g.window[g.window.length - 1]), { radius: 5, color: "#191919", weight: 2, fillColor: "#ffffff", fillOpacity: 1 })
     .bindTooltip("1 km nedströms"));
   reachLayer = L.layerGroup(layers).addTo(map);
+  pickSite = s;
   reachLegend = L.control({ position: "bottomright" });
   reachLegend.onAdd = () => {
     const d = L.DomUtil.create("div", "legend reach-legend");
@@ -341,7 +362,8 @@ function drawReach(s) {
       <div><span class="ln"></span>Förbi dammen till utloppet</div>
       <div><span class="ln dot"></span>Vidare nedströms</div>
       <div><span class="dot out" style="border-color:#fff"></span>JRC-koordinat</div>
-      <div class="sub">Linjen följer SWORD. Där vattnet går i tunnel kan utloppet ligga någon annanstans – kontrollera på bilden.</div>`;
+      <div class="sub">Utlopp: ${s.utlopp_kalla || "–"}.${s.sword_opalitlig === "1" ? " SWORD märker sträckan som opålitlig." : ""}
+      Ligger det fel? Klicka på det verkliga utloppet i bilden för att få en rad till data/utlopp_manuellt.csv.</div>`;
     return d;
   };
   reachLegend.addTo(map);

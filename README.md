@@ -13,6 +13,7 @@ pipeline/screening.py   beräkningen -> docs/data/results.json
 pipeline/fetch_jrc.py   hämtar svenska kraftverk ur JRC Hydropower Database
 pipeline/build_sites.py JRC + SWORD + SMHI -> data/sites.csv
 data/smhi/              cachade SMHI-serier (CC BY 4.0)
+data/utlopp_manuellt.csv kontrollerade utlopp (jrc_id,lat,lon,kommentar) – klicka på satellitkartan för att få en rad
 docs/                   hemsidan (index.html, app.js, style.css, data/results.json)
 ```
 
@@ -51,3 +52,10 @@ python -m http.server 8000 -d docs     # öppna http://localhost:8000
 ## Publicera på GitHub Pages
 
 Pusha repot och välj *Settings → Pages → Deploy from branch → main, /docs*.
+
+## Rätta ett utlopp
+
+SWORD saknar dammen för ungefär hälften av kraftverken, och vissa sträckor är märkta som opålitliga (type 5).
+Öppna kraftverket på sidan, klicka på det verkliga utloppet i satellitbilden, kopiera raden till
+`data/utlopp_manuellt.csv` och kör `build_sites.py` + `screening.py` igen. Utloppet kopplas då till närmaste
+SWORD-punkt utan sökning efter egen damm. Mittlinjen följer fortfarande SWORD.

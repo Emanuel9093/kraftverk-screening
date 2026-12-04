@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 JRC_CSV = ROOT / "data" / "jrc_se.csv"
 SITES_CSV = ROOT / "data" / "sites.csv"
 GEOM_JSON = ROOT / "docs" / "data" / "geometry.json"
+MANUAL_CSV = ROOT / "data" / "utlopp_manuellt.csv"   # jrc_id,lat,lon,kommentar
 SMHI_DIR = ROOT / "data" / "smhi"
 SMHI_API = "https://opendata-download-hydroobs.smhi.se/api/version/1.0/parameter/1"
 BBOX = (55.0, 69.5, 10.5, 24.5)  # lat_min, lat_max, lon_min, lon_max
@@ -113,7 +114,8 @@ def is_lake(n, sword):
     return n["lakeflag"] == 1 or r.get("type") == 3
 
 
-def analyse_site(sword, lat, lon):
+def analyse_site(sword, lat, lon, manual=False):
+    """manual=True: (lat, lon) är ett kontrollerat utlopp – ingen sökning efter egen damm."""
     cands = sword.nearest(lat, lon, k=1)
     node, dist = cands[0]
     if dist > SNAP_MAX_M:
@@ -122,12 +124,14 @@ def analyse_site(sword, lat, lon):
     if not path:
         return {"sword_status": "ingen nedströmsväg i SWORD"}
     # kraftverkets egen damm: första hindret nära startpunkten; utloppet = första noden efter det
-    start = 0
+    start, dam_found = 0, False
     for i, n in enumerate(path):
+        if manual:
+            break
         if node["dist_out"] - n["dist_out"] > OWN_DAM_SEARCH_M:
             break
         if is_obstruction(n, sword):
-            start = i + 1
+            start, dam_found = i + 1, True
             while start < len(path) and is_obstruction(path[start], sword):
                 start += 1
             break
@@ -154,6 +158,9 @@ def analyse_site(sword, lat, lon):
     names = [n["river_name"] for n in window if n["river_name"] and n["river_name"] != "NODATA"]
     return {
         "sword_status": "ok",
+        "utlopp_kalla": "manuellt" if manual else ("SWORD (efter egen damm)" if dam_found else "närmaste SWORD-punkt (ingen damm i SWORD)"),
+        "sword_typ": sword.reaches.get(outlet["reach_id"], {}).get("type"),
+        "sword_opalitlig": int(any(sword.reaches.get(r, {}).get("type") in (5, 6) for r in reach_ids)),
         "sword_node": outlet["node_id"],
         "sword_snap_m": round(dist),
         "utlopp_lat": round(outlet["y"], 5),
@@ -305,9 +312,17 @@ def main():
         jrc = list(csv.DictReader(f))
 
     rows, used, geometry = [], {}, {}
+    manual = {}
+    if MANUAL_CSV.exists():
+        with MANUAL_CSV.open(encoding="utf-8") as f:
+            for m in csv.DictReader(f):
+                if m.get("lat") and m.get("lon"):
+                    manual[m["jrc_id"].strip()] = (float(m["lat"]), float(m["lon"]))
+        print(f"  {len(manual)} manuellt kontrollerade utlopp")
     for j in jrc:
         lat, lon = float(j["lat"]), float(j["lon"])
-        a = analyse_site(sword, lat, lon)
+        man = manual.get(j["id"])
+        a = analyse_site(sword, man[0], man[1], manual=True) if man else analyse_site(sword, lat, lon)
         st, q50, q95, qsrc, qrel, qniva = None, None, None, "saknas", None, ""
         if a.get("sword_status") == "ok" and a.get("facc_km2"):
             near = station_at_plant(lat, lon, a, all_stations)
@@ -354,6 +369,8 @@ def main():
             "facc_km2": a.get("facc_km2", ""), "B_max": a.get("B_max", ""), "n_kanaler": a.get("n_kanaler", ""),
             "wse_range_swot_m": a.get("wse_range_swot_m", ""), "sjo_inom_m": a.get("sjo_inom_m", ""),
             "damm_inom_m": a.get("damm_inom_m", ""), "utlopp_fran_snap_m": a.get("utlopp_fran_snap_m", ""),
+            "utlopp_kalla": a.get("utlopp_kalla", ""), "sword_typ": a.get("sword_typ", ""),
+            "sword_opalitlig": a.get("sword_opalitlig", ""),
             "djupdata": "", "Q_rel": qrel or "", "flode_niva": qniva,
             "relevans": rel, "relevans_motiv": motiv,
             "kommentar": ("JRC-koordinaten flyttad till SWORD-utloppet; kontrollera på flygfoto"

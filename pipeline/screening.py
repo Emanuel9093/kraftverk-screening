@@ -107,6 +107,8 @@ def monte_carlo(site, rng):
     u = dict(CONFIG["osakerhet"])
     if site.get("Q_rel"):
         u["Q_rel"] = site["Q_rel"]
+    if site.get("B_rel"):
+        u["B_rel"] = site["B_rel"]
     N = CONFIG["n_draws"]
     draws = {
         "n": rng.uniform(*u["n"], N),
@@ -179,6 +181,9 @@ def main():
             site["kalla_flode"] = "S-HYPE"
         else:
             site["kalla_flode"] = site.get("flode_kalla") or site.get("kalla", "")
+        # osäkrare geometri där SWORD-läget är opålitligt eller utloppet inte är verifierat
+        geo_flags = int(site.get("sword_opalitlig") == "1") + int(site.get("utlopp_kalla", "").startswith("närmaste"))
+        site["B_rel"] = CONFIG["osakerhet"]["B_rel"] + 0.15 * geo_flags if site.get("utlopp_kalla") != "manuellt" else None
         has_data = all(site[k] for k in ("Q50", "B", "S")) and site["Q95"] is not None
         if has_data:
             site["Q95"] = max(site["Q95"], 0.01)
@@ -225,6 +230,12 @@ def main():
                 nasta["darefter"] = {"parameter": ranked_par[0], "matning": NASTA_MATNING[ranked_par[0]]}
 
         varningar = []
+        if site.get("utlopp_kalla", "").startswith("närmaste"):
+            varningar.append("SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.")
+        if site.get("sword_opalitlig") == "1":
+            varningar.append("SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel.")
+        if site.get("sword_typ") == "3":
+            varningar.append("SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt.")
         if site["S"] and site["S"] >= 0.01:
             varningar.append("Mycket brant sträcka i SWORD – utloppet kan ligga i en tunnel/kanal medan SWORD följer en torrlagd naturfåra.")
         if site["Q95"] is not None and site["Q50"] and site["Q95"] < 0.05 * site["Q50"]:
@@ -239,7 +250,9 @@ def main():
             "djup_underlag": "lokal bottenprofil" if site["djupdata"] else "saknas (endast Manning)",
             **{key: site.get(key, "") for key in ("flode_kalla", "flode_niva", "S_kalla", "wse_range_swot_m",
                                                    "sjo_inom_m", "damm_inom_m", "facc_km2", "n_kanaler",
-                                                   "jrc_lat", "jrc_lon", "sword_status")},
+                                                   "jrc_lat", "jrc_lon", "sword_status", "utlopp_kalla",
+                                                   "sword_opalitlig", "sword_typ")},
+            "B_rel": site.get("B_rel"),
             "kalla_flode": site["kalla_flode"],
             "bortsorterad_i_steg": steg,
             "klass": k,
@@ -252,7 +265,7 @@ def main():
     # Ranking "vart åker vi först?": kvarvarande anläggningar, lämpliga och osäkra efter P
     rank_order = {"lamplig": 0, "osaker": 1}
     ranked = sorted((s for s in out_sites if s["klass"] in rank_order),
-                    key=lambda s: (rank_order[s["klass"]], bool(s["varningar"]), -round(s["mc"]["P_lamplig"], 2),
+                    key=lambda s: (rank_order[s["klass"]], len(s["varningar"]), -round(s["mc"]["P_lamplig"], 2),
                                    s["mc"]["P_hastighet"] < 0.5, -s["mc"]["h95_nominell"]))
     for i, s in enumerate(ranked, 1):
         s["rank"] = i
