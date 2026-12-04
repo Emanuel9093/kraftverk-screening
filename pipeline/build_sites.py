@@ -36,6 +36,9 @@ OWN_DAM_SEARCH_M = 3000    # search for the plant's own dam this far downstream
 WINDOW_M = 1000            # the reach that is assessed
 LAKE_NEAR_M = 2000         # lake/reservoir this close to the outlet => impounded
 DAM_NEAR_M = 15000         # next dam this close to the outlet => impounded
+RESERVOIR_RATIO = 1.8      # reach median width > this × the width 1–2.5 km further down => reservoir above the dam
+RESERVOIR_MIN_W = 150      # ... and wider than this (m)
+RESERVOIR_SEARCH_M = 2500  # look this far for the width drop at the dam
 FLOW_YEARS = (1995, 2024)  # period for the duration curve (regulated era)
 FILL = -9999
 YEARS_MS = 1104537600000   # station must have data after 2005-01-01
@@ -134,6 +137,25 @@ def analyse_site(sword, lat, lon, manual=False):
             break
     if start >= len(path):
         return {"sword_status": "outlet lies at the end of the SWORD network"}
+    # A reach much wider than the river further down lies in the reservoir above the dam (SWORD often has no
+    # dam flag there): move the outlet to where the width drops and stays down.
+    reservoir = ""
+    if not manual:
+        d0 = path[start]["dist_out"]
+        ahead = [n for n in path[start:] if d0 - n["dist_out"] <= 4000]
+        w = [n["width"] or 0 for n in ahead]
+        dd = [d0 - n["dist_out"] for n in ahead]
+        win = [x for x, d in zip(w, dd) if d <= WINDOW_M and x > 0]
+        dn = [x for x, d in zip(w, dd) if WINDOW_M < d <= RESERVOIR_SEARCH_M and x > 0]
+        if win and dn and np.median(win) > max(RESERVOIR_RATIO * np.median(dn), RESERVOIR_MIN_W):
+            lim = 1.5 * float(np.median(dn))
+            drop = next((i for i in range(len(ahead) - 2)
+                         if dd[i] <= RESERVOIR_SEARCH_M and all(0 < w[i + j] <= lim for j in range(3))), None)
+            if drop:
+                start += drop
+                reservoir = f"moved {dd[drop]:.0f} m past a reservoir (SWORD width drops from {np.median(win):.0f} to {np.median(dn):.0f} m)"
+            else:
+                reservoir = f"reach looks like a reservoir (SWORD width {np.median(win):.0f} m vs {np.median(dn):.0f} m further down)"
     outlet = path[start]
     d_out = outlet["dist_out"]
     window = [n for n in path[start:] if d_out - n["dist_out"] <= WINDOW_M]
@@ -155,7 +177,9 @@ def analyse_site(sword, lat, lon, manual=False):
     names = [n["river_name"] for n in window if n["river_name"] and n["river_name"] != "NODATA"]
     return {
         "sword_status": "ok",
-        "outlet_source": "manual" if manual else ("SWORD (below own dam)" if dam_found else "nearest SWORD point (no dam in SWORD)"),
+        "outlet_source": "manual" if manual else ("SWORD, " + reservoir if reservoir.startswith("moved") else
+                          "SWORD (below own dam)" if dam_found else "nearest SWORD point (no dam in SWORD)"),
+        "reservoir_flag": reservoir,
         "sword_type": sword.reaches.get(outlet["reach_id"], {}).get("type"),
         "sword_unreliable": int(any(sword.reaches.get(r, {}).get("type") in (5, 6) for r in reach_ids)),
         "sword_node": outlet["node_id"],
@@ -178,10 +202,10 @@ def analyse_site(sword, lat, lon, manual=False):
         "sword_river": names[0] if names else "",
         "geom": {
             "snap": [round(node["y"], 5), round(node["x"], 5)],
-            "fore": [[round(n["y"], 5), round(n["x"], 5)] for n in path[:start + 1]],
+            "fore": [[round(n["y"], 5), round(n["x"], 5), round(n["width"] or 0, 1)] for n in path[:start + 1]],
             "window": [[round(n["y"], 5), round(n["x"], 5), round(n["width"] or 0, 1)] for n in window],
-            "next": [[round(n["y"], 5), round(n["x"], 5)] for n in path[start:]
-                     if WINDOW_M <= d_out - n["dist_out"] <= WINDOW_M + 3000],
+            "next": [[round(n["y"], 5), round(n["x"], 5), round(n["width"] or 0, 1)] for n in path[start:]
+                     if WINDOW_M < d_out - n["dist_out"] <= WINDOW_M + 3000],
         },
     }
 
@@ -372,7 +396,7 @@ def main():
             "wse_range_swot_m": a.get("wse_range_swot_m", ""), "lake_within_m": a.get("lake_within_m", ""),
             "dam_within_m": a.get("dam_within_m", ""), "outlet_from_snap_m": a.get("outlet_from_snap_m", ""),
             "outlet_source": a.get("outlet_source", ""), "sword_type": a.get("sword_type", ""),
-            "sword_unreliable": a.get("sword_unreliable", ""),
+            "sword_unreliable": a.get("sword_unreliable", ""), "reservoir_flag": a.get("reservoir_flag", ""),
             "depth_data": "", "Q_rel": qrel or "", "flow_level": qlevel,
             "relevance": rel, "relevance_reason": why,
             "comment": ("JRC coordinate moved to the SWORD outlet; check on aerial imagery"

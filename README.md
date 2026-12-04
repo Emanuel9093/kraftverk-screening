@@ -15,8 +15,7 @@ exceeds 1.3 m/s at least 50 % of the time (Q50)?
 ```
 data/jrc_se.csv           Swedish plants from the JRC Hydropower Database (147)
 data/sites.csv            input per plant, built by build_sites.py (one row per plant)
-data/manual_outlets.csv   verified outlets (jrc_id,lat,lon,comment) – click the satellite map to get a row
-data/manual_widths.csv    widths measured on satellite imagery (jrc_id,dist_m,width_m,comment) – read by screening.py
+data/manual_outlets.csv   optional verified outlets for build_sites.py (jrc_id,lat,lon,comment)
 data/smhi/                cached SMHI discharge series (CC BY 4.0)
 data/shype/<id>.csv       optional: S-HYPE daily series from Vattenwebb (date;Q)
 pipeline/config.json      criteria, uncertainty ranges, class limits
@@ -24,6 +23,7 @@ pipeline/fetch_jrc.py     downloads the Swedish plants from JRC
 pipeline/build_sites.py   JRC + SWORD + SMHI -> data/sites.csv and docs/data/geometry.json
 pipeline/screening.py     Manning + Monte Carlo + sensitivity -> docs/data/results.json
 docs/                     the website (index.html, app.js, style.css, data/)
+docs/data/edits.json      edits saved from the website (moved reach, banks, zone) – read by screening.py
 DATA_SOURCES.md           review and ranking of the data sources
 ```
 
@@ -66,30 +66,41 @@ python -m http.server 8000 -d docs                         # open http://localho
 ## Correcting an outlet
 
 SWORD has no dam for about half of the plants, and some reaches are marked unreliable (type 5).
-Open the plant on the website, click the real outlet on the satellite image, copy the row into
-`data/manual_outlets.csv` and rerun `build_sites.py` and `screening.py`. The outlet is then snapped to
-the nearest SWORD point without searching for the plant's own dam. The centreline still follows SWORD.
+Drag the reach into place on the website (see below). For a reach that SWORD gets completely wrong, a
+verified outlet can also be added to `data/manual_outlets.csv` and `build_sites.py` rerun with the SWORD file;
+the outlet is then snapped to the nearest SWORD point without searching for the plant's own dam.
 
 ## Reach tools on the website
 
-Open a plant and show its outlet on the satellite map. The panel "Reach tools" lets you:
+Everything is done on the website. Open a plant and show its outlet on the satellite map; the panel
+"Reach tools" lets you:
 
-- drag the yellow 1 km reach (or its ✥ handle) onto the river; the SWORD outlet stays as a fixed point,
-  and "Copy outlet row" gives a line for `data/manual_outlets.csv`;
-- measure every 100, 50, 25 or 10 m instead of the ~200 m SWORD nodes; the width is shown at each
-  cross-section, interpolated between SWORD nodes, and can be set by clicking a measurement point;
-- place a 10 × 20 m zone, drag it, rotate it or align it with the flow, and see whether it fits inside the reach.
+- drag the **release point** (✥) along the river to where the water actually leaves the plant – e.g. the
+  tunnel mouth far below the dam. The reach follows the SWORD centreline from there; the SWORD outlet stays
+  as a fixed point. No open dataset gives the release point: JRC marks the station or dam, SWORD follows the
+  old riverbed and only 14 tailraces are tagged in OpenStreetMap in Sweden;
+- drag the yellow area to shift the reach sideways onto the river;
+- measure every 100, 50, 25 or 10 m instead of the ~200 m SWORD nodes, with the width shown at each cross-section;
+- drag the dot at either end of a cross-section onto the bank – the other bank stays where it is – drag the
+  middle dot to move the whole channel sideways, or click it to type a width;
+- place a 10 × 20 m zone, drag it, rotate it or align it with the flow, and see whether it fits inside the reach;
+- **Save for everyone.** The edit is committed to `docs/data/edits.json` on GitHub with your own token
+  (fine-grained, this repository only, Contents: read and write; it is kept only in your browser).
+  The GitHub Action `.github/workflows/pages.yml` then reruns `screening.py` and republishes the site –
+  new class and ranking appear after about 2 minutes. Unsaved changes are kept as a draft in the browser.
 
-Edits are kept in the browser (localStorage) per plant until they are copied into the data files:
+Reservoirs: where the SWORD reach is more than 1.8 × wider (and > 150 m) than the river 1–2.5 km further
+down, `build_sites.py` treats it as the reservoir above the dam and moves the outlet to where the width drops
+(Rusfors, Sveg); the site gets a warning to check it on the satellite image.
 
-- **Widths:** "Copy width rows" gives the rows for `data/manual_widths.csv` (replace the plant's old rows),
-  then run `python pipeline/screening.py` – no SWORD file needed. `dist_m` is the distance downstream of
-  the outlet along the reach. Manual widths replace SWORD nodes within 50 m; the width B is the median of
-  the profile sampled every 10 m over the 1 km reach. With 3 or more manual widths the width counts as
-  measured and its uncertainty drops from ±20–50 % to ±10 %.
-- **Outlet:** "Copy outlet row" gives the row for `data/manual_outlets.csv`; this needs `build_sites.py`
-  (and the SWORD file) followed by `screening.py`.
+How the edits enter the screening: a moved reach moves the outlet and counts as a checked outlet (no
+"SWORD has no dam" penalty). Banks set on the website replace SWORD nodes within 50 m; each bank is linear
+in between, and the width B is the median over the 1 km reach sampled every 10 m. With 3 or more banks set,
+the width counts as measured and its uncertainty drops to ±10 %.
+
+Because the website commits to `main`, run `git pull` before pushing local changes.
 
 ## Publishing
 
-GitHub Pages is served from `main`, folder `/docs`.
+GitHub Pages is built by the Action `.github/workflows/pages.yml` on every push to `main` (it reruns
+`screening.py` and publishes `docs/`).

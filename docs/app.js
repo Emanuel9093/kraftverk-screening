@@ -15,7 +15,7 @@ const css = (name) => getComputedStyle(document.documentElement).getPropertyValu
 const resolve = (c) => c.startsWith("var(") ? css(c.slice(4, -1)) : c;
 const ALL_DESC = "Every plant in the selection before anything has been removed.";
 
-let DATA, GEOM = {}, map, markers = {}, currentStep = 6;
+let DATA, GEOM = {}, SAVED = {}, map, markers = {}, currentStep = 6;
 let baseLayers, reachLayer = null, reachLegend = null;
 
 // Step at which a site drops out (class unsuitable in step 5 counts as removed there).
@@ -25,7 +25,8 @@ const isOut = (s, k) => outStep(s) !== null && outStep(s) <= k;
 Promise.all([
   fetch("data/results.json").then(r => r.json()),
   fetch("data/geometry.json").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-]).then(([data, geom]) => { GEOM = geom; init(data); });
+  fetch("data/edits.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+]).then(([data, geom, edits]) => { GEOM = geom; SAVED = edits || {}; init(data); });
 
 function init(data) {
   DATA = data;
@@ -109,7 +110,6 @@ function buildMap() {
     markers[s.id] = m;
   });
   map.fitBounds(L.latLngBounds(DATA.sites.map(s => [s.lat, s.lon])).pad(0.15));
-  enablePick();
 }
 
 function updateMarkers() {
@@ -293,34 +293,19 @@ function niceTicks(max, n) {
   const out = []; for (let t = 0; t <= max; t += step) out.push(t); return out;
 }
 
-// ------------------------------------------------------------------ outlet reach on the map
-// Click on the map while a plant is selected: show a coordinate to add as a manual outlet.
-let pickSite = null;
-function enablePick() {
-  map.on("click", e => {
-    if (!pickSite || suppressClick) return;
-    const lat = e.latlng.lat.toFixed(5), lon = e.latlng.lng.toFixed(5);
-    const row = `${pickSite.jrc_id},${lat},${lon},checked on satellite image`;
-    L.popup().setLatLng(e.latlng).setContent(
-      `<b>New outlet for ${pickSite.name}?</b><br>Add this row to <code>data/manual_outlets.csv</code> and rerun the pipeline:<br>
-       <code style="user-select:all">${row}</code><br><button class="close" style="float:none;margin-top:6px">Copy</button>`).openOn(map);
-    setTimeout(() => {
-      const b = document.querySelector(".leaflet-popup-content button");
-      if (b) b.onclick = () => navigator.clipboard.writeText(row).then(() => { b.textContent = "Copied"; });
-    });
-  });
-}
-
 // ------------------------------------------------------------------ reach editor
-// The yellow 1 km reach can be dragged (the SWORD outlet stays as a fixed point), measured at a finer
-// spacing than the ~200 m SWORD nodes, given manual widths, and checked with a draggable 10 × 20 m zone.
+// Everything is done on the website: drag the yellow 1 km reach onto the river (the SWORD outlet stays as a
+// fixed point), drag either bank of a cross-section, measure more often than the ~200 m SWORD nodes, place a
+// 10 × 20 m zone, and "Save for everyone": the edit is committed to docs/data/edits.json on GitHub, where an
+// Action reruns screening.py and redeploys the site.
 const KY = 111320;
 const ZONE_COLOR = "#00e5ff";
 const ZONE_LEN = 20, ZONE_WID = 10;              // m, long side along the flow
+const NODE_OVERRIDE_M = 50;                      // a SWORD node this close to a set bank is replaced (as in screening.py)
+const REPO = "Emanuel9093/kraftverk-screening", EDITS_PATH = "docs/data/edits.json";
 let edit = null, editLayer = null, editCtl = null, suppressClick = false, renderQueued = false;
 
 function clearReach() {
-  pickSite = null;
   [reachLayer, editLayer, edit && edit.handle, edit && edit.zoneHandle].forEach(l => l && map.removeLayer(l));
   reachLayer = editLayer = null;
   if (reachLegend) { map.removeControl(reachLegend); reachLegend = null; }
@@ -329,27 +314,12 @@ function clearReach() {
   edit = null;
 }
 
-// Buffers the centreline by half the width at each point -> polygon of the channel.
-function reachPolygon(pts) {
-  if (pts.length < 2) return null;
-  const left = [], right = [];
-  pts.forEach((p, i) => {
-    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
-    const kx = KY * Math.cos(p[0] * Math.PI / 180), ky = KY;
-    let dx = (b[1] - a[1]) * kx, dy = (b[0] - a[0]) * ky;
-    const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
-    const h = Math.max(p[2], 10) / 2;              // half width in metres
-    left.push([p[0] + (dx * h) / ky, p[1] - (dy * h) / kx]);
-    right.push([p[0] - (dx * h) / ky, p[1] + (dy * h) / kx]);
-  });
-  return left.concat(right.reverse());
-}
-
 // Local metric frame with the SWORD outlet as origin (x east, y north, metres).
 const xyToLL = (x, y) => [edit.o[0] + y / KY, edit.o[1] + x / edit.kx];
 const llToXY = (lat, lon) => [(lon - edit.o[1]) * edit.kx, (lat - edit.o[0]) * KY];
+const r1 = x => Math.round(x * 10) / 10;
 
-// Position and direction at distance d along the SWORD centreline (before moving).
+// Position at distance d along the SWORD centreline (before moving).
 function lineAt(d) {
   const { xy, D } = edit;
   let i = 1;
@@ -359,32 +329,47 @@ function lineAt(d) {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 }
 
-// Width profile: SWORD node widths, replaced or supplemented by manual widths, linear in between.
-function widthAt(d) {
-  // a SWORD node within 50 m of a manual width is replaced by it (same rule as screening.py)
+// Banks: [left, right] half widths from the centreline at distance d. SWORD gives half its width on each
+// side; banks set on the website replace SWORD nodes within 50 m; linear in between.
+function bankAt(d) {
   const keys = Object.keys(edit.over).map(Number);
-  const pts = edit.D.map((dd, i) => [Math.round(dd), edit.W[i]]).filter(p => !keys.some(k => Math.abs(k - p[0]) < 50));
-  for (const k in edit.over) pts.push([+k, edit.over[k]]);
+  const pts = edit.D.map((dd, i) => [Math.round(dd), edit.W[i] / 2, edit.W[i] / 2])
+    .filter(p => p[1] > 0 && !keys.some(k => Math.abs(k - p[0]) < NODE_OVERRIDE_M));
+  keys.forEach(k => pts.push([k, edit.over[k][0], edit.over[k][1]]));
   pts.sort((a, b) => a[0] - b[0]);
-  if (d <= pts[0][0]) return pts[0][1];
+  if (!pts.length) return [5, 5];
+  if (d <= pts[0][0]) return [pts[0][1], pts[0][2]];
   for (let i = 1; i < pts.length; i++) {
     if (d <= pts[i][0]) {
-      const [d0, w0] = pts[i - 1], [d1, w1] = pts[i];
-      return w0 + (w1 - w0) * (d - d0) / ((d1 - d0) || 1);
+      const a = pts[i - 1], b = pts[i], t = (d - a[0]) / ((b[0] - a[0]) || 1);
+      return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
     }
   }
-  return pts[pts.length - 1][1];
+  const z = pts[pts.length - 1];
+  return [z[1], z[2]];
 }
+const widthAt = d => { const [l, r] = bankAt(d); return l + r; };
 
+function reachEnd() { return Math.min(edit.start + edit.reachLen, edit.D[edit.D.length - 1]); }
 function samples() {
-  const total = edit.D[edit.D.length - 1];
+  const a0 = edit.start, total = reachEnd();
   let ds;
-  if (!edit.spacing) ds = edit.D.slice();
-  else { ds = []; for (let d = 0; d < total - 1; d += edit.spacing) ds.push(d); ds.push(total); }
-  return ds.map(d => {
-    const [bx, by] = lineAt(d), x = bx + edit.off[0], y = by + edit.off[1];
-    return { d, x, y, w: widthAt(d), ll: xyToLL(x, y) };
+  if (!edit.spacing) ds = [a0, ...edit.D.filter(d => d > a0 + 1 && d < total - 1), total];
+  else { ds = []; for (let d = a0; d < total - 1; d += edit.spacing) ds.push(d); ds.push(total); }
+  const S = ds.map(d => { const [bx, by] = lineAt(d); return { d, x: bx + edit.off[0], y: by + edit.off[1] }; });
+  S.forEach((s, i) => {
+    const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)];
+    let ux = b.x - a.x, uy = b.y - a.y; const len = Math.hypot(ux, uy) || 1; ux /= len; uy /= len;
+    s.nx = -uy; s.ny = ux;                                   // left normal (looking downstream)
+    [s.L, s.R] = bankAt(s.d);
+    s.w = s.L + s.R;
+    s.ll = xyToLL(s.x, s.y);
+    s.lft = [s.x + s.nx * s.L, s.y + s.ny * s.L];
+    s.rgt = [s.x - s.nx * s.R, s.y - s.ny * s.R];
+    s.cx = (s.lft[0] + s.rgt[0]) / 2; s.cy = (s.lft[1] + s.rgt[1]) / 2;   // middle of the channel
+    s.cll = xyToLL(s.cx, s.cy);
   });
+  return S;
 }
 
 // Nearest point on the (moved) centreline: distance along it, offset from it and flow angle.
@@ -397,6 +382,19 @@ function nearestOnLine(S, x, y) {
     if (!best || dist < best.dist) best = { dist, d: a.d + (b.d - a.d) * t, angle: Math.atan2(dy, dx) * 180 / Math.PI };
   }
   return best;
+}
+
+// Distance along the whole SWORD line (shifted by the current offset) nearest to (x, y).
+function nearestAlongLine(x, y) {
+  let best = null;
+  for (let i = 1; i < edit.xy.length; i++) {
+    const ax = edit.xy[i - 1][0] + edit.off[0], ay = edit.xy[i - 1][1] + edit.off[1];
+    const dx = edit.xy[i][0] - edit.xy[i - 1][0], dy = edit.xy[i][1] - edit.xy[i - 1][1], L2 = dx * dx + dy * dy || 1;
+    const t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / L2));
+    const dist = Math.hypot(x - ax - dx * t, y - ay - dy * t);
+    if (!best || dist < best.dist) best = { dist, d: edit.D[i - 1] + (edit.D[i] - edit.D[i - 1]) * t };
+  }
+  return best ? best.d : 0;
 }
 
 function zoneCornersXY(z) {
@@ -415,6 +413,7 @@ function insidePoly(pt, poly) {
 }
 
 // Drag a vector layer with the mouse; document-level listeners survive the layer being redrawn.
+// onMove gets the step (dx, dy) in metres and the new position (x, y) in the local frame.
 function dragShape(layer, onMove) {
   layer.on("mousedown", e => {
     if (e.originalEvent.button !== 0) return;
@@ -423,7 +422,8 @@ function dragShape(layer, onMove) {
     let last = e.latlng;
     const move = ev => {
       const p = map.mouseEventToLatLng(ev);
-      onMove((p.lng - last.lng) * edit.kx, (p.lat - last.lat) * KY, p);
+      const [x, y] = llToXY(p.lat, p.lng);
+      onMove((p.lng - last.lng) * edit.kx, (p.lat - last.lat) * KY, x, y);
       last = p;
     };
     const up = () => {
@@ -443,48 +443,93 @@ function scheduleRender() {
   requestAnimationFrame(() => { renderQueued = false; if (edit) renderEdit(); });
 }
 
-function saveEdit() {
-  const { off, over, spacing, zone, showWidths } = edit;
-  try { localStorage.setItem("reach:" + edit.site.id, JSON.stringify({ off, over, spacing, zone, showWidths })); } catch (e) { /* private mode */ }
+// ---- edit record: what is saved for everyone (docs/data/edits.json) and kept as a draft in this browser
+const sortedOver = o => Object.entries(o || {}).map(([d, lr]) => [Number(d), r1(lr[0]), r1(lr[1])]).sort((a, b) => a[0] - b[0]);
+function recordOf(e) {
+  const rec = {};
+  if (Math.abs(e.start) >= 1) rec.start = Math.round(e.start);
+  if (Math.hypot(e.off[0], e.off[1]) >= 1) rec.off = [r1(e.off[0]), r1(e.off[1])];
+  const w = sortedOver(e.over);
+  if (w.length) rec.widths = w;
+  if (e.zone) rec.zone = { c: [+e.zone.c[0].toFixed(6), +e.zone.c[1].toFixed(6)], angle: Math.round(e.zone.angle) };
+  return rec;
+}
+const sameRecord = (a, b) => JSON.stringify(recordOf(a)) === JSON.stringify(recordOf(b));
+function stateFromRecord(rec) {
+  rec = rec || {};
+  return {
+    start: rec.start || 0,
+    off: rec.off ? rec.off.slice() : [0, 0],
+    over: Object.fromEntries((rec.widths || []).map(([d, l, r]) => [Math.round(d), [l, r]])),
+    zone: rec.zone ? { c: rec.zone.c.slice(), angle: rec.zone.angle } : null,
+  };
+}
+function saveDraft() {
+  const key = "draft:" + edit.site.id;
+  try {
+    if (sameRecord(edit, edit.saved)) localStorage.removeItem(key);
+    else localStorage.setItem(key, JSON.stringify(recordOf(edit)));
+    localStorage.setItem("reach:view", JSON.stringify({ spacing: edit.spacing, showWidths: edit.showWidths }));
+  } catch (e) { /* private mode */ }
 }
 
 function renderEdit() {
   if (editLayer) map.removeLayer(editLayer);
   const S = samples(), warn = resolve("var(--warn)"), layers = [];
-  const polyLL = reachPolygon(S.map(s => [s.ll[0], s.ll[1], s.w]));
+  const polyXY = S.map(s => s.lft).concat(S.map(s => s.rgt).reverse());
+  const polyLL = polyXY.map(p => xyToLL(p[0], p[1]));
   const shape = L.polygon(polyLL, { color: warn, weight: 2, fillColor: warn, fillOpacity: 0.3, bubblingMouseEvents: false, className: "drag-shape" })
     .bindTooltip("Drag to move the assessed reach", { sticky: true });
   dragShape(shape, (dx, dy) => { edit.off[0] += dx; edit.off[1] += dy; scheduleRender(); });
   layers.push(shape);
-  layers.push(L.polyline(S.map(s => s.ll), { color: warn, weight: 2, interactive: false }));
+  layers.push(L.polyline(S.map(s => s.cll), { color: warn, weight: 2, interactive: false }));
 
-  // Cross-sections with the width at each measurement; labels thinned so they do not overlap.
+  // Cross-sections: width label, click the centre to type a width, drag either bank end.
   const mpp = 40075016 * Math.cos(edit.o[0] * Math.PI / 180) / Math.pow(2, map.getZoom() + 8);
   const gap = S.length > 1 ? S[S.length - 1].d / (S.length - 1) : 1;
   const every = Math.max(1, Math.ceil(30 * mpp / gap));
+  const bankHandles = gap / mpp >= 8;           // hide bank handles when they would sit on top of each other
   S.forEach((s, i) => {
-    const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)];
-    let ux = b.x - a.x, uy = b.y - a.y; const len = Math.hypot(ux, uy) || 1; ux /= len; uy /= len;
-    const h = Math.max(s.w, 10) / 2, set = Math.round(s.d) in edit.over;
-    layers.push(L.polyline([xyToLL(s.x - uy * h, s.y + ux * h), xyToLL(s.x + uy * h, s.y - ux * h)],
-      { color: set ? ZONE_COLOR : "#ffffff", weight: 1.5, opacity: 0.9, interactive: false }));
-    const m = L.circleMarker(s.ll, { radius: 4, color: "#191919", weight: 1, fillColor: set ? ZONE_COLOR : "#ffffff", fillOpacity: 1, bubblingMouseEvents: false });
+    const key = Math.round(s.d), set = key in edit.over;
+    const col = set ? ZONE_COLOR : "#ffffff";
+    layers.push(L.polyline([xyToLL(...s.rgt), xyToLL(...s.lft)], { color: col, weight: 1.5, opacity: 0.9, interactive: false }));
+    const m = L.circleMarker(s.cll, { radius: bankHandles ? 6 : 4, color: "#191919", weight: 1.5, fillColor: col, fillOpacity: 1,
+      bubblingMouseEvents: false, className: bankHandles ? "mid-handle" : "" });
     const label = `${Math.round(s.w)} m${set ? " ✎" : ""}`;
+    const rel = Math.round(s.d - edit.start);
     if (edit.showWidths && (i % every === 0)) m.bindTooltip(label, { permanent: true, direction: "right", offset: [6, 0], className: "w-label" });
-    else m.bindTooltip(`Width ${label} at ${Math.round(s.d)} m – click to set`);
-    m.on("click", () => editWidth(s));
+    else m.bindTooltip(`Width ${label}, ${rel} m below the release point – drag sideways to move the channel, click to type a width`);
+    m.on("click", () => { if (!suppressClick) editWidth(s); });
+    if (bankHandles) dragShape(m, (dx, dy, x, y) => {
+      const t = (x - s.x) * s.nx + (y - s.y) * s.ny;      // new middle, measured from the SWORD line along the normal
+      const [l, r] = edit.over[key] || bankAt(s.d), w = l + r;
+      edit.over[key] = [r1(w / 2 + t), r1(w / 2 - t)];   // the channel may sit entirely beside the SWORD line
+      scheduleRender();
+    });
     layers.push(m);
+    if (!bankHandles) return;
+    [["L", s.lft], ["R", s.rgt]].forEach(([side, p]) => {
+      const h = L.circleMarker(xyToLL(...p), { radius: 7, color: "#191919", weight: 2, fillColor: col, fillOpacity: 1,
+        bubblingMouseEvents: false, className: "bank-handle" })
+        .bindTooltip(`Drag to move the ${side === "L" ? "left" : "right"} bank (${Math.round(s.d - edit.start)} m below the release point)`);
+      dragShape(h, (dx, dy, x, y) => {
+        const t = (x - s.x) * s.nx + (y - s.y) * s.ny;      // signed distance from the centreline along the normal
+        const [l, r] = edit.over[key] || bankAt(s.d);
+        edit.over[key] = side === "L" ? [r1(Math.max(1 - r, t)), r] : [l, r1(Math.max(1 - l, -t))];   // width ≥ 1 m
+        scheduleRender();
+      });
+      layers.push(h);
+    });
   });
-  layers.push(L.circleMarker(S[S.length - 1].ll, { radius: 5, color: "#191919", weight: 2, fillColor: "#ffffff", fillOpacity: 1 })
-    .bindTooltip("1 km downstream"));
+  layers.push(L.circleMarker(S[S.length - 1].ll, { radius: 5, color: "#191919", weight: 2, fillColor: "#ffffff", fillOpacity: 1, interactive: false }));
 
   // 10 × 20 m zone
   let zoneText = "";
   if (edit.zone) {
     const z = edit.zone, [zx, zy] = llToXY(z.c[0], z.c[1]);
-    const near = nearestOnLine(S, zx, zy);
+    const near = nearestOnLine(S.map(s => ({ d: s.d, x: s.cx, y: s.cy })), zx, zy);
     if (edit.align && near) z.angle = near.angle;
-    const corners = zoneCornersXY(z), polyXY = polyLL.map(p => llToXY(p[0], p[1]));
+    const corners = zoneCornersXY(z);
     const inside = corners.every(c => insidePoly(c, polyXY));
     const rect = L.polygon(corners.map(c => xyToLL(c[0], c[1])),
       { color: "#191919", weight: 1.5, fillColor: ZONE_COLOR, fillOpacity: 0.6, bubblingMouseEvents: false, className: "drag-shape" })
@@ -493,38 +538,48 @@ function renderEdit() {
       const [x, y] = llToXY(z.c[0], z.c[1]); z.c = xyToLL(x + dx, y + dy); scheduleRender();
     });
     layers.push(rect);
-    zoneText = `<b>Zone:</b> ${fmt(near.d, 0)} m downstream of the outlet, ${fmt(near.dist, 0)} m from the centreline,
+    zoneText = `<b>Zone:</b> ${fmt(near.d - edit.start, 0)} m below the release point, ${fmt(near.dist, 0)} m from the centreline,
       channel width there ${fmt(widthAt(near.d), 0)} m – ${inside ? "fully inside the yellow area ✓" : "<b>partly outside</b> the yellow area ✕"}.
       Depth and velocity in the zone still need echo sounder and ADCP.`;
-    if (!edit.draggingZone) edit.zoneHandle.setLatLng(z.c);
+    if (!edit.draggingZone) { edit.zoneHandle.setLatLng(z.c); if (!map.hasLayer(edit.zoneHandle)) edit.zoneHandle.addTo(map); }
     const ang = document.getElementById("rt-angle");
     if (ang) ang.value = Math.round(((z.angle % 180) + 180) % 180);
-  }
+  } else if (map.hasLayer(edit.zoneHandle)) map.removeLayer(edit.zoneHandle);
 
   editLayer = L.layerGroup(layers).addTo(map);
-  if (!edit.draggingHandle) edit.handle.setLatLng(S[0].ll);
-
-  // Status in the tools panel
-  const moved = Math.hypot(edit.off[0], edit.off[1]);
-  const total = edit.D[edit.D.length - 1], ws = [];
-  for (let d = 0; d < total; d += 10) ws.push(widthAt(d));
-  ws.push(widthAt(total)); ws.sort((a, b) => a - b);
-  const med = ws.length % 2 ? ws[(ws.length - 1) / 2] : (ws[ws.length / 2 - 1] + ws[ws.length / 2]) / 2;
-  const unsaved = JSON.stringify(sortedOver(edit.over)) !== JSON.stringify(sortedOver(edit.fileOver));
-  const st = document.getElementById("rt-status");
-  if (st) st.innerHTML = `${S.length} measurements, median width over 1 km ${fmt(med, 0)} m (SWORD: ${fmt(edit.site.B_sword ?? edit.site.B, 0)} m, used in the screening: ${fmt(edit.site.B, 0)} m).<br>
-    ${Object.keys(edit.over).length} manual width(s)${unsaved ? " – <b>not yet in data/manual_widths.csv</b>" : ", saved"}.<br>
-    ${moved >= 1 ? `Moved <b>${fmt(moved, 0)} m</b> from the SWORD outlet.` : "At the SWORD position."}`;
-  const zs = document.getElementById("rt-zone-status");
-  if (zs) zs.innerHTML = zoneText;
-  const copy = document.getElementById("rt-copy");
-  if (copy) { copy.hidden = moved < 1; copy.textContent = "Copy outlet row"; }
-  const wcopy = document.getElementById("rt-wcopy");
-  if (wcopy) { wcopy.hidden = !unsaved; wcopy.textContent = "Copy width rows"; }
-  saveEdit();
+  if (!edit.draggingHandle) edit.handle.setLatLng(S[0].cll);
+  updatePanel(S, zoneText);
+  saveDraft();
 }
 
-const sortedOver = o => Object.entries(o || {}).map(([d, w]) => [Number(d), Number(w)]).sort((a, b) => a[0] - b[0]);
+function updatePanel(S, zoneText) {
+  const $ = id => document.getElementById(id);
+  if (!$("rt-status")) return;
+  const total = reachEnd(), ws = [];
+  for (let d = edit.start; d < total; d += 10) ws.push(widthAt(d));
+  ws.push(widthAt(total)); ws.sort((a, b) => a - b);
+  const med = ws.length % 2 ? ws[(ws.length - 1) / 2] : (ws[ws.length / 2 - 1] + ws[ws.length / 2]) / 2;
+  const moved = Math.hypot(edit.off[0], edit.off[1]);
+  $("rt-status").innerHTML = `${S.length} measurements, median width over 1 km <b>${fmt(med, 0)} m</b>
+    (SWORD at its outlet: ${fmt(edit.site.B_sword ?? edit.site.B, 0)} m).<br>
+    Release point: ${Math.abs(edit.start) >= 1 ? `<b>${fmt(Math.abs(edit.start), 0)} m ${edit.start > 0 ? "downstream" : "upstream"}</b> of the SWORD outlet along the river` : "at the SWORD outlet"}${moved >= 1 ? `, shifted ${fmt(moved, 0)} m sideways` : ""}.
+    ${Object.keys(edit.over).length} bank position(s) set.`;
+  $("rt-zone-status").innerHTML = zoneText;
+  $("rt-zone").textContent = `${edit.zone ? "Remove" : "Place"} 10 × 20 m zone`;
+  $("rt-zone-ctl").hidden = !edit.zone;
+
+  const dirty = !sameRecord(edit, edit.saved);
+  const rec = SAVED[edit.site.id];
+  const pending = rec && rec.at && rec.at !== edit.site.edited_at;
+  $("rt-save").disabled = !dirty || edit.saving;
+  $("rt-undo").disabled = !dirty;
+  $("rt-save-status").innerHTML = edit.saveMsg || (dirty
+    ? "<b>Unsaved changes</b> (kept in this browser until you save)."
+    : rec ? `Saved for everyone${rec.by ? ` by ${esc(rec.by)}` : ""}${rec.at ? `, ${rec.at.slice(0, 16).replace("T", " ")} UTC` : ""}.
+        ${pending ? " The screening is being recomputed on GitHub – reload in a couple of minutes to see the new results." : ""}`
+      : "No edits for this plant.");
+}
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 function editWidth(s) {
   const key = Math.round(s.d), set = key in edit.over;
@@ -532,12 +587,15 @@ function editWidth(s) {
     `<b>Width at ${key} m downstream</b><br>
      <input type="number" min="1" step="1" value="${Math.round(s.w)}" style="width:80px"> m
      <button class="close" data-a="save" style="float:none">Set</button>
-     ${set ? `<button class="close" data-a="clear" style="float:none">Remove</button>` : ""}
-     <div class="sub">Measure bank to bank on the satellite image.</div>`).openOn(map);
+     ${set ? `<button class="close" data-a="clear" style="float:none">Use SWORD</button>` : ""}
+     <div class="sub">Or drag the dots at the ends of the cross-section onto the banks.</div>`).openOn(map);
   setTimeout(() => {
     const el = pop.getElement(); if (!el) return;
     const inp = el.querySelector("input"); inp.focus(); inp.select();
-    const save = () => { const v = Number(inp.value); if (v > 0) { edit.over[key] = v; map.closePopup(); renderEdit(); } };
+    const save = () => {
+      const v = Number(inp.value);
+      if (v > 0) { const c = (s.L - s.R) / 2; edit.over[key] = [r1(v / 2 + c), r1(v / 2 - c)]; map.closePopup(); renderEdit(); }
+    };
     el.querySelector("[data-a=save]").onclick = save;
     inp.onkeydown = e => { if (e.key === "Enter") save(); };
     const c = el.querySelector("[data-a=clear]");
@@ -546,60 +604,143 @@ function editWidth(s) {
 }
 
 function placeZone() {
-  const S = samples(), total = S[S.length - 1].d;
-  let d = Math.min(100, total / 2), i = 1;
+  const S = samples(), d = S[0].d + Math.min(100, (S[S.length - 1].d - S[0].d) / 2);
+  let i = 1;
   while (i < S.length - 1 && S[i].d < d) i++;
   const a = S[i - 1], b = S[i], t = (d - a.d) / ((b.d - a.d) || 1);
   edit.zone = { c: xyToLL(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t), angle: 0 };
-  edit.zoneHandle.addTo(map);
   map.setView(edit.zone.c, Math.max(map.getZoom(), 18));
   renderEdit();
+}
+
+// ---- saving to GitHub (docs/data/edits.json); each person uses their own token, kept in this browser only
+const b64enc = s => btoa(unescape(encodeURIComponent(s)));
+const b64dec = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ""))));
+const ghHeaders = token => ({ Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" });
+
+async function ghLogin(token) {
+  const u = await fetch("https://api.github.com/user", { headers: ghHeaders(token) });
+  if (!u.ok) throw new Error(u.status === 401 ? "GitHub did not accept the token." : `GitHub answered ${u.status}.`);
+  const login = (await u.json()).login;
+  const r = await fetch(`https://api.github.com/repos/${REPO}`, { headers: ghHeaders(token) });
+  const perm = r.ok ? (await r.json()).permissions : null;
+  if (!perm || !perm.push) throw new Error(`${login} does not have write access to ${REPO} with this token.`);
+  return login;
+}
+
+async function ghSaveRecord(siteId, rec, message) {
+  const token = localStorage.getItem("gh_token");
+  const api = `https://api.github.com/repos/${REPO}/contents/${EDITS_PATH}`;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const g = await fetch(`${api}?ref=main&t=${Date.now()}`, { headers: ghHeaders(token), cache: "no-store" });
+    let sha, all = {};
+    if (g.ok) { const j = await g.json(); sha = j.sha; all = JSON.parse(b64dec(j.content) || "{}"); }
+    else if (g.status !== 404) throw new Error(`GitHub answered ${g.status} when reading the edits.`);
+    if (rec) all[siteId] = rec; else delete all[siteId];
+    const body = { message, branch: "main", content: b64enc(JSON.stringify(all, null, 1) + "\n") };
+    if (sha) body.sha = sha;
+    const p = await fetch(api, { method: "PUT", headers: ghHeaders(token), body: JSON.stringify(body) });
+    if (p.ok) return all;
+    if (p.status === 409 || p.status === 422) continue;          // someone saved at the same time: read again
+    if (p.status === 401 || p.status === 403) { localStorage.removeItem("gh_token"); throw new Error("GitHub refused the token – add it again."); }
+    throw new Error(`GitHub answered ${p.status}: ${(await p.json().catch(() => ({}))).message || ""}`);
+  }
+  throw new Error("Could not save – others were saving at the same time. Try again.");
+}
+
+async function saveForEveryone() {
+  if (!localStorage.getItem("gh_token")) { document.getElementById("rt-token-box").hidden = false; return; }
+  const site = edit.site, rec = recordOf(edit), e = edit;
+  const empty = !Object.keys(rec).length;
+  if (!empty) { rec.by = localStorage.getItem("gh_login") || ""; rec.at = new Date().toISOString().slice(0, 19) + "Z"; }
+  e.saving = true; e.saveMsg = "Saving to GitHub …"; renderEdit();
+  try {
+    SAVED = await ghSaveRecord(site.id, empty ? null : rec,
+      `Website edit: ${site.name} (${site.jrc_id})${empty ? " reset to SWORD" : ""}`);
+    if (edit !== e) return;
+    e.saved = stateFromRecord(SAVED[site.id]);
+    e.saveMsg = `<b>Saved for everyone.</b> GitHub is rerunning the screening – the new class and ranking show up after a reload in about 2 minutes.`;
+  } catch (err) {
+    if (edit !== e) return;
+    e.saveMsg = `<b>Not saved:</b> ${esc(err.message)}`;
+    if (!localStorage.getItem("gh_token")) document.getElementById("rt-token-box").hidden = false;
+  }
+  e.saving = false;
+  renderEdit();
+  setTimeout(() => { if (edit === e) { e.saveMsg = ""; renderEdit(); } }, 15000);
 }
 
 function buildTools() {
   editCtl = L.control({ position: "topleft" });
   editCtl.onAdd = () => {
     const d = L.DomUtil.create("div", "legend reach-legend reach-tools");
-    const opt = v => `<option value="${v}"${edit.spacing === v ? " selected" : ""}>${v ? v + " m" : "SWORD nodes (~200 m)"}</option>`;
     const open = map.getSize().x >= 700 ? " open" : "";
+    const opt = v => `<option value="${v}"${edit.spacing === v ? " selected" : ""}>${v ? v + " m" : "SWORD nodes (~200 m)"}</option>`;
+    const login = localStorage.getItem("gh_login");
     d.innerHTML = `<details${open}><summary><b>Reach tools</b></summary><div class="rt-body">
       <label>Measurement every <select id="rt-spacing">${[0, 100, 50, 25, 10].map(opt).join("")}</select></label>
       <label><input type="checkbox" id="rt-widths"${edit.showWidths ? " checked" : ""}> Show width at each measurement</label>
-      <div class="sub">Drag the yellow area (or ✥) onto the river. Click a measurement point to set its width.</div>
+      <div class="sub"><b>✥ = release point:</b> drag it along the river to where the water leaves the plant (e.g. the tunnel mouth).
+        Drag the yellow area to shift it sideways. Drag the end dots of a cross-section to move one bank, the middle dot to move the
+        whole channel sideways; click the middle dot to type a width.</div>
       <div id="rt-status" class="sub"></div>
-      <div class="rt-row"><button class="close" id="rt-reset">Reset to saved</button><button class="close" id="rt-copy" hidden>Copy outlet row</button><button class="close" id="rt-wcopy" hidden>Copy width rows</button></div>
       <hr>
-      <div class="rt-row"><button class="close" id="rt-zone">${edit.zone ? "Remove" : "Place"} 10 × 20 m zone</button></div>
-      <div id="rt-zone-ctl"${edit.zone ? "" : " hidden"}>
+      <div class="rt-row"><button class="close" id="rt-zone">Place 10 × 20 m zone</button></div>
+      <div id="rt-zone-ctl" hidden>
         <label><input type="checkbox" id="rt-align"${edit.align ? " checked" : ""}> Align with the flow</label>
         <label>Rotation <input type="range" id="rt-angle" min="0" max="179" step="1"></label>
       </div>
-      <div id="rt-zone-status" class="sub"></div></div></details>`;
+      <div id="rt-zone-status" class="sub"></div>
+      <hr>
+      <div id="rt-save-status" class="sub"></div>
+      <div class="rt-row">
+        <button class="close primary" id="rt-save">Save for everyone</button>
+        <button class="close" id="rt-undo">Undo changes</button>
+        <button class="close" id="rt-reset">Reset to SWORD</button>
+      </div>
+      <div id="rt-token-box" class="sub" hidden>
+        Saving needs write access to the GitHub repository. Create a
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a>
+        (repository: kraftverk-screening, permission Contents: read and write) and paste it here once.
+        It is kept only in this browser.
+        <div class="rt-row"><input type="password" id="rt-token" placeholder="github_pat_…" autocomplete="off">
+        <button class="close" id="rt-token-ok">Use token</button></div>
+        <div id="rt-token-msg"></div>
+      </div>
+      <div class="sub" id="rt-login">${login ? `Saving as ${esc(login)} · <a href="#" id="rt-logout">forget token</a>` : ""}</div>
+    </div></details>`;
     L.DomEvent.disableClickPropagation(d);
     L.DomEvent.disableScrollPropagation(d);
     const $ = id => d.querySelector("#" + id);
     $("rt-spacing").onchange = e => { edit.spacing = Number(e.target.value); renderEdit(); };
     $("rt-widths").onchange = e => { edit.showWidths = e.target.checked; renderEdit(); };
-    $("rt-reset").onclick = () => { edit.off = [0, 0]; edit.over = { ...edit.fileOver }; renderEdit(); };
-    $("rt-wcopy").onclick = () => {
-      const rows = sortedOver(edit.over).map(([d, w]) => `${edit.site.jrc_id},${d},${w},measured on satellite image`).join(String.fromCharCode(10));
-      navigator.clipboard.writeText(rows).then(() => {
-        $("rt-wcopy").textContent = `Copied – replace the ${edit.site.jrc_id} rows in data/manual_widths.csv, then run screening.py`;
-      });
-    };
-    $("rt-copy").onclick = () => {
-      const p = samples()[0].ll;
-      const row = `${edit.site.jrc_id},${p[0].toFixed(5)},${p[1].toFixed(5)},reach moved on satellite image`;
-      navigator.clipboard.writeText(row).then(() => { $("rt-copy").textContent = "Copied – paste into data/manual_outlets.csv"; });
-    };
-    $("rt-zone").onclick = () => {
-      if (edit.zone) { edit.zone = null; map.removeLayer(edit.zoneHandle); renderEdit(); }
-      else placeZone();
-      $("rt-zone").textContent = `${edit.zone ? "Remove" : "Place"} 10 × 20 m zone`;
-      $("rt-zone-ctl").hidden = !edit.zone;
-    };
+    $("rt-zone").onclick = () => { if (edit.zone) { edit.zone = null; renderEdit(); } else placeZone(); };
     $("rt-align").onchange = e => { edit.align = e.target.checked; renderEdit(); };
-    $("rt-angle").oninput = e => { if (!edit.zone) return; edit.align = false; $("rt-align").checked = false; edit.zone.angle = Number(e.target.value); scheduleRender(); };
+    $("rt-angle").oninput = e => {
+      if (!edit.zone) return;
+      edit.align = false; $("rt-align").checked = false; edit.zone.angle = Number(e.target.value); scheduleRender();
+    };
+    $("rt-save").onclick = saveForEveryone;
+    $("rt-undo").onclick = () => { Object.assign(edit, stateFromRecord(recordOf(edit.saved))); renderEdit(); };
+    $("rt-reset").onclick = () => { edit.start = 0; edit.off = [0, 0]; edit.over = {}; edit.zone = null; renderEdit(); };
+    $("rt-token-ok").onclick = async () => {
+      const t = $("rt-token").value.trim();
+      if (!t) return;
+      $("rt-token-msg").textContent = "Checking …";
+      try {
+        const login = await ghLogin(t);
+        localStorage.setItem("gh_token", t); localStorage.setItem("gh_login", login);
+        $("rt-token").value = ""; $("rt-token-box").hidden = true;
+        $("rt-login").innerHTML = `Saving as ${esc(login)}`;
+        saveForEveryone();
+      } catch (err) { $("rt-token-msg").textContent = err.message; }
+    };
+    d.addEventListener("click", ev => {
+      if (ev.target.id !== "rt-logout") return;
+      ev.preventDefault();
+      localStorage.removeItem("gh_token"); localStorage.removeItem("gh_login");
+      $("rt-login").textContent = "Token removed from this browser.";
+    });
     return d;
   };
   editCtl.addTo(map);
@@ -607,28 +748,44 @@ function buildTools() {
 
 function startEdit(s, g) {
   const o = [g.window[0][0], g.window[0][1]], kx = KY * Math.cos(o[0] * Math.PI / 180);
-  const fileOver = Object.fromEntries((s.manual_widths || []).map(([d, w]) => [Math.round(d), w]));
-  edit = { site: s, o, kx, off: [0, 0], over: { ...fileOver }, fileOver, spacing: 0, showWidths: true, zone: null, align: true };
-  edit.xy = g.window.map(p => llToXY(p[0], p[1]));
-  edit.W = g.window.map(p => p[2]);
+  const view = (() => { try { return JSON.parse(localStorage.getItem("reach:view") || "{}"); } catch (e) { return {}; } })();
+  const saved = stateFromRecord(SAVED[s.id]);
+  let draft = null;
+  try { draft = JSON.parse(localStorage.getItem("draft:" + s.id) || "null"); } catch (e) { /* ignore */ }
+  edit = { site: s, o, kx, saved, ...stateFromRecord(draft || SAVED[s.id]),
+    spacing: view.spacing ?? 0, showWidths: view.showWidths ?? true, align: true, saveMsg: "" };
+  // the whole SWORD line: upstream part, the 1 km reach and 3 km further down (same as screening.py)
+  const fore = g.fore && g.fore.length ? g.fore : [g.window[0]];
+  const line = [...fore.slice(0, -1), ...g.window, ...(g.next || [])];
+  const i0 = fore.length - 1;
+  edit.xy = line.map(p => llToXY(p[0], p[1]));
+  edit.W = line.map(p => p[2] || 0);
   edit.D = [0];
   for (let i = 1; i < edit.xy.length; i++)
     edit.D.push(edit.D[i - 1] + Math.hypot(edit.xy[i][0] - edit.xy[i - 1][0], edit.xy[i][1] - edit.xy[i - 1][1]));
-  try { Object.assign(edit, JSON.parse(localStorage.getItem("reach:" + s.id) || "{}"), { fileOver }); } catch (e) { /* ignore */ }
+  const d0 = edit.D[i0];
+  edit.D = edit.D.map(d => d - d0);
+  edit.reachLen = edit.D[i0 + g.window.length - 1];
+  if (edit.zone) edit.align = false;
 
+  if (edit.start == null) edit.start = 0;
   const handleIcon = cls => L.divIcon({ className: "drag-handle " + cls, html: cls === "zone" ? "" : "✥", iconSize: [22, 22] });
+  const endDrag = () => { suppressClick = true; setTimeout(() => { suppressClick = false; }, 60); };
   edit.handle = L.marker(o, { draggable: true, icon: handleIcon("reach"), zIndexOffset: 1000 })
-    .bindTooltip("Drag to move the reach").addTo(map);
+    .bindTooltip("Release point – drag along the river to where the water leaves the plant").addTo(map);
   edit.handle.on("dragstart", () => { edit.draggingHandle = true; });
-  edit.handle.on("drag", e => { const p = e.target.getLatLng(); edit.off = llToXY(p.lat, p.lng); scheduleRender(); });
-  edit.handle.on("dragend", () => { edit.draggingHandle = false; suppressClick = true; setTimeout(() => { suppressClick = false; }, 60); scheduleRender(); });
+  edit.handle.on("drag", e => {
+    const p = e.target.getLatLng(), [x, y] = llToXY(p.lat, p.lng);
+    edit.start = Math.max(edit.D[0], Math.min(edit.D[edit.D.length - 1] - 100, nearestAlongLine(x, y)));
+    scheduleRender();
+  });
+  edit.handle.on("dragend", () => { edit.draggingHandle = false; endDrag(); scheduleRender(); });
 
   edit.zoneHandle = L.marker(o, { draggable: true, icon: handleIcon("zone"), zIndexOffset: 1000 })
     .bindTooltip("Drag the 10 × 20 m zone");
   edit.zoneHandle.on("dragstart", () => { edit.draggingZone = true; });
   edit.zoneHandle.on("drag", e => { const p = e.target.getLatLng(); edit.zone.c = [p.lat, p.lng]; scheduleRender(); });
-  edit.zoneHandle.on("dragend", () => { edit.draggingZone = false; suppressClick = true; setTimeout(() => { suppressClick = false; }, 60); });
-  if (edit.zone) edit.zoneHandle.addTo(map);
+  edit.zoneHandle.on("dragend", () => { edit.draggingZone = false; endDrag(); });
 
   edit.onZoom = () => renderEdit();
   map.on("zoomend", edit.onZoom);
@@ -644,28 +801,28 @@ function drawReach(s) {
   const ll = p => [p[0], p[1]];
   const layers = [];
   if (g.next.length) layers.push(L.polyline([ll(g.window[g.window.length - 1]), ...g.next.map(ll)],
-    { color: "#ffffff", weight: 2, dashArray: "2 6", opacity: 0.9 }).bindTooltip("Further downstream (3 km)"));
-  if (g.fore.length > 1) layers.push(L.polyline(g.fore, { color: "#ffffff", weight: 2, dashArray: "8 6" })
-    .bindTooltip("From the SWORD point past the plant's dam to the outlet"));
+    { color: "#ffffff", weight: 2, dashArray: "2 6", opacity: 0.9 }).bindTooltip("SWORD centreline further downstream (3 km)"));
+  if (g.fore.length > 1) layers.push(L.polyline(g.fore.map(ll), { color: "#ffffff", weight: 2, dashArray: "8 6" })
+    .bindTooltip("SWORD centreline from the plant to the SWORD outlet"));
   layers.push(L.circleMarker(g.jrc, { radius: 6, color: "#ffffff", weight: 2, fillOpacity: 0 })
     .bindTooltip("JRC coordinate (station/dam)"));
   layers.push(L.circleMarker(ll(g.window[0]), { radius: 7, color: "#191919", weight: 2, fillColor: warn, fillOpacity: 1 })
     .bindTooltip(`<b>${s.name}</b> – outlet according to SWORD (fixed)`));
   reachLayer = L.layerGroup(layers).addTo(map);
-  pickSite = s;
   reachLegend = L.control({ position: "bottomright" });
   reachLegend.onAdd = () => {
     const d = L.DomUtil.create("div", "legend reach-legend");
     d.innerHTML = `<details${map.getSize().x >= 700 ? " open" : ""}><summary><b>${s.name}</b> – legend</summary>
-      <div><span class="sw" style="background:${warn}"></span>1 km assessed reach (drag to move)</div>
+      <div><span class="dot" style="background:#191919;border:2px solid ${warn};color:${warn}">✥</span>Release point (drag along the river)</div>
+      <div><span class="sw" style="background:${warn}"></span>Assessed reach below the release point</div>
       <div><span class="dot" style="background:${warn};border-color:#191919"></span>Outlet according to SWORD (fixed)</div>
-      <div><span class="ln solid"></span>Cross-section with width</div>
-      <div><span class="sw" style="background:${ZONE_COLOR}"></span>10 × 20 m zone</div>
+      <div><span class="ln solid"></span>Cross-section: drag the end dots onto the banks, the middle dot sideways</div>
+      <div><span class="sw" style="background:${ZONE_COLOR}"></span>Bank set by hand / 10 × 20 m zone</div>
       <div><span class="ln"></span>Past the dam to the outlet</div>
       <div><span class="ln dot"></span>Further downstream</div>
       <div><span class="dot out" style="border-color:#fff"></span>JRC coordinate</div>
       <div class="sub">Outlet: ${s.outlet_source || "–"}.${s.sword_unreliable === "1" ? " SWORD marks this reach as unreliable." : ""}
-      Wrong place? Drag the reach or click the real outlet on the image to get a row for data/manual_outlets.csv.</div></details>`;
+      ${s.edited_by ? `Last edited by ${esc(s.edited_by)}.` : ""}</div></details>`;
     return d;
   };
   reachLegend.addTo(map);
@@ -673,6 +830,6 @@ function drawReach(s) {
     map.removeLayer(baseLayers["Map"]);
     map.addLayer(baseLayers["Satellite"]);
   }
-  map.fitBounds(L.latLngBounds([...g.fore, ...g.window.map(ll), g.jrc]).pad(0.3), { maxZoom: 16 });
+  map.fitBounds(L.latLngBounds([...g.fore.map(ll), ...g.window.map(ll), g.jrc]).pad(0.3), { maxZoom: 16 });
   startEdit(s, g);
 }

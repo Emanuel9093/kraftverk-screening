@@ -93,3 +93,9 @@ footer { color: var(--ink-2); font-size: 13px; margin-top: 16px; }
 .leaflet-tooltip.w-label { background: rgba(25,25,25,.8); color: #fff; border: 0; box-shadow: none; padding: 1px 4px; font-size: 11px; }
 .leaflet-tooltip.w-label::before { display: none; }
 .reach-legend summary { cursor: pointer; }
+.bank-handle { cursor: ew-resize; }
+.reach-tools .close.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.reach-tools .close:disabled { opacity: .45; cursor: default; }
+.reach-tools input[type=password] { font: inherit; font-size: 12px; flex: 1; min-width: 0; }
+.reach-tools a { color: #8cc4ff; }
+.mid-handle { cursor: move; }

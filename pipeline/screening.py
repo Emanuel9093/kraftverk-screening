@@ -1,7 +1,7 @@
 """Hydropower outlet screening with Monte Carlo and "next measurement".
 
-Reads data/sites.csv (+ optional S-HYPE series in data/shype/<id>.csv and manual widths in
-data/manual_widths.csv, applied to the 1 km reach in docs/data/geometry.json),
+Reads data/sites.csv (+ optional S-HYPE series in data/shype/<id>.csv and the edits saved from the
+website in docs/data/edits.json: moved reach and bank positions along the 1 km reach in geometry.json),
 runs the funnel steps and writes docs/data/results.json, which the website reads.
 
 Run:  python pipeline/screening.py
@@ -26,7 +26,7 @@ SITES_CSV = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "sites.c
 SHYPE_DIR = ROOT / "data" / "shype"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "docs" / "data" / "results.json"
 GEOM_JSON = ROOT / "docs" / "data" / "geometry.json"
-WIDTHS_CSV = ROOT / "data" / "manual_widths.csv"   # jrc_id,dist_m,width_m,comment
+EDITS_JSON = ROOT / "docs" / "data" / "edits.json"   # {site_id: {off: [dx, dy] m, widths: [[d, left, right], ...]}}
 WIDTH_STEP_M = 10            # the width profile is sampled every 10 m when taking the median
 MIN_MANUAL_WIDTHS = 3        # this many manual widths -> the width counts as measured
 NODE_OVERRIDE_M = 50         # a SWORD node this close to a manual width is replaced by it
@@ -163,37 +163,56 @@ def classify(p):
 
 
 # ---------------------------------------------------------------- main flow
-def load_manual_widths():
-    """{jrc_id: [(dist_m, width_m), ...]} from data/manual_widths.csv."""
-    out = collections.defaultdict(list)
-    if WIDTHS_CSV.exists():
-        with WIDTHS_CSV.open(encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                try:
-                    d, w = float(r["dist_m"]), float(r["width_m"])
-                except (KeyError, TypeError, ValueError):
-                    continue
-                if w > 0:
-                    out[r["jrc_id"].strip()].append((d, w))
-    return out
+def load_edits():
+    """Edits saved from the website: {site_id: {"off": [dx, dy], "widths": [[d, left, right], ...], ...}}."""
+    if not EDITS_JSON.exists():
+        return {}
+    try:
+        return json.loads(EDITS_JSON.read_text(encoding="utf-8")) or {}
+    except json.JSONDecodeError:
+        print("  WARNING: docs/data/edits.json is not valid JSON – ignored")
+        return {}
 
 
-def width_profile_median(window, manual):
-    """Median width over the 1 km reach: SWORD node widths, replaced or supplemented by manual widths,
-    linear in between, sampled every WIDTH_STEP_M (same rule as the website's reach tools)."""
+def river_line(g):
+    """SWORD centreline around the outlet: upstream part, the 1 km reach and 3 km further down, as
+    [lat, lon, width] points with distances D (m) measured from the SWORD outlet (negative upstream),
+    and the length of the assessed reach. Same construction as the website."""
+    fore = g.get("fore") or [g["window"][0]]
+    pts = [p if len(p) > 2 else [p[0], p[1], 0] for p in fore[:-1] + g["window"] + g.get("next", [])]
+    i0 = len(fore) - 1
     D = [0.0]
-    for a, b in zip(window, window[1:]):
+    for a, b in zip(pts, pts[1:]):
         kx = 111320 * math.cos(math.radians(a[0]))
         D.append(D[-1] + math.hypot((b[1] - a[1]) * kx, (b[0] - a[0]) * 111320))
-    ctrl = {round(d): p[2] for d, p in zip(D, window)
-            if p[2] and p[2] > 0 and all(abs(d - md) >= NODE_OVERRIDE_M for md, _ in manual)}
-    for d, w in manual:
-        ctrl[round(d)] = w
+    D = [d - D[i0] for d in D]
+    return pts, D, D[i0 + len(g["window"]) - 1]
+
+
+def point_at(pts, D, d):
+    i = next((k for k in range(1, len(D)) if D[k] >= d), len(D) - 1)
+    t = min(1.0, max(0.0, (d - D[i - 1]) / ((D[i] - D[i - 1]) or 1)))
+    return pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t
+
+
+def width_profile_median(g, manual, start=0.0):
+    """Median width over the assessed reach [start, start + reach length] along the SWORD centreline.
+    Each bank (left/right half width) is linear through the SWORD nodes (half the width each side) and the
+    banks set on the website; a SWORD node within NODE_OVERRIDE_M of a set bank is dropped. Sampled every
+    WIDTH_STEP_M (same rule as the website)."""
+    pts, D, length = river_line(g)
+    ctrl = {round(d): (p[2] / 2, p[2] / 2) for d, p in zip(D, pts)
+            if p[2] and p[2] > 0 and all(abs(d - m[0]) >= NODE_OVERRIDE_M for m in manual)}
+    for d, left, right in manual:
+        ctrl[round(d)] = (left, right)
     if not ctrl:
         return None
     ks = sorted(ctrl)
-    xs = np.append(np.arange(0, D[-1], WIDTH_STEP_M), D[-1])
-    return float(np.median(np.interp(xs, ks, [ctrl[k] for k in ks])))
+    end = min(start + length, D[-1])
+    xs = np.append(np.arange(start, end, WIDTH_STEP_M), end)
+    left = np.interp(xs, ks, [ctrl[k][0] for k in ks])
+    right = np.interp(xs, ks, [ctrl[k][1] for k in ks])
+    return float(np.median(left + right))
 
 
 def load_sites():
@@ -215,19 +234,34 @@ def main():
     cut = CONFIG["cutoff_per_criterion"]
 
     geometry = json.loads(GEOM_JSON.read_text(encoding="utf-8")) if GEOM_JSON.exists() else {}
-    manual_widths = load_manual_widths()
-    print(f"  manual widths for {len(manual_widths)} sites")
+    edits = load_edits()
+    print(f"  website edits for {len(edits)} sites")
 
     for site in load_sites():
-        # manual widths from the website's reach tools replace SWORD widths along the reach
+        # edits from the website: the reach moved onto the river and banks set along it
         site["B_sword"] = site["B"]
-        mw = sorted(manual_widths.get(site["jrc_id"], []))
+        e = edits.get(site["id"]) or {}
+        mw = sorted((float(d), float(l), float(r)) for d, l, r in e.get("widths", []) if l + r > 0)
+        off = e.get("off") or [0, 0]
+        start = float(e.get("start") or 0)
+        moved = math.hypot(*off) >= 1 or abs(start) >= 1
         g = geometry.get(site["id"])
-        site["manual_widths"] = [[round(d), round(w, 1)] for d, w in mw]
+        site["manual_widths"] = [[round(d), round(l, 1), round(r, 1)] for d, l, r in mw]
         site["B_source"] = "SWORD (median over 1 km)"
-        if mw and g and g.get("window"):
-            site["B"] = round(width_profile_median(g["window"], mw), 1)
-            site["B_source"] = f"SWORD + {len(mw)} manual width{'s' if len(mw) > 1 else ''} (median over 1 km)"
+        if moved and g and g.get("window"):
+            pts, D, _ = river_line(g)
+            lat0, lon0 = point_at(pts, D, start)
+            site["lat"] = round(lat0 + off[1] / 111320, 5)
+            site["lon"] = round(lon0 + off[0] / (111320 * math.cos(math.radians(lat0))), 5)
+            site["outlet_source"] = (f"release point set on the website, {start:.0f} m along the river from the SWORD outlet"
+                                     + (f" and shifted {math.hypot(*off):.0f} m" if math.hypot(*off) >= 1 else ""))
+        site["edited_by"] = e.get("by", "")
+        site["edited_at"] = e.get("at", "")
+        outlet_checked = site.get("outlet_source") == "manual" or moved
+        if (mw or abs(start) >= 1) and g and g.get("window"):
+            site["B"] = round(width_profile_median(g, mw, start), 1)
+            site["B_source"] = (f"SWORD + {len(mw)} bank position{'s' if len(mw) != 1 else ''} set on the website (median over the reach)"
+                                if mw else "SWORD along the reach from the release point set on the website")
         series = read_series(SHYPE_DIR / f"{site['id']}.csv")
         if series is not None:
             site["Q50"] = float(np.percentile(series, 50))
@@ -235,7 +269,7 @@ def main():
             site["flow_source"] = "S-HYPE"
         # wider width uncertainty where SWORD is unreliable or the outlet is not verified
         geo_flags = int(site.get("sword_unreliable") == "1") + int(site.get("outlet_source", "").startswith("nearest"))
-        site["B_rel"] = CONFIG["uncertainty"]["B_rel"] + 0.15 * geo_flags if site.get("outlet_source") != "manual" else None
+        site["B_rel"] = CONFIG["uncertainty"]["B_rel"] + 0.15 * geo_flags if not outlet_checked else None
         width_measured = len(mw) >= MIN_MANUAL_WIDTHS
         if width_measured:
             site["B_rel"] = B_REL_MEASURED
@@ -285,9 +319,15 @@ def main():
 
         warnings = []
         if site.get("outlet_source", "").startswith("nearest"):
-            warnings.append("SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and correct it in data/manual_outlets.csv.")
-        if site.get("sword_unreliable") == "1" and not (width_measured and site.get("outlet_source") == "manual"):
+            warnings.append("SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.")
+        if site.get("sword_unreliable") == "1" and not (width_measured and outlet_checked):
             warnings.append("SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more.")
+        flag = site.get("reservoir_flag", "")
+        if flag and not moved:
+            warnings.append("The SWORD outlet was " + flag + ". Check on the satellite image that the reach starts below the dam."
+                            if flag.startswith("moved") else
+                            "The reach looks like the reservoir above the dam (" + flag.split("(", 1)[-1].rstrip(")") +
+                            "). Slide the release point past the dam on the website.")
         if site.get("sword_type") == "3":
             warnings.append("SWORD classes this reach as a lake on the river – deep but probably slow.")
         if site["S"] and site["S"] >= 0.01:
@@ -306,11 +346,13 @@ def main():
             **{key: site.get(key, "") for key in ("flow_source", "flow_level", "S_source", "wse_range_swot_m",
                                                    "lake_within_m", "dam_within_m", "facc_km2", "n_channels",
                                                    "jrc_lat", "jrc_lon", "sword_status", "outlet_source",
-                                                   "sword_unreliable", "sword_type")},
+                                                   "sword_unreliable", "sword_type", "reservoir_flag")},
             "B_rel": site.get("B_rel"),
             "B_sword": site["B_sword"],
             "B_source": site["B_source"],
             "manual_widths": site["manual_widths"],
+            "edited_by": site["edited_by"],
+            "edited_at": site["edited_at"],
             "removed_at_step": step,
             "class": k,
             "reason": reason,
