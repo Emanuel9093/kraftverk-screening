@@ -16,6 +16,7 @@ exceeds 1.3 m/s at least 50 % of the time (Q50)?
 data/jrc_se.csv           Swedish plants from the JRC Hydropower Database (147)
 data/sites.csv            input per plant, built by build_sites.py (one row per plant)
 data/manual_outlets.csv   verified outlets (jrc_id,lat,lon,comment) – click the satellite map to get a row
+data/manual_widths.csv    widths measured on satellite imagery (jrc_id,dist_m,width_m,comment) – read by screening.py
 data/smhi/                cached SMHI discharge series (CC BY 4.0)
 data/shype/<id>.csv       optional: S-HYPE daily series from Vattenwebb (date;Q)
 pipeline/config.json      criteria, uncertainty ranges, class limits
@@ -79,8 +80,15 @@ Open a plant and show its outlet on the satellite map. The panel "Reach tools" l
   cross-section, interpolated between SWORD nodes, and can be set by clicking a measurement point;
 - place a 10 × 20 m zone, drag it, rotate it or align it with the flow, and see whether it fits inside the reach.
 
-Edits are kept in the browser (localStorage) per plant; they do not change the screening until a manual
-outlet is added and the pipeline is rerun.
+Edits are kept in the browser (localStorage) per plant until they are copied into the data files:
+
+- **Widths:** "Copy width rows" gives the rows for `data/manual_widths.csv` (replace the plant's old rows),
+  then run `python pipeline/screening.py` – no SWORD file needed. `dist_m` is the distance downstream of
+  the outlet along the reach. Manual widths replace SWORD nodes within 50 m; the width B is the median of
+  the profile sampled every 10 m over the 1 km reach. With 3 or more manual widths the width counts as
+  measured and its uncertainty drops from ±20–50 % to ±10 %.
+- **Outlet:** "Copy outlet row" gives the row for `data/manual_outlets.csv`; this needs `build_sites.py`
+  (and the SWORD file) followed by `screening.py`.
 
 ## Publishing
 

@@ -194,7 +194,7 @@ function showFactsheet(id, opts = { scroll: "sheet" }) {
         <h3>Input data</h3>
         <dl class="kv">
           <dt>Q50 / Q95</dt><dd>${fmt(s.Q50, 0)} / ${fmt(s.Q95, 0)} m³/s</dd>
-          <dt>Width B</dt><dd>${fmt(s.B, 0)} m</dd>
+          <dt>Width B</dt><dd>${fmt(s.B, 0)} m${s.manual_widths && s.manual_widths.length ? ` <span class="sub">(${s.B_source}; SWORD alone ${fmt(s.B_sword, 0)} m)</span>` : ""}</dd>
           <dt>Slope S</dt><dd>${fmt(s.S * 1000, 2)} ‰</dd>
           <dt>Flow source</dt><dd>${s.flow_source || "–"}</dd>
           <dt>Flow estimate level</dt><dd>${s.flow_level || "–"}</dd>
@@ -361,7 +361,9 @@ function lineAt(d) {
 
 // Width profile: SWORD node widths, replaced or supplemented by manual widths, linear in between.
 function widthAt(d) {
-  const pts = edit.D.map((dd, i) => [Math.round(dd), edit.W[i]]).filter(p => !(p[0] in edit.over));
+  // a SWORD node within 50 m of a manual width is replaced by it (same rule as screening.py)
+  const keys = Object.keys(edit.over).map(Number);
+  const pts = edit.D.map((dd, i) => [Math.round(dd), edit.W[i]]).filter(p => !keys.some(k => Math.abs(k - p[0]) < 50));
   for (const k in edit.over) pts.push([+k, edit.over[k]]);
   pts.sort((a, b) => a[0] - b[0]);
   if (d <= pts[0][0]) return pts[0][1];
@@ -504,16 +506,25 @@ function renderEdit() {
 
   // Status in the tools panel
   const moved = Math.hypot(edit.off[0], edit.off[1]);
-  const ws = S.map(s => s.w).sort((a, b) => a - b), med = ws[Math.floor(ws.length / 2)];
+  const total = edit.D[edit.D.length - 1], ws = [];
+  for (let d = 0; d < total; d += 10) ws.push(widthAt(d));
+  ws.push(widthAt(total)); ws.sort((a, b) => a - b);
+  const med = ws.length % 2 ? ws[(ws.length - 1) / 2] : (ws[ws.length / 2 - 1] + ws[ws.length / 2]) / 2;
+  const unsaved = JSON.stringify(sortedOver(edit.over)) !== JSON.stringify(sortedOver(edit.fileOver));
   const st = document.getElementById("rt-status");
-  if (st) st.innerHTML = `${S.length} measurements, median width ${fmt(med, 0)} m (SWORD: ${fmt(edit.site.B, 0)} m).<br>
+  if (st) st.innerHTML = `${S.length} measurements, median width over 1 km ${fmt(med, 0)} m (SWORD: ${fmt(edit.site.B_sword ?? edit.site.B, 0)} m, used in the screening: ${fmt(edit.site.B, 0)} m).<br>
+    ${Object.keys(edit.over).length} manual width(s)${unsaved ? " – <b>not yet in data/manual_widths.csv</b>" : ", saved"}.<br>
     ${moved >= 1 ? `Moved <b>${fmt(moved, 0)} m</b> from the SWORD outlet.` : "At the SWORD position."}`;
   const zs = document.getElementById("rt-zone-status");
   if (zs) zs.innerHTML = zoneText;
   const copy = document.getElementById("rt-copy");
   if (copy) { copy.hidden = moved < 1; copy.textContent = "Copy outlet row"; }
+  const wcopy = document.getElementById("rt-wcopy");
+  if (wcopy) { wcopy.hidden = !unsaved; wcopy.textContent = "Copy width rows"; }
   saveEdit();
 }
+
+const sortedOver = o => Object.entries(o || {}).map(([d, w]) => [Number(d), Number(w)]).sort((a, b) => a[0] - b[0]);
 
 function editWidth(s) {
   const key = Math.round(s.d), set = key in edit.over;
@@ -521,7 +532,7 @@ function editWidth(s) {
     `<b>Width at ${key} m downstream</b><br>
      <input type="number" min="1" step="1" value="${Math.round(s.w)}" style="width:80px"> m
      <button class="close" data-a="save" style="float:none">Set</button>
-     ${set ? `<button class="close" data-a="clear" style="float:none">Use SWORD</button>` : ""}
+     ${set ? `<button class="close" data-a="clear" style="float:none">Remove</button>` : ""}
      <div class="sub">Measure bank to bank on the satellite image.</div>`).openOn(map);
   setTimeout(() => {
     const el = pop.getElement(); if (!el) return;
@@ -556,7 +567,7 @@ function buildTools() {
       <label><input type="checkbox" id="rt-widths"${edit.showWidths ? " checked" : ""}> Show width at each measurement</label>
       <div class="sub">Drag the yellow area (or ✥) onto the river. Click a measurement point to set its width.</div>
       <div id="rt-status" class="sub"></div>
-      <div class="rt-row"><button class="close" id="rt-reset">Reset to SWORD</button><button class="close" id="rt-copy" hidden>Copy outlet row</button></div>
+      <div class="rt-row"><button class="close" id="rt-reset">Reset to saved</button><button class="close" id="rt-copy" hidden>Copy outlet row</button><button class="close" id="rt-wcopy" hidden>Copy width rows</button></div>
       <hr>
       <div class="rt-row"><button class="close" id="rt-zone">${edit.zone ? "Remove" : "Place"} 10 × 20 m zone</button></div>
       <div id="rt-zone-ctl"${edit.zone ? "" : " hidden"}>
@@ -569,7 +580,13 @@ function buildTools() {
     const $ = id => d.querySelector("#" + id);
     $("rt-spacing").onchange = e => { edit.spacing = Number(e.target.value); renderEdit(); };
     $("rt-widths").onchange = e => { edit.showWidths = e.target.checked; renderEdit(); };
-    $("rt-reset").onclick = () => { edit.off = [0, 0]; edit.over = {}; renderEdit(); };
+    $("rt-reset").onclick = () => { edit.off = [0, 0]; edit.over = { ...edit.fileOver }; renderEdit(); };
+    $("rt-wcopy").onclick = () => {
+      const rows = sortedOver(edit.over).map(([d, w]) => `${edit.site.jrc_id},${d},${w},measured on satellite image`).join(String.fromCharCode(10));
+      navigator.clipboard.writeText(rows).then(() => {
+        $("rt-wcopy").textContent = `Copied – replace the ${edit.site.jrc_id} rows in data/manual_widths.csv, then run screening.py`;
+      });
+    };
     $("rt-copy").onclick = () => {
       const p = samples()[0].ll;
       const row = `${edit.site.jrc_id},${p[0].toFixed(5)},${p[1].toFixed(5)},reach moved on satellite image`;
@@ -590,13 +607,14 @@ function buildTools() {
 
 function startEdit(s, g) {
   const o = [g.window[0][0], g.window[0][1]], kx = KY * Math.cos(o[0] * Math.PI / 180);
-  edit = { site: s, o, kx, off: [0, 0], over: {}, spacing: 0, showWidths: true, zone: null, align: true };
+  const fileOver = Object.fromEntries((s.manual_widths || []).map(([d, w]) => [Math.round(d), w]));
+  edit = { site: s, o, kx, off: [0, 0], over: { ...fileOver }, fileOver, spacing: 0, showWidths: true, zone: null, align: true };
   edit.xy = g.window.map(p => llToXY(p[0], p[1]));
   edit.W = g.window.map(p => p[2]);
   edit.D = [0];
   for (let i = 1; i < edit.xy.length; i++)
     edit.D.push(edit.D[i - 1] + Math.hypot(edit.xy[i][0] - edit.xy[i - 1][0], edit.xy[i][1] - edit.xy[i - 1][1]));
-  try { Object.assign(edit, JSON.parse(localStorage.getItem("reach:" + s.id) || "{}")); } catch (e) { /* ignore */ }
+  try { Object.assign(edit, JSON.parse(localStorage.getItem("reach:" + s.id) || "{}"), { fileOver }); } catch (e) { /* ignore */ }
 
   const handleIcon = cls => L.divIcon({ className: "drag-handle " + cls, html: cls === "zone" ? "" : "✥", iconSize: [22, 22] });
   edit.handle = L.marker(o, { draggable: true, icon: handleIcon("reach"), zIndexOffset: 1000 })

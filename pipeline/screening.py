@@ -1,6 +1,7 @@
 """Hydropower outlet screening with Monte Carlo and "next measurement".
 
-Reads data/sites.csv (+ optional S-HYPE series in data/shype/<id>.csv),
+Reads data/sites.csv (+ optional S-HYPE series in data/shype/<id>.csv and manual widths in
+data/manual_widths.csv, applied to the 1 km reach in docs/data/geometry.json),
 runs the funnel steps and writes docs/data/results.json, which the website reads.
 
 Run:  python pipeline/screening.py
@@ -24,6 +25,12 @@ CONFIG = json.loads((ROOT / "pipeline" / "config.json").read_text(encoding="utf-
 SITES_CSV = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "sites.csv"
 SHYPE_DIR = ROOT / "data" / "shype"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "docs" / "data" / "results.json"
+GEOM_JSON = ROOT / "docs" / "data" / "geometry.json"
+WIDTHS_CSV = ROOT / "data" / "manual_widths.csv"   # jrc_id,dist_m,width_m,comment
+WIDTH_STEP_M = 10            # the width profile is sampled every 10 m when taking the median
+MIN_MANUAL_WIDTHS = 3        # this many manual widths -> the width counts as measured
+NODE_OVERRIDE_M = 50         # a SWORD node this close to a manual width is replaced by it
+B_REL_MEASURED = 0.10        # width uncertainty when measured bank to bank on satellite imagery
 
 PARAMS = ["B", "S", "Q", "n", "kh", "kv"]
 NEXT_MEASUREMENT = {
@@ -156,6 +163,39 @@ def classify(p):
 
 
 # ---------------------------------------------------------------- main flow
+def load_manual_widths():
+    """{jrc_id: [(dist_m, width_m), ...]} from data/manual_widths.csv."""
+    out = collections.defaultdict(list)
+    if WIDTHS_CSV.exists():
+        with WIDTHS_CSV.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                try:
+                    d, w = float(r["dist_m"]), float(r["width_m"])
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if w > 0:
+                    out[r["jrc_id"].strip()].append((d, w))
+    return out
+
+
+def width_profile_median(window, manual):
+    """Median width over the 1 km reach: SWORD node widths, replaced or supplemented by manual widths,
+    linear in between, sampled every WIDTH_STEP_M (same rule as the website's reach tools)."""
+    D = [0.0]
+    for a, b in zip(window, window[1:]):
+        kx = 111320 * math.cos(math.radians(a[0]))
+        D.append(D[-1] + math.hypot((b[1] - a[1]) * kx, (b[0] - a[0]) * 111320))
+    ctrl = {round(d): p[2] for d, p in zip(D, window)
+            if p[2] and p[2] > 0 and all(abs(d - md) >= NODE_OVERRIDE_M for md, _ in manual)}
+    for d, w in manual:
+        ctrl[round(d)] = w
+    if not ctrl:
+        return None
+    ks = sorted(ctrl)
+    xs = np.append(np.arange(0, D[-1], WIDTH_STEP_M), D[-1])
+    return float(np.median(np.interp(xs, ks, [ctrl[k] for k in ks])))
+
+
 def load_sites():
     with SITES_CSV.open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
@@ -174,7 +214,20 @@ def main():
     s1 = CONFIG["step1"]
     cut = CONFIG["cutoff_per_criterion"]
 
+    geometry = json.loads(GEOM_JSON.read_text(encoding="utf-8")) if GEOM_JSON.exists() else {}
+    manual_widths = load_manual_widths()
+    print(f"  manual widths for {len(manual_widths)} sites")
+
     for site in load_sites():
+        # manual widths from the website's reach tools replace SWORD widths along the reach
+        site["B_sword"] = site["B"]
+        mw = sorted(manual_widths.get(site["jrc_id"], []))
+        g = geometry.get(site["id"])
+        site["manual_widths"] = [[round(d), round(w, 1)] for d, w in mw]
+        site["B_source"] = "SWORD (median over 1 km)"
+        if mw and g and g.get("window"):
+            site["B"] = round(width_profile_median(g["window"], mw), 1)
+            site["B_source"] = f"SWORD + {len(mw)} manual width{'s' if len(mw) > 1 else ''} (median over 1 km)"
         series = read_series(SHYPE_DIR / f"{site['id']}.csv")
         if series is not None:
             site["Q50"] = float(np.percentile(series, 50))
@@ -183,6 +236,9 @@ def main():
         # wider width uncertainty where SWORD is unreliable or the outlet is not verified
         geo_flags = int(site.get("sword_unreliable") == "1") + int(site.get("outlet_source", "").startswith("nearest"))
         site["B_rel"] = CONFIG["uncertainty"]["B_rel"] + 0.15 * geo_flags if site.get("outlet_source") != "manual" else None
+        width_measured = len(mw) >= MIN_MANUAL_WIDTHS
+        if width_measured:
+            site["B_rel"] = B_REL_MEASURED
         has_data = all(site[k] for k in ("Q50", "B", "S")) and site["Q95"] is not None
         if has_data:
             site["Q95"] = max(site["Q95"], 0.01)
@@ -230,7 +286,7 @@ def main():
         warnings = []
         if site.get("outlet_source", "").startswith("nearest"):
             warnings.append("SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and correct it in data/manual_outlets.csv.")
-        if site.get("sword_unreliable") == "1":
+        if site.get("sword_unreliable") == "1" and not (width_measured and site.get("outlet_source") == "manual"):
             warnings.append("SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more.")
         if site.get("sword_type") == "3":
             warnings.append("SWORD classes this reach as a lake on the river – deep but probably slow.")
@@ -252,6 +308,9 @@ def main():
                                                    "jrc_lat", "jrc_lon", "sword_status", "outlet_source",
                                                    "sword_unreliable", "sword_type")},
             "B_rel": site.get("B_rel"),
+            "B_sword": site["B_sword"],
+            "B_source": site["B_source"],
+            "manual_widths": site["manual_widths"],
             "removed_at_step": step,
             "class": k,
             "reason": reason,
