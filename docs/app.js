@@ -298,7 +298,7 @@ function niceTicks(max, n) {
 let pickSite = null;
 function enablePick() {
   map.on("click", e => {
-    if (!pickSite) return;
+    if (!pickSite || suppressClick) return;
     const lat = e.latlng.lat.toFixed(5), lon = e.latlng.lng.toFixed(5);
     const row = `${pickSite.jrc_id},${lat},${lon},checked on satellite image`;
     L.popup().setLatLng(e.latlng).setContent(
@@ -311,19 +311,31 @@ function enablePick() {
   });
 }
 
+// ------------------------------------------------------------------ reach editor
+// The yellow 1 km reach can be dragged (the SWORD outlet stays as a fixed point), measured at a finer
+// spacing than the ~200 m SWORD nodes, given manual widths, and checked with a draggable 10 × 20 m zone.
+const KY = 111320;
+const ZONE_COLOR = "#00e5ff";
+const ZONE_LEN = 20, ZONE_WID = 10;              // m, long side along the flow
+let edit = null, editLayer = null, editCtl = null, suppressClick = false, renderQueued = false;
+
 function clearReach() {
   pickSite = null;
-  if (reachLayer) { map.removeLayer(reachLayer); reachLayer = null; }
+  [reachLayer, editLayer, edit && edit.handle, edit && edit.zoneHandle].forEach(l => l && map.removeLayer(l));
+  reachLayer = editLayer = null;
   if (reachLegend) { map.removeControl(reachLegend); reachLegend = null; }
+  if (editCtl) { map.removeControl(editCtl); editCtl = null; }
+  if (edit) map.off("zoomend", edit.onZoom);
+  edit = null;
 }
 
-// Buffers the centreline by half the SWORD width at each node -> polygon of the channel.
+// Buffers the centreline by half the width at each point -> polygon of the channel.
 function reachPolygon(pts) {
   if (pts.length < 2) return null;
   const left = [], right = [];
   pts.forEach((p, i) => {
     const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
-    const kx = 111320 * Math.cos(p[0] * Math.PI / 180), ky = 111320;
+    const kx = KY * Math.cos(p[0] * Math.PI / 180), ky = KY;
     let dx = (b[1] - a[1]) * kx, dy = (b[0] - a[0]) * ky;
     const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
     const h = Math.max(p[2], 10) / 2;              // half width in metres
@@ -331,6 +343,279 @@ function reachPolygon(pts) {
     right.push([p[0] - (dx * h) / ky, p[1] + (dy * h) / kx]);
   });
   return left.concat(right.reverse());
+}
+
+// Local metric frame with the SWORD outlet as origin (x east, y north, metres).
+const xyToLL = (x, y) => [edit.o[0] + y / KY, edit.o[1] + x / edit.kx];
+const llToXY = (lat, lon) => [(lon - edit.o[1]) * edit.kx, (lat - edit.o[0]) * KY];
+
+// Position and direction at distance d along the SWORD centreline (before moving).
+function lineAt(d) {
+  const { xy, D } = edit;
+  let i = 1;
+  while (i < D.length - 1 && D[i] < d) i++;
+  const a = xy[i - 1], b = xy[i];
+  const t = Math.min(1, Math.max(0, (d - D[i - 1]) / ((D[i] - D[i - 1]) || 1)));
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+}
+
+// Width profile: SWORD node widths, replaced or supplemented by manual widths, linear in between.
+function widthAt(d) {
+  const pts = edit.D.map((dd, i) => [Math.round(dd), edit.W[i]]).filter(p => !(p[0] in edit.over));
+  for (const k in edit.over) pts.push([+k, edit.over[k]]);
+  pts.sort((a, b) => a[0] - b[0]);
+  if (d <= pts[0][0]) return pts[0][1];
+  for (let i = 1; i < pts.length; i++) {
+    if (d <= pts[i][0]) {
+      const [d0, w0] = pts[i - 1], [d1, w1] = pts[i];
+      return w0 + (w1 - w0) * (d - d0) / ((d1 - d0) || 1);
+    }
+  }
+  return pts[pts.length - 1][1];
+}
+
+function samples() {
+  const total = edit.D[edit.D.length - 1];
+  let ds;
+  if (!edit.spacing) ds = edit.D.slice();
+  else { ds = []; for (let d = 0; d < total - 1; d += edit.spacing) ds.push(d); ds.push(total); }
+  return ds.map(d => {
+    const [bx, by] = lineAt(d), x = bx + edit.off[0], y = by + edit.off[1];
+    return { d, x, y, w: widthAt(d), ll: xyToLL(x, y) };
+  });
+}
+
+// Nearest point on the (moved) centreline: distance along it, offset from it and flow angle.
+function nearestOnLine(S, x, y) {
+  let best = null;
+  for (let i = 1; i < S.length; i++) {
+    const a = S[i - 1], b = S[i], dx = b.x - a.x, dy = b.y - a.y, L2 = dx * dx + dy * dy || 1;
+    const t = Math.min(1, Math.max(0, ((x - a.x) * dx + (y - a.y) * dy) / L2));
+    const px = a.x + dx * t, py = a.y + dy * t, dist = Math.hypot(x - px, y - py);
+    if (!best || dist < best.dist) best = { dist, d: a.d + (b.d - a.d) * t, angle: Math.atan2(dy, dx) * 180 / Math.PI };
+  }
+  return best;
+}
+
+function zoneCornersXY(z) {
+  const [cx, cy] = llToXY(z.c[0], z.c[1]), r = z.angle * Math.PI / 180;
+  const ux = Math.cos(r), uy = Math.sin(r), hl = ZONE_LEN / 2, hw = ZONE_WID / 2;
+  return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [cx + a * hl * ux - b * hw * uy, cy + a * hl * uy + b * hw * ux]);
+}
+
+function insidePoly(pt, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+// Drag a vector layer with the mouse; document-level listeners survive the layer being redrawn.
+function dragShape(layer, onMove) {
+  layer.on("mousedown", e => {
+    if (e.originalEvent.button !== 0) return;
+    L.DomEvent.stop(e);
+    map.dragging.disable();
+    let last = e.latlng;
+    const move = ev => {
+      const p = map.mouseEventToLatLng(ev);
+      onMove((p.lng - last.lng) * edit.kx, (p.lat - last.lat) * KY, p);
+      last = p;
+    };
+    const up = () => {
+      document.removeEventListener("mousemove", move);
+      document.removeEventListener("mouseup", up);
+      map.dragging.enable();
+      suppressClick = true; setTimeout(() => { suppressClick = false; }, 60);
+    };
+    document.addEventListener("mousemove", move);
+    document.addEventListener("mouseup", up);
+  });
+}
+
+function scheduleRender() {
+  if (renderQueued) return;
+  renderQueued = true;
+  requestAnimationFrame(() => { renderQueued = false; if (edit) renderEdit(); });
+}
+
+function saveEdit() {
+  const { off, over, spacing, zone, showWidths } = edit;
+  try { localStorage.setItem("reach:" + edit.site.id, JSON.stringify({ off, over, spacing, zone, showWidths })); } catch (e) { /* private mode */ }
+}
+
+function renderEdit() {
+  if (editLayer) map.removeLayer(editLayer);
+  const S = samples(), warn = resolve("var(--warn)"), layers = [];
+  const polyLL = reachPolygon(S.map(s => [s.ll[0], s.ll[1], s.w]));
+  const shape = L.polygon(polyLL, { color: warn, weight: 2, fillColor: warn, fillOpacity: 0.3, bubblingMouseEvents: false, className: "drag-shape" })
+    .bindTooltip("Drag to move the assessed reach", { sticky: true });
+  dragShape(shape, (dx, dy) => { edit.off[0] += dx; edit.off[1] += dy; scheduleRender(); });
+  layers.push(shape);
+  layers.push(L.polyline(S.map(s => s.ll), { color: warn, weight: 2, interactive: false }));
+
+  // Cross-sections with the width at each measurement; labels thinned so they do not overlap.
+  const mpp = 40075016 * Math.cos(edit.o[0] * Math.PI / 180) / Math.pow(2, map.getZoom() + 8);
+  const gap = S.length > 1 ? S[S.length - 1].d / (S.length - 1) : 1;
+  const every = Math.max(1, Math.ceil(30 * mpp / gap));
+  S.forEach((s, i) => {
+    const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)];
+    let ux = b.x - a.x, uy = b.y - a.y; const len = Math.hypot(ux, uy) || 1; ux /= len; uy /= len;
+    const h = Math.max(s.w, 10) / 2, set = Math.round(s.d) in edit.over;
+    layers.push(L.polyline([xyToLL(s.x - uy * h, s.y + ux * h), xyToLL(s.x + uy * h, s.y - ux * h)],
+      { color: set ? ZONE_COLOR : "#ffffff", weight: 1.5, opacity: 0.9, interactive: false }));
+    const m = L.circleMarker(s.ll, { radius: 4, color: "#191919", weight: 1, fillColor: set ? ZONE_COLOR : "#ffffff", fillOpacity: 1, bubblingMouseEvents: false });
+    const label = `${Math.round(s.w)} m${set ? " ✎" : ""}`;
+    if (edit.showWidths && (i % every === 0)) m.bindTooltip(label, { permanent: true, direction: "right", offset: [6, 0], className: "w-label" });
+    else m.bindTooltip(`Width ${label} at ${Math.round(s.d)} m – click to set`);
+    m.on("click", () => editWidth(s));
+    layers.push(m);
+  });
+  layers.push(L.circleMarker(S[S.length - 1].ll, { radius: 5, color: "#191919", weight: 2, fillColor: "#ffffff", fillOpacity: 1 })
+    .bindTooltip("1 km downstream"));
+
+  // 10 × 20 m zone
+  let zoneText = "";
+  if (edit.zone) {
+    const z = edit.zone, [zx, zy] = llToXY(z.c[0], z.c[1]);
+    const near = nearestOnLine(S, zx, zy);
+    if (edit.align && near) z.angle = near.angle;
+    const corners = zoneCornersXY(z), polyXY = polyLL.map(p => llToXY(p[0], p[1]));
+    const inside = corners.every(c => insidePoly(c, polyXY));
+    const rect = L.polygon(corners.map(c => xyToLL(c[0], c[1])),
+      { color: "#191919", weight: 1.5, fillColor: ZONE_COLOR, fillOpacity: 0.6, bubblingMouseEvents: false, className: "drag-shape" })
+      .bindTooltip("10 × 20 m zone – drag to move", { sticky: true });
+    dragShape(rect, (dx, dy) => {
+      const [x, y] = llToXY(z.c[0], z.c[1]); z.c = xyToLL(x + dx, y + dy); scheduleRender();
+    });
+    layers.push(rect);
+    zoneText = `<b>Zone:</b> ${fmt(near.d, 0)} m downstream of the outlet, ${fmt(near.dist, 0)} m from the centreline,
+      channel width there ${fmt(widthAt(near.d), 0)} m – ${inside ? "fully inside the yellow area ✓" : "<b>partly outside</b> the yellow area ✕"}.
+      Depth and velocity in the zone still need echo sounder and ADCP.`;
+    if (!edit.draggingZone) edit.zoneHandle.setLatLng(z.c);
+    const ang = document.getElementById("rt-angle");
+    if (ang) ang.value = Math.round(((z.angle % 180) + 180) % 180);
+  }
+
+  editLayer = L.layerGroup(layers).addTo(map);
+  if (!edit.draggingHandle) edit.handle.setLatLng(S[0].ll);
+
+  // Status in the tools panel
+  const moved = Math.hypot(edit.off[0], edit.off[1]);
+  const ws = S.map(s => s.w).sort((a, b) => a - b), med = ws[Math.floor(ws.length / 2)];
+  const st = document.getElementById("rt-status");
+  if (st) st.innerHTML = `${S.length} measurements, median width ${fmt(med, 0)} m (SWORD: ${fmt(edit.site.B, 0)} m).<br>
+    ${moved >= 1 ? `Moved <b>${fmt(moved, 0)} m</b> from the SWORD outlet.` : "At the SWORD position."}`;
+  const zs = document.getElementById("rt-zone-status");
+  if (zs) zs.innerHTML = zoneText;
+  const copy = document.getElementById("rt-copy");
+  if (copy) { copy.hidden = moved < 1; copy.textContent = "Copy outlet row"; }
+  saveEdit();
+}
+
+function editWidth(s) {
+  const key = Math.round(s.d), set = key in edit.over;
+  const pop = L.popup().setLatLng(s.ll).setContent(
+    `<b>Width at ${key} m downstream</b><br>
+     <input type="number" min="1" step="1" value="${Math.round(s.w)}" style="width:80px"> m
+     <button class="close" data-a="save" style="float:none">Set</button>
+     ${set ? `<button class="close" data-a="clear" style="float:none">Use SWORD</button>` : ""}
+     <div class="sub">Measure bank to bank on the satellite image.</div>`).openOn(map);
+  setTimeout(() => {
+    const el = pop.getElement(); if (!el) return;
+    const inp = el.querySelector("input"); inp.focus(); inp.select();
+    const save = () => { const v = Number(inp.value); if (v > 0) { edit.over[key] = v; map.closePopup(); renderEdit(); } };
+    el.querySelector("[data-a=save]").onclick = save;
+    inp.onkeydown = e => { if (e.key === "Enter") save(); };
+    const c = el.querySelector("[data-a=clear]");
+    if (c) c.onclick = () => { delete edit.over[key]; map.closePopup(); renderEdit(); };
+  });
+}
+
+function placeZone() {
+  const S = samples(), total = S[S.length - 1].d;
+  let d = Math.min(100, total / 2), i = 1;
+  while (i < S.length - 1 && S[i].d < d) i++;
+  const a = S[i - 1], b = S[i], t = (d - a.d) / ((b.d - a.d) || 1);
+  edit.zone = { c: xyToLL(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t), angle: 0 };
+  edit.zoneHandle.addTo(map);
+  map.setView(edit.zone.c, Math.max(map.getZoom(), 18));
+  renderEdit();
+}
+
+function buildTools() {
+  editCtl = L.control({ position: "topleft" });
+  editCtl.onAdd = () => {
+    const d = L.DomUtil.create("div", "legend reach-legend reach-tools");
+    const opt = v => `<option value="${v}"${edit.spacing === v ? " selected" : ""}>${v ? v + " m" : "SWORD nodes (~200 m)"}</option>`;
+    const open = map.getSize().x >= 700 ? " open" : "";
+    d.innerHTML = `<details${open}><summary><b>Reach tools</b></summary><div class="rt-body">
+      <label>Measurement every <select id="rt-spacing">${[0, 100, 50, 25, 10].map(opt).join("")}</select></label>
+      <label><input type="checkbox" id="rt-widths"${edit.showWidths ? " checked" : ""}> Show width at each measurement</label>
+      <div class="sub">Drag the yellow area (or ✥) onto the river. Click a measurement point to set its width.</div>
+      <div id="rt-status" class="sub"></div>
+      <div class="rt-row"><button class="close" id="rt-reset">Reset to SWORD</button><button class="close" id="rt-copy" hidden>Copy outlet row</button></div>
+      <hr>
+      <div class="rt-row"><button class="close" id="rt-zone">${edit.zone ? "Remove" : "Place"} 10 × 20 m zone</button></div>
+      <div id="rt-zone-ctl"${edit.zone ? "" : " hidden"}>
+        <label><input type="checkbox" id="rt-align"${edit.align ? " checked" : ""}> Align with the flow</label>
+        <label>Rotation <input type="range" id="rt-angle" min="0" max="179" step="1"></label>
+      </div>
+      <div id="rt-zone-status" class="sub"></div></div></details>`;
+    L.DomEvent.disableClickPropagation(d);
+    L.DomEvent.disableScrollPropagation(d);
+    const $ = id => d.querySelector("#" + id);
+    $("rt-spacing").onchange = e => { edit.spacing = Number(e.target.value); renderEdit(); };
+    $("rt-widths").onchange = e => { edit.showWidths = e.target.checked; renderEdit(); };
+    $("rt-reset").onclick = () => { edit.off = [0, 0]; edit.over = {}; renderEdit(); };
+    $("rt-copy").onclick = () => {
+      const p = samples()[0].ll;
+      const row = `${edit.site.jrc_id},${p[0].toFixed(5)},${p[1].toFixed(5)},reach moved on satellite image`;
+      navigator.clipboard.writeText(row).then(() => { $("rt-copy").textContent = "Copied – paste into data/manual_outlets.csv"; });
+    };
+    $("rt-zone").onclick = () => {
+      if (edit.zone) { edit.zone = null; map.removeLayer(edit.zoneHandle); renderEdit(); }
+      else placeZone();
+      $("rt-zone").textContent = `${edit.zone ? "Remove" : "Place"} 10 × 20 m zone`;
+      $("rt-zone-ctl").hidden = !edit.zone;
+    };
+    $("rt-align").onchange = e => { edit.align = e.target.checked; renderEdit(); };
+    $("rt-angle").oninput = e => { if (!edit.zone) return; edit.align = false; $("rt-align").checked = false; edit.zone.angle = Number(e.target.value); scheduleRender(); };
+    return d;
+  };
+  editCtl.addTo(map);
+}
+
+function startEdit(s, g) {
+  const o = [g.window[0][0], g.window[0][1]], kx = KY * Math.cos(o[0] * Math.PI / 180);
+  edit = { site: s, o, kx, off: [0, 0], over: {}, spacing: 0, showWidths: true, zone: null, align: true };
+  edit.xy = g.window.map(p => llToXY(p[0], p[1]));
+  edit.W = g.window.map(p => p[2]);
+  edit.D = [0];
+  for (let i = 1; i < edit.xy.length; i++)
+    edit.D.push(edit.D[i - 1] + Math.hypot(edit.xy[i][0] - edit.xy[i - 1][0], edit.xy[i][1] - edit.xy[i - 1][1]));
+  try { Object.assign(edit, JSON.parse(localStorage.getItem("reach:" + s.id) || "{}")); } catch (e) { /* ignore */ }
+
+  const handleIcon = cls => L.divIcon({ className: "drag-handle " + cls, html: cls === "zone" ? "" : "✥", iconSize: [22, 22] });
+  edit.handle = L.marker(o, { draggable: true, icon: handleIcon("reach"), zIndexOffset: 1000 })
+    .bindTooltip("Drag to move the reach").addTo(map);
+  edit.handle.on("dragstart", () => { edit.draggingHandle = true; });
+  edit.handle.on("drag", e => { const p = e.target.getLatLng(); edit.off = llToXY(p.lat, p.lng); scheduleRender(); });
+  edit.handle.on("dragend", () => { edit.draggingHandle = false; suppressClick = true; setTimeout(() => { suppressClick = false; }, 60); scheduleRender(); });
+
+  edit.zoneHandle = L.marker(o, { draggable: true, icon: handleIcon("zone"), zIndexOffset: 1000 })
+    .bindTooltip("Drag the 10 × 20 m zone");
+  edit.zoneHandle.on("dragstart", () => { edit.draggingZone = true; });
+  edit.zoneHandle.on("drag", e => { const p = e.target.getLatLng(); edit.zone.c = [p.lat, p.lng]; scheduleRender(); });
+  edit.zoneHandle.on("dragend", () => { edit.draggingZone = false; suppressClick = true; setTimeout(() => { suppressClick = false; }, 60); });
+  if (edit.zone) edit.zoneHandle.addTo(map);
+
+  edit.onZoom = () => renderEdit();
+  map.on("zoomend", edit.onZoom);
+  buildTools();
+  renderEdit();
 }
 
 function drawReach(s) {
@@ -344,28 +629,25 @@ function drawReach(s) {
     { color: "#ffffff", weight: 2, dashArray: "2 6", opacity: 0.9 }).bindTooltip("Further downstream (3 km)"));
   if (g.fore.length > 1) layers.push(L.polyline(g.fore, { color: "#ffffff", weight: 2, dashArray: "8 6" })
     .bindTooltip("From the SWORD point past the plant's dam to the outlet"));
-  const poly = reachPolygon(g.window);
-  if (poly) layers.push(L.polygon(poly, { color: warn, weight: 2, fillColor: warn, fillOpacity: 0.3 })
-    .bindTooltip(`Assessed reach: 1 km downstream of the outlet, width ${fmt(s.B, 0)} m (SWORD, median)`));
-  layers.push(L.polyline(g.window.map(ll), { color: warn, weight: 2 }));
   layers.push(L.circleMarker(g.jrc, { radius: 6, color: "#ffffff", weight: 2, fillOpacity: 0 })
     .bindTooltip("JRC coordinate (station/dam)"));
   layers.push(L.circleMarker(ll(g.window[0]), { radius: 7, color: "#191919", weight: 2, fillColor: warn, fillOpacity: 1 })
-    .bindTooltip(`<b>${s.name}</b> – outlet according to SWORD`));
-  layers.push(L.circleMarker(ll(g.window[g.window.length - 1]), { radius: 5, color: "#191919", weight: 2, fillColor: "#ffffff", fillOpacity: 1 })
-    .bindTooltip("1 km downstream"));
+    .bindTooltip(`<b>${s.name}</b> – outlet according to SWORD (fixed)`));
   reachLayer = L.layerGroup(layers).addTo(map);
   pickSite = s;
   reachLegend = L.control({ position: "bottomright" });
   reachLegend.onAdd = () => {
     const d = L.DomUtil.create("div", "legend reach-legend");
-    d.innerHTML = `<b>${s.name}</b>
-      <div><span class="sw" style="background:${warn}"></span>1 km assessed reach (width from SWORD)</div>
+    d.innerHTML = `<details${map.getSize().x >= 700 ? " open" : ""}><summary><b>${s.name}</b> – legend</summary>
+      <div><span class="sw" style="background:${warn}"></span>1 km assessed reach (drag to move)</div>
+      <div><span class="dot" style="background:${warn};border-color:#191919"></span>Outlet according to SWORD (fixed)</div>
+      <div><span class="ln solid"></span>Cross-section with width</div>
+      <div><span class="sw" style="background:${ZONE_COLOR}"></span>10 × 20 m zone</div>
       <div><span class="ln"></span>Past the dam to the outlet</div>
       <div><span class="ln dot"></span>Further downstream</div>
       <div><span class="dot out" style="border-color:#fff"></span>JRC coordinate</div>
       <div class="sub">Outlet: ${s.outlet_source || "–"}.${s.sword_unreliable === "1" ? " SWORD marks this reach as unreliable." : ""}
-      Wrong place? Click the real outlet on the image to get a row for data/manual_outlets.csv.</div>`;
+      Wrong place? Drag the reach or click the real outlet on the image to get a row for data/manual_outlets.csv.</div></details>`;
     return d;
   };
   reachLegend.addTo(map);
@@ -374,4 +656,5 @@ function drawReach(s) {
     map.addLayer(baseLayers["Satellite"]);
   }
   map.fitBounds(L.latLngBounds([...g.fore, ...g.window.map(ll), g.jrc]).pad(0.3), { maxZoom: 16 });
+  startEdit(s, g);
 }

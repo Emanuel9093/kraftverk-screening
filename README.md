@@ -69,6 +69,19 @@ Open the plant on the website, click the real outlet on the satellite image, cop
 `data/manual_outlets.csv` and rerun `build_sites.py` and `screening.py`. The outlet is then snapped to
 the nearest SWORD point without searching for the plant's own dam. The centreline still follows SWORD.
 
+## Reach tools on the website
+
+Open a plant and show its outlet on the satellite map. The panel "Reach tools" lets you:
+
+- drag the yellow 1 km reach (or its ✥ handle) onto the river; the SWORD outlet stays as a fixed point,
+  and "Copy outlet row" gives a line for `data/manual_outlets.csv`;
+- measure every 100, 50, 25 or 10 m instead of the ~200 m SWORD nodes; the width is shown at each
+  cross-section, interpolated between SWORD nodes, and can be set by clicking a measurement point;
+- place a 10 × 20 m zone, drag it, rotate it or align it with the flow, and see whether it fits inside the reach.
+
+Edits are kept in the browser (localStorage) per plant; they do not change the screening until a manual
+outlet is added and the pipeline is rerun.
+
 ## Publishing
 
 GitHub Pages is served from `main`, folder `/docs`.
