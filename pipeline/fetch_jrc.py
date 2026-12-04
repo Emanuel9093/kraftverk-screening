@@ -1,9 +1,8 @@
-"""Hämtar JRC Hydropower Database och sparar de svenska kraftverken i data/jrc_se.csv.
+"""Downloads the JRC Hydropower Database and saves the Swedish plants to data/jrc_se.csv.
 
-Källa: https://github.com/energy-modelling-toolkit/hydro-power-database
-Kör:   python pipeline/fetch_jrc.py
-Raderna i jrc_se.csv kan sedan kopieras in i data/sites.csv (komplettera Q50, Q95, B, S,
-dammning_nedstroms och flytta koordinaten till utloppet efter kontroll på flygfoto).
+Source: https://github.com/energy-modelling-toolkit/hydro-power-database
+Run:    python pipeline/fetch_jrc.py
+Then run pipeline/build_sites.py to add SWORD geometry and SMHI flow for every plant.
 """
 import csv
 import io
@@ -19,12 +18,13 @@ def main():
     text = urllib.request.urlopen(URL, timeout=60).read().decode("utf-8")
     rows = [r for r in csv.DictReader(io.StringIO(text)) if r.get("country_code") == "SE"]
     if not rows:
-        raise SystemExit("Inga svenska rader hittades – kontrollera kolumnnamnen i källfilen.")
+        raise SystemExit("No Swedish rows found – check the column names in the source file.")
+    rows.sort(key=lambda r: -float(r["installed_capacity_MW"] or 0))
     with OUT.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=rows[0].keys())
+        w = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
-    print(f"{len(rows)} svenska kraftverk -> {OUT}")
+    print(f"{len(rows)} Swedish plants -> {OUT}")
 
 
 if __name__ == "__main__":

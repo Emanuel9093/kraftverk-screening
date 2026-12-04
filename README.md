@@ -1,61 +1,74 @@
-# Screening av kraftverksutlopp – "nästa mätning"
+# Hydropower outlet screening – "next measurement"
 
-Statisk hemsida (GitHub Pages) som visar svenska vattenkraftverk på en karta, vilka som
-sorteras bort i varje steg, P(lämplig) från Monte Carlo och rekommenderad nästa mätning.
+A static website (GitHub Pages) that shows every Swedish hydropower plant in the JRC database on a map,
+which plants are removed at each screening step, P(suitable) from a Monte Carlo analysis and the
+recommended next measurement.
 
-## Struktur
+Live site: https://emanuel9093.github.io/kraftverk-screening/
+
+**The question:** within 1 km downstream of the plant outlet, is there a contiguous zone of at least
+10 m × 20 m where (1) water depth is at least 5 m at low water (Q95) and (2) depth-averaged velocity
+exceeds 1.3 m/s at least 50 % of the time (Q50)?
+
+## Structure
 
 ```
-data/sites.csv          indata per anläggning (en rad per kraftverk)
-data/shype/<id>.csv     valfritt: S-HYPE-dygnsserie från Vattenwebb (datum;Q)
-pipeline/config.json    kriterier, osäkerhetsintervall, klassgränser
-pipeline/screening.py   beräkningen -> docs/data/results.json
-pipeline/fetch_jrc.py   hämtar svenska kraftverk ur JRC Hydropower Database
-pipeline/build_sites.py JRC + SWORD + SMHI -> data/sites.csv
-data/smhi/              cachade SMHI-serier (CC BY 4.0)
-data/utlopp_manuellt.csv kontrollerade utlopp (jrc_id,lat,lon,kommentar) – klicka på satellitkartan för att få en rad
-docs/                   hemsidan (index.html, app.js, style.css, data/results.json)
+data/jrc_se.csv           Swedish plants from the JRC Hydropower Database (147)
+data/sites.csv            input per plant, built by build_sites.py (one row per plant)
+data/manual_outlets.csv   verified outlets (jrc_id,lat,lon,comment) – click the satellite map to get a row
+data/smhi/                cached SMHI discharge series (CC BY 4.0)
+data/shype/<id>.csv       optional: S-HYPE daily series from Vattenwebb (date;Q)
+pipeline/config.json      criteria, uncertainty ranges, class limits
+pipeline/fetch_jrc.py     downloads the Swedish plants from JRC
+pipeline/build_sites.py   JRC + SWORD + SMHI -> data/sites.csv and docs/data/geometry.json
+pipeline/screening.py     Manning + Monte Carlo + sensitivity -> docs/data/results.json
+docs/                     the website (index.html, app.js, style.css, data/)
+DATA_SOURCES.md           review and ranking of the data sources
 ```
 
-## Kör
+## Run
 
 ```
 pip install numpy
-# SWORD v17c: ladda ner SWORD_v17c_gpkg.zip från https://zenodo.org/records/22259077 och packa upp gpkg/sword_EU_v17c.gpkg
-python pipeline/build_sites.py <sökväg>/sword_EU_v17c.gpkg   # alla 147 kraftverk, SWORD + SMHI (cachas i data/smhi/)
+# SWORD v17c: download SWORD_v17c_gpkg.zip from https://zenodo.org/records/22259077 and unzip gpkg/sword_EU_v17c.gpkg
+python pipeline/build_sites.py <path>/sword_EU_v17c.gpkg   # all 147 plants, SWORD + SMHI (cached in data/smhi/)
 python pipeline/screening.py
-python -m http.server 8000 -d docs     # öppna http://localhost:8000
+python -m http.server 8000 -d docs                         # open http://localhost:8000
 ```
 
-## Kolumner i data/sites.csv
+## Key columns in data/sites.csv
 
-| kolumn | betydelse |
+| column | meaning |
 |---|---|
-| id | unikt id, också filnamn för S-HYPE-serien |
-| lat, lon | utloppets koordinat (JRC pekar ofta på dammen – kontrollera på flygfoto) |
-| effekt_mw, typ | ur JRC; typ ROR = strömkraft, HDAM = magasin, HPHS = pumpkraft |
-| dammning_nedstroms | 1 om nästa magasin börjar direkt nedströms |
-| Q50, Q95 | m³/s; skrivs över om data/shype/<id>.csv finns |
-| B | fårans bredd vid utloppet (m), EU-Hydro/Sentinel-2 |
-| S | lutning (m/m), Copernicus DEM/Lantmäteriet |
-| kalla | `uppskattning` visar demobannern på sidan |
+| id, jrc_id, name | identifiers from JRC |
+| lat, lon | outlet coordinate (SWORD node below the plant's dam, or a manual outlet) |
+| jrc_lat, jrc_lon | original JRC coordinate (often the dam or station) |
+| capacity_mw, type | from JRC; HROR = run-of-river, HDAM = reservoir, HPHS = pumped storage |
+| impounded_downstream | 1 if SWORD shows a lake/reservoir within 2 km or a dam within 15 km downstream |
+| Q50, Q95 | m³/s from SMHI measured discharge 1995–2024, scaled to the plant |
+| Q_rel | flow uncertainty used in the Monte Carlo (depends on how the flow was estimated) |
+| B, S | channel width (m, median over 1 km) and slope (m/m) from SWORD |
+| outlet_source | manual, SWORD (below own dam), or nearest SWORD point (no dam in SWORD) |
+| sword_unreliable | 1 if SWORD marks the reach as unreliable (type 5/6) |
+| depth_data | empty = no local bed profile, so the class is at best uncertain |
+| relevance | A investigate first, B next, C impounded downstream, D outside the selection |
 
-## Stegen
+## Steps
 
-1. Urval ur JRC (typ, minsta effekt)
-2. Dämning nedströms
-3. Djupkriterium: bort om P(h(Q95) ≥ 5 m) < 0,2
-4. Hastighetskriterium: bort om P(v(Q50) > 1,3 m/s) < 0,2
-5. Klassning: P > 0,8 lämplig, < 0,2 olämplig, annars osäker
-6. Nästa mätning: förstaordningens känslighetsindex per parameter (B, S, Q, n)
+1. Selection and data (type, capacity ≥ 10 MW, river in SWORD, flow available)
+2. Downstream impoundment
+3. Depth criterion: removed if P(h(Q95) ≥ 5 m) < 0.2 – only where a local bed profile exists
+4. Velocity criterion: removed if P(v(Q50) > 1.3 m/s) < 0.2
+5. Classification: P > 0.8 suitable, < 0.2 unsuitable, otherwise uncertain
+6. Next measurement: first-order sensitivity index per parameter (B, S, Q, n, local depth, local velocity)
 
-## Publicera på GitHub Pages
+## Correcting an outlet
 
-Pusha repot och välj *Settings → Pages → Deploy from branch → main, /docs*.
+SWORD has no dam for about half of the plants, and some reaches are marked unreliable (type 5).
+Open the plant on the website, click the real outlet on the satellite image, copy the row into
+`data/manual_outlets.csv` and rerun `build_sites.py` and `screening.py`. The outlet is then snapped to
+the nearest SWORD point without searching for the plant's own dam. The centreline still follows SWORD.
 
-## Rätta ett utlopp
+## Publishing
 
-SWORD saknar dammen för ungefär hälften av kraftverken, och vissa sträckor är märkta som opålitliga (type 5).
-Öppna kraftverket på sidan, klicka på det verkliga utloppet i satellitbilden, kopiera raden till
-`data/utlopp_manuellt.csv` och kör `build_sites.py` + `screening.py` igen. Utloppet kopplas då till närmaste
-SWORD-punkt utan sökning efter egen damm. Mittlinjen följer fortfarande SWORD.
+GitHub Pages is served from `main`, folder `/docs`.

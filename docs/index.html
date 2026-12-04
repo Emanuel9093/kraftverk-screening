@@ -1,35 +1,35 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Screening av kraftverksutlopp – nästa mätning</title>
+<title>Hydropower outlet screening – next measurement</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>Screening av kraftverksutlopp</h1>
-  <p class="sub">Vilka svenska vattenkraftverk har ett utlopp med minst 5 m djup vid lågvatten och mer än 1,3 m/s vid medianflöde – och vilken mätning gör osäkra fall säkra?</p>
+  <h1>Hydropower outlet screening</h1>
+  <p class="sub">Which Swedish hydropower plants have an outlet with at least 5 m depth at low water and more than 1.3 m/s at median flow – and which measurement would turn uncertain cases into certain ones?</p>
   <p id="demo-banner" class="banner" hidden></p>
 </header>
 
-<nav id="steps" aria-label="Steg i screeningen"></nav>
+<nav id="steps" aria-label="Screening steps"></nav>
 <p id="step-desc" class="step-desc"></p>
 
 <main>
   <section class="map-wrap">
-    <div id="map" role="region" aria-label="Karta över kraftverk"></div>
+    <div id="map" role="region" aria-label="Map of hydropower plants"></div>
     <div class="legend" id="legend"></div>
   </section>
 
   <aside>
     <section class="card">
-      <h2>Kvar efter varje steg</h2>
+      <h2>Remaining after each step</h2>
       <div id="funnel"></div>
     </section>
     <section class="card">
-      <h2>Vart åker vi först?</h2>
+      <h2>Where do we go first?</h2>
       <ol id="ranking" class="ranking"></ol>
     </section>
   </aside>
@@ -38,69 +38,69 @@
 <section id="factsheet" class="card factsheet" hidden></section>
 
 <section class="card">
-  <h2>Alla anläggningar</h2>
+  <h2>All sites</h2>
   <div class="table-wrap"><table id="table"></table></div>
 </section>
 
-<section class="card method" id="datakallor">
-  <h2>Datakällor – rangordnade efter relevans</h2>
+<section class="card method" id="data-sources">
+  <h2>Data sources – ranked by relevance</h2>
   <div class="table-wrap"><table class="plain">
-    <thead><tr><th>#</th><th>Källa</th><th>Ger oss</th><th>Kriterier den stöder</th><th>Begränsningar vi sett</th></tr></thead>
+    <thead><tr><th>#</th><th>Source</th><th>Gives us</th><th>Criteria it supports</th><th>Limitations we found</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td><b>SMHI uppmätt vattenföring</b> (öppet API, opendata-download-hydroobs.smhi.se)</td><td>Dygnsvattenföring 1995–2024 vid stationer, ofta vid själva kraftverket ("KRV") → Q<sub>50</sub>, Q<sub>95</sub>, varaktighetskurva</td><td>Flödesregimen bakom <i>båda</i> kriterierna. Mätt, inte modellerat. Skalas med avrinningsområdet när stationen inte ligger vid kraftverket.</td><td>Dygnsvärden missar korttidsreglering. Ingen station för en del kraftverk. Stationen kan mäta spill i naturfåran i stället för tappningen. CC BY 4.0.</td></tr>
-      <tr><td>1b</td><td><b>SMHI S-HYPE</b> (Vattenwebb)</td><td>Modellerat dygnsflöde per delavrinningsområde från 1985</td><td>Kontroll av flödet där ingen station finns.</td><td>Modell. Nedladdning via formulär (SUBID), inget dokumenterat API – används inte automatiskt.</td></tr>
-      <tr><td>2</td><td><b>SWORD v17c</b> (SWOT River Database)</td><td>Bredd, vattenyta (wse) och dess variation, lutning per ~10 km-sträcka, noder var ~200 m, dammflaggor (obstr_type), sjö/magasin (lakeflag, type), flödesriktning</td><td>Bredd B, lutning S, vattenståndsvariation och dämning nedströms (steg 2). 1 km nedströms ≈ 5 noder.</td><td>Bara älvar ≥ 30 m. Lutningen gäller hela sträckan, inte utloppet. Inget djup. En global fil på 4,2 GB (gpkg) – ingen separat Europa-fil.</td></tr>
-      <tr><td>3</td><td><b>JRC Hydropower Database</b></td><td>147 svenska kraftverk: namn, koordinat, effekt, typ (HDAM 126, HROR 19, HPHS 2), dammhöjd, årsproduktion</td><td>Bara urvalet (steg 1). Inget av de hydrauliska kriterierna.</td><td>Koordinaten pekar på stationen/dammen, inte utloppet. Lilla Edet, Ljusne och Forshaga saknas. Dammhöjd saknas för 75 och årsproduktion för 69. Inget flöde, ingen fallhöjd.</td></tr>
-      <tr><td>4</td><td><b>Copernicus EU-Hydro</b></td><td>Vattendragsnät och vattenytor (polygoner) från satellitbilder</td><td>Bredd vid utloppet och flödesriktning – överlappar SWORD men med finare detalj för smala utloppskanaler.</td><td>Sidan svarade inte (HTTP 503) när vi kontrollerade. Inget djup, ingen lutning. Kräver rumslig koppling och kontroll av riktning.</td></tr>
+      <tr><td>1</td><td><b>SMHI measured discharge</b> (open API, opendata-download-hydroobs.smhi.se)</td><td>Daily discharge 1995–2024 at gauging stations, often at the plant itself ("KRV") → Q<sub>50</sub>, Q<sub>95</sub>, flow duration curve</td><td>The flow regime behind <i>both</i> criteria. Measured, not modelled. Scaled by catchment area when the station is not at the plant.</td><td>Daily values miss short-term regulation. No station for some plants. The station may measure spill in the natural channel rather than the release. CC BY 4.0.</td></tr>
+      <tr><td>1b</td><td><b>SMHI S-HYPE</b> (Vattenwebb)</td><td>Modelled daily flow per sub-catchment since 1985</td><td>Cross-check of flow where no station exists.</td><td>Model. Downloaded through a form (SUBID), no documented API – not used automatically.</td></tr>
+      <tr><td>2</td><td><b>SWORD v17c</b> (SWOT River Database)</td><td>Width, water-surface elevation (wse) and its variation, slope per ~10 km reach, nodes every ~200 m, dam flags (obstr_type), lake/reservoir (lakeflag, type), flow direction</td><td>Width B, slope S, water-level variation and downstream impoundment (step 2). 1 km downstream ≈ 5 nodes.</td><td>Only rivers ≥ 30 m wide. Slope applies to the whole reach, not the outlet. No depth. One global 4.2 GB file (gpkg) – no separate Europe file.</td></tr>
+      <tr><td>3</td><td><b>JRC Hydropower Database</b></td><td>147 Swedish plants: name, coordinate, capacity, type (HDAM 126, HROR 19, HPHS 2), dam height, annual generation</td><td>Only the selection (step 1). None of the hydraulic criteria.</td><td>The coordinate points to the station/dam, not the outlet. Lilla Edet, Ljusne and Forshaga are missing. Dam height is missing for 75 plants and annual generation for 69. No flow, no head.</td></tr>
+      <tr><td>4</td><td><b>Copernicus EU-Hydro</b></td><td>River network and water surfaces (polygons) from satellite imagery</td><td>Width at the outlet and flow direction – overlaps SWORD but with finer detail for narrow outlet channels.</td><td>The site did not respond (HTTP 503) when we checked. No depth, no slope. Requires a spatial join and a direction check.</td></tr>
     </tbody>
   </table></div>
-  <h3>Vad datan räcker till</h3>
+  <h3>What the data can support</h3>
   <table class="plain">
-    <thead><tr><th>Det modellen behöver</th><th>Underlag</th><th>Status</th></tr></thead>
+    <thead><tr><th>What the model needs</th><th>Source</th><th>Status</th></tr></thead>
     <tbody>
-      <tr><td>Flödesregim (Q<sub>50</sub>, Q<sub>95</sub>)</td><td>SMHI-stationer (S-HYPE som kontroll)</td><td>✓ Stöds (mätt, skalat)</td></tr>
-      <tr><td>Dämning nedströms</td><td>SWORD (dammflaggor, magasin) + JRC (kaskad)</td><td>✓ Stöds</td></tr>
-      <tr><td>Fårans bredd</td><td>SWORD / EU-Hydro</td><td>✓ Stöds (grovt för smala kanaler)</td></tr>
-      <tr><td>Lutning</td><td>SWORD / DEM</td><td>~ Grovt, sträckmedel</td></tr>
-      <tr><td>Vattenståndsvariation</td><td>SWORD (wse_var, SWOT-percentiler)</td><td>~ Delvis</td></tr>
-      <tr><td>Djup i en 10 × 20 m-zon</td><td>Inget öppet dataset</td><td>✕ Saknas → ekolod</td></tr>
-      <tr><td>Hastighetsfördelning i tvärsnittet</td><td>Inget öppet dataset</td><td>✕ Saknas → ADCP</td></tr>
-      <tr><td>Tappning inom dygnet</td><td>Kraftbolaget</td><td>✕ Saknas → tappningsdata</td></tr>
+      <tr><td>Flow regime (Q<sub>50</sub>, Q<sub>95</sub>)</td><td>SMHI stations (S-HYPE as a cross-check)</td><td>✓ Supported (measured, scaled)</td></tr>
+      <tr><td>Downstream impoundment</td><td>SWORD (dam flags, reservoirs) + JRC (cascade)</td><td>✓ Supported</td></tr>
+      <tr><td>Channel width</td><td>SWORD / EU-Hydro</td><td>✓ Supported (coarse for narrow channels)</td></tr>
+      <tr><td>Slope</td><td>SWORD / DEM</td><td>~ Coarse, reach average</td></tr>
+      <tr><td>Water-level variation</td><td>SWORD (wse_var, SWOT percentiles)</td><td>~ Partly</td></tr>
+      <tr><td>Depth in a 10 × 20 m zone</td><td>No open dataset</td><td>✕ Missing → echo sounder</td></tr>
+      <tr><td>Velocity distribution across the section</td><td>No open dataset</td><td>✕ Missing → ADCP</td></tr>
+      <tr><td>Within-day release</td><td>Power company</td><td>✕ Missing → release data</td></tr>
     </tbody>
   </table>
-  <p>Därför klassas en anläggning utan lokal bottenprofil som högst <b>osäker</b>: öppna data kan inte visa om det finns en 5 m djup zon, bara att medeldjupet över hela bredden är lägre.</p>
+  <p>That is why a site without a local bed profile is classed as at best <b>uncertain</b>: open data cannot show whether a 5 m deep zone exists, only that the mean depth across the full width is lower.</p>
 </section>
 
 <section class="card method">
-  <h2>Metod</h2>
+  <h2>Method</h2>
   <ol>
-    <li><b>Urval.</b> Kraftverk ur JRC Hydropower Database (koordinat, effekt, typ). Pumpkraft och små verk sorteras bort. Koordinaten pekar ofta på dammen, så utloppet kontrolleras på flygfoto.</li>
-    <li><b>Flödesregim.</b> Varaktighetskurva 1995–2024 ur SMHI:s uppmätta dygnsvattenföring: i första hand stationen vid kraftverket, annars en station på samma flodväg skalad med avrinningsområdet (SWORD), sist en närliggande station med specifik avrinning (större osäkerhet). Q<sub>95</sub> styr djupet, Q<sub>50</sub> styr hastigheten.</li>
-    <li><b>Geometri.</b> Kraftverket kopplas till närmaste SWORD-nod, och vi följer älven förbi kraftverkets egen damm till utloppet. Bredd B = median över 1 km nedströms, lutning S = SWORD:s sträcklutning (MERIT DEM). Sjö/magasin inom 2 km eller damm inom 15 km nedströms ger dämning (steg 2).</li>
-    <li><b>Hydraulik.</b> Rektangulär fåra, Manning: Q = (1/n)·B·h·(B·h/(B+2h))<sup>2/3</sup>·S<sup>1/2</sup>, v = Q/(B·h). Kriterier: h(Q<sub>95</sub>) ≥ 5 m och v(Q<sub>50</sub>) &gt; 1,3 m/s.</li>
-    <li><b>Osäkerhet.</b> <span id="mc-desc"></span> P(lämplig) = andelen dragningar som klarar båda kriterierna.</li>
-    <li><b>Klassning.</b> P &gt; 0,8 lämplig, P &lt; 0,2 olämplig, däremellan osäker.</li>
-    <li><b>Nästa mätning.</b> Förstaordningens känslighetsindex Var(E[Y|X<sub>i</sub>])/Var(Y): hur stor del av osäkerheten som försvinner om parametern vore känd exakt. Störst andel pekar ut mätningen.</li>
+    <li><b>Selection.</b> Plants from the JRC Hydropower Database (coordinate, capacity, type). Pumped storage and small plants are removed. The coordinate often points to the dam, so the outlet is checked on aerial imagery.</li>
+    <li><b>Flow regime.</b> Flow duration curve 1995–2024 from SMHI's measured daily discharge: first the station at the plant, otherwise a station on the same river path scaled by catchment area (SWORD), and last a nearby station using specific runoff (larger uncertainty). Q<sub>95</sub> governs depth, Q<sub>50</sub> governs velocity.</li>
+    <li><b>Geometry.</b> The plant is snapped to the nearest SWORD node, and we follow the river past the plant's own dam to the outlet. Width B = median over 1 km downstream, slope S = SWORD reach slope (MERIT DEM). A lake/reservoir within 2 km or a dam within 15 km downstream means impoundment (step 2).</li>
+    <li><b>Hydraulics.</b> Rectangular channel, Manning: Q = (1/n)·B·h·(B·h/(B+2h))<sup>2/3</sup>·S<sup>1/2</sup>, v = Q/(B·h). Criteria: h(Q<sub>95</sub>) ≥ 5 m and v(Q<sub>50</sub>) &gt; 1.3 m/s.</li>
+    <li><b>Uncertainty.</b> <span id="mc-desc"></span> P(suitable) = the share of draws that pass both criteria.</li>
+    <li><b>Classification.</b> P &gt; 0.8 suitable, P &lt; 0.2 unsuitable, otherwise uncertain.</li>
+    <li><b>Next measurement.</b> First-order sensitivity index Var(E[Y|X<sub>i</sub>])/Var(Y): how much of the uncertainty disappears if the parameter were known exactly. The largest share points out the measurement.</li>
   </ol>
   <table class="plain">
-    <thead><tr><th>Parameter som dominerar</th><th>Nästa mätning</th></tr></thead>
+    <thead><tr><th>Dominant parameter</th><th>Next measurement</th></tr></thead>
     <tbody id="measure-table"></tbody>
   </table>
 </section>
 
 <section class="card method">
-  <h2>Svagheter vi redovisar öppet</h2>
+  <h2>Weaknesses we report openly</h2>
   <ul>
-    <li><b>Medelvärden underskattar lokala värden.</b> Manning ger medeldjup och medelhastighet över hela tvärsnittet, men en 10 × 20 m-zon kan ligga i den djupaste och snabbaste fåran. Modellen drar därför en lokal djupfaktor (1,0–2,5 × medeldjupet) och en lokal hastighetsfaktor (1,0–1,4 × medelhastigheten) i Monte Carlo. Intervallen är antaganden som ska kalibreras mot mätningar.</li>
-    <li><b>Dygnsdata missar korttidsreglering.</b> S-HYPE ger dygnsvärden, men kraftverk varierar tappningen inom dygnet.</li>
-    <li><b>Dämning nedströms.</b> Där nästa magasin börjar direkt nedströms är det djupt men långsamt, och Manning med terränglutning slår fel. De anläggningarna sorteras bort i steg 2.</li>
-    <li><b>Utloppet kan ligga fel.</b> Där kraftverket leder vattnet i tunnel följer SWORD ofta den gamla naturfåran. Sådana anläggningar flaggas (⚠) och sorteras sist.</li>
-    <li><b>Flödet är skalat.</b> Där ingen station finns vid kraftverket skalas flödet med avrinningsområdet. Osäkerheten i Q ökas då i Monte Carlo (±10 % vid kraftverksstation, ±15–25 % på samma älv, ±40 % regionalt).</li>
+    <li><b>Means underestimate local values.</b> Manning gives mean depth and mean velocity across the whole cross-section, but a 10 × 20 m zone may lie in the deepest and fastest channel. The model therefore draws a local depth factor (1.0–2.5 × mean depth) and a local velocity factor (1.0–1.4 × mean velocity) in the Monte Carlo. These ranges are assumptions to be calibrated against measurements.</li>
+    <li><b>Daily data miss short-term regulation.</b> The flow series are daily values, but plants vary their release within the day.</li>
+    <li><b>Downstream impoundment.</b> Where the next reservoir starts directly downstream it is deep but slow, and Manning with terrain slope is wrong. Those sites are removed in step 2.</li>
+    <li><b>The outlet can be in the wrong place.</b> Where a plant leads the water through a tunnel, SWORD often follows the old natural channel. Such sites are flagged (⚠) and ranked last.</li>
+    <li><b>The flow is scaled.</b> Where there is no station at the plant, the flow is scaled by catchment area. The Q uncertainty in the Monte Carlo is increased accordingly (±10 % at a plant station, ±15–25 % on the same river, ±40 % regional).</li>
   </ul>
 </section>
 
 <footer>
-  <p>Genererad <span id="generated"></span>. Data: JRC Hydropower Database, SWORD v17c (CC BY 4.0), SMHI hydrologiska observationer (CC BY 4.0). Karta © OpenStreetMap-bidragsgivare.</p>
+  <p>Generated <span id="generated"></span>. Data: JRC Hydropower Database, SWORD v17c (CC BY 4.0), SMHI hydrological observations (CC BY 4.0). Map © OpenStreetMap contributors.</p>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

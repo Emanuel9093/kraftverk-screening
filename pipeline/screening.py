@@ -1,12 +1,13 @@
-"""Screening av vattenkraftverk med Monte Carlo och "nästa mätning".
+"""Hydropower outlet screening with Monte Carlo and "next measurement".
 
-Läser data/sites.csv (+ valfria S-HYPE-serier i data/shype/<id>.csv),
-kör stegen i trattmodellen och skriver docs/data/results.json som hemsidan läser.
+Reads data/sites.csv (+ optional S-HYPE series in data/shype/<id>.csv),
+runs the funnel steps and writes docs/data/results.json, which the website reads.
 
-Kör:  python pipeline/screening.py
+Run:  python pipeline/screening.py
 """
 from __future__ import annotations
 
+import collections
 import csv
 import json
 import math
@@ -25,34 +26,34 @@ SHYPE_DIR = ROOT / "data" / "shype"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "docs" / "data" / "results.json"
 
 PARAMS = ["B", "S", "Q", "n", "kh", "kv"]
-NASTA_MATNING = {
-    "B": "Ekolod eller ADCP-mätning av bottenprofilen (djup/bredd)",
-    "S": "Vattenytans lutning med GNSS (eller SWOT-satellit)",
-    "Q": "Tappningsdata från kraftbolaget",
-    "n": "ADCP-mätning av hastighetsfältet (lokal hastighet)",
-    "kh": "Ekolod/multibeam: finns en 10 × 20 m-zon djupare än medeldjupet?",
-    "kv": "ADCP-mätning av hastighetsfältet i den djupaste fåran",
+NEXT_MEASUREMENT = {
+    "B": "Echo sounder or ADCP survey of the bed profile (depth/width)",
+    "S": "Water-surface slope with GNSS (or the SWOT satellite)",
+    "Q": "Release data from the power company",
+    "n": "ADCP survey of the velocity field (local velocity)",
+    "kh": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
+    "kv": "ADCP survey of the velocity field in the deepest channel",
 }
-STEG = [
-    {"nr": 1, "namn": "Urval och data", "beskrivning": "Alla 147 svenska kraftverk i JRC. Bort: pumpkraft, under 10 MW, älv som saknas i SWORD (< 30 m bred) eller saknat flöde."},
-    {"nr": 2, "namn": "Dämning nedströms", "beskrivning": "SWORD visar sjö/magasin inom 2 km eller damm inom 15 km nedströms utloppet: djupt men långsamt, Manning med terränglutning gäller inte."},
-    {"nr": 3, "namn": "Djupkriterium", "beskrivning": "Bortsorteras om P(h(Q95) ≥ 5 m) < 0,2 – men bara där lokal bottenprofil finns. Utan djupdata kan kriteriet inte avgöras och anläggningen går vidare som osäker."},
-    {"nr": 4, "namn": "Hastighetskriterium", "beskrivning": "Bortsorteras om P(v(Q50) > 1,3 m/s) < 0,2."},
-    {"nr": 5, "namn": "Klassning", "beskrivning": "P(lämplig) > 0,8 lämplig, < 0,2 olämplig, däremellan osäker. Saknas lokalt djupunderlag blir klassen högst osäker."},
-    {"nr": 6, "namn": "Nästa mätning", "beskrivning": "Känslighetsanalys för osäkra anläggningar pekar ut mätningen."},
+STEPS = [
+    {"nr": 1, "name": "Selection and data", "description": "All 147 Swedish hydropower plants in JRC. Removed: pumped storage, below 10 MW, river missing from SWORD (< 30 m wide) or no flow data."},
+    {"nr": 2, "name": "Downstream impoundment", "description": "SWORD shows a lake/reservoir within 2 km or a dam within 15 km downstream of the outlet: deep but slow, and Manning with terrain slope does not apply."},
+    {"nr": 3, "name": "Depth criterion", "description": "Removed if P(h(Q95) ≥ 5 m) < 0.2 – but only where a local bed profile exists. Without depth data the criterion cannot be decided, and the site continues as uncertain."},
+    {"nr": 4, "name": "Velocity criterion", "description": "Removed if P(v(Q50) > 1.3 m/s) < 0.2."},
+    {"nr": 5, "name": "Classification", "description": "P(suitable) > 0.8 suitable, < 0.2 unsuitable, otherwise uncertain. Without local depth data the class is at best uncertain."},
+    {"nr": 6, "name": "Next measurement", "description": "Sensitivity analysis for uncertain sites points out the measurement to make."},
 ]
 
 
-# ---------------------------------------------------------------- hydraulik
+# ---------------------------------------------------------------- hydraulics
 def manning_q(h, B, S, n):
-    """Flöde i rektangulär fåra enligt Manning."""
+    """Discharge in a rectangular channel according to Manning."""
     A = B * h
     R = A / (B + 2 * h)
     return (1.0 / n) * A * R ** (2.0 / 3.0) * np.sqrt(S)
 
 
 def solve_depth(Q, B, S, n, iters=60):
-    """Löser h ur Mannings ekvation med bisektion (vektoriserad)."""
+    """Solve h from Manning's equation by bisection (vectorised)."""
     Q, B, S, n = np.broadcast_arrays(*(np.asarray(x, dtype=float) for x in (Q, B, S, n)))
     lo = np.full(Q.shape, 1e-4)
     hi = np.full(Q.shape, 200.0)
@@ -64,9 +65,9 @@ def solve_depth(Q, B, S, n, iters=60):
     return 0.5 * (lo + hi)
 
 
-# ---------------------------------------------------------------- flöde
+# ---------------------------------------------------------------- flow
 def read_series(path: Path) -> np.ndarray | None:
-    """Läser en S-HYPE/Vattenwebb-export: sista talet på varje rad tolkas som Q."""
+    """Read an S-HYPE/Vattenwebb export: the last number on each dated line is taken as Q."""
     if not path.exists():
         return None
     vals = []
@@ -78,7 +79,7 @@ def read_series(path: Path) -> np.ndarray | None:
 
 
 def duration_curve(site, series):
-    """Varaktighetskurva: (överskridandeandel %, Q). Lognormal approximation om serie saknas."""
+    """Flow duration curve: (exceedance %, Q). Lognormal approximation if no series is available."""
     ps = list(range(1, 100, 2))
     if series is not None:
         qs = [float(np.percentile(series, 100 - p)) for p in ps]
@@ -86,12 +87,12 @@ def duration_curve(site, series):
     q50, q95 = site["Q50"], site["Q95"]
     sigma = (math.log(q50) - math.log(q95)) / NormalDist().inv_cdf(0.95)
     qs = [math.exp(math.log(q50) + sigma * NormalDist().inv_cdf(1 - p / 100)) for p in ps]
-    return ps, qs, "approximation (lognormal genom Q50 och Q95)"
+    return ps, qs, "approximation (lognormal through Q50 and Q95)"
 
 
-# ---------------------------------------------------------------- känslighet
+# ---------------------------------------------------------------- sensitivity
 def first_order_index(x, y, bins=20):
-    """Andel av Var(Y) som försvinner om x vore känd exakt: Var(E[Y|x]) / Var(Y)."""
+    """Share of Var(Y) removed if x were known exactly: Var(E[Y|x]) / Var(Y)."""
     vy = y.var()
     if vy == 0:
         return 0.0
@@ -104,7 +105,7 @@ def first_order_index(x, y, bins=20):
 
 # ---------------------------------------------------------------- Monte Carlo
 def monte_carlo(site, rng):
-    u = dict(CONFIG["osakerhet"])
+    u = dict(CONFIG["uncertainty"])
     if site.get("Q_rel"):
         u["Q_rel"] = site["Q_rel"]
     if site.get("B_rel"):
@@ -114,76 +115,74 @@ def monte_carlo(site, rng):
         "n": rng.uniform(*u["n"], N),
         "B": site["B"] * rng.uniform(1 - u["B_rel"], 1 + u["B_rel"], N),
         "S": site["S"] * rng.uniform(1 - u["S_rel"], 1 + u["S_rel"], N),
-        "Q": rng.uniform(1 - u["Q_rel"], 1 + u["Q_rel"], N),  # gemensam faktor för Q50 och Q95
-        # lokal zon (10 x 20 m) i djupaste fåran jämfört med tvärsnittets medelvärde
-        "kh": rng.uniform(*u["k_djup"], N),
-        "kv": rng.uniform(*u["k_hastighet"], N),
+        "Q": rng.uniform(1 - u["Q_rel"], 1 + u["Q_rel"], N),  # common factor for Q50 and Q95
+        # local zone (10 x 20 m) in the deepest channel relative to the cross-section mean
+        "kh": rng.uniform(*u["k_depth"], N),
+        "kv": rng.uniform(*u["k_velocity"], N),
     }
     h95 = solve_depth(site["Q95"] * draws["Q"], draws["B"], draws["S"], draws["n"]) * draws["kh"]
     h50 = solve_depth(site["Q50"] * draws["Q"], draws["B"], draws["S"], draws["n"])
     v50 = site["Q50"] * draws["Q"] / (draws["B"] * h50) * draws["kv"]
 
-    k = CONFIG["kriterier"]
-    ok_h = h95 >= k["min_djup_m"]
-    ok_v = v50 > k["min_hastighet_ms"]
+    c = CONFIG["criteria"]
+    ok_h = h95 >= c["min_depth_m"]
+    ok_v = v50 > c["min_velocity_ms"]
     ok = (ok_h & ok_v).astype(float)
 
-    # Känslighet på "klarar båda"; om utfallet saknar spridning används hastighetskriteriet.
+    # Sensitivity of "passes both"; if the outcome has no spread, the velocity criterion is used.
     y = ok if ok.var() > 0 else ok_v.astype(float)
     sens = {p: first_order_index(draws[p], y) for p in PARAMS}
     tot = sum(sens.values())
-    n_mid = sum(CONFIG["osakerhet"]["n"]) / 2
+    n_mid = sum(CONFIG["uncertainty"]["n"]) / 2
     h95_nom = float(solve_depth(site["Q95"], site["B"], site["S"], n_mid))
     h50_nom = float(solve_depth(site["Q50"], site["B"], site["S"], n_mid))
     return {
-        "P_djup": float(ok_h.mean()),
-        "P_hastighet": float(ok_v.mean()),
-        "P_lamplig": float(ok.mean()),
-        "h95_nominell": h95_nom,
-        "v50_nominell": site["Q50"] / (site["B"] * h50_nom),
+        "P_depth": float(ok_h.mean()),
+        "P_velocity": float(ok_v.mean()),
+        "P_suitable": float(ok.mean()),
+        "h95_nominal": h95_nom,
+        "v50_nominal": site["Q50"] / (site["B"] * h50_nom),
         "h95_p05_p95": [float(np.percentile(h95, 5)), float(np.percentile(h95, 95))],
         "v50_p05_p95": [float(np.percentile(v50, 5)), float(np.percentile(v50, 95))],
-        "kanslighet": {p: (sens[p] / tot if tot > 0 else 0.0) for p in PARAMS},
-        "kanslighet_ra": sens,
-        "kanslighet_avser": "båda kriterierna" if ok.var() > 0 else "hastighetskriteriet",
+        "sensitivity": {p: (sens[p] / tot if tot > 0 else 0.0) for p in PARAMS},
+        "sensitivity_raw": sens,
+        "sensitivity_target": "both criteria" if ok.var() > 0 else "the velocity criterion",
     }
 
 
-def klass(p):
-    g = CONFIG["klassgranser"]
-    return "lamplig" if p > g["lamplig"] else "olamplig" if p < g["olamplig"] else "osaker"
+def classify(p):
+    g = CONFIG["class_limits"]
+    return "suitable" if p > g["suitable"] else "unsuitable" if p < g["unsuitable"] else "uncertain"
 
 
-# ---------------------------------------------------------------- huvudflöde
+# ---------------------------------------------------------------- main flow
 def load_sites():
     with SITES_CSV.open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     for r in rows:
-        for key in ("lat", "lon", "effekt_mw", "Q50", "Q95", "B", "S", "Q_rel"):
+        for key in ("lat", "lon", "capacity_mw", "Q50", "Q95", "B", "S", "Q_rel"):
             v = (r.get(key) or "").strip()
             r[key] = float(v) if v else None
-        r["dammning_nedstroms"] = r["dammning_nedstroms"].strip() == "1"
-        r["djupdata"] = (r.get("djupdata") or "").strip()
+        r["impounded_downstream"] = r["impounded_downstream"].strip() == "1"
+        r["depth_data"] = (r.get("depth_data") or "").strip()
     return rows
 
 
 def main():
     rng = np.random.default_rng(CONFIG["seed"])
     out_sites = []
-    s1 = CONFIG["steg1"]
-    cut = CONFIG["bortsortering_per_kriterium"]
+    s1 = CONFIG["step1"]
+    cut = CONFIG["cutoff_per_criterion"]
 
     for site in load_sites():
         series = read_series(SHYPE_DIR / f"{site['id']}.csv")
         if series is not None:
             site["Q50"] = float(np.percentile(series, 50))
             site["Q95"] = float(np.percentile(series, 5))
-            site["kalla_flode"] = "S-HYPE"
-        else:
-            site["kalla_flode"] = site.get("flode_kalla") or site.get("kalla", "")
-        # osäkrare geometri där SWORD-läget är opålitligt eller utloppet inte är verifierat
-        geo_flags = int(site.get("sword_opalitlig") == "1") + int(site.get("utlopp_kalla", "").startswith("närmaste"))
-        site["B_rel"] = CONFIG["osakerhet"]["B_rel"] + 0.15 * geo_flags if site.get("utlopp_kalla") != "manuellt" else None
+            site["flow_source"] = "S-HYPE"
+        # wider width uncertainty where SWORD is unreliable or the outlet is not verified
+        geo_flags = int(site.get("sword_unreliable") == "1") + int(site.get("outlet_source", "").startswith("nearest"))
+        site["B_rel"] = CONFIG["uncertainty"]["B_rel"] + 0.15 * geo_flags if site.get("outlet_source") != "manual" else None
         has_data = all(site[k] for k in ("Q50", "B", "S")) and site["Q95"] is not None
         if has_data:
             site["Q95"] = max(site["Q95"], 0.01)
@@ -192,99 +191,96 @@ def main():
         else:
             ps, qs, dc_src, mc = [], [], "", None
 
-        if site["typ"] not in s1["tillatna_typer"] or site["effekt_mw"] < s1["min_effekt_mw"]:
-            steg, k, skal = 1, "ej_bedomd", f"Typ {site['typ']}, {site['effekt_mw']:.0f} MW utanför urvalet"
+        if site["type"] not in s1["allowed_types"] or site["capacity_mw"] < s1["min_capacity_mw"]:
+            step, k, reason = 1, "not_assessed", f"Type {site['type']}, {site['capacity_mw']:.0f} MW outside the selection"
         elif site.get("sword_status", "ok") != "ok":
-            steg, k, skal = 1, "ej_bedomd", f"Saknar geometri: {site['sword_status']}"
+            step, k, reason = 1, "not_assessed", f"No geometry: {site['sword_status']}"
         elif not has_data:
-            steg, k, skal = 1, "ej_bedomd", "Saknar flöde (ingen användbar SMHI-station)"
-        elif site["dammning_nedstroms"]:
-            steg, k, skal = 2, "olamplig", "Magasin direkt nedströms (dämning)"
-        elif site["djupdata"] and mc["P_djup"] < cut:
-            steg, k, skal = 3, "olamplig", f"P(djup) = {mc['P_djup']:.2f}"
-        elif mc["P_hastighet"] < cut:
-            steg, k, skal = 4, "olamplig", f"P(hastighet) = {mc['P_hastighet']:.2f}"
-        elif not site["djupdata"]:
-            # Utan lokalt djupunderlag kan djupkriteriet inte avgöras: klassas som osäker.
-            steg, k = None, "osaker"
-            skal = (f"P(hastighet) = {mc['P_hastighet']:.2f}; djupet saknar lokalt underlag "
-                    f"(Manning ger medeldjup {mc['h95_nominell']:.1f} m vid Q95 över hela bredden)")
+            step, k, reason = 1, "not_assessed", "No flow data (no usable SMHI station)"
+        elif site["impounded_downstream"]:
+            step, k, reason = 2, "unsuitable", "Reservoir directly downstream (impoundment)"
+        elif site["depth_data"] and mc["P_depth"] < cut:
+            step, k, reason = 3, "unsuitable", f"P(depth) = {mc['P_depth']:.2f}"
+        elif mc["P_velocity"] < cut:
+            step, k, reason = 4, "unsuitable", f"P(velocity) = {mc['P_velocity']:.2f}"
+        elif not site["depth_data"]:
+            # Without local depth data the depth criterion cannot be decided: classed as uncertain.
+            step, k = None, "uncertain"
+            reason = (f"P(velocity) = {mc['P_velocity']:.2f}; no local depth data "
+                      f"(Manning gives a mean depth of {mc['h95_nominal']:.1f} m at Q95 across the full width)")
         else:
-            steg, k = None, klass(mc["P_lamplig"])
-            skal = f"P(lämplig) = {mc['P_lamplig']:.2f}"
+            step, k = None, classify(mc["P_suitable"])
+            reason = f"P(suitable) = {mc['P_suitable']:.2f}"
 
-        nasta = None
+        nxt = None
         if mc is None:
             pass
-        elif k == "osaker" and not site["djupdata"]:
-            nasta = {"parameter": "kh", "matning": NASTA_MATNING["kh"],
-                     "darfor": "Djupkriteriet kan inte bedömas utan bottenprofil."}
-        elif k == "osaker":
-            dom = max(mc["kanslighet"], key=mc["kanslighet"].get)
-            nasta = {"parameter": dom, "matning": NASTA_MATNING[dom],
-                     "darfor": "Störst andel av osäkerheten i känslighetsanalysen."}
-        if nasta and mc:
-            ranked_par = sorted((p for p in PARAMS if p != nasta["parameter"]),
-                                key=lambda p: -mc["kanslighet"][p])
-            if mc["kanslighet"][ranked_par[0]] > 0:
-                nasta["darefter"] = {"parameter": ranked_par[0], "matning": NASTA_MATNING[ranked_par[0]]}
+        elif k == "uncertain" and not site["depth_data"]:
+            nxt = {"parameter": "kh", "measurement": NEXT_MEASUREMENT["kh"],
+                   "why": "The depth criterion cannot be assessed without a bed profile."}
+        elif k == "uncertain":
+            dom = max(mc["sensitivity"], key=mc["sensitivity"].get)
+            nxt = {"parameter": dom, "measurement": NEXT_MEASUREMENT[dom],
+                   "why": "Largest share of the uncertainty in the sensitivity analysis."}
+        if nxt and mc:
+            ranked_par = sorted((p for p in PARAMS if p != nxt["parameter"]), key=lambda p: -mc["sensitivity"][p])
+            if mc["sensitivity"][ranked_par[0]] > 0:
+                nxt["then"] = {"parameter": ranked_par[0], "measurement": NEXT_MEASUREMENT[ranked_par[0]]}
 
-        varningar = []
-        if site.get("utlopp_kalla", "").startswith("närmaste"):
-            varningar.append("SWORD saknar kraftverkets damm – utloppet är bara närmaste SWORD-punkt till JRC-koordinaten. Kontrollera på satellitbilden och rätta i data/utlopp_manuellt.csv.")
-        if site.get("sword_opalitlig") == "1":
-            varningar.append("SWORD märker sträckan som opålitlig (type 5/6) – mittlinje och bredd kan ligga 100 m eller mer fel.")
-        if site.get("sword_typ") == "3":
-            varningar.append("SWORD klassar sträckan som sjö på älven – djupt men troligen långsamt.")
+        warnings = []
+        if site.get("outlet_source", "").startswith("nearest"):
+            warnings.append("SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and correct it in data/manual_outlets.csv.")
+        if site.get("sword_unreliable") == "1":
+            warnings.append("SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more.")
+        if site.get("sword_type") == "3":
+            warnings.append("SWORD classes this reach as a lake on the river – deep but probably slow.")
         if site["S"] and site["S"] >= 0.01:
-            varningar.append("Mycket brant sträcka i SWORD – utloppet kan ligga i en tunnel/kanal medan SWORD följer en torrlagd naturfåra.")
+            warnings.append("Very steep reach in SWORD – the outlet may be in a tunnel/canal while SWORD follows a dried-up natural channel.")
         if site["Q95"] is not None and site["Q50"] and site["Q95"] < 0.05 * site["Q50"]:
-            varningar.append("Q95 nära noll – stationen kan mäta spill i naturfåran, inte tappningen.")
-        if site.get("flode_niva", "").startswith("regional"):
-            varningar.append("Flödet skattat från station i annat älvsystem (specifik avrinning).")
+            warnings.append("Q95 close to zero – the station may measure spill in the natural channel, not the release.")
+        if site.get("flow_level", "").startswith("regional"):
+            warnings.append("Flow estimated from a station in another river system (specific runoff).")
+
         out_sites.append({
-            "varningar": varningar,
-            **{key: site[key] for key in ("id", "namn", "alv", "lat", "lon", "effekt_mw", "typ",
-                                           "dammning_nedstroms", "Q50", "Q95", "B", "S", "kommentar",
-                                           "jrc_id", "relevans", "relevans_motiv", "djupdata")},
-            "djup_underlag": "lokal bottenprofil" if site["djupdata"] else "saknas (endast Manning)",
-            **{key: site.get(key, "") for key in ("flode_kalla", "flode_niva", "S_kalla", "wse_range_swot_m",
-                                                   "sjo_inom_m", "damm_inom_m", "facc_km2", "n_kanaler",
-                                                   "jrc_lat", "jrc_lon", "sword_status", "utlopp_kalla",
-                                                   "sword_opalitlig", "sword_typ")},
+            "warnings": warnings,
+            **{key: site[key] for key in ("id", "name", "river", "lat", "lon", "capacity_mw", "type",
+                                           "impounded_downstream", "Q50", "Q95", "B", "S", "comment",
+                                           "jrc_id", "relevance", "relevance_reason", "depth_data")},
+            "depth_basis": "local bed profile" if site["depth_data"] else "missing (Manning only)",
+            **{key: site.get(key, "") for key in ("flow_source", "flow_level", "S_source", "wse_range_swot_m",
+                                                   "lake_within_m", "dam_within_m", "facc_km2", "n_channels",
+                                                   "jrc_lat", "jrc_lon", "sword_status", "outlet_source",
+                                                   "sword_unreliable", "sword_type")},
             "B_rel": site.get("B_rel"),
-            "kalla_flode": site["kalla_flode"],
-            "bortsorterad_i_steg": steg,
-            "klass": k,
-            "skal": skal,
-            "nasta_matning": nasta,
+            "removed_at_step": step,
+            "class": k,
+            "reason": reason,
+            "next_measurement": nxt,
             "mc": mc,
-            "varaktighet": {"overskridande_pct": ps, "Q": qs, "kalla": dc_src},
+            "duration": {"exceedance_pct": ps, "Q": qs, "source": dc_src},
         })
 
-    # Ranking "vart åker vi först?": kvarvarande anläggningar, lämpliga och osäkra efter P
-    rank_order = {"lamplig": 0, "osaker": 1}
-    ranked = sorted((s for s in out_sites if s["klass"] in rank_order),
-                    key=lambda s: (rank_order[s["klass"]], len(s["varningar"]), -round(s["mc"]["P_lamplig"], 2),
-                                   s["mc"]["P_hastighet"] < 0.5, -s["mc"]["h95_nominell"]))
+    # Ranking "where do we go first?": remaining suitable and uncertain sites
+    rank_order = {"suitable": 0, "uncertain": 1}
+    ranked = sorted((s for s in out_sites if s["class"] in rank_order),
+                    key=lambda s: (rank_order[s["class"]], len(s["warnings"]), -round(s["mc"]["P_suitable"], 2),
+                                   s["mc"]["P_velocity"] < 0.5, -s["mc"]["h95_nominal"]))
     for i, s in enumerate(ranked, 1):
         s["rank"] = i
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({
-        "genererad": date.today().isoformat(),
+        "generated": date.today().isoformat(),
         "config": CONFIG,
-        "steg": STEG,
-        "nasta_matning_karta": NASTA_MATNING,
+        "steps": STEPS,
+        "next_measurement_map": NEXT_MEASUREMENT,
         "sites": out_sites,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    print(f"{len(out_sites)} anläggningar -> {OUT.relative_to(ROOT)}")
-    for s in out_sites:
-        print(f"  {s['namn']:<28} steg={s['bortsorterad_i_steg'] or '-':<2} {s['klass']:<10} {s['skal']}"
-              + (f"  -> {s['nasta_matning']['parameter']}" if s["nasta_matning"] else "")) if s["klass"] in ("osaker", "lamplig") else None
-    import collections
-    print(collections.Counter((s["bortsorterad_i_steg"], s["klass"]) for s in out_sites))
+    print(f"{len(out_sites)} sites -> {OUT.relative_to(ROOT)}")
+    for s in ranked:
+        print(f"  {s['rank']:>2}. {s['name']:<24} {s['class']:<10} {s['reason']}")
+    print(collections.Counter((s["removed_at_step"], s["class"]) for s in out_sites))
 
 
 if __name__ == "__main__":
