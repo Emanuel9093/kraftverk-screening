@@ -14,13 +14,17 @@ const fmt = (x, d = 2) => (x === null || x === undefined || x === "" || isNaN(Nu
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const resolve = (c) => c.startsWith("var(") ? css(c.slice(4, -1)) : c;
 
-let DATA, map, markers = {}, currentStep = 6;
+let DATA, GEOM = {}, map, markers = {}, currentStep = 6;
+let baseLayers, reachLayer = null, reachLegend = null;
 
 // Steg då anläggningen faller bort (klass olämplig i steg 5 räknas som bortsorterad där).
 const outStep = (s) => s.bortsorterad_i_steg ?? (s.klass === "olamplig" ? 5 : null);
 const isOut = (s, k) => outStep(s) !== null && outStep(s) <= k;
 
-fetch("data/results.json").then(r => r.json()).then(init);
+Promise.all([
+  fetch("data/results.json").then(r => r.json()),
+  fetch("data/geometry.json").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+]).then(([data, geom]) => { GEOM = geom; init(data); });
 
 function init(data) {
   DATA = data;
@@ -86,12 +90,21 @@ function siteStyle(s, k) {
 
 function buildMap() {
   map = L.map("map", { scrollWheelZoom: true });
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 18, attribution: "© OpenStreetMap-bidragsgivare",
-  }).addTo(map);
+  const karta = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, attribution: "© OpenStreetMap-bidragsgivare",
+  });
+  const satellit = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 19, attribution: "Bilder © Esri, Maxar, Earthstar Geographics och GIS User Community",
+  });
+  const namn = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 19, attribution: "Ortnamn © Esri",
+  });
+  baseLayers = { "Karta": karta, "Satellit": satellit };
+  karta.addTo(map);
+  L.control.layers(baseLayers, { "Ortnamn": namn }, { position: "topright", collapsed: false }).addTo(map);
   DATA.sites.forEach(s => {
     const m = L.circleMarker([s.lat, s.lon], siteStyle(s, currentStep)).addTo(map);
-    m.on("click", () => showFactsheet(s.id));
+    m.on("click", () => showFactsheet(s.id, { scroll: false }));
     markers[s.id] = m;
   });
   map.fitBounds(L.latLngBounds(DATA.sites.map(s => [s.lat, s.lon])).pad(0.15));
@@ -128,7 +141,7 @@ function buildRanking() {
   el.innerHTML = ranked.map(s => `<li data-id="${s.id}"><b>${s.namn}</b> <span class="pill">${KLASS[s.klass].icon} ${KLASS[s.klass].label}</span>
     <span class="meta">Relevans ${s.relevans} · ${s.alv} · P(hastighet) = ${fmt(s.mc.P_hastighet)} · djup: ${s.djup_underlag}</span>
     <span class="meta">${s.nasta_matning ? "Nästa: " + s.nasta_matning.matning : "Bekräfta på plats"}</span></li>`).join("");
-  el.querySelectorAll("li[data-id]").forEach(li => li.onclick = () => showFactsheet(li.dataset.id));
+  el.querySelectorAll("li[data-id]").forEach(li => li.onclick = () => showFactsheet(li.dataset.id, { scroll: "map" }));
 }
 
 function buildTable() {
@@ -142,11 +155,11 @@ function buildTable() {
     <td>${s.nasta_matning ? PARAM_NAMN[s.nasta_matning.parameter] : "–"}</td></tr>`).join("");
   const t = document.getElementById("table");
   t.innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
-  t.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => showFactsheet(tr.dataset.id));
+  t.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => showFactsheet(tr.dataset.id, { scroll: "map" }));
 }
 
 // ------------------------------------------------------------------ faktablad
-function showFactsheet(id) {
+function showFactsheet(id, opts = { scroll: "sheet" }) {
   const s = DATA.sites.find(x => x.id === id);
   const k = DATA.config.kriterier;
   const el = document.getElementById("factsheet");
@@ -157,6 +170,7 @@ function showFactsheet(id) {
     <h2>${s.namn} <span class="pill"><span class="dot ${s.klass}" style="background:${K.color}">${K.icon}</span>${K.label}</span></h2>
     <p class="sub">${s.alv} · ${fmt(s.effekt_mw, 0)} MW · typ ${s.typ}${s.kommentar ? " · " + s.kommentar : ""}</p>
     <p><b>Relevans ${RELEVANS[s.relevans]}.</b> ${s.relevans_motiv}</p>
+    ${GEOM[s.id] ? `<p><button class="close show-reach" style="float:none">Visa utloppet och 1 km nedströms på satellitkartan</button></p>` : `<p class="sub">Ingen SWORD-geometri för den här anläggningen.</p>`}
     ${s.nasta_matning ? `<p class="next"><b>Rekommenderad nästa mätning:</b> ${s.nasta_matning.matning}<br><span class="sub">${s.nasta_matning.darfor}</span>
       ${s.nasta_matning.darefter ? `<br><b>Därefter:</b> ${s.nasta_matning.darefter.matning}` : ""}</p>` : ""}
     ${(s.varningar || []).map(v => `<p class="next" style="border-color:var(--warn)">⚠ ${v}</p>`).join("")}
@@ -202,11 +216,16 @@ function showFactsheet(id) {
         <p class="sub" style="font-size:12px">Andel av variansen i utfallet för ${s.mc.kanslighet_avser} som försvinner om parametern vore känd exakt (normerad till 100 %).</p>
       </div>
     </div>`;
-  el.querySelector(".close").onclick = () => { el.hidden = true; };
+  el.querySelector(".close").onclick = () => { el.hidden = true; clearReach(); };
   if (s.varaktighet.Q.length) drawDurationCurve(document.getElementById("dc"), s);
   else document.getElementById("dc").innerHTML = `<p class="empty">Inget flöde för den här anläggningen.</p>`;
   drawSensitivity(document.getElementById("sens"), s);
-  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  const btn = el.querySelector(".show-reach");
+  const toMap = () => document.querySelector(".map-wrap").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (btn) btn.onclick = () => { drawReach(s); toMap(); };
+  drawReach(s);
+  if (opts.scroll === "map") toMap();
+  else if (opts.scroll === "sheet") el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function drawDurationCurve(host, s) {
@@ -268,4 +287,67 @@ function niceTicks(max, n) {
   const step0 = max / n, mag = 10 ** Math.floor(Math.log10(step0));
   const step = [1, 2, 2.5, 5, 10].map(f => f * mag).find(s => s >= step0);
   const out = []; for (let t = 0; t <= max; t += step) out.push(t); return out;
+}
+
+// ------------------------------------------------------------------ utloppssträcka på kartan
+function clearReach() {
+  if (reachLayer) { map.removeLayer(reachLayer); reachLayer = null; }
+  if (reachLegend) { map.removeControl(reachLegend); reachLegend = null; }
+}
+
+// Buffrar mittlinjen med halva SWORD-bredden i varje nod -> polygon för fåran.
+function reachPolygon(pts) {
+  if (pts.length < 2) return null;
+  const left = [], right = [];
+  pts.forEach((p, i) => {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+    const kx = 111320 * Math.cos(p[0] * Math.PI / 180), ky = 111320;
+    let dx = (b[1] - a[1]) * kx, dy = (b[0] - a[0]) * ky;
+    const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+    const h = Math.max(p[2], 10) / 2;              // halva bredden i meter
+    left.push([p[0] + (dx * h) / ky, p[1] - (dy * h) / kx]);
+    right.push([p[0] - (dx * h) / ky, p[1] + (dy * h) / kx]);
+  });
+  return left.concat(right.reverse());
+}
+
+function drawReach(s) {
+  clearReach();
+  const g = GEOM[s.id];
+  if (!g) return;
+  const warn = resolve("var(--warn)");
+  const ll = p => [p[0], p[1]];
+  const layers = [];
+  if (g.next.length) layers.push(L.polyline([ll(g.window[g.window.length - 1]), ...g.next.map(ll)],
+    { color: "#ffffff", weight: 2, dashArray: "2 6", opacity: 0.9 }).bindTooltip("Vidare nedströms (3 km)"));
+  if (g.fore.length > 1) layers.push(L.polyline(g.fore, { color: "#ffffff", weight: 2, dashArray: "8 6" })
+    .bindTooltip("Från SWORD-punkten förbi kraftverkets damm till utloppet"));
+  const poly = reachPolygon(g.window);
+  if (poly) layers.push(L.polygon(poly, { color: warn, weight: 2, fillColor: warn, fillOpacity: 0.3 })
+    .bindTooltip(`Bedömd sträcka: 1 km nedströms utloppet, bredd ${fmt(s.B, 0)} m (SWORD, median)`));
+  layers.push(L.polyline(g.window.map(ll), { color: warn, weight: 2 }));
+  layers.push(L.circleMarker(g.jrc, { radius: 6, color: "#ffffff", weight: 2, fillOpacity: 0 })
+    .bindTooltip("JRC-koordinat (station/damm)"));
+  layers.push(L.circleMarker(ll(g.window[0]), { radius: 7, color: "#191919", weight: 2, fillColor: warn, fillOpacity: 1 })
+    .bindTooltip(`<b>${s.namn}</b> – utlopp enligt SWORD`));
+  layers.push(L.circleMarker(ll(g.window[g.window.length - 1]), { radius: 5, color: "#191919", weight: 2, fillColor: "#ffffff", fillOpacity: 1 })
+    .bindTooltip("1 km nedströms"));
+  reachLayer = L.layerGroup(layers).addTo(map);
+  reachLegend = L.control({ position: "bottomright" });
+  reachLegend.onAdd = () => {
+    const d = L.DomUtil.create("div", "legend reach-legend");
+    d.innerHTML = `<b>${s.namn}</b>
+      <div><span class="sw" style="background:${warn}"></span>1 km bedömd sträcka (bredd ur SWORD)</div>
+      <div><span class="ln"></span>Förbi dammen till utloppet</div>
+      <div><span class="ln dot"></span>Vidare nedströms</div>
+      <div><span class="dot out" style="border-color:#fff"></span>JRC-koordinat</div>
+      <div class="sub">Linjen följer SWORD. Där vattnet går i tunnel kan utloppet ligga någon annanstans – kontrollera på bilden.</div>`;
+    return d;
+  };
+  reachLegend.addTo(map);
+  if (!map.hasLayer(baseLayers["Satellit"])) {
+    map.removeLayer(baseLayers["Karta"]);
+    map.addLayer(baseLayers["Satellit"]);
+  }
+  map.fitBounds(L.latLngBounds([...g.fore, ...g.window.map(ll), g.jrc]).pad(0.3), { maxZoom: 16 });
 }

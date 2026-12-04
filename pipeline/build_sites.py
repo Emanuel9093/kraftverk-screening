@@ -24,6 +24,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 JRC_CSV = ROOT / "data" / "jrc_se.csv"
 SITES_CSV = ROOT / "data" / "sites.csv"
+GEOM_JSON = ROOT / "docs" / "data" / "geometry.json"
 SMHI_DIR = ROOT / "data" / "smhi"
 SMHI_API = "https://opendata-download-hydroobs.smhi.se/api/version/1.0/parameter/1"
 BBOX = (55.0, 69.5, 10.5, 24.5)  # lat_min, lat_max, lon_min, lon_max
@@ -173,6 +174,13 @@ def analyse_site(sword, lat, lon):
         "damm_inom_m": round(dam) if dam is not None else None,
         "dammning_nedstroms": int(lake is not None or lake_in_window or dam is not None),
         "sword_alv": names[0] if names else "",
+        "geom": {
+            "snap": [round(node["y"], 5), round(node["x"], 5)],
+            "fore": [[round(n["y"], 5), round(n["x"], 5)] for n in path[:start + 1]],
+            "window": [[round(n["y"], 5), round(n["x"], 5), round(n["width"] or 0, 1)] for n in window],
+            "next": [[round(n["y"], 5), round(n["x"], 5)] for n in path[start:]
+                     if WINDOW_M <= d_out - n["dist_out"] <= WINDOW_M + 3000],
+        },
     }
 
 
@@ -296,7 +304,7 @@ def main():
     with JRC_CSV.open(encoding="utf-8") as f:
         jrc = list(csv.DictReader(f))
 
-    rows, used = [], {}
+    rows, used, geometry = [], {}, {}
     for j in jrc:
         lat, lon = float(j["lat"]), float(j["lon"])
         a = analyse_site(sword, lat, lon)
@@ -331,6 +339,8 @@ def main():
         else:
             rel, motiv = "B", "Fri sträcka nedströms men litet eller okänt flöde"
         name = clean_name(j["name"])
+        if a.get("geom"):
+            geometry[j["id"].lower()] = {**a["geom"], "jrc": [lat, lon]}
         rows.append({
             "id": j["id"].lower(), "jrc_id": j["id"], "namn": name, "alv": a.get("sword_alv") or (st["alv"].title() if st else ""),
             "lat": a.get("utlopp_lat", lat), "lon": a.get("utlopp_lon", lon), "jrc_lat": lat, "jrc_lon": lon,
@@ -350,6 +360,7 @@ def main():
                           if a.get("sword_status") == "ok" else a.get("sword_status", "")),
         })
 
+    GEOM_JSON.write_text(json.dumps(geometry, separators=(",", ":")), encoding="utf-8")
     with SITES_CSV.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator="\n")
         w.writeheader()

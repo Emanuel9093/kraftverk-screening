@@ -69,3 +69,10 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .method li { margin: 6px 0; }
 table.plain { width: auto; margin-top: 8px; }
 footer { color: var(--ink-2); font-size: 13px; margin-top: 16px; }
+
+.reach-legend { position: static; max-width: 260px; background: rgba(25,25,25,.85); color: #efefef; }
+.reach-legend .sub { color: #c2c2c2; font-size: 12px; margin-top: 4px; }
+.reach-legend .sw { width: 16px; height: 10px; border: 2px solid #191919; border-radius: 2px; flex: none; }
+.reach-legend .ln { width: 18px; border-top: 2px dashed #fff; flex: none; }
+.reach-legend .ln.dot { border-top-style: dotted; }
+.leaflet-control-layers { font: inherit; font-size: 13px; }
