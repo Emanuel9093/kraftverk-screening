@@ -83,6 +83,12 @@ Everything is done on the website. Open a plant and show its outlet on the satel
 - measure every 100, 50, 25 or 10 m instead of the ~200 m SWORD nodes, with the width shown at each cross-section;
 - drag the dot at either end of a cross-section onto the bank – the other bank stays where it is – drag the
   middle dot to move the whole channel sideways, or click it to type a width;
+- **+ Add channel** where the water runs in two or more channels with land between (e.g. tailrace and old
+  riverbed, as below Rusfors). Each channel has its own release point and banks; click a dashed channel to edit
+  it. Without flow shares the channels are assumed to have the same water level and are assessed as one channel
+  with the summed width (land excluded). With a share of the flow (%) per channel, each channel is assessed with
+  its share and the best channel counts; channels left on auto split the rest. SWORD shows several channels in
+  the reach for 27 plants – they get a warning until they are split;
 - place a 10 × 20 m zone, drag it, rotate it or align it with the flow, and see whether it fits inside the reach;
 - **Save for everyone.** The edit is committed to `docs/data/edits.json` on GitHub with your own token
   (fine-grained, this repository only, Contents: read and write; it is kept only in your browser).

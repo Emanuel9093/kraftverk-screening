@@ -120,6 +120,7 @@
    "B_sword": 11.2,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -307,6 +308,7 @@
    "B_sword": 147.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -460,7 +462,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 12
+   "rank": 10
   },
   {
    "warnings": [
@@ -504,6 +506,7 @@
    "B_sword": 42.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -689,6 +692,7 @@
    "B_sword": 42.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -885,6 +889,7 @@
    "B_sword": 76.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -1070,6 +1075,7 @@
    "B_sword": 43.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -1219,6 +1225,7 @@
   {
    "warnings": [
     "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
+    "SWORD shows 3 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded.",
     "SWORD classes this reach as a lake on the river – deep but probably slow."
    ],
    "id": "h127",
@@ -1258,6 +1265,7 @@
    "B_sword": 806.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -1310,6 +1318,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -1325,7 +1334,8 @@
   },
   {
    "warnings": [
-    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website."
+    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
    ],
    "id": "h162",
    "name": "Kilforsen",
@@ -1364,6 +1374,7 @@
    "B_sword": 122.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -1517,7 +1528,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 20
+   "rank": 23
   },
   {
    "warnings": [],
@@ -1558,6 +1569,7 @@
    "B_sword": 84.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -1754,6 +1766,7 @@
    "B_sword": 152.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -1903,7 +1916,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 17
+   "rank": 15
   },
   {
    "warnings": [
@@ -1947,6 +1960,7 @@
    "B_sword": 11.2,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -2096,7 +2110,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 25
+   "rank": 24
   },
   {
    "warnings": [],
@@ -2137,6 +2151,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -2191,6 +2206,7 @@
    "B_sword": 306.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -2344,7 +2360,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 18
+   "rank": 16
   },
   {
    "warnings": [
@@ -2388,6 +2404,7 @@
    "B_sword": 608.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -2573,6 +2590,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -2627,6 +2645,7 @@
    "B_sword": 63.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -2814,6 +2833,7 @@
    "B_sword": 112.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -3001,6 +3021,7 @@
    "B_sword": 84.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -3016,7 +3037,8 @@
   },
   {
    "warnings": [
-    "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more."
+    "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more.",
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
    ],
    "id": "h307",
    "name": "Bergeforsen",
@@ -3055,6 +3077,7 @@
    "B_sword": 462.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -3242,6 +3265,7 @@
    "B_sword": 135.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -3395,7 +3419,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 23
+   "rank": 20
   },
   {
    "warnings": [],
@@ -3436,6 +3460,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -3490,6 +3515,7 @@
    "B_sword": 394.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -3677,6 +3703,7 @@
    "B_sword": 91.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -3862,6 +3889,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -3877,7 +3905,8 @@
   },
   {
    "warnings": [
-    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website."
+    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
    ],
    "id": "h336",
    "name": "Ramsele",
@@ -3916,6 +3945,7 @@
    "B_sword": 165.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -4069,7 +4099,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 24
+   "rank": 26
   },
   {
    "warnings": [],
@@ -4110,6 +4140,7 @@
    "B_sword": 42.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -4259,7 +4290,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 7
+   "rank": 6
   },
   {
    "warnings": [
@@ -4302,6 +4333,7 @@
    "B_sword": 90.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -4490,6 +4522,7 @@
    "B_sword": 110.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -4677,6 +4710,7 @@
    "B_sword": 64.2,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -4830,10 +4864,12 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 15
+   "rank": 13
   },
   {
-   "warnings": [],
+   "warnings": [
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
+   ],
    "id": "h385",
    "name": "Moforsen",
    "river": "Ångermanälven",
@@ -4871,6 +4907,7 @@
    "B_sword": 96.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -5024,7 +5061,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 4
+   "rank": 9
   },
   {
    "warnings": [
@@ -5068,6 +5105,7 @@
    "B_sword": 73.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -5255,6 +5293,7 @@
    "B_sword": 63.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -5408,7 +5447,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 16
+   "rank": 14
   },
   {
    "warnings": [
@@ -5451,6 +5490,7 @@
    "B_sword": 52.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -5604,7 +5644,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 22
+   "rank": 19
   },
   {
    "warnings": [
@@ -5649,6 +5689,7 @@
    "B_sword": 63.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -5843,6 +5884,7 @@
    "B_sword": 37.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -5996,11 +6038,12 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 6
+   "rank": 5
   },
   {
    "warnings": [
-    "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more."
+    "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more.",
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
    ],
    "id": "h450",
    "name": "Älvkarleby",
@@ -6039,6 +6082,7 @@
    "B_sword": 92.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -6192,7 +6236,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 10
+   "rank": 21
   },
   {
    "warnings": [],
@@ -6233,6 +6277,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -6249,6 +6294,7 @@
   {
    "warnings": [
     "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded.",
     "SWORD classes this reach as a lake on the river – deep but probably slow."
    ],
    "id": "h465",
@@ -6288,6 +6334,7 @@
    "B_sword": 349.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -6473,6 +6520,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -6525,6 +6573,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -6580,6 +6629,7 @@
    "B_sword": 245.3,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -6768,6 +6818,7 @@
    "B_sword": 118.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -6955,6 +7006,7 @@
    "B_sword": 115.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -7142,6 +7194,7 @@
    "B_sword": 148.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -7194,6 +7247,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -7246,6 +7300,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -7298,6 +7353,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -7350,6 +7406,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -7405,6 +7462,7 @@
    "B_sword": 203.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -7590,6 +7648,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -7644,6 +7703,7 @@
    "B_sword": 203.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -7797,7 +7857,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 13
+   "rank": 11
   },
   {
    "warnings": [],
@@ -7838,6 +7898,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -7853,7 +7914,8 @@
   },
   {
    "warnings": [
-    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website."
+    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
    ],
    "id": "h584",
    "name": "Mittan",
@@ -7892,6 +7954,7 @@
    "B_sword": 78.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -8079,6 +8142,7 @@
    "B_sword": 63.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -8266,6 +8330,7 @@
    "B_sword": 140.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -8451,6 +8516,7 @@
    "B_sword": 67.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -8638,6 +8704,7 @@
    "B_sword": 94.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -8823,6 +8890,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -8838,7 +8906,8 @@
   },
   {
    "warnings": [
-    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website."
+    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
    ],
    "id": "h641",
    "name": "Gammelänge",
@@ -8877,6 +8946,7 @@
    "B_sword": 137.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -9062,6 +9132,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -9114,6 +9185,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -9166,6 +9238,7 @@
    "B_sword": 75.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -9351,6 +9424,7 @@
    "B_sword": 84.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -9508,6 +9582,7 @@
   },
   {
    "warnings": [
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded.",
     "SWORD classes this reach as a lake on the river – deep but probably slow."
    ],
    "id": "h707",
@@ -9547,6 +9622,7 @@
    "B_sword": 193.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -9732,6 +9808,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -9748,7 +9825,8 @@
   {
    "warnings": [
     "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
-    "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more."
+    "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more.",
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
    ],
    "id": "h716",
    "name": "Solleftea",
@@ -9787,6 +9865,7 @@
    "B_sword": 212.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -9972,6 +10051,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -10024,6 +10104,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -10076,6 +10157,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -10130,6 +10212,7 @@
    "B_sword": 54.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -10283,11 +10366,12 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 14
+   "rank": 12
   },
   {
    "warnings": [
-    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website."
+    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
    ],
    "id": "h757",
    "name": "Edensforsen",
@@ -10326,6 +10410,7 @@
    "B_sword": 191.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -10513,6 +10598,7 @@
    "B_sword": 87.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -10698,6 +10784,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -10750,6 +10837,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -10764,7 +10852,9 @@
    }
   },
   {
-   "warnings": [],
+   "warnings": [
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
+   ],
    "id": "h805",
    "name": "Kattstrupeforsen",
    "river": "Indalsälven",
@@ -10802,6 +10892,7 @@
    "B_sword": 164.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -10989,6 +11080,7 @@
    "B_sword": 219.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -11142,11 +11234,12 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 19
+   "rank": 17
   },
   {
    "warnings": [
-    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website."
+    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
+    "SWORD shows 3 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
    ],
    "id": "h839",
    "name": "Pengfors krv",
@@ -11185,6 +11278,7 @@
    "B_sword": 389.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -11370,6 +11464,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -11424,6 +11519,7 @@
    "B_sword": 117.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -11572,7 +11668,8 @@
   },
   {
    "warnings": [
-    "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more."
+    "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more.",
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
    ],
    "id": "h895",
    "name": "Skallböle",
@@ -11611,6 +11708,7 @@
    "B_sword": 133.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -11798,6 +11896,7 @@
    "B_sword": 105.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -11951,11 +12050,12 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 9
+   "rank": 8
   },
   {
    "warnings": [
-    "The SWORD outlet was moved 821 m past a reservoir (SWORD width drops from 509 to 232 m). Check on the satellite image that the reach starts below the dam."
+    "The SWORD outlet was moved 821 m past a reservoir (SWORD width drops from 509 to 232 m). Check on the satellite image that the reach starts below the dam.",
+    "SWORD shows 3 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
    ],
    "id": "h938",
    "name": "Rusfors",
@@ -11994,6 +12094,7 @@
    "B_sword": 266.8,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -12179,6 +12280,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -12194,7 +12296,8 @@
   },
   {
    "warnings": [
-    "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more."
+    "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more.",
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
    ],
    "id": "h940",
    "name": "Untra",
@@ -12233,6 +12336,7 @@
    "B_sword": 92.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -12386,7 +12490,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 11
+   "rank": 22
   },
   {
    "warnings": [
@@ -12429,6 +12533,7 @@
    "B_sword": 158.2,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -12614,6 +12719,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -12668,6 +12774,7 @@
    "B_sword": 150.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -12853,6 +12960,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -12907,6 +13015,7 @@
    "B_sword": 39.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -13060,7 +13169,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 21
+   "rank": 18
   },
   {
    "warnings": [],
@@ -13101,6 +13210,7 @@
    "B_sword": 36.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -13249,6 +13359,7 @@
   },
   {
    "warnings": [
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded.",
     "Very steep reach in SWORD – the outlet may be in a tunnel/canal while SWORD follows a dried-up natural channel."
    ],
    "id": "h976",
@@ -13288,6 +13399,7 @@
    "B_sword": 163.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -13473,6 +13585,7 @@
    "B_sword": 55.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -13658,6 +13771,7 @@
    "B_sword": 175.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -13843,6 +13957,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -13895,6 +14010,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -13947,6 +14063,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -14001,6 +14118,7 @@
    "B_sword": 169.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -14189,6 +14307,7 @@
    "B_sword": 706.4,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -14376,6 +14495,7 @@
    "B_sword": 266.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -14561,6 +14681,7 @@
    "B_sword": 36.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -14714,7 +14835,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 5
+   "rank": 4
   },
   {
    "warnings": [
@@ -14757,6 +14878,7 @@
    "B_sword": 114.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -14944,6 +15066,7 @@
    "B_sword": 55.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -15129,6 +15252,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -15184,6 +15308,7 @@
    "B_sword": 82.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -15369,6 +15494,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -15423,6 +15549,7 @@
    "B_sword": 72.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -15570,7 +15697,9 @@
    }
   },
   {
-   "warnings": [],
+   "warnings": [
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
+   ],
    "id": "h1218",
    "name": "Asele",
    "river": "Ångermanälven",
@@ -15608,6 +15737,7 @@
    "B_sword": 147.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -15757,6 +15887,7 @@
   {
    "warnings": [
     "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded.",
     "SWORD classes this reach as a lake on the river – deep but probably slow."
    ],
    "id": "h1240",
@@ -15796,6 +15927,7 @@
    "B_sword": 75.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -15981,6 +16113,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -16033,6 +16166,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -16047,7 +16181,9 @@
    }
   },
   {
-   "warnings": [],
+   "warnings": [
+    "SWORD shows 3 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
+   ],
    "id": "h1287",
    "name": "Vittjärv",
    "river": "Luleälven",
@@ -16085,6 +16221,7 @@
    "B_sword": 579.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -16272,6 +16409,7 @@
    "B_sword": 42.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -16420,7 +16558,8 @@
   },
   {
    "warnings": [
-    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website."
+    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
    ],
    "id": "h1351",
    "name": "Hällforsens",
@@ -16459,6 +16598,7 @@
    "B_sword": 467.8,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -16646,6 +16786,7 @@
    "B_sword": 752.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -16834,6 +16975,7 @@
    "B_sword": 93.8,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -16987,7 +17129,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 26
+   "rank": 25
   },
   {
    "warnings": [
@@ -17031,6 +17173,7 @@
    "B_sword": 1143.8,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -17220,6 +17363,7 @@
    "B_sword": 42.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -17369,6 +17513,7 @@
   {
    "warnings": [
     "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
+    "SWORD shows 3 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded.",
     "SWORD classes this reach as a lake on the river – deep but probably slow."
    ],
    "id": "h1436",
@@ -17408,6 +17553,7 @@
    "B_sword": 1052.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -17593,6 +17739,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -17645,6 +17792,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -17697,6 +17845,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -17711,7 +17860,9 @@
    }
   },
   {
-   "warnings": [],
+   "warnings": [
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
+   ],
    "id": "h1526",
    "name": "Bullerforsen",
    "river": "Dalälven",
@@ -17749,6 +17900,7 @@
    "B_sword": 184.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -17934,6 +18086,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -17986,6 +18139,7 @@
    "B_sword": 75.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -18171,6 +18325,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -18186,7 +18341,8 @@
   },
   {
    "warnings": [
-    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website."
+    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
+    "SWORD shows 3 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
    ],
    "id": "h1578",
    "name": "Landafors",
@@ -18225,6 +18381,7 @@
    "B_sword": 657.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -18413,6 +18570,7 @@
    "B_sword": 1590.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -18598,6 +18756,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -18653,6 +18812,7 @@
    "B_sword": 287.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -18840,6 +19000,7 @@
    "B_sword": 52.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -18987,7 +19148,9 @@
    }
   },
   {
-   "warnings": [],
+   "warnings": [
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
+   ],
    "id": "h1669",
    "name": "Sils",
    "river": "Indalsälven",
@@ -19025,6 +19188,7 @@
    "B_sword": 164.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 2,
@@ -19210,6 +19374,7 @@
    "B_sword": 94.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": null,
@@ -19363,7 +19528,7 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
-   "rank": 8
+   "rank": 7
   },
   {
    "warnings": [
@@ -19406,6 +19571,7 @@
    "B_sword": 443.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -19591,6 +19757,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -19643,6 +19810,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -19697,6 +19865,7 @@
    "B_sword": 192.0,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 4,
@@ -19882,6 +20051,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -19934,6 +20104,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -19986,6 +20157,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -20038,6 +20210,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -20053,7 +20226,8 @@
   },
   {
    "warnings": [
-    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website."
+    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
+    "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded."
    ],
    "id": "h1967",
    "name": "Balforsens krv",
@@ -20092,6 +20266,7 @@
    "B_sword": 239.5,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -20277,6 +20452,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -20329,6 +20505,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -20381,6 +20558,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -20433,6 +20611,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,
@@ -20485,6 +20664,7 @@
    "B_sword": null,
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
+   "channels": [],
    "edited_by": "",
    "edited_at": "",
    "removed_at_step": 1,

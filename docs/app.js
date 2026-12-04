@@ -445,24 +445,62 @@ function scheduleRender() {
 
 // ---- edit record: what is saved for everyone (docs/data/edits.json) and kept as a draft in this browser
 const sortedOver = o => Object.entries(o || {}).map(([d, lr]) => [Number(d), r1(lr[0]), r1(lr[1])]).sort((a, b) => a[0] - b[0]);
-function recordOf(e) {
+// A plant can have several channels (e.g. tailrace and old riverbed with land between). Each channel has its own
+// release point (start, m along the SWORD line), sideways shift (off) and banks (over: {d: [left, right]}), and
+// optionally its share of the flow in %. One channel is saved in the old flat form, several as "channels".
+function channelRecord(c) {
   const rec = {};
-  if (Math.abs(e.start) >= 1) rec.start = Math.round(e.start);
-  if (Math.hypot(e.off[0], e.off[1]) >= 1) rec.off = [r1(e.off[0]), r1(e.off[1])];
-  const w = sortedOver(e.over);
+  if (Math.abs(c.start) >= 1) rec.start = Math.round(c.start);
+  if (Math.hypot(c.off[0], c.off[1]) >= 1) rec.off = [r1(c.off[0]), r1(c.off[1])];
+  const w = sortedOver(c.over);
   if (w.length) rec.widths = w;
+  if (c.share != null && c.share !== "") rec.share = Number(c.share);
+  return rec;
+}
+function recordOf(e) {
+  const chs = e.chs.map(channelRecord);
+  const rec = chs.length > 1 ? { channels: chs } : { ...chs[0] };
+  delete rec.share;
+  if (chs.length > 1) rec.channels = chs;
   if (e.zone) rec.zone = { c: [+e.zone.c[0].toFixed(6), +e.zone.c[1].toFixed(6)], angle: Math.round(e.zone.angle) };
   return rec;
 }
 const sameRecord = (a, b) => JSON.stringify(recordOf(a)) === JSON.stringify(recordOf(b));
+const channelState = c => ({
+  start: c.start || 0,
+  off: c.off ? c.off.slice() : [0, 0],
+  over: Object.fromEntries((c.widths || []).map(([d, l, r]) => [Math.round(d), [l, r]])),
+  share: c.share ?? null,
+});
 function stateFromRecord(rec) {
   rec = rec || {};
   return {
-    start: rec.start || 0,
-    off: rec.off ? rec.off.slice() : [0, 0],
-    over: Object.fromEntries((rec.widths || []).map(([d, l, r]) => [Math.round(d), [l, r]])),
+    chs: (rec.channels && rec.channels.length ? rec.channels : [rec]).map(channelState),
     zone: rec.zone ? { c: rec.zone.c.slice(), angle: rec.zone.angle } : null,
   };
+}
+// edit.start / edit.off / edit.over refer to the active channel.
+function bindActiveChannel(e) {
+  ["start", "off", "over", "share"].forEach(k => Object.defineProperty(e, k, {
+    get() { return this.chs[this.ai][k]; }, set(v) { this.chs[this.ai][k] = v; }, configurable: true }));
+}
+function withChannel(i, fn) { const keep = edit.ai; edit.ai = i; try { return fn(); } finally { edit.ai = keep; } }
+function medianWidth() {
+  const total = reachEnd(), ws = [];
+  for (let d = edit.start; d < total; d += 10) ws.push(widthAt(d));
+  ws.push(widthAt(total)); ws.sort((a, b) => a - b);
+  return ws.length % 2 ? ws[(ws.length - 1) / 2] : (ws[ws.length / 2 - 1] + ws[ws.length / 2]) / 2;
+}
+function addChannel() {
+  // new channel beside the active one: 40 % of its width, placed just to the right of it
+  const S = samples(), src = edit.chs[edit.ai];
+  const over = {};
+  S.forEach(s => {
+    const w = Math.max(s.w * 0.4, 10), c = (s.L - s.R) / 2 - (s.w / 2 + w / 2 + 5);
+    over[Math.round(s.d)] = [r1(w / 2 + c), r1(w / 2 - c)];
+  });
+  edit.chs.push({ start: src.start, off: src.off.slice(), over, share: null });
+  edit.ai = edit.chs.length - 1;
 }
 function saveDraft() {
   const key = "draft:" + edit.site.id;
@@ -477,16 +515,28 @@ function renderEdit() {
   if (editLayer) map.removeLayer(editLayer);
   const S = samples(), warn = resolve("var(--warn)"), layers = [];
   const polyXY = S.map(s => s.lft).concat(S.map(s => s.rgt).reverse());
+  const allPolys = [polyXY];
+  edit.chs.forEach((c, i) => {
+    if (i === edit.ai) return;
+    const Si = withChannel(i, samples);
+    const pXY = Si.map(s => s.lft).concat(Si.map(s => s.rgt).reverse());
+    allPolys.push(pXY);
+    const other = L.polygon(pXY.map(p => xyToLL(p[0], p[1])), { color: warn, weight: 2, dashArray: "6 4", fillColor: warn,
+      fillOpacity: 0.18, bubblingMouseEvents: false })
+      .bindTooltip(`Channel ${i + 1} – click to edit it`, { sticky: true });
+    other.on("click", () => { edit.ai = i; buildChannelRow(); renderEdit(); });
+    layers.push(other);
+  });
   const polyLL = polyXY.map(p => xyToLL(p[0], p[1]));
   const shape = L.polygon(polyLL, { color: warn, weight: 2, fillColor: warn, fillOpacity: 0.3, bubblingMouseEvents: false, className: "drag-shape" })
-    .bindTooltip("Drag to move the assessed reach", { sticky: true });
+    .bindTooltip(edit.chs.length > 1 ? `Channel ${edit.ai + 1} – drag to shift it sideways` : "Drag to move the assessed reach", { sticky: true });
   dragShape(shape, (dx, dy) => { edit.off[0] += dx; edit.off[1] += dy; scheduleRender(); });
   layers.push(shape);
   layers.push(L.polyline(S.map(s => s.cll), { color: warn, weight: 2, interactive: false }));
 
   // Cross-sections: width label, click the centre to type a width, drag either bank end.
   const mpp = 40075016 * Math.cos(edit.o[0] * Math.PI / 180) / Math.pow(2, map.getZoom() + 8);
-  const gap = S.length > 1 ? S[S.length - 1].d / (S.length - 1) : 1;
+  const gap = S.length > 1 ? (S[S.length - 1].d - S[0].d) / (S.length - 1) : 1;
   const every = Math.max(1, Math.ceil(30 * mpp / gap));
   const bankHandles = gap / mpp >= 8;           // hide bank handles when they would sit on top of each other
   S.forEach((s, i) => {
@@ -530,7 +580,7 @@ function renderEdit() {
     const near = nearestOnLine(S.map(s => ({ d: s.d, x: s.cx, y: s.cy })), zx, zy);
     if (edit.align && near) z.angle = near.angle;
     const corners = zoneCornersXY(z);
-    const inside = corners.every(c => insidePoly(c, polyXY));
+    const inside = allPolys.some(pXY => corners.every(c => insidePoly(c, pXY)));
     const rect = L.polygon(corners.map(c => xyToLL(c[0], c[1])),
       { color: "#191919", weight: 1.5, fillColor: ZONE_COLOR, fillOpacity: 0.6, bubblingMouseEvents: false, className: "drag-shape" })
       .bindTooltip("10 × 20 m zone – drag to move", { sticky: true });
@@ -539,7 +589,7 @@ function renderEdit() {
     });
     layers.push(rect);
     zoneText = `<b>Zone:</b> ${fmt(near.d - edit.start, 0)} m below the release point, ${fmt(near.dist, 0)} m from the centreline,
-      channel width there ${fmt(widthAt(near.d), 0)} m – ${inside ? "fully inside the yellow area ✓" : "<b>partly outside</b> the yellow area ✕"}.
+      channel width there ${fmt(widthAt(near.d), 0)} m – ${inside ? (edit.chs.length > 1 ? "fully inside a channel ✓" : "fully inside the yellow area ✓") : "<b>partly outside</b> the channel ✕"}.
       Depth and velocity in the zone still need echo sounder and ADCP.`;
     if (!edit.draggingZone) { edit.zoneHandle.setLatLng(z.c); if (!map.hasLayer(edit.zoneHandle)) edit.zoneHandle.addTo(map); }
     const ang = document.getElementById("rt-angle");
@@ -555,13 +605,15 @@ function renderEdit() {
 function updatePanel(S, zoneText) {
   const $ = id => document.getElementById(id);
   if (!$("rt-status")) return;
-  const total = reachEnd(), ws = [];
-  for (let d = edit.start; d < total; d += 10) ws.push(widthAt(d));
-  ws.push(widthAt(total)); ws.sort((a, b) => a - b);
-  const med = ws.length % 2 ? ws[(ws.length - 1) / 2] : (ws[ws.length / 2 - 1] + ws[ws.length / 2]) / 2;
+  const med = medianWidth();
   const moved = Math.hypot(edit.off[0], edit.off[1]);
-  $("rt-status").innerHTML = `${S.length} measurements, median width over 1 km <b>${fmt(med, 0)} m</b>
-    (SWORD at its outlet: ${fmt(edit.site.B_sword ?? edit.site.B, 0)} m).<br>
+  const meds = edit.chs.map((c, i) => withChannel(i, medianWidth));
+  const shares = edit.chs.map(c => c.share).filter(v => v != null && v !== "");
+  const multi = edit.chs.length > 1 ? `<br>Channels: ${meds.map((m, i) => `${i + 1}: ${fmt(m, 0)} m${edit.chs[i].share != null && edit.chs[i].share !== "" ? ` (${edit.chs[i].share} % of the flow)` : ""}`).join(", ")}.
+    ${shares.length ? "Each channel is assessed with its share of the flow (channels left on auto split the rest); the best channel counts." :
+      `Same water level in all channels → assessed as one channel ${fmt(meds.reduce((a, b) => a + b, 0), 0)} m wide (land between excluded).`}` : "";
+  $("rt-status").innerHTML = `${edit.chs.length > 1 ? `<b>Channel ${edit.ai + 1}:</b> ` : ""}${S.length} measurements, median width <b>${fmt(med, 0)} m</b>
+    (SWORD at its outlet: ${fmt(edit.site.B_sword ?? edit.site.B, 0)} m).${multi}<br>
     Release point: ${Math.abs(edit.start) >= 1 ? `<b>${fmt(Math.abs(edit.start), 0)} m ${edit.start > 0 ? "downstream" : "upstream"}</b> of the SWORD outlet along the river` : "at the SWORD outlet"}${moved >= 1 ? `, shifted ${fmt(moved, 0)} m sideways` : ""}.
     ${Object.keys(edit.over).length} bank position(s) set.`;
   $("rt-zone-status").innerHTML = zoneText;
@@ -684,6 +736,9 @@ function buildTools() {
         Drag the yellow area to shift it sideways. Drag the end dots of a cross-section to move one bank, the middle dot to move the
         whole channel sideways; click the middle dot to type a width.</div>
       <div id="rt-status" class="sub"></div>
+      <div class="rt-row" id="rt-channels"></div>
+      <label id="rt-share-row" hidden>Share of the flow in this channel
+        <input type="number" id="rt-share" min="0" max="100" step="5" placeholder="auto" style="width:64px"> %</label>
       <hr>
       <div class="rt-row"><button class="close" id="rt-zone">Place 10 × 20 m zone</button></div>
       <div id="rt-zone-ctl" hidden>
@@ -720,9 +775,10 @@ function buildTools() {
       if (!edit.zone) return;
       edit.align = false; $("rt-align").checked = false; edit.zone.angle = Number(e.target.value); scheduleRender();
     };
+    $("rt-share").oninput = e => { edit.share = e.target.value === "" ? null : Math.max(0, Math.min(100, Number(e.target.value))); scheduleRender(); };
     $("rt-save").onclick = saveForEveryone;
-    $("rt-undo").onclick = () => { Object.assign(edit, stateFromRecord(recordOf(edit.saved))); renderEdit(); };
-    $("rt-reset").onclick = () => { edit.start = 0; edit.off = [0, 0]; edit.over = {}; edit.zone = null; renderEdit(); };
+    $("rt-undo").onclick = () => { Object.assign(edit, stateFromRecord(recordOf(edit.saved))); edit.ai = 0; buildChannelRow(); renderEdit(); };
+    $("rt-reset").onclick = () => { edit.chs = [channelState({})]; edit.ai = 0; edit.zone = null; buildChannelRow(); renderEdit(); };
     $("rt-token-ok").onclick = async () => {
       const t = $("rt-token").value.trim();
       if (!t) return;
@@ -744,6 +800,26 @@ function buildTools() {
     return d;
   };
   editCtl.addTo(map);
+  buildChannelRow();
+}
+
+function buildChannelRow() {
+  const row = document.getElementById("rt-channels");
+  if (!row) return;
+  const n = edit.chs.length;
+  row.innerHTML = (n > 1 ? edit.chs.map((c, i) => `<button class="close${i === edit.ai ? " primary" : ""}" data-ch="${i}">Channel ${i + 1}</button>`).join("") : "")
+    + `<button class="close" data-ch="add" title="Another water surface, e.g. the old riverbed beside the tailrace">+ Add channel</button>`
+    + (n > 1 ? `<button class="close" data-ch="del">Remove channel ${edit.ai + 1}</button>` : "");
+  row.querySelectorAll("button").forEach(b => b.onclick = () => {
+    const v = b.dataset.ch;
+    if (v === "add") addChannel();
+    else if (v === "del") { edit.chs.splice(edit.ai, 1); edit.ai = Math.max(0, edit.ai - 1); }
+    else edit.ai = Number(v);
+    buildChannelRow(); renderEdit();
+  });
+  const shareRow = document.getElementById("rt-share-row");
+  shareRow.hidden = n < 2;
+  document.getElementById("rt-share").value = edit.share ?? "";
 }
 
 function startEdit(s, g) {
@@ -752,8 +828,9 @@ function startEdit(s, g) {
   const saved = stateFromRecord(SAVED[s.id]);
   let draft = null;
   try { draft = JSON.parse(localStorage.getItem("draft:" + s.id) || "null"); } catch (e) { /* ignore */ }
-  edit = { site: s, o, kx, saved, ...stateFromRecord(draft || SAVED[s.id]),
+  edit = { site: s, o, kx, saved, ...stateFromRecord(draft || SAVED[s.id]), ai: 0,
     spacing: view.spacing ?? 0, showWidths: view.showWidths ?? true, align: true, saveMsg: "" };
+  bindActiveChannel(edit);
   // the whole SWORD line: upstream part, the 1 km reach and 3 km further down (same as screening.py)
   const fore = g.fore && g.fore.length ? g.fore : [g.window[0]];
   const line = [...fore.slice(0, -1), ...g.window, ...(g.next || [])];
@@ -768,7 +845,6 @@ function startEdit(s, g) {
   edit.reachLen = edit.D[i0 + g.window.length - 1];
   if (edit.zone) edit.align = false;
 
-  if (edit.start == null) edit.start = 0;
   const handleIcon = cls => L.divIcon({ className: "drag-handle " + cls, html: cls === "zone" ? "" : "✥", iconSize: [22, 22] });
   const endDrag = () => { suppressClick = true; setTimeout(() => { suppressClick = false; }, 60); };
   edit.handle = L.marker(o, { draggable: true, icon: handleIcon("reach"), zIndexOffset: 1000 })

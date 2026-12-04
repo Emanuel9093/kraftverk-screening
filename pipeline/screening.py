@@ -241,12 +241,16 @@ def main():
         # edits from the website: the reach moved onto the river and banks set along it
         site["B_sword"] = site["B"]
         e = edits.get(site["id"]) or {}
-        mw = sorted((float(d), float(l), float(r)) for d, l, r in e.get("widths", []) if l + r > 0)
-        off = e.get("off") or [0, 0]
-        start = float(e.get("start") or 0)
-        moved = math.hypot(*off) >= 1 or abs(start) >= 1
+        # one channel in the flat form, or several as "channels" (e.g. tailrace and old riverbed)
+        chans = e.get("channels") or [e]
+        ch_w = [sorted((float(d), float(l), float(r)) for d, l, r in c.get("widths", []) if l + r > 0) for c in chans]
+        mw = [w for ws in ch_w for w in ws]
+        c0 = chans[0]
+        off = c0.get("off") or [0, 0]
+        start = float(c0.get("start") or 0)
+        moved = math.hypot(*off) >= 1 or abs(start) >= 1 or len(chans) > 1
         g = geometry.get(site["id"])
-        site["manual_widths"] = [[round(d), round(l, 1), round(r, 1)] for d, l, r in mw]
+        site["manual_widths"] = [[round(d), round(l, 1), round(r, 1)] for d, l, r in ch_w[0]]
         site["B_source"] = "SWORD (median over 1 km)"
         if moved and g and g.get("window"):
             pts, D, _ = river_line(g)
@@ -258,10 +262,29 @@ def main():
         site["edited_by"] = e.get("by", "")
         site["edited_at"] = e.get("at", "")
         outlet_checked = site.get("outlet_source") == "manual" or moved
-        if (mw or abs(start) >= 1) and g and g.get("window"):
-            site["B"] = round(width_profile_median(g, mw, start), 1)
-            site["B_source"] = (f"SWORD + {len(mw)} bank position{'s' if len(mw) != 1 else ''} set on the website (median over the reach)"
-                                if mw else "SWORD along the reach from the release point set on the website")
+        site["channels"] = []
+        if (mw or abs(start) >= 1 or len(chans) > 1) and g and g.get("window"):
+            widths = [width_profile_median(g, w, float(c.get("start") or 0)) for c, w in zip(chans, ch_w)]
+            shares = [c.get("share") for c in chans]
+            if any(sh is not None for sh in shares):
+                # channels without a share split what the others leave
+                rest = max(0.0, 100 - sum(sh for sh in shares if sh is not None))
+                n_missing = sum(sh is None for sh in shares)
+                shares = [sh if sh is not None else round(rest / n_missing, 1) for sh in shares]
+            site["channels"] = [{"B": round(b, 1), "share": sh} for b, sh in zip(widths, shares)]
+            if len(chans) > 1 and all(sh is None for sh in shares):
+                # parallel channels at the same water level and slope behave like one channel of the summed
+                # width (wide-channel Manning: same depth in each) – the land between is excluded
+                site["B"] = round(sum(widths), 1)
+                site["B_source"] = (f"{len(chans)} channels set on the website, summed width "
+                                    f"({' + '.join(f'{b:.0f}' for b in widths)} m, land between excluded)")
+            elif len(chans) > 1:
+                site["B"] = round(widths[0], 1)   # replaced by the best channel below
+                site["B_source"] = f"{len(chans)} channels set on the website, each with its share of the flow"
+            else:
+                site["B"] = round(widths[0], 1)
+                site["B_source"] = (f"SWORD + {len(mw)} bank position{'s' if len(mw) != 1 else ''} set on the website (median over the reach)"
+                                    if mw else "SWORD along the reach from the release point set on the website")
         series = read_series(SHYPE_DIR / f"{site['id']}.csv")
         if series is not None:
             site["Q50"] = float(np.percentile(series, 50))
@@ -270,14 +293,32 @@ def main():
         # wider width uncertainty where SWORD is unreliable or the outlet is not verified
         geo_flags = int(site.get("sword_unreliable") == "1") + int(site.get("outlet_source", "").startswith("nearest"))
         site["B_rel"] = CONFIG["uncertainty"]["B_rel"] + 0.15 * geo_flags if not outlet_checked else None
-        width_measured = len(mw) >= MIN_MANUAL_WIDTHS
+        width_measured = all(len(w) >= MIN_MANUAL_WIDTHS for w in ch_w)
         if width_measured:
             site["B_rel"] = B_REL_MEASURED
         has_data = all(site[k] for k in ("Q50", "B", "S")) and site["Q95"] is not None
         if has_data:
             site["Q95"] = max(site["Q95"], 0.01)
             ps, qs, dc_src = duration_curve(site, series)
-            mc = monte_carlo(site, rng)
+            per_channel = [c for c in site["channels"] if c["share"] is not None and c["share"] > 0]
+            if len(site["channels"]) > 1 and per_channel:
+                # each channel with its own share of the flow; the site counts as its best channel
+                best = None
+                for i, c in enumerate(site["channels"]):
+                    if not c["share"]:
+                        continue
+                    f = c["share"] / 100
+                    sub = {**site, "B": c["B"], "Q50": site["Q50"] * f, "Q95": max(site["Q95"] * f, 0.01)}
+                    m = monte_carlo(sub, np.random.default_rng(CONFIG["seed"] + i))
+                    c["P_suitable"] = round(m["P_suitable"], 3)
+                    c["P_velocity"] = round(m["P_velocity"], 3)
+                    if best is None or m["P_suitable"] > best[1]["P_suitable"]:
+                        best = (i, m)
+                mc = best[1]
+                site["B"] = site["channels"][best[0]]["B"]
+                site["B_source"] += f" (best: channel {best[0] + 1})"
+            else:
+                mc = monte_carlo(site, rng)
         else:
             ps, qs, dc_src, mc = [], [], "", None
 
@@ -328,6 +369,9 @@ def main():
                             if flag.startswith("moved") else
                             "The reach looks like the reservoir above the dam (" + flag.split("(", 1)[-1].rstrip(")") +
                             "). Slide the release point past the dam on the website.")
+        if int(float(site.get("n_channels") or 1)) > 1 and len(chans) < 2:
+            warnings.append(f"SWORD shows {int(float(site['n_channels']))} channels in this reach – islands or land may be counted as river. "
+                            "Split it into channels on the website so the land between is excluded.")
         if site.get("sword_type") == "3":
             warnings.append("SWORD classes this reach as a lake on the river – deep but probably slow.")
         if site["S"] and site["S"] >= 0.01:
@@ -351,6 +395,7 @@ def main():
             "B_sword": site["B_sword"],
             "B_source": site["B_source"],
             "manual_widths": site["manual_widths"],
+            "channels": site["channels"],
             "edited_by": site["edited_by"],
             "edited_at": site["edited_at"],
             "removed_at_step": step,
