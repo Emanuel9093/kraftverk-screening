@@ -358,7 +358,7 @@ def section_points(g, ch):
         # bank lines: outward from 10 m inside the mapped edge (not past the middle) to 20 m outside it
         tl = np.arange(max(c, left - 10), left + 20.01, 1.0)
         tr = np.arange(min(c, -right + 10), -right - 20.01, -1.0)
-        out.append({"d": float(d), "B": float(w), "N": n0 + nrm_n * c, "E": e0 + nrm_e * c,
+        out.append({"d": float(d), "B": float(w), "lr": (float(left), float(right)), "N": n0 + nrm_n * c, "E": e0 + nrm_e * c,
                     "pN": n0 + nrm_n * t, "pE": e0 + nrm_e * t,
                     "banks": [(np.abs(tt - c), n0 + nrm_n * tt, e0 + nrm_e * tt, edge)
                               for tt, edge in ((tl, left - c), (tr, right + c))]})
@@ -537,8 +537,8 @@ def main():
             cf.write_text(json.dumps({"z": levels, "meta": meta}, separators=(",", ":")), encoding="utf-8")
         rec = {"channels": [], "channel_source": chan_src, "survey": meta.get("survey"), "tiles": meta.get("tiles", {})}
         sigma_z = float((meta.get("survey") or {}).get("sigma_z_m") or SIGMA_Z_M)
-        for sc in secs:
-            ds, ss, zs, Bs, sp, bk = [], [], [], [], [], []
+        for sc, chan in zip(secs, chans):
+            ds, ss, zs, Bs, sp, bk, lr = [], [], [], [], [], [], []
             path, prev = 0.0, None
             for x in sc:
                 v = [levels.get(key(n, e)) for n, e in zip(x["pN"], x["pE"])]
@@ -552,6 +552,7 @@ def main():
                 ss.append(round(path, 1))
                 zs.append(round(float(np.median(v)), 3))
                 Bs.append(round(x["B"], 1))
+                lr.append([round(x["lr"][0], 1), round(x["lr"][1], 1)])
                 sp.append(round(float(np.percentile(v, 90) - np.percentile(v, 10)), 3))
                 sides = []
                 for u, bn, be, edge in x["banks"]:
@@ -568,7 +569,11 @@ def main():
                   "reach_basis": basis, "flat": basis == "flat",
                   "share": {k: round(q.count(k) / len(q), 2) for k in ("water", "flat", "land")} if q else {},
                   # per section [left, right]: [bank angle in degrees, laser shoreline outside the mapped edge in m]
-                  "bank": bk}
+                  "bank": bk,
+                  # where the banks were when this ran: [left, right] m from the river line, and the sideways
+                  # shift of the line (east, north) – the website draws the strips there and fades them once
+                  # the banks have been moved
+                  "lr": lr, "off": [round(float(v), 2) for v in chan["off"]]}
             for side, name in ((0, "left"), (1, "right")):
                 a = [b[side][0] for b, qq in zip(bk, q) if b[side] is not None and qq != "land"]
                 if len(a) >= 3:

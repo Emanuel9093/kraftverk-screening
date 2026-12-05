@@ -1052,7 +1052,7 @@ function niceTicks(max, n) {
 // Action reruns screening.py and redeploys the site.
 const KY = 111320;
 const ZONE_COLOR = "#00e5ff";
-const BANK_COLOR = "#e0201b", BANK_STRIP_M = 10;   // bank-slope strips outside each bank
+const BANK_COLOR = "#e0201b", BANK_STRIP_M = 10, BANK_STALE_M = 3;   // bank-slope strips outside each bank
 const ZONE_LEN = 20, ZONE_WID = 10;              // m, long side along the flow
 const NODE_OVERRIDE_M = 50;                      // a SWORD node this close to a set bank is replaced (as in screening.py)
 const REPO = "Emanuel9093/kraftverk-screening", EDITS_PATH = "docs/data/edits.json";
@@ -1493,26 +1493,53 @@ function renderEdit() {
   layers.push(shape);
   layers.push(L.polyline(S.map(s => s.cll), { color: warn, weight: 2, interactive: false }));
 
-  // Bank slope from Lantmäteriet's ground model: a red strip BANK_STRIP_M wide outside each bank, darker where
-  // the bank is steeper (angle over 10 m up from the laser shoreline). Indicator only.
+  // Bank slope from Lantmäteriet's ground model, drawn where it was measured: from the laser shoreline (the first
+  // ground 0.15 m above the water) BANK_STRIP_M up the bank, darker where steeper. The banks as they were when
+  // fetch_dem.py ran are kept in dem_profiles.json; where they have been moved since (or the reach no longer
+  // covers the section) the strip is faded: the angle belongs to the old banks until fetch_dem.py runs again.
   if (edit.showBanks) {
-    const P = S.map(s => ({ bank: bankDegAt(edit.ai, s.d) }));
-    for (let i = 0; i < S.length - 1; i++) {
-      const a = S[i], b = S[i + 1];
-      [0, 1].forEach(side => {
-        const vals = [P[i], P[i + 1]].map(p => (p && p.bank ? p.bank[side] : null)).filter(v => v !== null);
-        if (!vals.length) return;
-        const deg = vals.reduce((x, y) => x + y, 0) / vals.length;
-        const sg = side ? -1 : 1, w = BANK_STRIP_M;
-        const e1 = side ? a.rgt : a.lft, e2 = side ? b.rgt : b.lft;
-        const quad = [e1, e2, [e2[0] + sg * b.nx * w, e2[1] + sg * b.ny * w], [e1[0] + sg * a.nx * w, e1[1] + sg * a.ny * w]];
-        const cls = deg >= 30 ? "steep" : deg >= 10 ? "moderate" : "gentle";
-        layers.push(L.polygon(quad.map(c => xyToLL(c[0], c[1])), { stroke: false, fillColor: BANK_COLOR,
-          fillOpacity: 0.1 + 0.7 * Math.min(deg / 40, 1), bubblingMouseEvents: false })
-          .bindTooltip(`${side ? "Right" : "Left"} bank ${Math.round(deg)}° (${cls}), ${Math.round(a.d - edit.start)} m below the release point –
-            from Lantmäteriet's ground model; steep banks often go with deep water near them. An indicator, not a depth.`, { sticky: true }));
+    const c = demChannel(edit.ai), stale = { n: 0, all: 0 };
+    if (c && c.bank && c.lr) {
+      const geo = c.d.map((d, k) => {
+        const p = lineAt(d), p0 = lineAt(d - 5), p1 = lineAt(d + 5);
+        let ux = p1[0] - p0[0], uy = p1[1] - p0[1]; const len = Math.hypot(ux, uy) || 1;
+        const nx = -uy / len, ny = ux / len, [Lc, Rc] = bankAt(d), off = c.off || [0, 0];
+        return [0, 1].map(side => {
+          const b = c.bank[k] && c.bank[k][side];
+          if (!b) return null;
+          const sg = side ? -1 : 1, was = c.lr[k][side], now = side ? Rc : Lc;
+          const ex = p[0] + off[0] + sg * nx * was, ey = p[1] + off[1] + sg * ny * was;           // edge then
+          const cx = p[0] + edit.off[0] + sg * nx * now, cy = p[1] + edit.off[1] + sg * ny * now;  // edge now
+          const moved = Math.hypot(cx - ex, cy - ey) > BANK_STALE_M || d < edit.start - 5 || d > reachEnd() + 5;
+          const u0 = b[1], u1 = b[1] + BANK_STRIP_M;
+          return { d, deg: b[0], shoreOff: b[1], moved,
+            inner: [ex + sg * nx * u0, ey + sg * ny * u0], outer: [ex + sg * nx * u1, ey + sg * ny * u1] };
+        });
       });
+      for (let k = 0; k < geo.length - 1; k++) {
+        if (c.d[k + 1] - c.d[k] > 15) continue;
+        [0, 1].forEach(side => {
+          const g1 = geo[k][side], g2 = geo[k + 1][side];
+          if (!g1 || !g2) return;
+          const deg = (g1.deg + g2.deg) / 2, moved = g1.moved || g2.moved;
+          stale.all++; if (moved) stale.n++;
+          const cls = deg >= 30 ? "steep" : deg >= 10 ? "moderate" : "gentle";
+          const quad = [g1.inner, g2.inner, g2.outer, g1.outer];
+          const where = g1.shoreOff >= 0 ? `${Math.round(g1.shoreOff)} m outside` : `${Math.round(-g1.shoreOff)} m inside`;
+          layers.push(L.polygon(quad.map(q => xyToLL(q[0], q[1])), moved
+            ? { color: BANK_COLOR, weight: 1, dashArray: "3 3", fillColor: "#999", fillOpacity: 0.25, bubblingMouseEvents: false }
+            : { stroke: false, fillColor: BANK_COLOR, fillOpacity: 0.1 + 0.7 * Math.min(deg / 40, 1), bubblingMouseEvents: false })
+            .bindTooltip((moved ? "<b>Out of date:</b> the bank has been moved since this was computed – run fetch_dem.py again.<br>" : "")
+              + `${side ? "Right" : "Left"} bank ${Math.round(deg)}° (${cls}) over the ${BANK_STRIP_M} m above the laser shoreline,
+              which lies ${where} the bank as it was set then; ${Math.round(g1.d - edit.start)} m below the release point.<br>
+              Ground model (trees and buildings removed): steep banks often go with deep water near them. An indicator, not a depth.`,
+              { sticky: true }));
+        });
+      }
     }
+    const st = $("rt-bank-status");
+    if (st) st.innerHTML = stale.n ? `⚠ ${stale.n} of ${stale.all} bank-slope strips (grey) were computed for banks that have since been
+      moved. Save, then run <code>python pipeline/fetch_dem.py</code> (with the Lantmäteriet login) and the screening again.` : "";
   }
 
   // Cross-sections: width label, click the centre to type a width, drag either bank end.
@@ -1759,7 +1786,7 @@ function buildTools() {
       <label>Measurement every <select id="rt-spacing">${[0, 100, 50, 30, 25, 10].map(opt).join("")}</select></label>
       <label><input type="checkbox" id="rt-widths"${edit.showWidths ? " checked" : ""}> Show width at each measurement</label>
       ${hasBanks()
-        ? `<label><input type="checkbox" id="rt-banks"${edit.showBanks ? " checked" : ""}> Show bank slope (red, 10 m outside each bank)</label>` : ""}
+        ? `<label><input type="checkbox" id="rt-banks"${edit.showBanks ? " checked" : ""}> Show bank slope (red, the 10 m above the laser shoreline)</label><div id="rt-bank-status" class="sub"></div>` : ""}
       <div class="sub"><b>✥ = release point:</b> drag it along the river to where the water leaves the plant (e.g. the tunnel mouth).
         Drag the yellow area to shift it sideways. Drag the end dots of a cross-section to move one bank, the middle dot to move the
         whole channel sideways; click the middle dot to type a width.</div>
@@ -1935,7 +1962,7 @@ function drawReach(s) {
       <div><span class="dot" style="background:${warn};border-color:#191919"></span>Outlet according to SWORD (fixed)</div>
       <div><span class="ln solid"></span>Cross-section: drag the end dots onto the banks, the middle dot sideways</div>
       <div><span class="sw" style="background:${ZONE_COLOR}"></span>Bank set by hand / 10 × 20 m zone</div>
-      <div><span class="sw" style="background:linear-gradient(90deg, rgba(224,32,27,0.15), rgba(224,32,27,0.8))"></span>Bank slope, 10 m outside each bank: light gentle (&lt; 10°) – dark steep (≥ 30°)</div>
+      <div><span class="sw" style="background:linear-gradient(90deg, rgba(224,32,27,0.15), rgba(224,32,27,0.8))"></span>Bank slope over the 10 m above the laser shoreline: light gentle (&lt; 10°) – dark steep (≥ 30°); grey dashed: banks moved since</div>
       <div><span class="ln"></span>Past the dam to the outlet</div>
       <div><span class="ln dot"></span>Further downstream</div>
       <div><span class="dot out" style="border-color:#fff"></span>JRC coordinate</div>
