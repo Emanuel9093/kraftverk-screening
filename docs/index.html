@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hydropower outlet screening – next measurement</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header>
@@ -93,6 +93,60 @@
     <thead><tr><th>Dominant parameter</th><th>Next measurement</th></tr></thead>
     <tbody id="measure-table"></tbody>
   </table>
+</section>
+
+<section class="card method" id="depth-estimates">
+  <h2>Two depth estimates</h2>
+  <p>Open data gives no measured depth, so step 3 uses the more favourable of two estimates. They err in opposite directions:
+    Manning assumes a natural channel at low flow, the tailrace estimate a dug channel at full turbine flow. A real bed survey replaces both.</p>
+  <svg class="depth-fig" viewBox="0 0 680 380" role="img" aria-labelledby="df-t df-d">
+    <title id="df-t">Manning depth and tailrace depth</title>
+    <desc id="df-d">Left: Manning gives the mean depth of a natural cross-section at Q95, times a factor for the deep channel. Right: a tailrace is dug for the turbine flow, so its depth is the turbine flow divided by width times velocity.</desc>
+    <defs><marker id="df-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g class="df-ink">
+      <text class="df-h" x="180" y="30" text-anchor="middle">Manning – "local depth"</text>
+      <text class="df-s" x="180" y="48" text-anchor="middle">Natural channel at low flow Q95</text>
+      <line x1="70" y1="80" x2="290" y2="80" class="df-arr" marker-start="url(#df-arrow)" marker-end="url(#df-arrow)"/>
+      <text class="df-s" x="180" y="72" text-anchor="middle">B = width</text>
+      <polygon points="70,100 290,100 270,125 220,155 180,178 140,160 100,130" class="df-water"/>
+      <path d="M60,90 L70,100 L100,130 L140,160 L180,178 L220,155 L270,125 L290,100 L300,90" class="df-bed"/>
+      <line x1="80" y1="132" x2="280" y2="132" class="df-mean"/>
+      <line x1="120" y1="102" x2="120" y2="130" class="df-arr" marker-end="url(#df-arrow)"/>
+      <text class="df-s" x="126" y="122">mean h</text>
+      <line x1="180" y1="102" x2="180" y2="176" class="df-arr" marker-end="url(#df-arrow)"/>
+      <text class="df-s" x="188" y="196">kh·h (deep channel)</text>
+      <text class="df-t" x="180" y="232" text-anchor="middle">h = (Q95 · n / (B · √S))^0.6</text>
+      <text class="df-s" x="180" y="254" text-anchor="middle">Q95 low flow, n roughness, S slope</text>
+      <text class="df-s" x="180" y="274" text-anchor="middle">Deep channel: h × kh, kh assumed 1.0–2.5</text>
+      <line x1="340" y1="20" x2="340" y2="350" class="df-sep"/>
+      <text class="df-h" x="510" y="30" text-anchor="middle">Tailrace – "tailrace depth"</text>
+      <text class="df-s" x="510" y="48" text-anchor="middle">Dug for the turbine flow</text>
+      <rect x="360" y="80" width="60" height="110" class="df-water"/>
+      <rect x="420" y="70" width="10" height="130" class="df-dam"/>
+      <circle cx="440" cy="180" r="8" class="df-bed"/>
+      <text class="df-s" x="454" y="206">turbine</text>
+      <rect x="440" y="130" width="190" height="60" class="df-water"/>
+      <path d="M440,130 L440,190 L630,190" class="df-bed"/>
+      <line x1="360" y1="130" x2="420" y2="130" class="df-mean"/>
+      <line x1="385" y1="82" x2="385" y2="128" class="df-arr" marker-start="url(#df-arrow)" marker-end="url(#df-arrow)"/>
+      <text class="df-s" x="392" y="110">H</text>
+      <line x1="470" y1="160" x2="550" y2="160" class="df-flow" marker-end="url(#df-arrow)"/>
+      <text class="df-s" x="476" y="150">v = 1–2 m/s</text>
+      <line x1="610" y1="132" x2="610" y2="188" class="df-arr" marker-start="url(#df-arrow)" marker-end="url(#df-arrow)"/>
+      <text class="df-s" x="616" y="164">h</text>
+      <text class="df-t" x="510" y="232" text-anchor="middle">Q = P / (ρ · g · H · 0.9)</text>
+      <text class="df-t" x="510" y="254" text-anchor="middle">h = Q / (B · v)</text>
+      <text class="df-s" x="510" y="274" text-anchor="middle">P capacity, H head, B channel width</text>
+      <text class="df-h" x="180" y="312" text-anchor="middle">Example: Stornorrfors</text>
+      <text class="df-s" x="180" y="332" text-anchor="middle">Q95 144 m³/s, B 59 m, S 1.3 ‰</text>
+      <text class="df-s" x="180" y="352" text-anchor="middle">h ≈ 1.7 m, with deep channel 1.7–4.2 m</text>
+      <text class="df-h" x="510" y="312" text-anchor="middle">Example: Stornorrfors</text>
+      <text class="df-s" x="510" y="332" text-anchor="middle">P 575 MW, H 75 m → Q ≈ 870 m³/s</text>
+      <text class="df-s" x="510" y="352" text-anchor="middle">h ≈ 870 / (59 · 1.5) ≈ 9.9 m</text>
+    </g>
+  </svg>
+  <p class="sub">The tailrace estimate varies v over 1–2 m/s and the head by ±5–30 % (published, JRC or SWORD head), so it is a range
+    (here 7–15 m). It assumes the channel is as wide as the river reach and that the water leaves through a dug channel.</p>
 </section>
 
 <section class="card method">
