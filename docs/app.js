@@ -51,6 +51,13 @@ const $ = id => document.getElementById(id);
 const announce = msg => { const l = $("live"); if (l) l.textContent = msg; };
 
 // Step at which a site drops out (class unsuitable in step 5 counts as removed there).
+// Removed at step 2: the lake or dam downstream backs the water up over the zone. Manning's depth and velocity
+// assume water flowing down a slope, so they do not describe these reaches (deep, slow water) and are not shown.
+const impounded = (s) => s.removed_at_step === 2;
+const IMP_SHORT = "not applicable: impounded (step 2)";
+const impText = (s) => `<b>Not applicable – the water here is backed up.</b> ${esc(s.reason)}. The water is then deep and slow,
+  set by the level of the lake or dam downstream. Manning's equation assumes water flowing down a slope and would give a thin,
+  fast layer (${fmt(s.mc.h95_nominal)} m, ${fmt(s.mc.v50_nominal)} m/s) – not a real depth, so it is not used.`;
 const outStep = (s) => s.removed_at_step ?? (s.class === "unsuitable" ? 5 : null);
 const passedStep = (s, k) => !(k >= 1 && isGone(s)) && (outStep(s) === null || outStep(s) > k);
 const isOut = (s, k) => showDiscarded ? !isGone(s) : criteria.size ? !matches(s) : !passedStep(s, k);
@@ -699,11 +706,11 @@ const LIST_COLS = [
     v: s => s.next_measurement ? s.next_measurement.measurement : s.reason || "",
     t: s => s.next_measurement ? esc(s.next_measurement.measurement) : outStep(s) ? `${SHORT[outStep(s)]}: ${esc(s.reason)}` : "–" },
   { h: "Potential", v: s => s.promise, t: s => fmt(s.promise), num: true, desc: true },
-  { h: "P(depth)", v: s => s.mc.P_depth, t: s => fmt(s.mc.P_depth), num: true, desc: true },
-  { h: "P(velocity)", v: s => s.mc.P_velocity, t: s => fmt(s.mc.P_velocity), num: true, desc: true },
-  { h: "h(Q95) m", v: s => s.mc.h95_nominal, t: s => fmt(s.mc.h95_nominal), num: true, desc: true },
+  { h: "P(depth)", v: s => impounded(s) ? null : s.mc.P_depth, t: s => impounded(s) ? `<span title="${IMP_SHORT}">–</span>` : fmt(s.mc.P_depth), num: true, desc: true },
+  { h: "P(velocity)", v: s => impounded(s) ? null : s.mc.P_velocity, t: s => impounded(s) ? `<span title="${IMP_SHORT}">–</span>` : fmt(s.mc.P_velocity), num: true, desc: true },
+  { h: "h(Q95) m", v: s => impounded(s) ? null : s.mc.h95_nominal, t: s => impounded(s) ? `<span title="${IMP_SHORT}">–</span>` : fmt(s.mc.h95_nominal), num: true, desc: true },
   { h: "Tailrace depth m", v: s => s.tailrace && s.tailrace.h_nominal, t: s => fmt(s.tailrace && s.tailrace.h_nominal, 1), num: true, desc: true },
-  { h: "v(Q50) m/s", v: s => s.mc.v50_nominal, t: s => fmt(s.mc.v50_nominal), num: true, desc: true },
+  { h: "v(Q50) m/s", v: s => impounded(s) ? null : s.mc.v50_nominal, t: s => impounded(s) ? `<span title="${IMP_SHORT}">–</span>` : fmt(s.mc.v50_nominal), num: true, desc: true },
   { h: "Q50 m³/s", v: s => s.Q50, t: s => fmt(s.Q50, 0), num: true, desc: true },
   { h: "Q95 m³/s", v: s => s.Q95, t: s => fmt(s.Q95, 0), num: true, desc: true },
   { h: "Width m", v: s => s.B, t: s => fmt(s.B, 0), num: true },
@@ -809,13 +816,15 @@ function showFactsheet(id, opts = {}) {
         <dl class="kv">
           <dt>Depth basis</dt><dd>${s.depth_basis}</dd>
           ${SGU[s.id] ? `<dt>Deposits beside the river</dt><dd>${SGU[s.id].text}<br><span class="sub">SGU soil map along the 1 km reach (${SGU[s.id].n} bank points; water and unclassified left out). It shows the banks, not the bed: till, bedrock and gravel suggest a hard, stable bed; sand and silt a bed that can scour and fill in; fill is embankments or the tailrace.</span></dd>` : ""}
+          ${impounded(s) ? `</dl><p class="sub">${impText(s)}</p><dl class="kv">` : `
           <dt>Mean depth at Q95</dt><dd>${fmt(s.mc.h95_nominal)} m (local requirement ≥ ${fmt(c.min_depth_m, 1)} m)</dd>
           <dt>Local depth, 5–95 %</dt><dd>${fmt(s.mc.h95_p05_p95[0])} – ${fmt(s.mc.h95_p05_p95[1])} m</dd>
           <dt>Mean velocity at Q50</dt><dd>${fmt(s.mc.v50_nominal)} m/s (requirement &gt; ${fmt(c.min_velocity_ms, 1)} m/s)</dd>
           <dt>Local velocity, 5–95 %</dt><dd>${fmt(s.mc.v50_p05_p95[0])} – ${fmt(s.mc.v50_p05_p95[1])} m/s</dd>
+        `}
         </dl>
-        <div class="probs">${[["P(depth)", s.mc.P_depth], ["P(velocity)", s.mc.P_velocity], ["<b>P(suitable)</b>", s.mc.P_suitable]]
-          .map(([l, v]) => `<span>${l}</span><span class="prob-track"><span class="prob-fill" style="width:${Math.round((v || 0) * 100)}%;background:${probColor(v)}"></span></span><span class="prob-val">${fmt(v)}</span>`).join("")}</div>
+        ${impounded(s) ? "" : `<div class="probs">${[["P(depth)", s.mc.P_depth], ["P(velocity)", s.mc.P_velocity], ["<b>P(suitable)</b>", s.mc.P_suitable]]
+          .map(([l, v]) => `<span>${l}</span><span class="prob-track"><span class="prob-fill" style="width:${Math.round((v || 0) * 100)}%;background:${probColor(v)}"></span></span><span class="prob-val">${fmt(v)}</span>`).join("")}</div>`}
         <h3>Inputs</h3>
         <dl class="kv">
           <dt>Q50 / Q95</dt><dd>${fmt(s.Q50, 0)} / ${fmt(s.Q95, 0)} m³/s</dd>
@@ -928,7 +937,7 @@ function showSummary(id) {
       </div>` : `<div class="note-box quiet"><span>No measurement is recommended: ${esc(s.reason || "this plant left the screening earlier.")}</span></div>`}
       <div class="criteria-box pcard">
       <h3>Does it meet the criteria?</h3>
-      <dl class="kv">
+      ${impounded(s) ? `<p class="sub">${impText(s)}</p>` : `<dl class="kv">
         <dt>Depth at Q95</dt><dd>${fmt(s.mc.h95_nominal)} m <span class="q">(≥ ${fmt(c.min_depth_m, 1)} m required)</span></dd>
         <dt>Velocity at Q50</dt><dd>${fmt(s.mc.v50_nominal)} m/s <span class="q">(&gt; ${fmt(c.min_velocity_ms, 1)} m/s required)</span></dd>
       </dl>
@@ -936,7 +945,7 @@ function showSummary(id) {
         ${bar("P(depth)", s.mc.P_depth)}
         ${bar("P(velocity)", s.mc.P_velocity)}
         ${bar("<b>P(suitable)</b>", s.mc.P_suitable)}
-      </div>
+      </div>`}
       </div>
       ${GEOM[s.id] && GEOM[s.id].src === "osm" ? `<div class="note-box quiet"><span>River too narrow for SWORD: the line is the OpenStreetMap waterway nearest the plant. Draw the outlet and banks to assess it.</span></div>` : ""}
       <div id="flow-slot">${flowButton(s)}</div>
@@ -1533,7 +1542,7 @@ function renderEdit() {
               + `${side ? "Right" : "Left"} bank ${Math.round(deg)}° (${cls}) over the ${BANK_STRIP_M} m above the laser shoreline,
               which lies ${where} the bank as it was set then; ${Math.round(g1.d - edit.start)} m below the release point.<br>
               Ground model (trees and buildings removed): steep banks often go with deep water near them. An indicator, not a depth.`,
-              { sticky: true }));
+              { sticky: true, direction: "auto", className: "bank-tip" }));
         });
       }
     }

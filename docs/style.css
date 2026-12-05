@@ -763,3 +763,6 @@ nav#steps button.discarded-chip[aria-pressed="true"] { background: #A40E26; bord
 #panel-site #flow-slot { margin: var(--s3) 0; }
 /* map buttons: centre on the outlet / all of Sweden */
 .view-buttons a { font-weight: 600; font-size: 13px; }
+
+/* bank-slope tooltip: wrap the text instead of running off the map */
+.leaflet-tooltip.bank-tip { white-space: normal; width: 300px; }

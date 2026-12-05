@@ -507,8 +507,12 @@ def main():
         key = lambda n, e: f"{round(e)},{round(n)}"
         missing = [(n, e) for n, e in zip(allN, allE) if key(n, e) not in levels]
         if missing and offline:
-            if not levels:
-                continue
+            # the reach has changed since the levels were fetched: a profile from part of the points would be
+            # wrong, so keep the last full one (its banks show as moved on the website) until a run with the login
+            print(f"  [{i}/{len(sids)}] {sid}: {len(missing)} levels not cached – kept the previous profile; run without --offline")
+            if sid in old:
+                out[sid] = old[sid]
+            continue
         elif missing:
             lats = [p[0] for p in g["window"] + g.get("next", [])] + [p[0] for p in g.get("fore", [])]
             lons = [p[1] for p in g["window"] + g.get("next", [])] + [p[1] for p in g.get("fore", [])]

@@ -807,15 +807,15 @@ def main():
             reason = f"P(suitable) = {mc['P_suitable']:.2f}"
 
         # P(suitable) set by hand on the website (e.g. 0 where the outlet is a submerged tunnel): overrides the class
-        ps = (edits.get(site["id"]) or {}).get("p_suitable")
+        p_set = (edits.get(site["id"]) or {}).get("p_suitable")
         site["p_manual"] = None
-        if isinstance(ps, dict) and ps.get("p") is not None:
-            pm = min(max(float(ps["p"]), 0.0), 1.0)
-            site["p_manual"] = {"p": pm, "note": ps.get("note", ""), "by": (edits.get(site["id"]) or {}).get("by", ""),
+        if isinstance(p_set, dict) and p_set.get("p") is not None:
+            pm = min(max(float(p_set["p"]), 0.0), 1.0)
+            site["p_manual"] = {"p": pm, "note": p_set.get("note", ""), "by": (edits.get(site["id"]) or {}).get("by", ""),
                                 "computed": {"class": k, "reason": reason}}
             step, k, tier = None, classify(pm), None
             reason = (f"P(suitable) = {pm:.2f} set by hand" + (f" ({site['p_manual']['by']})" if site["p_manual"]["by"] else "")
-                      + (f": {ps['note']}" if ps.get("note") else "") + f" – the screening gave: {site['p_manual']['computed']['reason']}")
+                      + (f": {p_set['note']}" if p_set.get("note") else "") + f" – the screening gave: {site['p_manual']['computed']['reason']}")
         p_w = (p_width_ok(site["B"], site.get("B_rel") or CONFIG["uncertainty"]["B_rel"], CONFIG["soft"]["max_width_m"])
                if mc is not None else None)
         nxt = None
