@@ -607,6 +607,20 @@ function renderEdit() {
       const [x, y] = llToXY(z.c[0], z.c[1]); z.c = xyToLL(x + dx, y + dy); scheduleRender();
     });
     layers.push(rect);
+    // rotate handle: a dot beyond the zone's short end, drag it around the centre
+    const rr = z.angle * Math.PI / 180, reach = ZONE_LEN / 2 + 6;
+    const rot = L.circleMarker(xyToLL(zx + reach * Math.cos(rr), zy + reach * Math.sin(rr)),
+      { radius: 7, color: "#191919", weight: 1.5, fillColor: "#ffffff", fillOpacity: 1, bubblingMouseEvents: false, className: "mid-handle" })
+      .bindTooltip("Drag to rotate the zone");
+    layers.push(L.polyline([xyToLL(zx + ZONE_LEN / 2 * Math.cos(rr), zy + ZONE_LEN / 2 * Math.sin(rr)), rot.getLatLng()],
+      { color: "#191919", weight: 1.5, interactive: false }));
+    dragShape(rot, (dx, dy, x, y) => {
+      const [cx, cy] = llToXY(z.c[0], z.c[1]);
+      edit.align = false; const al = document.getElementById("rt-align"); if (al) al.checked = false;
+      z.angle = Math.atan2(y - cy, x - cx) * 180 / Math.PI;
+      scheduleRender();
+    });
+    layers.push(rot);
     zoneText = `<b>Zone:</b> ${fmt(near.d - edit.start, 0)} m below the release point, ${fmt(near.dist, 0)} m from the centreline,
       channel width there ${fmt(widthAt(near.d), 0)} m – ${inside ? (edit.chs.length > 1 ? "fully inside a channel ✓" : "fully inside the yellow area ✓") : "<b>partly outside</b> the channel ✕"}.
       Depth and velocity in the zone still need echo sounder and ADCP.`;
