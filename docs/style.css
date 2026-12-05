@@ -528,6 +528,9 @@ summary { cursor: pointer; font-weight: 600; min-height: 24px; }
 .river-plant { grid-template-columns: 1fr auto; }
 .field-row:hover, .river-row:hover, .river-plant:hover { background: var(--bg-subtle); }
 .field-row:focus-visible, .river-row:focus-visible, .river-plant:focus-visible { outline: 2px solid var(--brand-500); }
+.field-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, .9fr); gap: var(--s3);
+  padding: var(--s2); font-size: 12px; font-weight: 600; color: var(--fg-muted); border-bottom: 1px solid var(--border-muted); }
+.field-head span:last-child { text-align: right; }
 .field-row[aria-current="true"] { background: var(--brand-50); }
 .field-row .meta, .river-row .meta { display: block; font-size: 12px; color: var(--fg-muted); }
 .field-row .pot { display: block; }
