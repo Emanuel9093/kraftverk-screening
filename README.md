@@ -99,6 +99,7 @@ Everything is done on the website. Open a plant and show its outlet on the satel
   with the summed width (land excluded). With a share of the flow (%) per channel, each channel is assessed with
   its share and the best channel counts; channels left on auto split the rest. SWORD shows several channels in
   the reach for 27 plants – they get a warning until they are split;
+- **Banks from map (OSM)** snaps every cross-section of the active channel to the water edge in OpenStreetMap (the Map layer, fetched from Overpass); check and drag them against the satellite image;
 - place a 10 × 20 m zone, drag it, rotate it or align it with the flow, and see whether it fits inside the reach;
 - **Save for everyone.** The edit is committed to `docs/data/edits.json` on GitHub with your own token
   (fine-grained, this repository only, Contents: read and write; it is kept only in your browser).

@@ -392,6 +392,67 @@ function samples() {
   return S;
 }
 
+// ---- banks from the OpenStreetMap water areas (the "Map" layer), checked by eye on the satellite image
+const OSM_CACHE = {};
+const OVERPASS = ["https://overpass.kumi.systems/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass-api.de/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter"];
+async function osmWaterEdges() {
+  const id = edit.site.id;
+  if (OSM_CACHE[id]) return OSM_CACHE[id];
+  const lls = edit.xy.map(p => xyToLL(p[0], p[1]));
+  const lat = lls.map(p => p[0]), lon = lls.map(p => p[1]), pad = 0.004;
+  const bb = [Math.min(...lat) - pad, Math.min(...lon) - pad * 2, Math.max(...lat) + pad, Math.max(...lon) + pad * 2].map(v => v.toFixed(5)).join(",");
+  const q = `[out:json][timeout:25];(way["natural"="water"](${bb});relation["natural"="water"](${bb});way["waterway"="riverbank"](${bb});relation["waterway"="riverbank"](${bb}););out geom;`;
+  let j = null, err = "";
+  for (const url of OVERPASS) {                     // public servers are often busy: try the next one
+    try {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
+      const r = await fetch(url, { method: "POST", body: "data=" + encodeURIComponent(q), signal: ctl.signal });
+      clearTimeout(timer);
+      if (r.ok) { j = await r.json(); break; }
+      err = `${new URL(url).host} ${r.status}`;
+    } catch (e) { err = `${new URL(url).host} ${e.name === "AbortError" ? "timeout" : e.message}`; }
+  }
+  if (!j) throw new Error(err);
+  const segs = [];
+  const addLine = g => { if (!g) return; const xy = g.map(p => llToXY(p.lat, p.lon));
+    for (let i = 1; i < xy.length; i++) segs.push([xy[i - 1], xy[i]]); };
+  j.elements.forEach(e => { if (e.type === "way") addLine(e.geometry); else (e.members || []).forEach(m => addLine(m.geometry)); });
+  return (OSM_CACHE[id] = segs);
+}
+// Distances along the cross-section's normal (from the SWORD line point) where it crosses a water edge.
+function crossings(s, segs, span = 600) {
+  const ts = [], ax = s.x - s.nx * span, ay = s.y - s.ny * span, bx = s.x + s.nx * span, by = s.y + s.ny * span;
+  for (const [p, q] of segs) {
+    const d = (bx - ax) * (q[1] - p[1]) - (by - ay) * (q[0] - p[0]);
+    if (Math.abs(d) < 1e-9) continue;
+    const u = ((p[0] - ax) * (q[1] - p[1]) - (p[1] - ay) * (q[0] - p[0])) / d;
+    const v = ((p[0] - ax) * (by - ay) - (p[1] - ay) * (bx - ax)) / d;
+    if (u >= 0 && u <= 1 && v >= 0 && v <= 1) ts.push(-span + u * 2 * span);
+  }
+  return ts.sort((a, b) => a - b);
+}
+async function autoBanksOSM() {
+  const msg = document.getElementById("rt-osm-msg");
+  msg.textContent = "Fetching water areas from OpenStreetMap…";
+  try {
+    const segs = await osmWaterEdges();
+    if (!segs.length) { msg.textContent = "OpenStreetMap has no water area here – set the banks by hand on the satellite image."; return; }
+    let n = 0, miss = 0;
+    samples().forEach(s => {
+      const ts = crossings(s, segs), tc = (s.L - s.R) / 2;    // probe from the current middle of the channel
+      const above = ts.filter(t => t > tc), below = ts.filter(t => t < tc);
+      if (above.length % 2 === 0 || !below.length) { miss++; return; }   // the middle is not on water
+      const l = above[0], r = -below[below.length - 1];
+      if (l + r < 1) { miss++; return; }
+      edit.over[Math.round(s.d)] = [r1(l), r1(r)]; n++;
+    });
+    msg.textContent = `Banks set at ${n} cross-section${n === 1 ? "" : "s"} from the OpenStreetMap water edge` +
+      (miss ? `; ${miss} skipped (middle not on mapped water – drag them by hand)` : "") + ". Check them against the satellite image.";
+    renderEdit();
+  } catch (e) { msg.textContent = "Could not reach OpenStreetMap (" + e.message + "). Try again in a minute."; }
+}
+
 // Nearest point on the (moved) centreline: distance along it, offset from it and flow angle.
 function nearestOnLine(S, x, y) {
   let best = null;
@@ -786,6 +847,8 @@ function buildTools() {
       <label id="rt-share-row" hidden>Share of the flow in this channel
         <input type="number" id="rt-share" min="0" max="100" step="5" placeholder="auto" style="width:64px"> %</label>
       <hr>
+      <div class="rt-row"><button class="close" id="rt-osm" title="Snap the banks of this channel to the water edge in OpenStreetMap (the Map layer)">Banks from map (OSM)</button></div>
+      <div id="rt-osm-msg" class="sub"></div>
       <div class="rt-row"><button class="close" id="rt-zone">Place 10 × 20 m zone</button></div>
       <div id="rt-zone-ctl" hidden>
         <label><input type="checkbox" id="rt-align"${edit.align ? " checked" : ""}> Align with the flow</label>
@@ -813,6 +876,7 @@ function buildTools() {
     const $ = id => d.querySelector("#" + id);
     $("rt-spacing").onchange = e => { edit.spacing = Number(e.target.value); renderEdit(); };
     $("rt-widths").onchange = e => { edit.showWidths = e.target.checked; renderEdit(); };
+    $("rt-osm").onclick = autoBanksOSM;
     $("rt-zone").onclick = () => { if (edit.zone) { edit.zone = null; renderEdit(); } else placeZone(); };
     $("rt-align").onchange = e => { edit.align = e.target.checked; renderEdit(); };
     $("rt-angle").oninput = e => {
