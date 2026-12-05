@@ -1312,10 +1312,13 @@ function nearestAlongLine(x, y) {
   return best ? best.d : 0;
 }
 
+// A place ruled out for the suggested zone covers ZONE_EXCL_M up and down the river (same rule in screening.py).
+const ZONE_EXCL_M = 30;
+const ruledOut = (i, d) => (edit.excl || []).some(([c, x]) => c === i + 1 && Math.abs(x - d) <= ZONE_EXCL_M);
 // Narrowest cross-section of each channel that still holds the 10 m wide zone (with 1 m to spare on each side).
 function suggestedZones() {
   return edit.chs.map((c, i) => withChannel(i, () => {
-    const all = samples(), S = (all.length > 2 ? all.slice(1, -1) : all).filter(s => s.w >= ZONE_WID + 2);   // ends sit where strips split or merge
+    const all = samples(), S = (all.length > 2 ? all.slice(1, -1) : all).filter(s => s.w >= ZONE_WID + 2 && !ruledOut(i, s.d));   // ends sit where strips split or merge
     if (!S.length) return null;
     const score = s => { const p = profileAt(i, s.d); return p ? p.v50_lo + p.v50 * 1e-3 : null; };   // fastest water where the zone fits, with the low end of the slope
     const withP = S.filter(s => score(s) !== null);
@@ -1324,6 +1327,12 @@ function suggestedZones() {
   })).filter(Boolean);
 }
 
+function ruleOut(z) {
+  edit.excl = edit.excl || [];
+  edit.excl.push([z.ch + 1, Math.round(z.d)]);
+  announce(`Place ${Math.round(z.d - edit.chs[z.ch].start)} m below the start ruled out for the zone. Save for everyone to use it in the screening.`);
+  renderEdit();
+}
 function zoneCornersXY(z) {
   const [cx, cy] = llToXY(z.c[0], z.c[1]), r = z.angle * Math.PI / 180;
   const ux = Math.cos(r), uy = Math.sin(r), hl = ZONE_LEN / 2, hw = ZONE_WID / 2;
@@ -1391,6 +1400,8 @@ function recordOf(e) {
   delete rec.share;
   if (chs.length > 1) rec.channels = chs;
   if (e.zone) rec.zone = { c: [+e.zone.c[0].toFixed(6), +e.zone.c[1].toFixed(6)], angle: Math.round(e.zone.angle) };
+  // places ruled out for the suggested zone (rocks, a weir): [channel (1 = first), metres along the river]
+  if (e.excl && e.excl.length) rec.zone_excluded = e.excl.map(([c, d]) => [c, Math.round(d)]);
   // P(suitable) set by hand (e.g. 0 where the outlet is a submerged tunnel), with the reason
   if (e.pset && e.pset.p !== null && e.pset.p !== "" && !isNaN(e.pset.p))
     rec.p_suitable = { p: Math.max(0, Math.min(1, Number(e.pset.p))), note: (e.pset.note || "").trim() };
@@ -1409,6 +1420,7 @@ function stateFromRecord(rec) {
   return {
     chs: (rec.channels && rec.channels.length ? rec.channels : [rec]).map(channelState),
     zone: rec.zone ? { c: rec.zone.c.slice(), angle: rec.zone.angle } : null,
+    excl: (rec.zone_excluded || []).map(x => x.slice()),
     pset: rec.p_suitable ? { p: rec.p_suitable.p, note: rec.p_suitable.note || "" } : { p: null, note: "" },
   };
 }
@@ -1539,10 +1551,10 @@ function renderEdit() {
             ? { color: BANK_COLOR, weight: 1, dashArray: "3 3", fillColor: "#999", fillOpacity: 0.25, bubblingMouseEvents: false }
             : { stroke: false, fillColor: BANK_COLOR, fillOpacity: 0.1 + 0.7 * Math.min(deg / 40, 1), bubblingMouseEvents: false })
             .bindTooltip((moved ? "<b>Out of date:</b> the bank has been moved since this was computed – run fetch_dem.py again.<br>" : "")
-              + `${side ? "Right" : "Left"} bank ${Math.round(deg)}° (${cls}) over the ${BANK_STRIP_M} m above the laser shoreline,
-              which lies ${where} the bank as it was set then; ${Math.round(g1.d - edit.start)} m below the release point.<br>
-              Ground model (trees and buildings removed): steep banks often go with deep water near them. An indicator, not a depth.`,
-              { sticky: true, direction: "auto", className: "bank-tip" }));
+              + `<b>${side ? "Right" : "Left"} bank ${Math.round(deg)}° (${cls})</b>, ${Math.round(g1.d - edit.start)} m below the release point.<br>
+              Slope over the ${BANK_STRIP_M} m above the laser shoreline (${where} the bank). Ground model without trees.
+              Steep banks often mean deep water nearby – an indicator, not a depth.`,
+              { sticky: true, direction: "top", className: "bank-tip" }));
         });
       }
     }
@@ -1614,11 +1626,20 @@ function renderEdit() {
       .bindTooltip(z.p
         ? `Suggested zone${edit.chs.length > 1 ? `, channel ${z.ch + 1}` : ""}: ${Math.round(z.w)} m wide, slope ${permille(z.p.S)} ‰,
           ${Math.round(z.d - edit.chs[z.ch].start)} m below its start – the fastest cross-section by Manning with its own
-          width and slope (depth ${z.p.h95.toFixed(1)} m at Q95, ${z.p.v50.toFixed(2)} m/s at Q50). Click to use it as the zone.`
+          width and slope (depth ${z.p.h95.toFixed(1)} m at Q95, ${z.p.v50.toFixed(2)} m/s at Q50). Click to use it as the zone, right-click to rule this place out (rocks, a weir…).`
         : `Suggested zone${edit.chs.length > 1 ? `, channel ${z.ch + 1}` : ""}: narrowest point, ${Math.round(z.w)} m wide,
-        ${Math.round(z.d - edit.chs[z.ch].start)} m below its start – usually the deepest and fastest water. Click to use it as the zone.`, { sticky: true });
+        ${Math.round(z.d - edit.chs[z.ch].start)} m below its start – usually the deepest and fastest water. Click to use it as the zone, right-click to rule this place out (rocks, a weir…).`, { sticky: true });
     r.on("click", () => { if (suppressClick) return; edit.zone = { c: z.c.slice(), angle: z.angle }; edit.align = false; renderEdit(); });
+    r.on("contextmenu", e => { L.DomEvent.preventDefault(e.originalEvent); ruleOut(z); });
     layers.push(r);
+  });
+  // places ruled out for the zone: a grey cross, click to allow the place again
+  (edit.excl || []).forEach(([c, d], k) => {
+    if (c - 1 >= edit.chs.length) return;
+    const ll = withChannel(c - 1, () => { const [x, y] = lineAt(d); return xyToLL(x + edit.off[0], y + edit.off[1]); });
+    layers.push(L.marker(ll, { icon: L.divIcon({ className: "zone-excl", html: "✕", iconSize: [20, 20] }), bubblingMouseEvents: false })
+      .bindTooltip(`Ruled out for the zone (${ZONE_EXCL_M} m up and down the river): click to allow it again`, { sticky: true })
+      .on("click", () => { edit.excl.splice(k, 1); renderEdit(); }));
   });
 
   // 10 × 20 m zone
@@ -1680,6 +1701,7 @@ function updatePanel(S, zoneText) {
     ${Object.keys(edit.over).length} bank position(s) set.`;
   $("rt-zone-status").innerHTML = zoneText;
   $("rt-zone").textContent = `${edit.zone ? "Remove" : "Place"} 10 × 20 m zone`;
+  $("rt-excl").disabled = !suggestedZones().length;
   $("rt-zone-ctl").hidden = !edit.zone;
 
   const dirty = !sameRecord(edit, edit.saved);
@@ -1806,7 +1828,8 @@ function buildTools() {
       <hr>
       <div class="rt-row"><button class="close" id="rt-osm" title="Find every water channel along the reach in OpenStreetMap (the Map layer) and fit their banks">Detect channels from map (OSM)</button></div>
       <div id="rt-osm-msg" class="sub"></div>
-      <div class="rt-row"><button class="close" id="rt-zone">Place 10 × 20 m zone</button></div>
+      <div class="rt-row"><button class="close" id="rt-zone">Place 10 × 20 m zone</button>
+        <button class="close" id="rt-excl" title="The suggested zone sits on rocks, a weir or other water that is not right: rule the place out and the next best is suggested">Rule out suggested zone</button></div>
       <div id="rt-zone-ctl" hidden>
         <label><input type="checkbox" id="rt-align"${edit.align ? " checked" : ""}> Align with the flow</label>
         <label>Rotation <input type="range" id="rt-angle" min="0" max="179" step="1"></label>
@@ -1843,6 +1866,7 @@ function buildTools() {
     if ($("rt-banks")) $("rt-banks").onchange = e => { edit.showBanks = e.target.checked; saveDraft(); renderEdit(); };
     $("rt-osm").onclick = () => autoChannels(false);
     $("rt-zone").onclick = () => { if (edit.zone) { edit.zone = null; renderEdit(); } else placeZone(); };
+    $("rt-excl").onclick = () => { const z = suggestedZones().find(x => x.ch === edit.ai) || suggestedZones()[0]; if (z) ruleOut(z); };
     $("rt-align").onchange = e => { edit.align = e.target.checked; renderEdit(); };
     $("rt-angle").oninput = e => {
       if (!edit.zone) return;
@@ -1855,7 +1879,7 @@ function buildTools() {
     $("rt-pset").oninput = e => { edit.pset.p = e.target.value === "" ? null : Math.max(0, Math.min(1, Number(e.target.value))); scheduleRender(); };
     $("rt-pset-note").oninput = e => { edit.pset.note = e.target.value; scheduleRender(); };
     $("rt-undo").onclick = () => { Object.assign(edit, stateFromRecord(recordOf(edit.saved))); edit.ai = 0; buildChannelRow(); $("rt-pset").value = edit.pset.p ?? ""; $("rt-pset-note").value = edit.pset.note || ""; renderEdit(); };
-    $("rt-reset").onclick = () => { edit.chs = [channelState({})]; edit.ai = 0; edit.zone = null; edit.pset = { p: null, note: "" }; buildChannelRow(); $("rt-pset").value = edit.pset.p ?? ""; $("rt-pset-note").value = edit.pset.note || ""; renderEdit(); };
+    $("rt-reset").onclick = () => { edit.chs = [channelState({})]; edit.ai = 0; edit.zone = null; edit.excl = []; edit.pset = { p: null, note: "" }; buildChannelRow(); $("rt-pset").value = edit.pset.p ?? ""; $("rt-pset-note").value = edit.pset.note || ""; renderEdit(); };
     $("rt-token-ok").onclick = async () => {
       const t = $("rt-token").value.trim();
       if (!t) return;

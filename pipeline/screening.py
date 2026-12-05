@@ -432,13 +432,16 @@ def bank_indicator(dp):
     return {"sides": br, "text": f"Banks in the ground model: {sides}; {hint}. An indicator only, not a depth."}
 
 
-def best_section(prof, min_width=12):
+ZONE_EXCL_M = 30   # a place ruled out for the zone on the website covers this far up and down the river (as app.js)
+
+
+def best_section(prof, min_width=12, excluded=()):
     """Fastest cross-section where the 10 m zone fits, ranked by the Manning velocity at Q50 with the lower end of
     its slope range (so a section is not picked for a local slope that is only noise; ties by the nominal velocity); the
     end sections are left out (strips split or merge there). Velocity decides the place: the Manning mean depth
     is far below 5 m almost everywhere and would pull the zone to the flattest, slowest water, while the depth
     is decided by the tailrace estimate or a sounding (step 3)."""
-    cand = [p for p in prof[1:-1] if p["B"] >= min_width]
+    cand = [p for p in prof[1:-1] if p["B"] >= min_width and not any(abs(p["d"] - d) <= ZONE_EXCL_M for d in excluded)]
     if not cand:
         return None
     return max(cand, key=lambda p: (p["v50_lo"], p["v50"]))
@@ -623,7 +626,9 @@ def main():
                 if prof is None:
                     continue
                 xs, ws = prof
-                cand = [(b, x) for x, b in list(zip(xs, ws))[1:-1] if b >= 12]
+                excl = [d for c_, d in (edits.get(site["id"]) or {}).get("zone_excluded", []) if c_ == ci + 1]
+                cand = [(b, x) for x, b in list(zip(xs, ws))[1:-1]
+                        if b >= 12 and not any(abs(x - d) <= ZONE_EXCL_M for d in excl)]
                 if cand:
                     b, x = min(cand)
                     site["zones"].append({"channel": ci + 1, "d": round(float(x)), "width": round(float(b), 1)})
@@ -692,7 +697,9 @@ def main():
                     for p in prof:
                         p["channel"] = ci + 1
                     site["profile"] += prof
-                    best = best_section(prof)
+                    # places ruled out on the website (rocks, a weir): the zone and its velocity come from elsewhere
+                    excl = [d for c_, d in (edits.get(site["id"]) or {}).get("zone_excluded", []) if c_ == ci + 1]
+                    best = best_section(prof, excluded=excl)
                     zi = next((k for k, z in enumerate(site["zones"]) if z["channel"] == ci + 1), None)
                     if best:
                         # bank angles around the zone (median within +/- 30 m): indicator only
