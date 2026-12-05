@@ -3869,21 +3869,20 @@
   },
   {
    "warnings": [
-    "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
     "SWORD classes this reach as a lake on the river – deep but probably slow.",
-    "Lantmäteriet's ground model holds one level along the reach (lake or still water set flat) – no slope from it; the SWORD slope is used."
+    "The channels have changed since the ground-model profile was read – run pipeline/fetch_dem.py again."
    ],
    "id": "h127",
    "name": "Vietas",
    "river": "Indalsälven",
-   "lat": 67.47975,
-   "lon": 18.33796,
+   "lat": 67.47906,
+   "lon": 18.33909,
    "capacity_mw": 330.0,
    "type": "HDAM",
    "impounded_downstream": false,
    "Q50": null,
    "Q95": null,
-   "B": 164.1,
+   "B": 298.5,
    "S": 1.6448979413678515e-05,
    "comment": "JRC coordinate moved to the SWORD outlet; check on aerial imagery",
    "jrc_id": "H127",
@@ -3902,13 +3901,13 @@
    "jrc_lat": "67.493432",
    "jrc_lon": "18.353512",
    "sword_status": "ok",
-   "outlet_source": "nearest SWORD point (no dam in SWORD)",
+   "outlet_source": "release point set on the website, 91 m along the river from the SWORD outlet",
    "sword_unreliable": "0",
    "sword_type": "3",
    "reservoir_flag": "",
-   "B_rel": 0.35,
+   "B_rel": 0.1,
    "B_sword": 806.0,
-   "B_source": "3 channels found automatically in OpenStreetMap (312, 119, 32 m); widths of channels side by side added per cross-section, land between excluded – channels from the OpenStreetMap water edge; not checked by hand",
+   "B_source": "2 channels set on the website (248, 341 m); widths of channels side by side added per cross-section, land between excluded",
    "manual_widths": [
     [
      0,
@@ -3929,39 +3928,50 @@
      80,
      346.4,
      1.2
+    ],
+    [
+     91,
+     220.4,
+     8.3
+    ],
+    [
+     121,
+     235.5,
+     26.4
+    ],
+    [
+     144,
+     206.3,
+     40.1
+    ],
+    [
+     171,
+     339.8,
+     56.3
     ]
    ],
    "channels": [
     {
-     "B": 311.9,
+     "B": 248.4,
      "share": null
     },
     {
-     "B": 119.5,
-     "share": null
-    },
-    {
-     "B": 32.4,
+     "B": 341.2,
      "share": null
     }
    ],
-   "edited_by": "",
-   "auto_channels": true,
+   "edited_by": "Emanuel9093",
+   "auto_channels": false,
    "zones": [
     {
      "channel": 1,
-     "d": 60,
-     "width": 276.3
+     "d": 101,
+     "width": 239.8
     },
     {
      "channel": 2,
-     "d": 280,
-     "width": 73.4
-    },
-    {
-     "channel": 3,
-     "d": 140,
-     "width": 29.3
+     "d": 50,
+     "width": 298.5
     }
    ],
    "profile": [],
@@ -3986,7 +3996,7 @@
     "text": "Banks in the ground model: left 7° (gentle), right 2° (gentle); low, gentle banks often go with a shallow bed. An indicator only, not a depth."
    },
    "mc_basis": "median width over the reach, one slope",
-   "edited_at": "",
+   "edited_at": "2026-12-05T12:41:33Z",
    "removed_at_step": 1,
    "class": "not_assessed",
    "reason": "No flow data (no usable SMHI station)",
