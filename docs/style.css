@@ -126,3 +126,6 @@ footer { color: var(--ink-2); font-size: 13px; margin-top: 16px; }
 .imagery-ctl label { display: flex; flex-direction: column; gap: 2px; color: var(--ink); }
 .imagery-ctl select { font: inherit; font-size: 13px; max-width: 234px; }
 .imagery-ctl .sub { font-size: 12px; margin-top: 4px; color: var(--ink-2); }
+
+/* map buttons: centre on the outlet / all of Sweden */
+.view-buttons a { font-weight: 600; font-size: 13px; }

@@ -24,7 +24,7 @@ const css = (name) => getComputedStyle(document.documentElement).getPropertyValu
 const resolve = (c) => c.startsWith("var(") ? css(c.slice(4, -1)) : c;
 const ALL_DESC = "Every plant in the selection before anything has been removed.";
 
-let DATA, GEOM = {}, SGU = {}, SAVED = {}, AUTO = {}, map, markers = {}, currentStep = 6;
+let DATA, GEOM = {}, DEM = {}, SGU = {}, SAVED = {}, AUTO = {}, map, markers = {}, currentStep = 6;
 let baseLayers, reachLayer = null, reachLegend = null;
 
 // Step at which a site drops out (class unsuitable in step 5 counts as removed there).
@@ -37,7 +37,8 @@ Promise.all([
   fetch("data/edits.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   fetch("data/auto_channels.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   fetch("data/sgu_summary.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-]).then(([data, geom, edits, auto, sgu]) => { SGU = sgu || {}; GEOM = geom; SAVED = edits || {}; AUTO = auto || {}; init(data); });
+  fetch("data/dem_profiles.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+]).then(([data, geom, edits, auto, sgu, dem]) => { SGU = sgu || {}; DEM = dem || {}; GEOM = geom; SAVED = edits || {}; AUTO = auto || {}; init(data); });
 // what the screening uses for a plant: edits saved on the website, else the automatic OSM channels
 const baseRecord = id => SAVED[id] || AUTO[id];
 
@@ -272,6 +273,32 @@ function buildMap() {
     markers[s.id] = m;
   });
   map.fitBounds(L.latLngBounds(DATA.sites.map(s => [s.lat, s.lon])).pad(0.15));
+  viewButtons().addTo(map);
+}
+
+// Map buttons under the zoom: centre on the outlet of the open plant, and back to all of Sweden.
+function viewButtons() {
+  const ctl = L.control({ position: "topleft" });
+  ctl.onAdd = () => {
+    const div = L.DomUtil.create("div", "leaflet-bar view-buttons");
+    div.innerHTML = `<a href="#" role="button" data-v="outlet" title="Centre on the outlet of the open plant">⌖</a>
+      <a href="#" role="button" data-v="sweden" title="Back to all of Sweden">SE</a>`;
+    L.DomEvent.disableClickPropagation(div);
+    div.querySelectorAll("a").forEach(a => a.addEventListener("click", e => {
+      e.preventDefault();
+      if (a.dataset.v === "sweden") {
+        map.fitBounds(L.latLngBounds(DATA.sites.map(s => [s.lat, s.lon])).pad(0.15));
+        return;
+      }
+      const id = edit ? edit.site.id : focusId, s = id && DATA.sites.find(x => x.id === id);
+      if (!s) { a.title = "Open a plant first"; return; }
+      // the release point of the reach being edited, else the outlet of the plant
+      const ll = edit && edit.D ? (() => { const [x, y] = lineAt(edit.start); return xyToLL(x + edit.off[0], y + edit.off[1]); })() : [s.lat, s.lon];
+      map.setView(ll, Math.max(map.getZoom(), 16));
+    }));
+    return div;
+  };
+  return ctl;
 }
 
 function updateMarkers() {
@@ -413,6 +440,7 @@ function buildTable() {
 // ------------------------------------------------------------------ fact sheet
 function showFactsheet(id, opts = { scroll: "sheet" }) {
   const s = DATA.sites.find(x => x.id === id);
+  focusId = id;
   const c = DATA.config.criteria;
   const el = document.getElementById("factsheet");
   const K = CLASS[s.class];
@@ -559,6 +587,7 @@ const BANK_COLOR = "#e0201b", BANK_STRIP_M = 10;   // bank-slope strips outside 
 const ZONE_LEN = 20, ZONE_WID = 10;              // m, long side along the flow
 const NODE_OVERRIDE_M = 50;                      // a SWORD node this close to a set bank is replaced (as in screening.py)
 const REPO = "Emanuel9093/kraftverk-screening", EDITS_PATH = "docs/data/edits.json";
+let focusId = null;   // the plant last opened: the "Outlet" map button centres on it
 let edit = null, editLayer = null, suppressClick = false, renderQueued = false;
 
 function clearReach() {
@@ -913,6 +942,20 @@ function profileAt(i, d) {
   P.forEach(p => { if (Math.abs(p.d - d) <= 6 && (!best || Math.abs(p.d - d) < Math.abs(best.d - d))) best = p; });
   return best;
 }
+// Bank angles [left, right] (degrees) from Lantmäteriet's ground model at chainage d of channel i, read from
+// dem_profiles.json, so they show also where the model sets the water flat and no slope exists.
+function demChannel(i) {
+  const rec = DEM[edit.site.id];
+  return rec && rec.channels && rec.channels.length === edit.chs.length ? rec.channels[i] : null;
+}
+function bankDegAt(i, d) {
+  const c = demChannel(i);
+  if (!c || !c.bank) return null;
+  let k = -1;
+  c.d.forEach((x, j) => { if (Math.abs(x - d) <= 6 && (k < 0 || Math.abs(x - d) < Math.abs(c.d[k] - d))) k = j; });
+  return k < 0 || !c.bank[k] ? null : c.bank[k].map(b => (b ? b[0] : null));
+}
+const hasBanks = () => edit.chs.some((c, i) => { const ch = demChannel(i); return ch && ch.bank && ch.bank.some(b => b && b.some(x => x)); });
 const permille = S => (S * 1000).toFixed(S < 0.001 ? 2 : 1);
 function withChannel(i, fn) { const keep = edit.ai; edit.ai = i; try { return fn(); } finally { edit.ai = keep; } }
 // Width of all channels together: at each cross-section the channels present there are added (side by side);
@@ -979,7 +1022,7 @@ function renderEdit() {
   // Bank slope from Lantmäteriet's ground model: a red strip BANK_STRIP_M wide outside each bank, darker where
   // the bank is steeper (angle over 10 m up from the laser shoreline). Indicator only.
   if (edit.showBanks) {
-    const P = S.map(s => profileAt(edit.ai, s.d));
+    const P = S.map(s => ({ bank: bankDegAt(edit.ai, s.d) }));
     for (let i = 0; i < S.length - 1; i++) {
       const a = S[i], b = S[i + 1];
       [0, 1].forEach(side => {
@@ -1241,7 +1284,7 @@ function buildTools() {
     d.innerHTML = `<h2>Reach tools – ${esc(edit.site.name)}</h2><div class="rt-body">
       <label>Measurement every <select id="rt-spacing">${[0, 100, 50, 30, 25, 10].map(opt).join("")}</select></label>
       <label><input type="checkbox" id="rt-widths"${edit.showWidths ? " checked" : ""}> Show width at each measurement</label>
-      ${(edit.site.profile || []).some(p => p.bank && p.bank.some(b => b !== null))
+      ${hasBanks()
         ? `<label><input type="checkbox" id="rt-banks"${edit.showBanks ? " checked" : ""}> Show bank slope (red, 10 m outside each bank)</label>` : ""}
       <div class="sub"><b>✥ = release point:</b> drag it along the river to where the water leaves the plant (e.g. the tunnel mouth).
         Drag the yellow area to shift it sideways. Drag the end dots of a cross-section to move one bank, the middle dot to move the

@@ -96,6 +96,42 @@ def read_series(path: Path) -> np.ndarray | None:
     return np.array(vals) if vals else None
 
 
+SMHI_DIR = ROOT / "data" / "smhi"
+SCALE_MIN = 1.2      # a station scaled up more than this: the rest of the catchment adds its own flow
+
+
+def scaled_station_flow(site):
+    """Q50/Q95 for a plant whose flow is an SMHI station scaled up by area (k > SCALE_MIN). Scaling every day by
+    k also scales the days a regulated station stands still (zero release), so Q95 can come out as 0 although the
+    rest of the catchment keeps running. Here the station's own flow is kept and the remaining (k - 1) share is
+    the station's 30-day running mean: the season stays, single stop days do not spread over the whole catchment.
+    Same period as build_sites.py. None when the flow is not a scaled station or the series is not cached."""
+    m = re.search(r"SMHI (.+?) \((\d+)\) × ([\d.]+)$", site.get("flow_source", ""))
+    if not m or float(m.group(3)) <= SCALE_MIN:
+        return None
+    f = SMHI_DIR / f"{m.group(2)}.csv"
+    if not f.exists():
+        return None
+    y0, y1 = (int(y) for y in re.findall(r"\d{4}", CONFIG.get("flow_period", "1995–2024"))[:2])
+    q = []
+    for line in f.read_text(encoding="utf-8-sig").splitlines():
+        p = line.split(";")
+        if len(p) > 1 and re.match(r"\d{4}-\d\d-\d\d$", p[0]) and y0 <= int(p[0][:4]) <= y1:
+            try:
+                q.append(float(p[1]))
+            except ValueError:
+                pass
+    if len(q) < 365 * 5:
+        return None
+    q, k = np.array(q), float(m.group(3))
+    run = np.convolve(q, np.ones(30) / 30, mode="same")
+    qt = q + (k - 1) * run
+    stop = float((q <= 0.05 * np.median(q)).mean())
+    return {"Q50": float(np.percentile(qt, 50)), "Q95": float(np.percentile(qt, 5)),
+            "source": (f"SMHI {m.group(1)} ({m.group(2)}) + {k - 1:.2f} × its 30-day mean for the rest of the catchment"
+                       + (f" (the station stands still {stop:.0%} of the days)" if stop >= 0.01 else ""))}
+
+
 def duration_curve(site, series):
     """Flow duration curve: (exceedance %, Q). Lognormal approximation if no series is available."""
     ps = list(range(1, 100, 2))
@@ -578,6 +614,9 @@ def main():
             site["Q50"], site["Q95"] = f15["Q50_15min"], max(f15["Q95_15min"], 0.01)
             site["flow_source"] = (f"SMHI {f15['station']} ({f15['station_id']}) 15-min values × {f15['scale']:.2f}, "
                                    f"{f15['years']} (daily means gave Q50 {f15['Q50_daily']}, Q95 {f15['Q95_daily']})")
+        elif (sf := scaled_station_flow(site)) is not None:
+            site["Q50"], site["Q95"] = sf["Q50"], max(sf["Q95"], 0.01)
+            site["flow_source"] = sf["source"]
         # wider width uncertainty where SWORD is unreliable or the outlet is not verified
         geo_flags = int(site.get("sword_unreliable") == "1") + int(site.get("outlet_source", "").startswith("nearest"))
         site["B_rel"] = CONFIG["uncertainty"]["B_rel"] + 0.15 * geo_flags if not outlet_checked else None
