@@ -431,8 +431,8 @@
     "P_depth": 0.21
    },
    "promise": 0.21,
-   "soft_rank": 13,
-   "rank": 19
+   "soft_rank": 12,
+   "rank": 18
   },
   {
    "warnings": [],
@@ -1774,7 +1774,7 @@
    },
    "promise": 1.0,
    "promise_rank": 1,
-   "soft_rank": 3,
+   "soft_rank": 2,
    "rank": 2
   },
   {
@@ -2403,8 +2403,8 @@
     "P_depth": 0.735
    },
    "promise": 0.735,
-   "promise_rank": 5,
-   "soft_rank": 5,
+   "promise_rank": 4,
+   "soft_rank": 4,
    "rank": 5
   },
   {
@@ -4255,7 +4255,7 @@
     "P_depth": 0.26
    },
    "promise": 0.26,
-   "soft_rank": 9,
+   "soft_rank": 8,
    "rank": 15
   },
   {
@@ -6140,8 +6140,8 @@
     "P_depth": 0.671
    },
    "promise": 0.671,
-   "promise_rank": 6,
-   "soft_rank": 6,
+   "promise_rank": 5,
+   "soft_rank": 5,
    "rank": 13
   },
   {
@@ -6370,7 +6370,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 22
+   "rank": 20
   },
   {
    "warnings": [
@@ -6978,8 +6978,8 @@
     "P_depth": 0.635
    },
    "promise": 0.635,
-   "promise_rank": 8,
-   "soft_rank": 12,
+   "promise_rank": 7,
+   "soft_rank": 11,
    "rank": 4
   },
   {
@@ -8606,28 +8606,28 @@
    "B_source": "SWORD (median over 1 km)",
    "manual_widths": [],
    "channels": [],
-   "edited_by": "",
+   "edited_by": "Emanuel9093",
    "auto_channels": false,
    "zones": [],
    "profile": [],
    "S_range": null,
    "banks": null,
    "mc_basis": "median width over the reach, one slope",
-   "edited_at": "",
+   "edited_at": "2026-12-05T13:32:52Z",
    "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "Promising: the best estimate says it can be deep and fast enough; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 1.00 (tailrace) – tailrace estimate decides; best-case P(suitable) = 1.00",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "Depth looks possible and velocity is secure: only a bed profile can show a 5 m deep zone.",
-    "then": {
-     "parameter": "n",
-     "measurement": "ADCP survey of the velocity field (local velocity)"
+   "class": "unsuitable",
+   "reason": "P(suitable) = 0.00 set by hand (Emanuel9093): Underground station (175 m below ground, Vattenfall): the water leaves through a submerged tailrace tunnel, no open outlet channel – the screening gave: Promising: the best estimate says it can be deep and fast enough; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 1.00 (tailrace) – tailrace estimate decides; best-case P(suitable) = 1.00",
+   "next_measurement": null,
+   "tier": null,
+   "p_manual": {
+    "p": 0.0,
+    "note": "Underground station (175 m below ground, Vattenfall): the water leaves through a submerged tailrace tunnel, no open outlet channel",
+    "by": "Emanuel9093",
+    "computed": {
+     "class": "uncertain",
+     "reason": "Promising: the best estimate says it can be deep and fast enough; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 1.00 (tailrace) – tailrace estimate decides; best-case P(suitable) = 1.00"
     }
    },
-   "tier": "promising",
-   "p_manual": null,
    "P_best": 1.0,
    "P_width": 1.0,
    "soft_score": 1.0,
@@ -8668,7 +8668,10 @@
     "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
-    "exceedance_pct": null,
+    "exceedance_pct": {
+     "p": 0,
+     "note": "Underground station (175 m below ground, Vattenfall): the water leaves through a submerged tailrace tunnel, no open outlet channel"
+    },
     "Q": [
      26503586.05540257,
      2322974.098736259,
@@ -8735,10 +8738,7 @@
     ],
     "P_depth": 1.0
    },
-   "promise": 1.0,
-   "promise_rank": 2,
-   "soft_rank": 1,
-   "rank": 17
+   "promise": null
   },
   {
    "warnings": [
@@ -8820,7 +8820,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 23
+   "rank": 21
   },
   {
    "warnings": [
@@ -9534,7 +9534,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 24
+   "rank": 22
   },
   {
    "warnings": [
@@ -15369,8 +15369,8 @@
     "P_depth": 0.644
    },
    "promise": 0.644,
-   "promise_rank": 7,
-   "soft_rank": 10,
+   "promise_rank": 6,
+   "soft_rank": 9,
    "rank": 8
   },
   {
@@ -19145,8 +19145,8 @@
     "P_depth": 0.756
    },
    "promise": 0.756,
-   "promise_rank": 4,
-   "soft_rank": 4,
+   "promise_rank": 3,
+   "soft_rank": 3,
    "rank": 10
   },
   {
@@ -20080,8 +20080,8 @@
     "P_depth": 0.402
    },
    "promise": 0.402,
-   "promise_rank": 9,
-   "soft_rank": 8,
+   "promise_rank": 8,
+   "soft_rank": 7,
    "rank": 9
   },
   {
@@ -35065,8 +35065,8 @@
     "P_depth": 1.0
    },
    "promise": 1.0,
-   "promise_rank": 3,
-   "soft_rank": 2,
+   "promise_rank": 2,
+   "soft_rank": 1,
    "rank": 16
   },
   {
@@ -35143,7 +35143,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 25
+   "rank": 23
   },
   {
    "warnings": [],
@@ -39509,7 +39509,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "soft_rank": 18,
+   "soft_rank": 17,
    "rank": 3
   },
   {
@@ -39592,7 +39592,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 26
+   "rank": 24
   },
   {
    "warnings": [
@@ -41273,8 +41273,8 @@
    },
    "tailrace": null,
    "promise": null,
-   "soft_rank": 17,
-   "rank": 18
+   "soft_rank": 16,
+   "rank": 17
   },
   {
    "warnings": [
@@ -46406,7 +46406,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 27
+   "rank": 25
   },
   {
    "warnings": [
@@ -49197,7 +49197,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 28
+   "rank": 26
   },
   {
    "warnings": [
@@ -49279,7 +49279,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 29
+   "rank": 27
   },
   {
    "warnings": [
@@ -53084,8 +53084,8 @@
     "P_depth": 0.411
    },
    "promise": 0.323,
-   "promise_rank": 10,
-   "soft_rank": 11,
+   "promise_rank": 9,
+   "soft_rank": 10,
    "rank": 1
   },
   {
@@ -54069,7 +54069,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 30
+   "rank": 28
   },
   {
    "warnings": [
@@ -55941,14 +55941,14 @@
    },
    "tailrace": null,
    "promise": null,
-   "soft_rank": 14,
+   "soft_rank": 13,
    "rank": 6
   },
   {
    "warnings": [
     "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
     "SWORD shows 2 channels in this reach – islands or land may be counted as river. Split it into channels on the website so the land between is excluded.",
-    "37% of the cross-sections show no water surface in the ground model (rock, rapids or bank) – check the channel on the satellite image.",
+    "The channels have changed since the ground-model profile was read – run pipeline/fetch_dem.py again.",
     "Q95 close to zero – the station may measure spill in the natural channel, not the release."
    ],
    "id": "h757",
@@ -55961,8 +55961,8 @@
    "impounded_downstream": false,
    "Q50": 181.4,
    "Q95": 0.01,
-   "B": 161.4,
-   "S": 0.001129,
+   "B": 160.2,
+   "S": 0.0003820138561548785,
    "comment": "JRC coordinate moved to the SWORD outlet; check on aerial imagery",
    "jrc_id": "H757",
    "relevance": "A",
@@ -55971,7 +55971,7 @@
    "depth_basis": "P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "flow_source": "SMHI LASELE KRV (1736) 15-min values × 0.97, 2007–2021 (daily means gave Q50 170.0, Q95 43.2)",
    "flow_level": "same river",
-   "S_source": "Lantmäteriet ground model 1 m (laser ?): water-surface fall 0.2 m over 603 m",
+   "S_source": "MERIT DEM (SWORD)",
    "wse_range_swot_m": "0.79",
    "lake_within_m": "",
    "dam_within_m": "",
@@ -55984,69 +55984,69 @@
    "sword_unreliable": "0",
    "sword_type": "1",
    "reservoir_flag": "",
-   "B_rel": 0.35,
+   "B_rel": 0.1,
    "B_sword": 191.5,
-   "B_source": "SWORD + 34 bank positions found automatically in OpenStreetMap (median over the reach) – channels from the OpenStreetMap water edge; not checked by hand",
+   "B_source": "SWORD + 34 bank positions set on the website (median over the reach)",
    "manual_widths": [
     [
      0,
-     275.0,
-     -11.2
+     26.0,
+     149.4
     ],
     [
      30,
-     300.0,
-     10.9
+     2.7,
+     157.9
     ],
     [
      60,
-     325.1,
-     10.1
+     -5.0,
+     164.5
     ],
     [
      90,
-     331.2,
-     13.8
+     -14.3,
+     165.5
     ],
     [
      120,
-     326.2,
-     19.7
+     -18.2,
+     168.7
     ],
     [
      150,
-     334.1,
-     19.4
+     -17.6,
+     167.5
     ],
     [
      180,
-     343.8,
-     18.1
+     -14.7,
+     168.6
     ],
     [
      210,
-     345.3,
-     16.4
+     -14.5,
+     155.0
     ],
     [
      240,
-     350.7,
-     13.7
+     -9.9,
+     176.6
     ],
     [
      270,
-     360.7,
-     11.0
+     -9.8,
+     174.3
     ],
     [
      300,
-     383.4,
-     8.3
+     -4.1,
+     153.8
     ],
     [
      330,
-     398.4,
-     5.7
+     -2.1,
+     154.0
     ],
     [
      360,
@@ -56161,1899 +56161,21 @@
    ],
    "channels": [
     {
-     "B": 177.6,
+     "B": 160.2,
      "share": null
     }
    ],
-   "edited_by": "",
-   "auto_channels": true,
+   "edited_by": "Emanuel9093",
+   "auto_channels": false,
    "zones": [
     {
      "channel": 1,
-     "d": 370,
-     "width": 161.4,
-     "S": 0.001129,
-     "bank_deg": [
-      13.3,
-      22.0
-     ],
-     "S_range": [
-      0.000642,
-      0.001615
-     ],
-     "h95": 0.0,
-     "v50": 0.98,
-     "basis": "fastest cross-section by Manning with the local slope"
-    }
-   ],
-   "profile": [
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.45,
-     "d": 0,
-     "B": 263.8,
-     "z": 194.023,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.55,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.44,
-     "d": 10,
-     "B": 279.5,
-     "z": 195.474,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.54,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.43,
-     "d": 20,
-     "B": 295.2,
-     "z": 195.712,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.53,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.42,
-     "d": 30,
-     "B": 310.9,
-     "z": 195.714,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.52,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.41,
-     "d": 40,
-     "B": 319.0,
-     "z": 195.69,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.51,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.41,
-     "d": 50,
-     "B": 327.1,
-     "z": 195.617,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.51,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.41,
-     "d": 60,
-     "B": 335.2,
-     "z": 195.57,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.5,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.4,
-     "d": 70,
-     "B": 338.5,
-     "z": 195.637,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.5,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.4,
-     "d": 80,
-     "B": 341.7,
-     "z": 195.525,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.5,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.4,
-     "d": 90,
-     "B": 345.0,
-     "z": 195.255,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.5,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.4,
-     "d": 100,
-     "B": 345.3,
-     "z": 195.16,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.5,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.4,
-     "d": 110,
-     "B": 345.6,
-     "z": 195.123,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.5,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.4,
-     "d": 120,
-     "B": 345.9,
-     "z": 194.937,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.5,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.4,
-     "d": 130,
-     "B": 348.4,
-     "z": 194.942,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.5,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.4,
-     "d": 140,
-     "B": 351.0,
-     "z": 194.932,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.49,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.4,
-     "d": 150,
-     "B": 353.5,
-     "z": 194.981,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.49,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.4,
-     "d": 160,
-     "B": 356.3,
-     "z": 194.934,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.49,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.4,
-     "d": 170,
-     "B": 359.1,
-     "z": 194.865,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.49,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.39,
-     "d": 180,
-     "B": 361.9,
-     "z": 194.779,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.49,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.39,
-     "d": 190,
-     "B": 361.8,
-     "z": 194.923,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.49,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.39,
-     "d": 200,
-     "B": 361.8,
-     "z": 194.964,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.49,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.39,
      "d": 210,
-     "B": 361.7,
-     "z": 195.078,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.49,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.39,
-     "d": 220,
-     "B": 362.6,
-     "z": 195.184,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.49,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.39,
-     "d": 230,
-     "B": 363.5,
-     "z": 195.293,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.49,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.39,
-     "d": 240,
-     "B": 364.4,
-     "z": 195.35,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.49,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.39,
-     "d": 250,
-     "B": 366.8,
-     "z": 195.618,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.49,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.39,
-     "d": 260,
-     "B": 369.3,
-     "z": 195.835,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.48,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.39,
-     "d": 270,
-     "B": 371.7,
-     "z": 195.984,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.48,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.39,
-     "d": 280,
-     "B": 378.4,
-     "z": 196.345,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.48,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.38,
-     "d": 290,
-     "B": 385.0,
-     "z": 196.421,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.48,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.38,
-     "d": 300,
-     "B": 391.7,
-     "z": 196.643,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.47,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.38,
-     "d": 310,
-     "B": 395.8,
-     "z": 196.93,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.47,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.38,
-     "d": 320,
-     "B": 400.0,
-     "z": 197.17,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.47,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.38,
-     "d": 330,
-     "B": 404.1,
-     "z": 197.432,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.47,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.41,
-     "d": 340,
-     "B": 323.1,
-     "z": 195.739,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.51,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.46,
-     "d": 350,
-     "B": 242.2,
-     "z": 183.699,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.57,
-     "channel": 1
-    },
-    {
-     "bank": [
-      15.8,
-      18.1
-     ],
-     "v50_lo": 0.54,
-     "d": 360,
-     "B": 161.2,
-     "z": 182.73,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.67,
-     "channel": 1
-    },
-    {
-     "bank": [
-      18.6,
-      21.2
-     ],
-     "v50_lo": 0.82,
-     "d": 370,
-     "B": 161.4,
-     "z": 182.734,
-     "S": 0.001129,
-     "S_range": [
-      0.000642,
-      0.001615
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.98,
-     "channel": 1
-    },
-    {
-     "bank": [
-      13.3,
-      22.0
-     ],
-     "v50_lo": 0.82,
-     "d": 380,
-     "B": 161.5,
-     "z": 182.73,
-     "S": 0.001078,
-     "S_range": [
-      0.000635,
-      0.001522
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.96,
-     "channel": 1
-    },
-    {
-     "bank": [
-      12.5,
-      23.4
-     ],
-     "v50_lo": 0.79,
-     "d": 390,
-     "B": 161.7,
-     "z": 182.718,
-     "S": 0.00096,
-     "S_range": [
-      0.000554,
-      0.001367
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.93,
-     "channel": 1
-    },
-    {
-     "bank": [
-      11.9,
-      22.5
-     ],
-     "v50_lo": 0.75,
-     "d": 400,
-     "B": 161.8,
-     "z": 182.683,
-     "S": 0.000855,
-     "S_range": [
-      0.000479,
-      0.001231
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.9,
-     "channel": 1
-    },
-    {
-     "bank": [
-      13.3,
-      23.1
-     ],
-     "v50_lo": 0.74,
-     "d": 410,
-     "B": 161.9,
-     "z": 182.66,
-     "S": 0.000811,
-     "S_range": [
-      0.000462,
-      0.00116
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.88,
-     "channel": 1
-    },
-    {
-     "bank": [
-      11.7,
-      22.3
-     ],
-     "v50_lo": 0.71,
-     "d": 420,
-     "B": 162.0,
-     "z": 182.66,
-     "S": 0.000725,
-     "S_range": [
-      0.0004,
-      0.001051
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.85,
-     "channel": 1
-    },
-    {
-     "bank": [
-      7.4,
-      23.6
-     ],
-     "v50_lo": 0.68,
-     "d": 430,
-     "B": 162.5,
-     "z": 182.645,
-     "S": 0.000654,
-     "S_range": [
-      0.000349,
-      0.00096
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.83,
-     "channel": 1
-    },
-    {
-     "bank": [
-      12.7,
-      15.5
-     ],
-     "v50_lo": 0.68,
-     "d": 440,
-     "B": 162.9,
-     "z": 182.643,
-     "S": 0.00063,
-     "S_range": [
-      0.000343,
-      0.000918
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.82,
-     "channel": 1
-    },
-    {
-     "bank": [
-      7.7,
-      8.8
-     ],
-     "v50_lo": 0.7,
-     "d": 450,
-     "B": 163.4,
-     "z": 182.641,
-     "S": 0.000651,
-     "S_range": [
-      0.000379,
-      0.000923
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.82,
-     "channel": 1
-    },
-    {
-     "bank": [
-      12.7,
-      12.7
-     ],
-     "v50_lo": 0.7,
-     "d": 460,
-     "B": 162.7,
-     "z": 182.633,
-     "S": 0.000658,
-     "S_range": [
-      0.000385,
-      0.00093
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.83,
-     "channel": 1
-    },
-    {
-     "bank": [
-      12.2,
-      15.5
-     ],
-     "v50_lo": 0.68,
-     "d": 470,
-     "B": 162.1,
-     "z": 182.63,
-     "S": 0.000623,
-     "S_range": [
-      0.000351,
-      0.000896
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.81,
-     "channel": 1
-    },
-    {
-     "bank": [
-      16.1,
-      20.1
-     ],
-     "v50_lo": 0.67,
-     "d": 480,
-     "B": 161.4,
-     "z": 182.63,
-     "S": 0.000596,
-     "S_range": [
-      0.000323,
-      0.00087
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.8,
-     "channel": 1
-    },
-    {
-     "bank": [
-      10.2,
-      14.9
-     ],
-     "v50_lo": 0.67,
-     "d": 490,
-     "B": 159.1,
-     "z": 182.63,
-     "S": 0.00058,
-     "S_range": [
-      0.000316,
-      0.000844
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.8,
-     "channel": 1
-    },
-    {
-     "bank": [
-      16.0,
-      0.0
-     ],
-     "v50_lo": 0.67,
-     "d": 500,
-     "B": 156.7,
-     "z": 182.627,
-     "S": 0.00057,
-     "S_range": [
-      0.000306,
-      0.000835
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.8,
-     "channel": 1
-    },
-    {
-     "bank": [
-      13.0,
-      11.4
-     ],
-     "v50_lo": 0.68,
-     "d": 510,
-     "B": 154.4,
-     "z": 182.63,
-     "S": 0.000592,
-     "S_range": [
-      0.000327,
-      0.000856
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.82,
-     "channel": 1
-    },
-    {
-     "bank": [
-      11.1,
-      11.7
-     ],
-     "v50_lo": 0.71,
-     "d": 520,
-     "B": 154.7,
-     "z": 182.627,
-     "S": 0.000636,
-     "S_range": [
-      0.000371,
-      0.0009
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.83,
-     "channel": 1
-    },
-    {
-     "bank": [
-      12.8,
-      17.1
-     ],
-     "v50_lo": 0.75,
-     "d": 530,
-     "B": 155.0,
-     "z": 182.605,
-     "S": 0.000719,
-     "S_range": [
-      0.000454,
-      0.000983
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.86,
-     "channel": 1
-    },
-    {
-     "bank": [
-      13.3,
-      17.8
-     ],
-     "v50_lo": 0.78,
-     "d": 540,
-     "B": 155.3,
-     "z": 182.589,
-     "S": 0.000776,
-     "S_range": [
-      0.000512,
-      0.00104
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.88,
-     "channel": 1
-    },
-    {
-     "bank": [
-      14.2,
-      17.8
-     ],
-     "v50_lo": 0.79,
-     "d": 550,
-     "B": 155.8,
-     "z": 182.57,
-     "S": 0.000811,
-     "S_range": [
-      0.000532,
-      0.00109
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.9,
-     "channel": 1
-    },
-    {
-     "bank": [
-      9.4,
-      17.8
-     ],
-     "v50_lo": 0.81,
-     "d": 560,
-     "B": 156.2,
-     "z": 182.57,
-     "S": 0.000872,
-     "S_range": [
-      0.000577,
-      0.001168
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.91,
-     "channel": 1
-    },
-    {
-     "bank": [
-      10.1,
-      14.1
-     ],
-     "v50_lo": 0.81,
-     "d": 570,
-     "B": 156.7,
-     "z": 182.565,
-     "S": 0.000897,
-     "S_range": [
-      0.000582,
-      0.001212
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.92,
-     "channel": 1
-    },
-    {
-     "bank": [
-      9.9,
-      16.6
-     ],
-     "v50_lo": 0.81,
-     "d": 580,
-     "B": 157.1,
-     "z": 182.565,
-     "S": 0.000922,
-     "S_range": [
-      0.000586,
-      0.001258
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.93,
-     "channel": 1
-    },
-    {
-     "bank": [
-      10.4,
-      14.6
-     ],
-     "v50_lo": 0.81,
-     "d": 590,
-     "B": 157.6,
-     "z": 182.561,
-     "S": 0.000922,
-     "S_range": [
-      0.000586,
-      0.001258
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.93,
-     "channel": 1
-    },
-    {
-     "bank": [
-      13.7,
-      15.7
-     ],
-     "v50_lo": 0.81,
-     "d": 600,
-     "B": 158.0,
-     "z": 182.556,
-     "S": 0.000945,
-     "S_range": [
-      0.000584,
-      0.001307
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.93,
-     "channel": 1
-    },
-    {
-     "bank": [
-      28.2,
-      17.0
-     ],
-     "v50_lo": 0.81,
-     "d": 610,
-     "B": 158.3,
-     "z": 182.528,
-     "S": 0.000976,
-     "S_range": [
-      0.000586,
-      0.001366
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.94,
-     "channel": 1
-    },
-    {
-     "bank": [
-      24.0,
-      14.0
-     ],
-     "v50_lo": 0.79,
-     "d": 620,
-     "B": 158.6,
-     "z": 182.508,
-     "S": 0.000962,
-     "S_range": [
-      0.000539,
-      0.001385
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.94,
-     "channel": 1
-    },
-    {
-     "bank": [
-      19.6,
-      9.7
-     ],
-     "v50_lo": 0.74,
-     "d": 630,
-     "B": 158.9,
-     "z": 182.509,
-     "S": 0.000911,
-     "S_range": [
-      0.000448,
-      0.001373
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.92,
-     "channel": 1
-    },
-    {
-     "bank": [
-      33.2,
-      8.6
-     ],
-     "v50_lo": 0.54,
-     "d": 640,
-     "B": 158.8,
-     "z": 182.501,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.67,
-     "channel": 1
-    },
-    {
-     "bank": [
-      30.7,
-      10.9
-     ],
-     "v50_lo": 0.54,
-     "d": 650,
-     "B": 158.6,
-     "z": 182.47,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.67,
-     "channel": 1
-    },
-    {
-     "bank": [
-      27.1,
-      10.5
-     ],
-     "v50_lo": 0.82,
-     "d": 660,
-     "B": 158.5,
-     "z": 182.47,
-     "S": 0.000897,
-     "S_range": [
-      0.000632,
-      0.001162
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.92,
-     "channel": 1
-    },
-    {
-     "bank": [
-      30.8,
-      2.3
-     ],
-     "v50_lo": 0.61,
-     "d": 670,
-     "B": 158.7,
-     "z": 182.47,
-     "S": 0.000505,
-     "S_range": [
-      0.00024,
-      0.00077
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.77,
-     "channel": 1
-    },
-    {
-     "bank": [
-      30.8,
-      11.3
-     ],
-     "v50_lo": 0.51,
-     "d": 680,
-     "B": 158.8,
-     "z": 182.47,
-     "S": 0.000398,
-     "S_range": [
-      0.000133,
-      0.000664
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.72,
-     "channel": 1
-    },
-    {
-     "bank": [
-      24.4,
-      7.9
-     ],
-     "v50_lo": 0.23,
-     "d": 690,
-     "B": 159.0,
-     "z": 182.474,
-     "S": 0.000266,
-     "S_range": [
-      1e-05,
-      0.000533
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.63,
-     "channel": 1
-    },
-    {
-     "bank": [
-      32.7,
-      11.6
-     ],
-     "v50_lo": 0.23,
-     "d": 700,
-     "B": 160.1,
-     "z": 182.48,
-     "S": 0.000236,
-     "S_range": [
-      1e-05,
-      0.000472
-     ],
-     "S_local": true,
-     "h95": 0.01,
-     "v50": 0.61,
-     "channel": 1
-    },
-    {
-     "bank": [
-      25.0,
-      4.2
-     ],
-     "v50_lo": 0.23,
-     "d": 710,
-     "B": 161.2,
-     "z": 182.48,
-     "S": 0.000223,
-     "S_range": [
-      1e-05,
-      0.000446
-     ],
-     "S_local": true,
-     "h95": 0.01,
-     "v50": 0.6,
-     "channel": 1
-    },
-    {
-     "bank": [
-      25.2,
-      3.4
-     ],
-     "v50_lo": 0.23,
-     "d": 720,
-     "B": 162.3,
-     "z": 182.48,
-     "S": 0.000215,
-     "S_range": [
-      1e-05,
-      0.000431
-     ],
-     "S_local": true,
-     "h95": 0.01,
-     "v50": 0.59,
-     "channel": 1
-    },
-    {
-     "bank": [
-      16.4,
-      4.8
-     ],
-     "v50_lo": 0.54,
-     "d": 730,
-     "B": 163.4,
-     "z": 182.48,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.67,
-     "channel": 1
-    },
-    {
-     "bank": [
-      18.7,
-      4.7
-     ],
-     "v50_lo": 0.54,
-     "d": 740,
-     "B": 164.4,
-     "z": 182.48,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.67,
-     "channel": 1
-    },
-    {
-     "bank": [
-      32.1,
-      2.4
-     ],
-     "v50_lo": 0.54,
-     "d": 750,
-     "B": 165.5,
-     "z": 182.48,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.66,
-     "channel": 1
-    },
-    {
-     "bank": [
-      14.1,
-      3.8
-     ],
-     "v50_lo": 0.53,
-     "d": 760,
-     "B": 166.3,
-     "z": 182.492,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.66,
-     "channel": 1
-    },
-    {
-     "bank": [
-      6.9,
-      5.1
-     ],
-     "v50_lo": 0.53,
-     "d": 770,
-     "B": 167.0,
-     "z": 182.51,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.66,
-     "channel": 1
-    },
-    {
-     "bank": [
-      15.4,
-      5.5
-     ],
-     "v50_lo": 0.53,
-     "d": 780,
-     "B": 167.8,
-     "z": 182.51,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.66,
-     "channel": 1
-    },
-    {
-     "bank": [
-      24.0,
-      8.0
-     ],
-     "v50_lo": 0.53,
-     "d": 790,
-     "B": 169.0,
-     "z": 182.51,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.66,
-     "channel": 1
-    },
-    {
-     "bank": [
-      28.4,
-      9.4
-     ],
-     "v50_lo": 0.23,
-     "d": 800,
-     "B": 170.2,
-     "z": 182.51,
-     "S": 0.000192,
-     "S_range": [
-      1e-05,
-      0.000384
-     ],
-     "S_local": true,
-     "h95": 0.01,
-     "v50": 0.56,
-     "channel": 1
-    },
-    {
-     "bank": [
-      11.1,
-      0.0
-     ],
-     "v50_lo": 0.23,
-     "d": 810,
-     "B": 171.4,
-     "z": 182.51,
-     "S": 0.000178,
-     "S_range": [
-      1e-05,
-      0.000357
-     ],
-     "S_local": true,
-     "h95": 0.01,
-     "v50": 0.55,
-     "channel": 1
-    },
-    {
-     "bank": [
-      6.1,
-      6.8
-     ],
-     "v50_lo": 0.23,
-     "d": 820,
-     "B": 173.2,
-     "z": 182.51,
-     "S": 0.000167,
-     "S_range": [
-      1e-05,
-      0.000333
-     ],
-     "S_local": true,
-     "h95": 0.01,
-     "v50": 0.53,
-     "channel": 1
-    },
-    {
-     "bank": [
-      6.8,
-      3.1
-     ],
-     "v50_lo": 0.23,
-     "d": 830,
-     "B": 174.9,
-     "z": 182.51,
-     "S": 0.000156,
-     "S_range": [
-      1e-05,
-      0.000312
-     ],
-     "S_local": true,
-     "h95": 0.01,
-     "v50": 0.52,
-     "channel": 1
-    },
-    {
-     "bank": [
-      18.0,
-      2.1
-     ],
-     "v50_lo": 0.22,
-     "d": 840,
-     "B": 176.7,
-     "z": 182.51,
-     "S": 0.000147,
-     "S_range": [
-      1e-05,
-      0.000294
-     ],
-     "S_local": true,
-     "h95": 0.01,
-     "v50": 0.51,
-     "channel": 1
-    },
-    {
-     "bank": [
-      13.9,
-      8.5
-     ],
-     "v50_lo": 0.22,
-     "d": 850,
-     "B": 178.5,
-     "z": 182.51,
-     "S": 0.000139,
-     "S_range": [
-      1e-05,
-      0.000277
-     ],
-     "S_local": true,
-     "h95": 0.01,
-     "v50": 0.5,
-     "channel": 1
-    },
-    {
-     "bank": [
-      23.0,
-      4.9
-     ],
-     "v50_lo": 0.22,
-     "d": 860,
-     "B": 180.3,
-     "z": 182.51,
-     "S": 0.000131,
-     "S_range": [
-      1e-05,
-      0.000263
-     ],
-     "S_local": true,
-     "h95": 0.01,
-     "v50": 0.49,
-     "channel": 1
-    },
-    {
-     "bank": [
-      20.9,
-      7.7
-     ],
-     "v50_lo": 0.22,
-     "d": 870,
-     "B": 182.1,
-     "z": 182.51,
-     "S": 0.000162,
-     "S_range": [
-      1e-05,
-      0.000324
-     ],
-     "S_local": true,
-     "h95": 0.01,
-     "v50": 0.52,
-     "channel": 1
-    },
-    {
-     "bank": [
-      20.7,
-      8.3
-     ],
-     "v50_lo": 0.22,
-     "d": 880,
-     "B": 183.1,
-     "z": 182.53,
-     "S": 0.000206,
-     "S_range": [
-      1e-05,
-      0.000413
-     ],
-     "S_local": true,
-     "h95": 0.0,
-     "v50": 0.56,
-     "channel": 1
-    },
-    {
-     "bank": [
-      26.0,
-      8.3
-     ],
-     "v50_lo": 0.51,
-     "d": 890,
-     "B": 184.0,
-     "z": 182.607,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.64,
-     "channel": 1
-    },
-    {
-     "bank": [
-      8.6,
-      6.4
-     ],
-     "v50_lo": 0.51,
-     "d": 900,
-     "B": 185.0,
-     "z": 182.624,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.64,
-     "channel": 1
-    },
-    {
-     "bank": [
-      21.8,
-      7.0
-     ],
-     "v50_lo": 0.51,
-     "d": 910,
-     "B": 186.6,
-     "z": 182.663,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.63,
-     "channel": 1
-    },
-    {
-     "bank": [
-      36.6,
-      5.4
-     ],
-     "v50_lo": 0.51,
-     "d": 920,
-     "B": 188.1,
-     "z": 182.71,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.63,
-     "channel": 1
-    },
-    {
-     "bank": [
-      29.0,
-      5.7
-     ],
-     "v50_lo": 0.51,
-     "d": 930,
-     "B": 189.7,
-     "z": 182.71,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.63,
-     "channel": 1
-    },
-    {
-     "bank": [
-      26.2,
-      5.8
-     ],
-     "v50_lo": 0.51,
-     "d": 940,
-     "B": 191.6,
-     "z": 182.71,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.63,
-     "channel": 1
-    },
-    {
-     "bank": [
-      23.4,
-      3.0
-     ],
-     "v50_lo": 0.5,
-     "d": 950,
-     "B": 193.5,
-     "z": 182.713,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.62,
-     "channel": 1
-    },
-    {
-     "bank": [
-      25.4,
-      4.1
-     ],
-     "v50_lo": 0.5,
-     "d": 960,
-     "B": 195.4,
-     "z": 182.72,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.62,
-     "channel": 1
-    },
-    {
-     "bank": [
-      29.3,
-      3.3
-     ],
-     "v50_lo": 0.5,
-     "d": 970,
-     "B": 197.2,
-     "z": 182.72,
-     "S": 0.000326,
-     "S_range": [
-      0.00016,
-      0.000492
-     ],
-     "S_local": false,
-     "h95": 0.0,
-     "v50": 0.62,
-     "channel": 1
+     "width": 140.5
     }
    ],
-   "S_range": [
-    0.000642,
-    0.001615
-   ],
+   "profile": [],
+   "S_range": null,
    "banks": {
     "sides": {
      "left": {
@@ -58073,21 +56195,13 @@
     },
     "text": "Banks in the ground model: left 16° (moderate), right 9° (gentle); the deeper water is more likely on the steeper side. An indicator only, not a depth."
    },
-   "mc_basis": "zone section 370 m along the river (its own width and slope)",
-   "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "Needs head data: no tailrace depth estimate; P(velocity) = 0.65; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
-   "next_measurement": {
-    "parameter": "head",
-    "measurement": "Ask the plant owner for head and design flow (desk task), so a tailrace depth can be estimated",
-    "why": "No head, so no tailrace depth estimate: the cheapest step is to get head and design flow.",
-    "then": {
-     "parameter": "kv",
-     "measurement": "ADCP survey of the velocity field in the deepest channel"
-    }
-   },
-   "tier": "needs_data",
+   "mc_basis": "median width over the reach, one slope",
+   "edited_at": "2026-12-05T13:30:35Z",
+   "removed_at_step": 4,
+   "class": "unsuitable",
+   "reason": "P(velocity) = 0.06",
+   "next_measurement": null,
+   "tier": null,
    "p_manual": null,
    "P_best": null,
    "P_width": 0.0,
@@ -58101,33 +56215,33 @@
    "deposits": "sand 100 %",
    "mc": {
     "P_depth": 0.0,
-    "P_velocity": 0.6532,
+    "P_velocity": 0.0552,
     "P_suitable": 0.0,
-    "h95_nominal": 0.002648835677661435,
-    "v50_nominal": 1.17613476930989,
+    "h95_nominal": 0.003682869766651358,
+    "v50_nominal": 0.850649842500392,
     "h95_p05_p95": [
-     0.002624096183889107,
-     0.007476399529984958
+     0.003755609807735862,
+     0.009636572853692914
     ],
     "v50_p05_p95": [
-     1.04938058249547,
-     1.8965597462514179
+     0.7877491342015968,
+     1.3073723807319166
     ],
     "sensitivity": {
-     "B": 0.1780892356856139,
-     "S": 0.19251945318893732,
-     "Q": 0.0313405271521917,
-     "n": 0.28489233087525273,
-     "kh": 0.007340683037512075,
-     "kv": 0.3058177700604922
+     "B": 0.03529673081194595,
+     "S": 0.13333198715748237,
+     "Q": 0.059830785695535404,
+     "n": 0.45126506875593164,
+     "kh": 0.018132988712315487,
+     "kv": 0.30214243886678915
     },
     "sensitivity_raw": {
-     "B": 0.11619559390342354,
-     "S": 0.12561069238761388,
-     "Q": 0.020448350803885545,
-     "n": 0.185880036247776,
-     "kh": 0.004789481081867569,
-     "kv": 0.19953298851329737
+     "B": 0.010725373976855771,
+     "S": 0.04051467069174981,
+     "Q": 0.01818036790241628,
+     "n": 0.13712280185055656,
+     "kh": 0.005509946127698217,
+     "kv": 0.09180993753758178
     },
     "sensitivity_target": "the velocity criterion"
    },
@@ -58188,9 +56302,7 @@
     "source": "approximation (lognormal through Q50 and Q95)"
    },
    "tailrace": null,
-   "promise": null,
-   "soft_rank": 21,
-   "rank": 21
+   "promise": null
   },
   {
    "warnings": [
@@ -58526,7 +56638,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "soft_rank": 16,
+   "soft_rank": 15,
    "rank": 11
   },
   {
@@ -58609,7 +56721,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 31
+   "rank": 29
   },
   {
    "warnings": [],
@@ -63592,7 +61704,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 32
+   "rank": 30
   },
   {
    "warnings": [
@@ -66979,7 +65091,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 33
+   "rank": 31
   },
   {
    "warnings": [
@@ -70186,7 +68298,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "soft_rank": 19,
+   "soft_rank": 18,
    "rank": 14
   },
   {
@@ -71687,7 +69799,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 34
+   "rank": 32
   },
   {
    "warnings": [],
@@ -80529,8 +78641,8 @@
     "P_depth": 0.305
    },
    "promise": 0.302,
-   "promise_rank": 11,
-   "soft_rank": 7,
+   "promise_rank": 10,
+   "soft_rank": 6,
    "rank": 7
   },
   {
@@ -80613,7 +78725,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 35
+   "rank": 33
   },
   {
    "warnings": [],
@@ -90530,8 +88642,8 @@
    },
    "tailrace": null,
    "promise": null,
-   "soft_rank": 20,
-   "rank": 20
+   "soft_rank": 19,
+   "rank": 19
   },
   {
    "warnings": [
@@ -90607,7 +88719,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 36
+   "rank": 34
   },
   {
    "warnings": [
@@ -91936,7 +90048,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 37
+   "rank": 35
   },
   {
    "warnings": [],
@@ -101223,7 +99335,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 38
+   "rank": 36
   },
   {
    "warnings": [],
@@ -103712,7 +101824,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 39
+   "rank": 37
   },
   {
    "warnings": [
@@ -108901,7 +107013,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 44
+   "rank": 42
   },
   {
    "warnings": [
@@ -108977,7 +107089,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 40
+   "rank": 38
   },
   {
    "warnings": [],
@@ -111457,7 +109569,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 41
+   "rank": 39
   },
   {
    "warnings": [
@@ -111539,7 +109651,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 42
+   "rank": 40
   },
   {
    "warnings": [
@@ -111621,7 +109733,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 43
+   "rank": 41
   },
   {
    "warnings": [
@@ -111793,7 +109905,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "soft_rank": 15,
+   "soft_rank": 14,
    "rank": 12
   }
  ]
