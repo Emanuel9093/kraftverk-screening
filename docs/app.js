@@ -369,7 +369,8 @@ function bankAt(d) {
 }
 const widthAt = d => { const [l, r] = bankAt(d); return l + r; };
 
-function reachEnd() { return Math.min(edit.start + edit.reachLen, edit.D[edit.D.length - 1]); }
+// each channel can be shorter than the 1 km reach (channels that rejoin): len = its own length in m
+function reachEnd() { return Math.min(edit.start + (edit.len || edit.reachLen), edit.D[edit.D.length - 1]); }
 function samples() {
   const a0 = edit.start, total = reachEnd();
   let ds;
@@ -474,6 +475,7 @@ function channelRecord(c) {
   const w = sortedOver(c.over);
   if (w.length) rec.widths = w;
   if (c.share != null && c.share !== "") rec.share = Number(c.share);
+  if (c.len) rec.len = Math.round(c.len);
   return rec;
 }
 function recordOf(e) {
@@ -490,6 +492,7 @@ const channelState = c => ({
   off: c.off ? c.off.slice() : [0, 0],
   over: Object.fromEntries((c.widths || []).map(([d, l, r]) => [Math.round(d), [l, r]])),
   share: c.share ?? null,
+  len: c.len || null,
 });
 function stateFromRecord(rec) {
   rec = rec || {};
@@ -500,7 +503,7 @@ function stateFromRecord(rec) {
 }
 // edit.start / edit.off / edit.over refer to the active channel.
 function bindActiveChannel(e) {
-  ["start", "off", "over", "share"].forEach(k => Object.defineProperty(e, k, {
+  ["start", "off", "over", "share", "len"].forEach(k => Object.defineProperty(e, k, {
     get() { return this.chs[this.ai][k]; }, set(v) { this.chs[this.ai][k] = v; }, configurable: true }));
 }
 function withChannel(i, fn) { const keep = edit.ai; edit.ai = i; try { return fn(); } finally { edit.ai = keep; } }
@@ -590,7 +593,17 @@ function renderEdit() {
       layers.push(h);
     });
   });
-  layers.push(L.circleMarker(S[S.length - 1].ll, { radius: 5, color: "#191919", weight: 2, fillColor: "#ffffff", fillOpacity: 1, interactive: false }));
+  // end of the channel: drag along the river to shorten or lengthen it (e.g. where two channels rejoin)
+  const endM = L.circleMarker(S[S.length - 1].cll, { radius: 7, color: "#191919", weight: 2, fillColor: "#ffffff", fillOpacity: 1,
+    bubblingMouseEvents: false, className: "mid-handle" })
+    .bindTooltip(`End of ${edit.chs.length > 1 ? `channel ${edit.ai + 1}` : "the reach"} (${Math.round(reachEnd() - edit.start)} m) – drag along the river to change its length`);
+  dragShape(endM, (dx, dy, x, y) => {
+    const d = nearestAlongLine(x, y);
+    const L0 = Math.max(50, Math.min(edit.reachLen, d - edit.start));
+    edit.len = L0 >= edit.reachLen - 1 ? null : L0;
+    scheduleRender();
+  });
+  layers.push(endM);
 
   // 10 × 20 m zone
   let zoneText = "";

@@ -196,7 +196,7 @@ def point_at(pts, D, d):
     return pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t
 
 
-def width_profile_median(g, manual, start=0.0):
+def width_profile_median(g, manual, start=0.0, reach_len=None):
     """Median width over the assessed reach [start, start + reach length] along the SWORD centreline.
     Each bank (left/right half width) is linear through the SWORD nodes (half the width each side) and the
     banks set on the website; a SWORD node within NODE_OVERRIDE_M of a set bank is dropped. Sampled every
@@ -209,7 +209,7 @@ def width_profile_median(g, manual, start=0.0):
     if not ctrl:
         return None
     ks = sorted(ctrl)
-    end = min(start + length, D[-1])
+    end = min(start + (reach_len or length), D[-1])
     xs = np.append(np.arange(start, end, WIDTH_STEP_M), end)
     left = np.interp(xs, ks, [ctrl[k][0] for k in ks])
     right = np.interp(xs, ks, [ctrl[k][1] for k in ks])
@@ -334,8 +334,8 @@ def main():
         site["edited_at"] = e.get("at", "")
         outlet_checked = site.get("outlet_source") == "manual" or moved
         site["channels"] = []
-        if (mw or abs(start) >= 1 or len(chans) > 1) and g and g.get("window"):
-            widths = [width_profile_median(g, w, float(c.get("start") or 0)) for c, w in zip(chans, ch_w)]
+        if (mw or abs(start) >= 1 or len(chans) > 1 or c0.get("len")) and g and g.get("window"):
+            widths = [width_profile_median(g, w, float(c.get("start") or 0), c.get("len")) for c, w in zip(chans, ch_w)]
             shares = [c.get("share") for c in chans]
             if any(sh is not None for sh in shares):
                 # channels without a share split what the others leave
