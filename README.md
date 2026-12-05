@@ -67,7 +67,7 @@ python -m http.server 8000 -d docs                         # open http://localho
 
 Open data cannot show a 5 m deep zone, so every site is at best uncertain. As a second, independent estimate
 the screening uses the fact that a tailrace is built for the turbine flow: Q_design = P / (ρ g H η)
-(P from JRC, head H from the JRC dam height or else the SWORD water-surface drop, η = 0.9; capped at
+(P from JRC, head H from data/heads.csv (published heads), else the JRC dam height, else the SWORD water-surface drop, η = 0.9; capped at
 2.5 × Q50 when the head is evidently too low), and its depth ≈ Q_design / (B · v) with v = 1–2 m/s.
 Uncertain sites are ordered by P(depth ≥ 5 m) × P(velocity) in "Promising to measure" – the short list for
 echo-sounder surveys or for asking the power companies for bed profiles. Correct the widths on the website

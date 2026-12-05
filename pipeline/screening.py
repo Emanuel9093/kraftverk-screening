@@ -26,6 +26,7 @@ SITES_CSV = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "sites.c
 SHYPE_DIR = ROOT / "data" / "shype"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "docs" / "data" / "results.json"
 GEOM_JSON = ROOT / "docs" / "data" / "geometry.json"
+HEADS_CSV = ROOT / "data" / "heads.csv"   # verified heads (id, head_m, source) – used before JRC and SWORD
 EDITS_JSON = ROOT / "docs" / "data" / "edits.json"   # {site_id: {off: [dx, dy] m, widths: [[d, left, right], ...]}}
 WIDTH_STEP_M = 10            # the width profile is sampled every 10 m when taking the median
 MIN_MANUAL_WIDTHS = 3        # this many manual widths -> the width counts as measured
@@ -219,11 +220,23 @@ def width_profile_median(g, manual, start=0.0):
 TAILRACE = {
     "efficiency": 0.90,          # turbine + generator
     "v_design": (1.0, 2.0),      # m/s, typical design velocity in an excavated tailrace
+    "head_rel_known": 0.05,      # published head (data/heads.csv)
     "head_rel_jrc": 0.15,        # JRC dam height used as head
     "head_rel_sword": 0.30,      # SWORD water-surface drop (often too low: misses part of the drop)
     "min_head_m": 3.0,
     "max_q_over_q50": 2.5,       # plants are built for ~1.5-2x mean flow: a larger Q_design means the head is too low
 }
+
+
+def _load_heads():
+    import csv
+    if not HEADS_CSV.exists():
+        return {}
+    with open(HEADS_CSV, encoding="utf-8") as f:
+        return {r["id"]: (float(r["head_m"]), r["source"]) for r in csv.DictReader(f) if r.get("head_m")}
+
+
+KNOWN_HEADS = _load_heads()
 
 
 def tailrace_estimate(site, rng, n=5000):
@@ -238,7 +251,10 @@ def tailrace_estimate(site, rng, n=5000):
         hs = float(site.get("head_sword_m") or "nan")
     except ValueError:
         hs = float("nan")
-    if dam == dam and dam >= TAILRACE["min_head_m"]:
+    known = KNOWN_HEADS.get(site["id"])
+    if known:
+        H, rel, src = known[0], TAILRACE["head_rel_known"], known[1]
+    elif dam == dam and dam >= TAILRACE["min_head_m"]:
         H, rel, src = dam, TAILRACE["head_rel_jrc"], "JRC dam height"
     elif hs == hs and hs >= TAILRACE["min_head_m"]:
         H, rel, src = hs, TAILRACE["head_rel_sword"], "SWORD water-surface drop"

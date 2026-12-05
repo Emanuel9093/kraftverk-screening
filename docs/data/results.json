@@ -84,6 +84,7 @@
    1.0,
    2.0
   ],
+  "head_rel_known": 0.05,
   "head_rel_jrc": 0.15,
   "head_rel_sword": 0.3,
   "min_head_m": 3.0,
@@ -909,7 +910,7 @@
     "P_depth": 0.99
    },
    "promise": 0.99,
-   "promise_rank": 4,
+   "promise_rank": 2,
    "rank": 3
   },
   {
@@ -1831,18 +1832,18 @@
     "source": "approximation (lognormal through Q50 and Q95)"
    },
    "tailrace": {
-    "head_m": 27.0,
-    "head_source": "SWORD water-surface drop",
-    "Q_design": 1149.0,
+    "head_m": 33.0,
+    "head_source": "Power Technology plant profile (net head 33 m)",
+    "Q_design": 940.0,
     "Q_capped": false,
-    "h_nominal": 9.12,
+    "h_nominal": 7.46,
     "h_p05_p95": [
-     5.94,
-     13.89
+     5.31,
+     11.19
     ],
-    "P_depth": 0.995
+    "P_depth": 0.982
    },
-   "promise": 0.995,
+   "promise": 0.982,
    "promise_rank": 3,
    "rank": 2
   },
@@ -2258,7 +2259,7 @@
     "P_depth": 1.0
    },
    "promise": 1.0,
-   "promise_rank": 2,
+   "promise_rank": 1,
    "rank": 24
   },
   {
@@ -4568,7 +4569,7 @@
     "P_depth": 0.972
    },
    "promise": 0.972,
-   "promise_rank": 5,
+   "promise_rank": 4,
    "rank": 6
   },
   {
@@ -6634,19 +6635,19 @@
     "source": "approximation (lognormal through Q50 and Q95)"
    },
    "tailrace": {
-    "head_m": 11.4,
-    "head_source": "SWORD water-surface drop",
-    "Q_design": 862.0,
-    "Q_capped": true,
-    "h_nominal": 6.25,
+    "head_m": 22.0,
+    "head_source": "Nedre Dalälven status report 2016 (Calles)",
+    "Q_design": 644.0,
+    "Q_capped": false,
+    "h_nominal": 4.66,
     "h_p05_p95": [
-     4.08,
-     10.51
+     3.04,
+     7.88
     ],
-    "P_depth": 0.793
+    "P_depth": 0.453
    },
-   "promise": 0.771,
-   "promise_rank": 6,
+   "promise": 0.44,
+   "promise_rank": 5,
    "rank": 21
   },
   {
@@ -10163,19 +10164,19 @@
     "source": "approximation (lognormal through Q50 and Q95)"
    },
    "tailrace": {
-    "head_m": 5.9,
-    "head_source": "SWORD water-surface drop",
-    "Q_design": 1255.0,
+    "head_m": 13.0,
+    "head_source": "Power Technology plant profile (gross head 13 m)",
+    "Q_design": 570.0,
     "Q_capped": false,
-    "h_nominal": 9.96,
+    "h_nominal": 4.52,
     "h_p05_p95": [
-     6.48,
-     14.95
+     3.22,
+     6.78
     ],
-    "P_depth": 1.0
+    "P_depth": 0.374
    },
-   "promise": 1.0,
-   "promise_rank": 1,
+   "promise": 0.374,
+   "promise_rank": 6,
    "rank": 1
   },
   {
