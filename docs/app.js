@@ -23,8 +23,8 @@ const outStep = (s) => s.removed_at_step ?? (s.class === "unsuitable" ? 5 : null
 const isOut = (s, k) => outStep(s) !== null && outStep(s) <= k;
 
 Promise.all([
-  fetch("data/results.json").then(r => r.json()),
-  fetch("data/geometry.json").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+  fetch("data/results.json", { cache: "no-cache" }).then(r => r.json()),
+  fetch("data/geometry.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   fetch("data/edits.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
 ]).then(([data, geom, edits]) => { GEOM = geom; SAVED = edits || {}; init(data); });
 
@@ -65,6 +65,7 @@ function setStep(k) {
   buildFunnel();
   buildLegend();
   buildRanking();
+  buildPromising();
 }
 
 function remainingAfter(k) {
@@ -146,6 +147,21 @@ function buildRanking() {
   el.querySelectorAll("li[data-id]").forEach(li => li.onclick = () => showFactsheet(li.dataset.id, { scroll: "map" }));
 }
 
+// Uncertain sites whose tailrace, built for the turbine flow, is probably deep enough: where to measure first.
+function buildPromising() {
+  const el = document.getElementById("promising");
+  if (!el) return;
+  const list = DATA.sites.filter(s => s.promise_rank).sort((a, b) => a.promise_rank - b.promise_rank);
+  if (!list.length) { el.innerHTML = `<li class="empty" style="list-style:none;margin-left:-22px">No site has a tailrace estimate deep enough yet.</li>`; return; }
+  el.innerHTML = list.map(s => {
+    const t = s.tailrace;
+    return `<li data-id="${s.id}"><b>${s.name}</b> <span class="pill">${Math.round(s.promise * 100)} %</span>
+      <span class="meta">Tailrace depth ≈ ${fmt(t.h_nominal, 1)} m (${fmt(t.h_p05_p95[0], 1)}–${fmt(t.h_p05_p95[1], 1)}) · turbine flow ${fmt(t.Q_design, 0)} m³/s · width ${fmt(s.B, 0)} m</span>
+      <span class="meta">Head ${fmt(t.head_m, 0)} m (${t.head_source})${t.Q_capped ? " – capped at 2.5 × Q50" : ""} · P(velocity) = ${fmt(s.mc.P_velocity)}</span></li>`;
+  }).join("");
+  el.querySelectorAll("li[data-id]").forEach(li => li.onclick = () => showFactsheet(li.dataset.id, { scroll: "map" }));
+}
+
 function buildTable() {
   const head = ["Relevance", "Plant", "JRC id", "River", "MW", "Q50", "Q95", "h(Q95) m", "v(Q50) m/s", "P(depth)", "P(velocity)", "P(suitable)", "Class", "Removed at step", "Next measurement"];
   const rows = DATA.sites.map(s => `<tr data-id="${s.id}">
@@ -204,6 +220,8 @@ function showFactsheet(id, opts = { scroll: "sheet" }) {
           <dt>Lake/reservoir downstream</dt><dd>${has(s.lake_within_m) ? fmt(s.lake_within_m, 0) + " m" : "none within 2 km"}</dd>
           <dt>Next dam downstream</dt><dd>${has(s.dam_within_m) ? fmt(s.dam_within_m, 0) + " m" : "none within 15 km"}</dd>
           <dt>Outlet</dt><dd>${fmt(s.lat, 4)}, ${fmt(s.lon, 4)} – ${s.outlet_source || "–"}</dd>
+          ${s.tailrace ? `<dt>Tailrace depth (turbine flow)</dt><dd>${fmt(s.tailrace.h_nominal, 1)} m (90 %: ${fmt(s.tailrace.h_p05_p95[0], 1)}–${fmt(s.tailrace.h_p05_p95[1], 1)} m),
+            P(≥ ${fmt(c.min_depth_m, 0)} m) = ${fmt(s.tailrace.P_depth)}<br><span class="sub">Q<sub>design</sub> = P/(ρgHη) = ${fmt(s.tailrace.Q_design, 0)} m³/s with head ${fmt(s.tailrace.head_m, 0)} m (${s.tailrace.head_source})${s.tailrace.Q_capped ? ", capped at 2.5 × Q50" : ""}; depth = Q/(B·v), v = 1–2 m/s</span></dd>` : ""}
           <dt>Width uncertainty</dt><dd>±${fmt((s.B_rel || DATA.config.uncertainty.B_rel) * 100, 0)} %</dd>
           <dt>JRC id</dt><dd>${s.jrc_id}</dd>
           <dt>JRC coordinate</dt><dd>${s.jrc_lat ? fmt(s.jrc_lat, 3) + ", " + fmt(s.jrc_lon, 3) : "–"}</dd>

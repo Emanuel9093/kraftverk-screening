@@ -63,6 +63,16 @@ python -m http.server 8000 -d docs                         # open http://localho
 5. Classification: P > 0.8 suitable, < 0.2 unsuitable, otherwise uncertain
 6. Next measurement: first-order sensitivity index per parameter (B, S, Q, n, local depth, local velocity)
 
+## Promising to measure (second depth estimate)
+
+Open data cannot show a 5 m deep zone, so every site is at best uncertain. As a second, independent estimate
+the screening uses the fact that a tailrace is built for the turbine flow: Q_design = P / (ρ g H η)
+(P from JRC, head H from the JRC dam height or else the SWORD water-surface drop, η = 0.9; capped at
+2.5 × Q50 when the head is evidently too low), and its depth ≈ Q_design / (B · v) with v = 1–2 m/s.
+Uncertain sites are ordered by P(depth ≥ 5 m) × P(velocity) in "Promising to measure" – the short list for
+echo-sounder surveys or for asking the power companies for bed profiles. Correct the widths on the website
+first: the estimate scales with 1/B.
+
 ## Correcting an outlet
 
 SWORD has no dam for about half of the plants, and some reaches are marked unreliable (type 5).

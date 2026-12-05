@@ -215,6 +215,61 @@ def width_profile_median(g, manual, start=0.0):
     return float(np.median(left + right))
 
 
+# ---------------------------------------------------------------- tailrace depth (second, independent estimate)
+TAILRACE = {
+    "efficiency": 0.90,          # turbine + generator
+    "v_design": (1.0, 2.0),      # m/s, typical design velocity in an excavated tailrace
+    "head_rel_jrc": 0.15,        # JRC dam height used as head
+    "head_rel_sword": 0.30,      # SWORD water-surface drop (often too low: misses part of the drop)
+    "min_head_m": 3.0,
+    "max_q_over_q50": 2.5,       # plants are built for ~1.5-2x mean flow: a larger Q_design means the head is too low
+}
+
+
+def tailrace_estimate(site, rng, n=5000):
+    """The tailrace is built for the turbine flow: Q_design = P / (rho g H eta). With the width B of the
+    channel below the plant and a design velocity of 1–2 m/s its depth is about Q_design / (B v).
+    Returns the estimate and P(h >= min depth), or None without a usable head."""
+    try:
+        dam = float(site.get("dam_height_m") or "nan")
+    except ValueError:
+        dam = float("nan")
+    try:
+        hs = float(site.get("head_sword_m") or "nan")
+    except ValueError:
+        hs = float("nan")
+    if dam == dam and dam >= TAILRACE["min_head_m"]:
+        H, rel, src = dam, TAILRACE["head_rel_jrc"], "JRC dam height"
+    elif hs == hs and hs >= TAILRACE["min_head_m"]:
+        H, rel, src = hs, TAILRACE["head_rel_sword"], "SWORD water-surface drop"
+    else:
+        return None
+    if not site.get("B") or not site.get("capacity_mw"):
+        return None
+    P = site["capacity_mw"] * 1e6
+    qd = P / (1000 * 9.81 * H * TAILRACE["efficiency"])
+    q_cap = TAILRACE["max_q_over_q50"] * site["Q50"] if site.get("Q50") else None
+    capped = bool(q_cap and qd > q_cap)
+    b_rel = site.get("B_rel") or CONFIG["uncertainty"]["B_rel"]
+    Hs = H * rng.uniform(1 - rel, 1 + rel, n)
+    Bs = site["B"] * rng.uniform(1 - b_rel, 1 + b_rel, n)
+    vs = rng.uniform(*TAILRACE["v_design"], n)
+    qs = P / (1000 * 9.81 * Hs * TAILRACE["efficiency"])
+    if q_cap:
+        qs = np.minimum(qs, q_cap)
+        qd = min(qd, q_cap)
+    h = qs / (Bs * vs)
+    v_mid = sum(TAILRACE["v_design"]) / 2
+    return {
+        "head_m": round(H, 1), "head_source": src,
+        "Q_design": round(qd, 0),
+        "Q_capped": capped,
+        "h_nominal": round(qd / (site["B"] * v_mid), 2),
+        "h_p05_p95": [round(float(np.percentile(h, 5)), 2), round(float(np.percentile(h, 95)), 2)],
+        "P_depth": round(float(np.mean(h >= CONFIG["criteria"]["min_depth_m"])), 3),
+    }
+
+
 def load_sites():
     with SITES_CSV.open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
@@ -358,6 +413,10 @@ def main():
             if mc["sensitivity"][ranked_par[0]] > 0:
                 nxt["then"] = {"parameter": ranked_par[0], "measurement": NEXT_MEASUREMENT[ranked_par[0]]}
 
+        # second depth estimate from the turbine flow and "promising to measure" score
+        tr = tailrace_estimate(site, np.random.default_rng(CONFIG["seed"] + 7)) if mc else None
+        promise = round(tr["P_depth"] * mc["P_velocity"], 3) if (tr and mc and k == "uncertain") else None
+
         warnings = []
         if site.get("outlet_source", "").startswith("nearest"):
             warnings.append("SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.")
@@ -404,7 +463,15 @@ def main():
             "next_measurement": nxt,
             "mc": mc,
             "duration": {"exceedance_pct": ps, "Q": qs, "source": dc_src},
+            "tailrace": tr,
+            "promise": promise,
         })
+
+    # "Promising to measure": uncertain sites ordered by P(tailrace depth >= 5 m) x P(velocity)
+    promising = sorted((s for s in out_sites if s["promise"] is not None and s["promise"] >= 0.3),
+                       key=lambda s: (-s["promise"], len(s["warnings"])))
+    for i, s in enumerate(promising, 1):
+        s["promise_rank"] = i
 
     # Ranking "where do we go first?": remaining suitable and uncertain sites
     rank_order = {"suitable": 0, "uncertain": 1}
@@ -420,12 +487,18 @@ def main():
         "config": CONFIG,
         "steps": STEPS,
         "next_measurement_map": NEXT_MEASUREMENT,
+        "tailrace_assumptions": TAILRACE,
         "sites": out_sites,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
 
     print(f"{len(out_sites)} sites -> {OUT.relative_to(ROOT)}")
     for s in ranked:
         print(f"  {s['rank']:>2}. {s['name']:<24} {s['class']:<10} {s['reason']}")
+    print("Promising to measure:")
+    for s in promising:
+        t = s["tailrace"]
+        print(f"  {s['promise_rank']:>2}. {s['name']:<24} promise {s['promise']:.2f}  h_tail {t['h_nominal']:.1f} m "
+              f"({t['h_p05_p95'][0]:.1f}-{t['h_p05_p95'][1]:.1f})  Qd {t['Q_design']:.0f}  H {t['head_m']} ({t['head_source']})  B {s['B']}")
     print(collections.Counter((s["removed_at_step"], s["class"]) for s in out_sites))
 
 

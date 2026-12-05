@@ -174,6 +174,12 @@ def analyse_site(sword, lat, lon, manual=False):
     S_dem = max(float(np.median(slopes)), 0.0) / 1000 if slopes else None   # m/km -> m/m
     S_swot = float(np.median(swot)) if swot else None  # comparison only: implausible values occur
     S = min(max(S_dem, 1e-5), 0.02) if S_dem is not None else None
+    # head: highest SWORD water surface upstream near the plant (reservoir) minus the water surface at the outlet
+    ok = lambda v: v is not None and v != FILL and v > -100
+    up = [n["wse"] for n, dd in sword.nearest(lat, lon, k=60)
+          if dd <= 3000 and n["network"] == node["network"] and n["dist_out"] >= node["dist_out"] - 1 and ok(n["wse"])]
+    down = [n["wse"] for n in window[:3] if ok(n["wse"])]
+    head_sword = round(max(up) - float(np.median(down)), 1) if up and down else None
     names = [n["river_name"] for n in window if n["river_name"] and n["river_name"] != "NODATA"]
     return {
         "sword_status": "ok",
@@ -186,6 +192,7 @@ def analyse_site(sword, lat, lon, manual=False):
         "outlet_lat": round(outlet["y"], 5),
         "outlet_lon": round(outlet["x"], 5),
         "outlet_from_snap_m": round(node["dist_out"] - d_out),
+        "head_sword_m": head_sword,
         "facc_km2": outlet["facc"],
         "network": outlet["network"],
         "B": round(float(np.median(widths)), 1) if widths else None,
@@ -392,7 +399,10 @@ def main():
             "source": "SWORD+SMHI" if q50 is not None and a.get("B") else "incomplete",
             "flow_source": qsrc, "S_source": a.get("S_source", ""),
             "sword_status": a.get("sword_status", ""), "sword_node": a.get("sword_node", ""),
-            "facc_km2": a.get("facc_km2", ""), "B_max": a.get("B_max", ""), "n_channels": a.get("n_channels", ""),
+            "facc_km2": a.get("facc_km2", ""),
+            "head_sword_m": a.get("head_sword_m") if a.get("head_sword_m") is not None else "",
+            "dam_height_m": j.get("dam_height_m") if j.get("dam_height_m") not in (None, "nan") else "",
+            "annual_gwh": j.get("avg_annual_generation_GWh") if j.get("avg_annual_generation_GWh") not in (None, "nan") else "", "B_max": a.get("B_max", ""), "n_channels": a.get("n_channels", ""),
             "wse_range_swot_m": a.get("wse_range_swot_m", ""), "lake_within_m": a.get("lake_within_m", ""),
             "dam_within_m": a.get("dam_within_m", ""), "outlet_from_snap_m": a.get("outlet_from_snap_m", ""),
             "outlet_source": a.get("outlet_source", ""), "sword_type": a.get("sword_type", ""),

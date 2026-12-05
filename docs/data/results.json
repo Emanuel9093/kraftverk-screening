@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "config": {
   "seed": 42,
   "n_draws": 5000,
@@ -77,6 +77,17 @@
   "n": "ADCP survey of the velocity field (local velocity)",
   "kh": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
   "kv": "ADCP survey of the velocity field in the deepest channel"
+ },
+ "tailrace_assumptions": {
+  "efficiency": 0.9,
+  "v_design": [
+   1.0,
+   2.0
+  ],
+  "head_rel_jrc": 0.15,
+  "head_rel_sword": 0.3,
+  "min_head_m": 3.0,
+  "max_q_over_q50": 2.5
  },
  "sites": [
   {
@@ -265,7 +276,20 @@
      81.20596994615497
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 107.0,
+    "head_source": "JRC dam height",
+    "Q_design": 541.0,
+    "Q_capped": true,
+    "h_nominal": 32.19,
+    "h_p05_p95": [
+     22.91,
+     48.28
+    ],
+    "P_depth": 1.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -462,6 +486,19 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 75.0,
+    "head_source": "JRC dam height",
+    "Q_design": 868.0,
+    "Q_capped": false,
+    "h_nominal": 3.94,
+    "h_p05_p95": [
+     2.56,
+     6.76
+    ],
+    "P_depth": 0.261
+   },
+   "promise": 0.246,
    "rank": 10
   },
   {
@@ -651,7 +688,20 @@
      12.03462112216092
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 60.0,
+    "head_source": "JRC dam height",
+    "Q_design": 680.0,
+    "Q_capped": true,
+    "h_nominal": 10.79,
+    "h_p05_p95": [
+     7.04,
+     18.15
+    ],
+    "P_depth": 1.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -846,6 +896,20 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 101.0,
+    "head_source": "JRC dam height",
+    "Q_design": 505.0,
+    "Q_capped": false,
+    "h_nominal": 8.01,
+    "h_p05_p95": [
+     5.58,
+     12.27
+    ],
+    "P_depth": 0.99
+   },
+   "promise": 0.99,
+   "promise_rank": 4,
    "rank": 3
   },
   {
@@ -1034,7 +1098,20 @@
      24.885307497872702
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 85.0,
+    "head_source": "JRC dam height",
+    "Q_design": 470.0,
+    "Q_capped": true,
+    "h_nominal": 4.12,
+    "h_p05_p95": [
+     2.93,
+     6.18
+    ],
+    "P_depth": 0.248
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -1220,7 +1297,20 @@
      22.164023357217335
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 125.0,
+    "head_source": "JRC dam height",
+    "Q_design": 180.0,
+    "Q_capped": true,
+    "h_nominal": 2.76,
+    "h_p05_p95": [
+     1.96,
+     4.14
+    ],
+    "P_depth": 0.002
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -1277,7 +1367,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -1330,7 +1422,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -1528,6 +1622,19 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 41.0,
+    "head_source": "JRC dam height",
+    "Q_design": 345.0,
+    "Q_capped": true,
+    "h_nominal": 1.89,
+    "h_p05_p95": [
+     1.23,
+     3.17
+    ],
+    "P_depth": 0.0
+   },
+   "promise": 0.0,
    "rank": 23
   },
   {
@@ -1723,6 +1830,20 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 27.0,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 1149.0,
+    "Q_capped": false,
+    "h_nominal": 9.12,
+    "h_p05_p95": [
+     5.94,
+     13.89
+    ],
+    "P_depth": 0.995
+   },
+   "promise": 0.995,
+   "promise_rank": 3,
    "rank": 2
   },
   {
@@ -1916,6 +2037,20 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 20.0,
+    "head_source": "JRC dam height",
+    "Q_design": 970.0,
+    "Q_capped": true,
+    "h_nominal": 4.25,
+    "h_p05_p95": [
+     2.78,
+     7.15
+    ],
+    "P_depth": 0.332
+   },
+   "promise": 0.332,
+   "promise_rank": 8,
    "rank": 15
   },
   {
@@ -2110,6 +2245,20 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 106.0,
+    "head_source": "JRC dam height",
+    "Q_design": 200.0,
+    "Q_capped": true,
+    "h_nominal": 11.9,
+    "h_p05_p95": [
+     8.47,
+     17.86
+    ],
+    "P_depth": 1.0
+   },
+   "promise": 1.0,
+   "promise_rank": 2,
    "rank": 24
   },
   {
@@ -2163,7 +2312,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -2360,6 +2511,19 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 29.0,
+    "head_source": "JRC dam height",
+    "Q_design": 648.0,
+    "Q_capped": true,
+    "h_nominal": 1.41,
+    "h_p05_p95": [
+     0.92,
+     2.37
+    ],
+    "P_depth": 0.0
+   },
+   "promise": 0.0,
    "rank": 16
   },
   {
@@ -2549,7 +2713,20 @@
      192.680389941044
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 21.0,
+    "head_source": "JRC dam height",
+    "Q_design": 1116.0,
+    "Q_capped": false,
+    "h_nominal": 1.22,
+    "h_p05_p95": [
+     0.79,
+     2.1
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -2602,7 +2779,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -2790,7 +2969,20 @@
      39.41310486111261
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 82.0,
+    "head_source": "JRC dam height",
+    "Q_design": 246.0,
+    "Q_capped": false,
+    "h_nominal": 2.6,
+    "h_p05_p95": [
+     1.69,
+     4.47
+    ],
+    "P_depth": 0.021
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -2978,7 +3170,20 @@
      82.91627936862389
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 35.0,
+    "head_source": "JRC dam height",
+    "Q_design": 552.0,
+    "Q_capped": true,
+    "h_nominal": 3.27,
+    "h_p05_p95": [
+     2.27,
+     4.79
+    ],
+    "P_depth": 0.033
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -3033,7 +3238,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -3222,7 +3429,20 @@
      136.52414745093566
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 36.0,
+    "head_source": "JRC dam height",
+    "Q_design": 503.0,
+    "Q_capped": false,
+    "h_nominal": 0.73,
+    "h_p05_p95": [
+     0.47,
+     1.25
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -3419,6 +3639,19 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 194.0,
+    "head_source": "JRC dam height",
+    "Q_design": 93.0,
+    "Q_capped": false,
+    "h_nominal": 0.46,
+    "h_p05_p95": [
+     0.3,
+     0.79
+    ],
+    "P_depth": 0.0
+   },
+   "promise": 0.0,
    "rank": 20
   },
   {
@@ -3472,7 +3705,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -3660,7 +3895,20 @@
      113.34507446096535
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 27.0,
+    "head_source": "JRC dam height",
+    "Q_design": 650.0,
+    "Q_capped": false,
+    "h_nominal": 1.1,
+    "h_p05_p95": [
+     0.77,
+     1.7
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -3848,7 +4096,20 @@
      85.0267545469858
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 25.0,
+    "head_source": "JRC dam height",
+    "Q_design": 702.0,
+    "Q_capped": false,
+    "h_nominal": 5.14,
+    "h_p05_p95": [
+     3.34,
+     8.85
+    ],
+    "P_depth": 0.58
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -3901,7 +4162,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -4099,6 +4362,8 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": null,
+   "promise": null,
    "rank": 26
   },
   {
@@ -4290,6 +4555,20 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 21.0,
+    "head_source": "JRC dam height",
+    "Q_design": 458.0,
+    "Q_capped": true,
+    "h_nominal": 7.27,
+    "h_p05_p95": [
+     5.17,
+     10.9
+    ],
+    "P_depth": 0.972
+   },
+   "promise": 0.972,
+   "promise_rank": 5,
    "rank": 6
   },
   {
@@ -4478,7 +4757,20 @@
      134.35194147505257
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 41.0,
+    "head_source": "JRC dam height",
+    "Q_design": 387.0,
+    "Q_capped": false,
+    "h_nominal": 2.86,
+    "h_p05_p95": [
+     1.86,
+     4.93
+    ],
+    "P_depth": 0.046
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -4667,7 +4959,20 @@
      29.61470944194411
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 25.0,
+    "head_source": "JRC dam height",
+    "Q_design": 442.0,
+    "Q_capped": true,
+    "h_nominal": 2.68,
+    "h_p05_p95": [
+     1.75,
+     4.51
+    ],
+    "P_depth": 0.02
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -4864,6 +5169,20 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 23.0,
+    "head_source": "JRC dam height",
+    "Q_design": 415.0,
+    "Q_capped": true,
+    "h_nominal": 4.31,
+    "h_p05_p95": [
+     2.81,
+     7.25
+    ],
+    "P_depth": 0.347
+   },
+   "promise": 0.342,
+   "promise_rank": 7,
    "rank": 13
   },
   {
@@ -5061,6 +5380,19 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 35.0,
+    "head_source": "JRC dam height",
+    "Q_design": 437.0,
+    "Q_capped": false,
+    "h_nominal": 3.02,
+    "h_p05_p95": [
+     2.1,
+     4.65
+    ],
+    "P_depth": 0.025
+   },
+   "promise": 0.025,
    "rank": 9
   },
   {
@@ -5250,7 +5582,20 @@
      134.06617794890525
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 22.0,
+    "head_source": "JRC dam height",
+    "Q_design": 680.0,
+    "Q_capped": false,
+    "h_nominal": 6.16,
+    "h_p05_p95": [
+     4.0,
+     10.6
+    ],
+    "P_depth": 0.776
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -5447,6 +5792,19 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 45.0,
+    "head_source": "JRC dam height",
+    "Q_design": 322.0,
+    "Q_capped": true,
+    "h_nominal": 3.4,
+    "h_p05_p95": [
+     2.17,
+     5.59
+    ],
+    "P_depth": 0.107
+   },
+   "promise": 0.105,
    "rank": 14
   },
   {
@@ -5644,6 +6002,19 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 20.0,
+    "head_source": "JRC dam height",
+    "Q_design": 66.0,
+    "Q_capped": true,
+    "h_nominal": 0.84,
+    "h_p05_p95": [
+     0.55,
+     1.41
+    ],
+    "P_depth": 0.0
+   },
+   "promise": 0.0,
    "rank": 19
   },
   {
@@ -5843,6 +6214,19 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 199.0,
+    "head_source": "JRC dam height",
+    "Q_design": 74.0,
+    "Q_capped": false,
+    "h_nominal": 0.78,
+    "h_p05_p95": [
+     0.51,
+     1.35
+    ],
+    "P_depth": 0.0
+   },
+   "promise": 0.0,
    "rank": 27
   },
   {
@@ -6038,6 +6422,19 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 80.0,
+    "head_source": "JRC dam height",
+    "Q_design": 181.0,
+    "Q_capped": false,
+    "h_nominal": 3.22,
+    "h_p05_p95": [
+     2.24,
+     4.9
+    ],
+    "P_depth": 0.043
+   },
+   "promise": 0.043,
    "rank": 5
   },
   {
@@ -6236,6 +6633,20 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 11.4,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 862.0,
+    "Q_capped": true,
+    "h_nominal": 6.25,
+    "h_p05_p95": [
+     4.08,
+     10.51
+    ],
+    "P_depth": 0.793
+   },
+   "promise": 0.771,
+   "promise_rank": 6,
    "rank": 21
   },
   {
@@ -6289,7 +6700,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -6479,7 +6892,20 @@
      5.965321693197388
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 16.0,
+    "head_source": "JRC dam height",
+    "Q_design": 167.0,
+    "Q_capped": true,
+    "h_nominal": 0.32,
+    "h_p05_p95": [
+     0.21,
+     0.54
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -6532,7 +6958,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -6585,7 +7013,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -6774,7 +7204,20 @@
      12.195405721294541
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 49.5,
+    "head_source": "JRC dam height",
+    "Q_design": 138.0,
+    "Q_capped": true,
+    "h_nominal": 0.38,
+    "h_p05_p95": [
+     0.23,
+     0.75
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -6963,7 +7406,20 @@
      28.61497110692105
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 26.0,
+    "head_source": "JRC dam height",
+    "Q_design": 283.0,
+    "Q_capped": true,
+    "h_nominal": 1.59,
+    "h_p05_p95": [
+     0.96,
+     3.18
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -7151,7 +7607,20 @@
      37.761409112802596
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 27.0,
+    "head_source": "JRC dam height",
+    "Q_design": 440.0,
+    "Q_capped": false,
+    "h_nominal": 2.55,
+    "h_p05_p95": [
+     1.66,
+     4.39
+    ],
+    "P_depth": 0.017
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -7206,7 +7675,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -7259,7 +7730,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -7312,7 +7785,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -7365,7 +7840,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -7418,7 +7895,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -7607,7 +8086,20 @@
      0.9345149633253813
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 32.0,
+    "head_source": "JRC dam height",
+    "Q_design": 12.0,
+    "Q_capped": true,
+    "h_nominal": 0.04,
+    "h_p05_p95": [
+     0.03,
+     0.06
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -7660,7 +8152,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -7857,6 +8351,8 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": null,
+   "promise": null,
    "rank": 11
   },
   {
@@ -7910,7 +8406,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -8099,7 +8597,9 @@
      2.5669415015007373
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -8287,7 +8787,20 @@
      13.157786418476846
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 20.0,
+    "head_source": "JRC dam height",
+    "Q_design": 249.0,
+    "Q_capped": true,
+    "h_nominal": 2.63,
+    "h_p05_p95": [
+     1.87,
+     3.95
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -8475,7 +8988,20 @@
      131.80518288995054
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 25.0,
+    "head_source": "JRC dam height",
+    "Q_design": 385.0,
+    "Q_capped": false,
+    "h_nominal": 1.83,
+    "h_p05_p95": [
+     1.19,
+     3.15
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -8661,7 +9187,20 @@
      27.304346186141295
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 22.5,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 408.0,
+    "Q_capped": true,
+    "h_nominal": 4.06,
+    "h_p05_p95": [
+     2.7,
+     5.82
+    ],
+    "P_depth": 0.179
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -8849,7 +9388,20 @@
      133.34549497414855
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 7.5,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 1100.0,
+    "Q_capped": true,
+    "h_nominal": 7.8,
+    "h_p05_p95": [
+     4.96,
+     12.79
+    ],
+    "P_depth": 0.945
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -8902,7 +9454,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -9091,7 +9645,20 @@
      118.05313983650699
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 6.8,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 974.0,
+    "Q_capped": true,
+    "h_nominal": 4.74,
+    "h_p05_p95": [
+     3.09,
+     7.97
+    ],
+    "P_depth": 0.478
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -9144,7 +9711,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -9197,7 +9766,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -9383,7 +9954,20 @@
      27.654456233191965
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 30.0,
+    "head_source": "JRC dam height",
+    "Q_design": 257.0,
+    "Q_capped": false,
+    "h_nominal": 2.28,
+    "h_p05_p95": [
+     1.59,
+     3.52
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -9578,6 +10162,20 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 5.9,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 1255.0,
+    "Q_capped": false,
+    "h_nominal": 9.96,
+    "h_p05_p95": [
+     6.48,
+     14.95
+    ],
+    "P_depth": 1.0
+   },
+   "promise": 1.0,
+   "promise_rank": 1,
    "rank": 1
   },
   {
@@ -9767,7 +10365,20 @@
      113.75488777222459
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 12.8,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 566.0,
+    "Q_capped": false,
+    "h_nominal": 1.95,
+    "h_p05_p95": [
+     1.27,
+     3.32
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -9820,7 +10431,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -10010,7 +10623,9 @@
      109.00152995341062
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -10063,7 +10678,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -10116,7 +10733,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -10169,7 +10788,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -10366,6 +10987,8 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": null,
+   "promise": null,
    "rank": 12
   },
   {
@@ -10555,7 +11178,9 @@
      28.85152325430638
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -10743,7 +11368,9 @@
      0.0001834010667710634
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -10796,7 +11423,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -10849,7 +11478,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -11037,7 +11668,20 @@
      33.4476670224423
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 24.0,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 264.0,
+    "Q_capped": false,
+    "h_nominal": 1.07,
+    "h_p05_p95": [
+     0.7,
+     1.83
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -11234,6 +11878,19 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 5.7,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 386.0,
+    "Q_capped": true,
+    "h_nominal": 1.17,
+    "h_p05_p95": [
+     0.76,
+     1.97
+    ],
+    "P_depth": 0.0
+   },
+   "promise": 0.0,
    "rank": 17
   },
   {
@@ -11423,7 +12080,9 @@
      41.382569628321484
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -11476,7 +12135,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -11664,7 +12325,20 @@
      4.790079695586031
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 20.0,
+    "head_source": "JRC dam height",
+    "Q_design": 124.0,
+    "Q_capped": true,
+    "h_nominal": 0.71,
+    "h_p05_p95": [
+     0.46,
+     1.19
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -11853,7 +12527,20 @@
      30.076776773322923
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 15.6,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 298.0,
+    "Q_capped": true,
+    "h_nominal": 1.49,
+    "h_p05_p95": [
+     0.95,
+     2.45
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -12050,6 +12737,19 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 9.6,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 538.0,
+    "Q_capped": false,
+    "h_nominal": 3.42,
+    "h_p05_p95": [
+     2.09,
+     6.41
+    ],
+    "P_depth": 0.175
+   },
+   "promise": 0.108,
    "rank": 8
   },
   {
@@ -12239,7 +12939,20 @@
      35.84815565352896
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 22.0,
+    "head_source": "JRC dam height",
+    "Q_design": 232.0,
+    "Q_capped": false,
+    "h_nominal": 0.58,
+    "h_p05_p95": [
+     0.4,
+     0.89
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -12292,7 +13005,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -12490,6 +13205,19 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 11.4,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 417.0,
+    "Q_capped": false,
+    "h_nominal": 3.02,
+    "h_p05_p95": [
+     1.85,
+     5.67
+    ],
+    "P_depth": 0.098
+   },
+   "promise": 0.096,
    "rank": 22
   },
   {
@@ -12678,7 +13406,9 @@
      42.195399562141965
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -12731,7 +13461,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -12919,7 +13651,20 @@
      32.503040997418154
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 9.9,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 308.0,
+    "Q_capped": true,
+    "h_nominal": 1.37,
+    "h_p05_p95": [
+     0.89,
+     2.3
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -12972,7 +13717,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -13169,6 +13916,19 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 20.0,
+    "head_source": "JRC dam height",
+    "Q_design": 113.0,
+    "Q_capped": true,
+    "h_nominal": 1.93,
+    "h_p05_p95": [
+     1.26,
+     3.25
+    ],
+    "P_depth": 0.0
+   },
+   "promise": 0.0,
    "rank": 18
   },
   {
@@ -13355,7 +14115,20 @@
      35.30976389580434
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 10.0,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 312.0,
+    "Q_capped": true,
+    "h_nominal": 5.77,
+    "h_p05_p95": [
+     4.11,
+     8.66
+    ],
+    "P_depth": 0.737
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -13544,7 +14317,20 @@
      41.68688181772637
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 17.0,
+    "head_source": "JRC dam height",
+    "Q_design": 267.0,
+    "Q_capped": false,
+    "h_nominal": 1.09,
+    "h_p05_p95": [
+     0.76,
+     1.67
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -13730,7 +14516,20 @@
      42.812069018316954
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 18.6,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 244.0,
+    "Q_capped": false,
+    "h_nominal": 2.93,
+    "h_p05_p95": [
+     1.9,
+     4.98
+    ],
+    "P_depth": 0.049
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -13916,7 +14715,20 @@
      86.39141797394475
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 11.2,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 384.0,
+    "Q_capped": false,
+    "h_nominal": 1.46,
+    "h_p05_p95": [
+     0.95,
+     2.49
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -13969,7 +14781,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -14022,7 +14836,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -14075,7 +14891,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -14263,7 +15081,20 @@
      40.19441710826326
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 9.5,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 347.0,
+    "Q_capped": true,
+    "h_nominal": 1.37,
+    "h_p05_p95": [
+     0.89,
+     2.3
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -14452,7 +15283,20 @@
      32.81220583594737
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 5.8,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 290.0,
+    "Q_capped": true,
+    "h_nominal": 0.27,
+    "h_p05_p95": [
+     0.19,
+     0.41
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -14640,7 +15484,20 @@
      116.572686248505
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 20.0,
+    "head_source": "JRC dam height",
+    "Q_design": 200.0,
+    "Q_capped": false,
+    "h_nominal": 0.5,
+    "h_p05_p95": [
+     0.32,
+     0.86
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -14835,6 +15692,19 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 16.5,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 212.0,
+    "Q_capped": true,
+    "h_nominal": 3.94,
+    "h_p05_p95": [
+     2.73,
+     5.79
+    ],
+    "P_depth": 0.172
+   },
+   "promise": 0.129,
    "rank": 4
   },
   {
@@ -15023,7 +15893,20 @@
      32.82150687819696
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 36.8,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 98.0,
+    "Q_capped": false,
+    "h_nominal": 0.58,
+    "h_p05_p95": [
+     0.35,
+     1.08
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -15211,7 +16094,20 @@
      4.630824752262162
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 16.7,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 172.0,
+    "Q_capped": true,
+    "h_nominal": 2.06,
+    "h_p05_p95": [
+     1.34,
+     3.46
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -15264,7 +16160,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -15453,7 +16351,9 @@
      27.079577765545718
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -15506,7 +16406,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -15694,7 +16596,20 @@
      28.057707829957657
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 45.7,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 67.0,
+    "Q_capped": false,
+    "h_nominal": 0.62,
+    "h_p05_p95": [
+     0.38,
+     1.15
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -15882,7 +16797,20 @@
      25.8340155478006
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 6.8,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 386.0,
+    "Q_capped": true,
+    "h_nominal": 1.74,
+    "h_p05_p95": [
+     1.22,
+     2.58
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -16072,7 +17000,20 @@
      1.4159159162724628
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 45.0,
+    "head_source": "JRC dam height",
+    "Q_design": 57.0,
+    "Q_capped": true,
+    "h_nominal": 0.51,
+    "h_p05_p95": [
+     0.33,
+     0.86
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -16125,7 +17066,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -16178,7 +17121,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -16366,7 +17311,9 @@
      202.45078890185255
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -16554,7 +17501,9 @@
      2.745355299880465
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -16743,7 +17692,20 @@
      37.143144915551964
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 10.4,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 240.0,
+    "Q_capped": false,
+    "h_nominal": 0.34,
+    "h_p05_p95": [
+     0.21,
+     0.64
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -16931,7 +17893,20 @@
      91.51655826595123
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 3.8,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 636.0,
+    "Q_capped": false,
+    "h_nominal": 0.56,
+    "h_p05_p95": [
+     0.37,
+     0.95
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -17129,6 +18104,19 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 3.0,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 309.0,
+    "Q_capped": true,
+    "h_nominal": 2.2,
+    "h_p05_p95": [
+     1.32,
+     4.39
+    ],
+    "P_depth": 0.018
+   },
+   "promise": 0.005,
    "rank": 25
   },
   {
@@ -17318,7 +18306,9 @@
      1.8547195300227608
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -17508,7 +18498,20 @@
      4.807306739042741
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 12.3,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 66.0,
+    "Q_capped": true,
+    "h_nominal": 1.04,
+    "h_p05_p95": [
+     0.68,
+     1.75
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -17698,7 +18701,20 @@
      13.157786418476846
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 28.0,
+    "head_source": "JRC dam height",
+    "Q_design": 81.0,
+    "Q_capped": false,
+    "h_nominal": 0.05,
+    "h_p05_p95": [
+     0.03,
+     0.09
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -17751,7 +18767,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -17804,7 +18822,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -17857,7 +18877,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -18045,7 +19067,20 @@
      83.92862428906055
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 26.9,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 70.0,
+    "Q_capped": false,
+    "h_nominal": 0.25,
+    "h_p05_p95": [
+     0.17,
+     0.43
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -18098,7 +19133,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -18284,7 +19321,20 @@
      25.207821019647458
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 12.8,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 133.0,
+    "Q_capped": false,
+    "h_nominal": 1.18,
+    "h_p05_p95": [
+     0.77,
+     2.01
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -18337,7 +19387,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -18526,7 +19578,20 @@
      52.43727089396888
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 4.8,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 332.0,
+    "Q_capped": false,
+    "h_nominal": 0.34,
+    "h_p05_p95": [
+     0.21,
+     0.63
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -18715,7 +19780,20 @@
      2.1626271916106052
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 25.0,
+    "head_source": "JRC dam height",
+    "Q_design": 63.0,
+    "Q_capped": false,
+    "h_nominal": 0.03,
+    "h_p05_p95": [
+     0.02,
+     0.05
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -18768,7 +19846,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -18957,7 +20037,20 @@
      42.812069018316954
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 6.9,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 226.0,
+    "Q_capped": false,
+    "h_nominal": 0.52,
+    "h_p05_p95": [
+     0.32,
+     0.98
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -19145,7 +20238,20 @@
      4.583396953570678
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 11.2,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 126.0,
+    "Q_capped": false,
+    "h_nominal": 1.61,
+    "h_p05_p95": [
+     0.98,
+     2.98
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [
@@ -19333,7 +20439,20 @@
      33.4476670224423
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 24.0,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 57.0,
+    "Q_capped": false,
+    "h_nominal": 0.23,
+    "h_p05_p95": [
+     0.15,
+     0.39
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -19528,6 +20647,19 @@
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
    },
+   "tailrace": {
+    "head_m": 7.7,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 177.0,
+    "Q_capped": false,
+    "h_nominal": 1.25,
+    "h_p05_p95": [
+     0.81,
+     2.13
+    ],
+    "P_depth": 0.0
+   },
+   "promise": 0.0,
    "rank": 7
   },
   {
@@ -19716,7 +20848,20 @@
      27.479203423896042
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 8.9,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 153.0,
+    "Q_capped": false,
+    "h_nominal": 0.23,
+    "h_p05_p95": [
+     0.14,
+     0.43
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -19769,7 +20914,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -19822,7 +20969,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -20010,7 +21159,9 @@
      30.812917742452797
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -20063,7 +21214,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -20116,7 +21269,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -20169,7 +21324,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -20222,7 +21379,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [
@@ -20411,7 +21570,20 @@
      36.49889590340581
     ],
     "source": "approximation (lognormal through Q50 and Q95)"
-   }
+   },
+   "tailrace": {
+    "head_m": 30.4,
+    "head_source": "SWORD water-surface drop",
+    "Q_design": 27.0,
+    "Q_capped": false,
+    "h_nominal": 0.08,
+    "h_p05_p95": [
+     0.05,
+     0.14
+    ],
+    "P_depth": 0.0
+   },
+   "promise": null
   },
   {
    "warnings": [],
@@ -20464,7 +21636,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -20517,7 +21691,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -20570,7 +21746,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -20623,7 +21801,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   },
   {
    "warnings": [],
@@ -20676,7 +21856,9 @@
     "exceedance_pct": [],
     "Q": [],
     "source": ""
-   }
+   },
+   "tailrace": null,
+   "promise": null
   }
  ]
 }
