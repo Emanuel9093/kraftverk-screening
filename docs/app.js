@@ -102,20 +102,150 @@ function siteStyle(s, k) {
   return { color: resolve("var(--surface)"), fillColor: c, fillOpacity: 1, radius: 9, weight: 2 };
 }
 
+// ---- historical imagery: Esri World Imagery Wayback (one release per year) and Sentinel-2 cloudless (EOX)
+// The same place photographed in different years shows the river at different water levels: an image taken at
+// low flow or with the spillway closed shows the bed, banks and the real outlet channel.
+const ESRI_LIVE = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+const WAYBACK_CONFIG = "https://s3-us-west-2.amazonaws.com/config.maptiles.arcgis.com/waybackconfig.json";
+const S2_YEARS = [2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016];
+let WAYBACK = [];          // [{key, year, release, title, meta}] newest first, one per year
+let waybackLoading = null;
+const IMG_DATE_CACHE = {}; // "key|lat|lon" -> {date, sensor, res} or null
+let imageryKey = "live";
+
+function imageryLayer(key) {
+  if (key === "live") return L.tileLayer(ESRI_LIVE, {
+    maxZoom: 19, attribution: "Imagery © Esri, Maxar, Earthstar Geographics and the GIS User Community" });
+  if (key.startsWith("s2-")) {
+    const y = +key.slice(3), name = y === 2016 ? "s2cloudless_3857" : `s2cloudless-${y}_3857`;
+    return L.tileLayer(`https://tiles.maps.eox.at/wmts/1.0.0/${name}/default/g/{z}/{y}/{x}.jpg`, {
+      maxZoom: 19, maxNativeZoom: 15,
+      attribution: `Sentinel-2 cloudless ${y} by <a href="https://s2maps.eu">EOX IT Services GmbH</a> (modified Copernicus Sentinel data), CC BY-NC-SA 4.0` });
+  }
+  const w = WAYBACK.find(r => r.key === key);
+  return L.tileLayer(`https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${w.release}/{z}/{y}/{x}`, {
+    maxZoom: 19, attribution: `Esri World Imagery Wayback ${w.title} © Esri, Maxar, Earthstar Geographics` });
+}
+
+function loadWayback() {
+  if (!waybackLoading) waybackLoading = fetch(WAYBACK_CONFIG).then(r => r.json()).then(cfg => {
+    const rel = Object.entries(cfg).map(([release, r]) => {
+      const m = /(\d{4})-(\d{2})-(\d{2})/.exec(r.itemTitle || "");
+      return m && { release, title: m[0], year: +m[1], meta: r.metadataLayerUrl };
+    }).filter(Boolean).sort((a, b) => b.title.localeCompare(a.title));
+    const byYear = {};
+    rel.forEach(r => { if (!byYear[r.year]) byYear[r.year] = r; });   // newest release of each year
+    WAYBACK = Object.values(byYear).sort((a, b) => b.year - a.year).map(r => ({ ...r, key: `wb-${r.release}` }));
+    return WAYBACK;
+  }).catch(e => { waybackLoading = null; throw e; });
+  return waybackLoading;
+}
+
+// capture date of the photo at a point, from the release's metadata service (finest layer that has one)
+async function captureDate(key, lat, lon) {
+  const w = key === "live" ? WAYBACK[0] : WAYBACK.find(r => r.key === key);
+  if (!w) return null;
+  const ck = `${key}|${lat.toFixed(3)}|${lon.toFixed(3)}`;
+  if (ck in IMG_DATE_CACHE) return IMG_DATE_CACHE[ck];
+  const d = 0.01, q = new URLSearchParams({
+    geometry: `${lon},${lat}`, geometryType: "esriGeometryPoint", sr: "4326", layers: "all", tolerance: "0",
+    mapExtent: `${lon - d},${lat - d},${lon + d},${lat + d}`, imageDisplay: "400,400,96", returnGeometry: "false", f: "json" });
+  let out = null;
+  try {
+    const r = await (await fetch(`${w.meta}/identify?${q}`, { signal: AbortSignal.timeout(15000) })).json();
+    const hit = (r.results || []).filter(x => x.attributes && /^\d{8}$/.test(x.attributes.SRC_DATE || ""))
+      .sort((a, b) => a.layerId - b.layerId)[0];
+    if (hit) {
+      const a = hit.attributes, t = a.SRC_DATE;
+      out = { date: `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)}`, sensor: a.SRC_DESC || "", res: a.SRC_RES || "" };
+    }
+  } catch (e) { return null; }   // not cached: try again next time
+  IMG_DATE_CACHE[ck] = out;
+  return out;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const niceDate = d => `${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+
+function imageryControl(group) {
+  const ctl = L.control({ position: "topright" });
+  let sel, info, layer = group.getLayers()[0], labelledAt = "";
+  const setInfo = async () => {
+    if (imageryKey.startsWith("s2-")) {
+      info.textContent = `Cloud-free mosaic of Sentinel-2 images from summer ${imageryKey.slice(3)}, 10 m pixels: shows where the water is, not details.`;
+      return;
+    }
+    const c = map.getCenter(), k = imageryKey;
+    info.textContent = "Photo date: looking up…";
+    try { await loadWayback(); } catch (e) { info.textContent = "Photo date: unknown (archive not reachable)."; return; }
+    const d = await captureDate(k, c.lat, c.lng);
+    if (k !== imageryKey) return;
+    info.textContent = d ? `Photo at the map centre taken ${niceDate(d.date)}${d.sensor ? ` (${d.sensor}${d.res ? `, ${d.res} m` : ""})` : ""}.`
+      : "Photo date: not given for this spot.";
+  };
+  // write the photo date at the map centre into each year's option and mark years that reuse an older photo
+  const labelOptions = async () => {
+    try { await loadWayback(); } catch (e) { return; }
+    const c = map.getCenter(), at = `${c.lat.toFixed(3)},${c.lng.toFixed(3)}`;
+    if (at === labelledAt) return;
+    labelledAt = at;
+    const dates = WAYBACK.map(() => null);
+    const write = () => WAYBACK.forEach((w, i) => {   // rewritten as each answer arrives (one slow release must not block the rest)
+      const o = sel.querySelector(`option[value="${w.key}"]`);
+      if (!o) return;
+      const d = dates[i], older = d && dates.slice(i + 1).some(x => x && x.date === d.date);
+      o.textContent = `${w.year} archive` + (d ? ` – photo ${niceDate(d.date)}` : "") + (older ? " (same as an older year)" : "");
+    });
+    WAYBACK.forEach((w, i) => captureDate(w.key, c.lat, c.lng).then(d => { if (labelledAt === at) { dates[i] = d; write(); } }));
+  };
+  ctl.onAdd = () => {
+    const div = L.DomUtil.create("div", "leaflet-bar imagery-ctl");
+    div.innerHTML = `<label>Satellite image <select id="imagery-sel"><option value="live">Latest (Esri)</option></select></label>
+      <div class="sub" id="imagery-info"></div>`;
+    L.DomEvent.disableClickPropagation(div);
+    L.DomEvent.disableScrollPropagation(div);
+    sel = div.querySelector("select");
+    info = div.querySelector("#imagery-info");
+    const s2 = `<optgroup label="Sentinel-2 (coarse, every summer)">` +
+      S2_YEARS.map(y => `<option value="s2-${y}">${y} Sentinel-2 summer (10 m)</option>`).join("") + `</optgroup>`;
+    loadWayback().then(ws => {
+      sel.innerHTML = `<option value="live">Latest (Esri)</option>
+        <optgroup label="Esri archive (sharp, newest release of each year)">${ws.map(w => `<option value="${w.key}">${w.year} archive</option>`).join("")}</optgroup>${s2}`;
+      sel.value = imageryKey;
+    }).catch(() => sel.insertAdjacentHTML("beforeend", s2));
+    sel.addEventListener("focus", labelOptions);
+    sel.addEventListener("mousedown", labelOptions);
+    sel.addEventListener("change", () => {
+      imageryKey = sel.value;
+      group.removeLayer(layer);
+      layer = imageryLayer(imageryKey);
+      group.addLayer(layer);
+      setInfo();
+    });
+    const show = () => { div.hidden = !map.hasLayer(group); if (!div.hidden) setInfo(); };
+    map.on("baselayerchange", show);
+    map.on("layeradd", e => { if (e.layer === group) show(); });
+    map.on("moveend", () => { if (!div.hidden) setInfo(); });
+    setTimeout(show, 0);
+    return div;
+  };
+  return ctl;
+}
+
 function buildMap() {
   map = L.map("map", { scrollWheelZoom: true });
   const streets = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19, attribution: "© OpenStreetMap contributors",
   });
-  const satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
-    maxZoom: 19, attribution: "Imagery © Esri, Maxar, Earthstar Geographics and the GIS User Community",
-  });
+  // "Satellite" is a group holding one image layer at a time: the live Esri image or an older one (imagery control)
+  const satellite = L.layerGroup([imageryLayer("live")]);
   const labels = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
     maxZoom: 19, attribution: "Labels © Esri",
   });
   baseLayers = { "Map": streets, "Satellite": satellite };
   streets.addTo(map);
   L.control.layers(baseLayers, { "Place names": labels }, { position: "topright", collapsed: false }).addTo(map);
+  imageryControl(satellite).addTo(map);
   DATA.sites.forEach(s => {
     const m = L.circleMarker([s.lat, s.lon], siteStyle(s, currentStep)).addTo(map);
     m.on("click", () => showFactsheet(s.id, { scroll: false }));

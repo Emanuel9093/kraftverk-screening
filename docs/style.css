@@ -120,3 +120,9 @@ footer { color: var(--ink-2); font-size: 13px; margin-top: 16px; }
 .depth-fig .df-arr { stroke: var(--ink-2); stroke-width: 1.2; fill: none; }
 .depth-fig .df-flow { stroke: var(--accent); stroke-width: 1.5; }
 .depth-fig .df-sep { stroke: var(--grid); stroke-width: 1; }
+
+.imagery-ctl { background: var(--surface); padding: 6px 8px; font-size: 13px; max-width: 250px; }
+.imagery-ctl[hidden] { display: none; }
+.imagery-ctl label { display: flex; flex-direction: column; gap: 2px; color: var(--ink); }
+.imagery-ctl select { font: inherit; font-size: 13px; max-width: 234px; }
+.imagery-ctl .sub { font-size: 12px; margin-top: 4px; color: var(--ink-2); }
