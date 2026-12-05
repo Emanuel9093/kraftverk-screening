@@ -533,6 +533,7 @@ function niceTicks(max, n) {
 // Action reruns screening.py and redeploys the site.
 const KY = 111320;
 const ZONE_COLOR = "#00e5ff";
+const BANK_COLOR = "#e0201b", BANK_STRIP_M = 10;   // bank-slope strips outside each bank
 const ZONE_LEN = 20, ZONE_WID = 10;              // m, long side along the flow
 const NODE_OVERRIDE_M = 50;                      // a SWORD node this close to a set bank is replaced (as in screening.py)
 const REPO = "Emanuel9093/kraftverk-screening", EDITS_PATH = "docs/data/edits.json";
@@ -926,7 +927,7 @@ function saveDraft() {
   try {
     if (sameRecord(edit, edit.saved)) localStorage.removeItem(key);
     else localStorage.setItem(key, JSON.stringify(recordOf(edit)));
-    localStorage.setItem("reach:view2", JSON.stringify({ spacing: edit.spacing, showWidths: edit.showWidths }));
+    localStorage.setItem("reach:view2", JSON.stringify({ spacing: edit.spacing, showWidths: edit.showWidths, showBanks: edit.showBanks }));
   } catch (e) { /* private mode */ }
 }
 
@@ -952,6 +953,28 @@ function renderEdit() {
   dragShape(shape, (dx, dy) => { edit.off[0] += dx; edit.off[1] += dy; scheduleRender(); });
   layers.push(shape);
   layers.push(L.polyline(S.map(s => s.cll), { color: warn, weight: 2, interactive: false }));
+
+  // Bank slope from Lantmäteriet's ground model: a red strip BANK_STRIP_M wide outside each bank, darker where
+  // the bank is steeper (angle over 10 m up from the laser shoreline). Indicator only.
+  if (edit.showBanks) {
+    const P = S.map(s => profileAt(edit.ai, s.d));
+    for (let i = 0; i < S.length - 1; i++) {
+      const a = S[i], b = S[i + 1];
+      [0, 1].forEach(side => {
+        const vals = [P[i], P[i + 1]].map(p => (p && p.bank ? p.bank[side] : null)).filter(v => v !== null);
+        if (!vals.length) return;
+        const deg = vals.reduce((x, y) => x + y, 0) / vals.length;
+        const sg = side ? -1 : 1, w = BANK_STRIP_M;
+        const e1 = side ? a.rgt : a.lft, e2 = side ? b.rgt : b.lft;
+        const quad = [e1, e2, [e2[0] + sg * b.nx * w, e2[1] + sg * b.ny * w], [e1[0] + sg * a.nx * w, e1[1] + sg * a.ny * w]];
+        const cls = deg >= 30 ? "steep" : deg >= 10 ? "moderate" : "gentle";
+        layers.push(L.polygon(quad.map(c => xyToLL(c[0], c[1])), { stroke: false, fillColor: BANK_COLOR,
+          fillOpacity: 0.1 + 0.7 * Math.min(deg / 40, 1), bubblingMouseEvents: false })
+          .bindTooltip(`${side ? "Right" : "Left"} bank ${Math.round(deg)}° (${cls}), ${Math.round(a.d - edit.start)} m below the release point –
+            from Lantmäteriet's ground model; steep banks often go with deep water near them. An indicator, not a depth.`, { sticky: true }));
+      });
+    }
+  }
 
   // Cross-sections: width label, click the centre to type a width, drag either bank end.
   const mpp = 40075016 * Math.cos(edit.o[0] * Math.PI / 180) / Math.pow(2, map.getZoom() + 8);
@@ -1196,6 +1219,8 @@ function buildTools() {
     d.innerHTML = `<h2>Reach tools – ${esc(edit.site.name)}</h2><div class="rt-body">
       <label>Measurement every <select id="rt-spacing">${[0, 100, 50, 30, 25, 10].map(opt).join("")}</select></label>
       <label><input type="checkbox" id="rt-widths"${edit.showWidths ? " checked" : ""}> Show width at each measurement</label>
+      ${(edit.site.profile || []).some(p => p.bank && p.bank.some(b => b !== null))
+        ? `<label><input type="checkbox" id="rt-banks"${edit.showBanks ? " checked" : ""}> Show bank slope (red, 10 m outside each bank)</label>` : ""}
       <div class="sub"><b>✥ = release point:</b> drag it along the river to where the water leaves the plant (e.g. the tunnel mouth).
         Drag the yellow area to shift it sideways. Drag the end dots of a cross-section to move one bank, the middle dot to move the
         whole channel sideways; click the middle dot to type a width.</div>
@@ -1233,6 +1258,7 @@ function buildTools() {
     const $ = id => d.querySelector("#" + id);
     $("rt-spacing").onchange = e => { edit.spacing = Number(e.target.value); renderEdit(); };
     $("rt-widths").onchange = e => { edit.showWidths = e.target.checked; renderEdit(); };
+    if ($("rt-banks")) $("rt-banks").onchange = e => { edit.showBanks = e.target.checked; saveDraft(); renderEdit(); };
     $("rt-osm").onclick = () => autoChannels(false);
     $("rt-zone").onclick = () => { if (edit.zone) { edit.zone = null; renderEdit(); } else placeZone(); };
     $("rt-align").onchange = e => { edit.align = e.target.checked; renderEdit(); };
@@ -1292,7 +1318,7 @@ function startEdit(s, g) {
   let draft = null;
   try { draft = JSON.parse(localStorage.getItem("draft:" + s.id) || "null"); } catch (e) { /* ignore */ }
   edit = { site: s, o, kx, saved, ...stateFromRecord(draft || baseRecord(s.id)), ai: 0,
-    spacing: view.spacing ?? 30, showWidths: view.showWidths ?? true, align: true, saveMsg: "" };
+    spacing: view.spacing ?? 30, showWidths: view.showWidths ?? true, showBanks: view.showBanks ?? true, align: true, saveMsg: "" };
   bindActiveChannel(edit);
   // the whole SWORD line: upstream part, the 1 km reach and 3 km further down (same as screening.py)
   const fore = g.fore && g.fore.length ? g.fore : [g.window[0]];
@@ -1359,6 +1385,7 @@ function drawReach(s) {
       <div><span class="dot" style="background:${warn};border-color:#191919"></span>Outlet according to SWORD (fixed)</div>
       <div><span class="ln solid"></span>Cross-section: drag the end dots onto the banks, the middle dot sideways</div>
       <div><span class="sw" style="background:${ZONE_COLOR}"></span>Bank set by hand / 10 × 20 m zone</div>
+      <div><span class="sw" style="background:linear-gradient(90deg, rgba(224,32,27,0.15), rgba(224,32,27,0.8))"></span>Bank slope, 10 m outside each bank: light gentle (&lt; 10°) – dark steep (≥ 30°)</div>
       <div><span class="ln"></span>Past the dam to the outlet</div>
       <div><span class="ln dot"></span>Further downstream</div>
       <div><span class="dot out" style="border-color:#fff"></span>JRC coordinate</div>
