@@ -76,7 +76,6 @@ function setStep(k) {
   buildFunnel();
   buildLegend();
   buildRanking();
-  buildPromising();
   buildSoft();
 }
 
@@ -162,32 +161,23 @@ function buildRanking() {
   el.querySelectorAll("li[data-id]").forEach(li => li.onclick = () => showFactsheet(li.dataset.id, { scroll: "map" }));
 }
 
-// Uncertain sites whose tailrace, built for the turbine flow, is probably deep enough: where to measure first.
-function buildPromising() {
-  const el = document.getElementById("promising");
-  if (!el) return;
-  const list = DATA.sites.filter(s => s.promise_rank).sort((a, b) => a.promise_rank - b.promise_rank);
-  if (!list.length) { el.innerHTML = `<li class="empty" style="list-style:none;margin-left:-22px">No site has a tailrace estimate deep enough yet.</li>`; return; }
-  el.innerHTML = list.map(s => {
-    const t = s.tailrace;
-    return `<li data-id="${s.id}"><b>${s.name}</b> <span class="pill">${Math.round(s.promise * 100)} %</span>
-      <span class="meta">Tailrace depth ≈ ${fmt(t.h_nominal, 1)} m (${fmt(t.h_p05_p95[0], 1)}–${fmt(t.h_p05_p95[1], 1)}) · turbine flow ${fmt(t.Q_design, 0)} m³/s · width ${fmt(s.B, 0)} m</span>
-      <span class="meta">Head ${fmt(t.head_m, 0)} m (${t.head_source})${t.Q_capped ? " – capped at 2.5 × Q50" : ""} · P(velocity) = ${fmt(s.mc.P_velocity)}</span></li>`;
-  }).join("");
-  el.querySelectorAll("li[data-id]").forEach(li => li.onclick = () => showFactsheet(li.dataset.id, { scroll: "map" }));
-}
-
-// Soft criterion: maximum width (config.soft.max_width_m). Remaining plants ranked by P(suitable at best) x P(width ok).
+// Scoreboard: remaining plants ranked by P(depth, best estimate) x P(velocity) x P(width <= config.soft.max_width_m).
 function buildSoft() {
   const el = document.getElementById("soft");
   if (!el) return;
   const w = DATA.config.soft ? DATA.config.soft.max_width_m : 70;
   document.getElementById("soft-width").textContent = w;
-  document.getElementById("soft-width2").textContent = w;
   const list = DATA.sites.filter(s => s.soft_rank).sort((a, b) => a.soft_rank - b.soft_rank);
-  el.innerHTML = list.map(s => `<li data-id="${s.id}"><b>${s.name}</b>
+  el.innerHTML = list.map(s => {
+    const t = s.tailrace;
+    const tail = t ? `Tailrace depth ≈ ${fmt(t.h_nominal, 1)} m (${fmt(t.h_p05_p95[0], 1)}–${fmt(t.h_p05_p95[1], 1)}) · turbine flow ${fmt(t.Q_design, 0)} m³/s · head ${fmt(t.head_m, 0)} m (${t.head_source})${t.Q_capped ? ", capped at 2.5 × Q50" : ""}`
+                     : "No tailrace estimate (no head)";
+    return `<li data-id="${s.id}"><b>${s.name}</b>
     <span class="pill">${s.soft_score === null ? "–" : Math.round(s.soft_score * 100) + " %"}</span>
-    <span class="meta">Width ${fmt(s.B, 0)} m · P(width ≤ ${w} m) = ${fmt(s.P_width)} · P(depth × velocity, best case) = ${fmt(s.P_best)} · ${classLabel(s)}</span></li>`).join("");
+    <span class="meta">${classLabel(s)} · width ${fmt(s.B, 0)} m: P(width ≤ ${w} m) = ${fmt(s.P_width)} · P(depth × velocity) = ${fmt(s.P_best)} · P(velocity) = ${fmt(s.mc.P_velocity)}${s.warnings.length ? ` · ⚠ ${s.warnings.length}` : ""}</span>
+    <span class="meta">${tail}</span>
+    <span class="meta">${s.next_measurement ? "Next: " + s.next_measurement.measurement : "Confirm on site"}</span></li>`;
+  }).join("");
   el.querySelectorAll("li[data-id]").forEach(li => li.onclick = () => showFactsheet(li.dataset.id, { scroll: "map" }));
 }
 

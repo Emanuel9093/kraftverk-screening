@@ -73,7 +73,7 @@ Not a step and nothing is removed. The remaining plants are ranked by score = be
 (P(depth) from step 3 × P(velocity)) × P(width ≤ 70 m), where the width is the one used in the Monte Carlo
 (the zone cross-section if one is set) with its uncertainty. Plants without a tailrace estimate come last,
 ordered by P(width). The limit is `soft.max_width_m` in `pipeline/config.json`. Shown in the sidebar panel
-"Ranked by width" and in the table columns "P(width ok)" and "Soft score".
+"Scoreboard" (which replaces the separate "Promising to measure" list) and in the table columns "P(width ok)" and "Soft score".
 
 ## Promising to measure (second depth estimate)
 
