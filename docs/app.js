@@ -288,7 +288,9 @@ function showFactsheet(id, opts = { scroll: "sheet" }) {
         <dl class="kv">
           <dt>Q50 / Q95</dt><dd>${fmt(s.Q50, 0)} / ${fmt(s.Q95, 0)} m³/s</dd>
           <dt>Width B</dt><dd>${fmt(s.B, 0)} m${s.manual_widths && s.manual_widths.length ? ` <span class="sub">(${s.B_source}; SWORD alone ${fmt(s.B_sword, 0)} m)</span>` : ""}</dd>
-          <dt>Slope S</dt><dd>${fmt(s.S * 1000, 2)} ‰</dd>
+          <dt>Slope S</dt><dd>${fmt(s.S * 1000, 2)} ‰${s.S_range ? ` <span class="sub">(drawn ${fmt(s.S_range[0] * 1000, 2)}–${fmt(s.S_range[1] * 1000, 2)} ‰)</span>` : ""}</dd>
+          ${s.mc_basis ? `<dt>Manning at</dt><dd>${s.mc_basis}</dd>` : ""}
+          ${s.banks ? `<dt>Banks (indicator)</dt><dd>${s.banks.text}</dd>` : ""}
           <dt>Flow source</dt><dd>${s.flow_source || "–"}</dd>
           <dt>Flow estimate level</dt><dd>${s.flow_level || "–"}</dd>
           <dt>Slope from</dt><dd>${s.S_source || "–"}</dd>
@@ -648,8 +650,10 @@ function suggestedZones() {
   return edit.chs.map((c, i) => withChannel(i, () => {
     const all = samples(), S = (all.length > 2 ? all.slice(1, -1) : all).filter(s => s.w >= ZONE_WID + 2);   // ends sit where strips split or merge
     if (!S.length) return null;
-    const s = S.reduce((a, b) => (b.w < a.w ? b : a));
-    return { ch: i, d: s.d, w: s.w, c: s.cll, angle: Math.atan2(-s.nx, s.ny) * 180 / Math.PI };
+    const score = s => { const p = profileAt(i, s.d); return p ? p.v50_lo + p.v50 * 1e-3 : null; };   // fastest water where the zone fits, with the low end of the slope
+    const withP = S.filter(s => score(s) !== null);
+    const s = withP.length ? withP.reduce((a, b) => (score(b) > score(a) ? b : a)) : S.reduce((a, b) => (b.w < a.w ? b : a));
+    return { ch: i, d: s.d, w: s.w, c: s.cll, angle: Math.atan2(-s.nx, s.ny) * 180 / Math.PI, p: withP.length ? profileAt(i, s.d) : null };
   })).filter(Boolean);
 }
 
@@ -742,6 +746,15 @@ function bindActiveChannel(e) {
   ["start", "off", "over", "share", "len"].forEach(k => Object.defineProperty(e, k, {
     get() { return this.chs[this.ai][k]; }, set(v) { this.chs[this.ai][k] = v; }, configurable: true }));
 }
+// Cross-section of the screening's profile (Lantmäteriet water-surface slope, Manning per section) nearest
+// chainage d of channel i; null when the plant has no profile or none lies within 6 m (channels moved since).
+function profileAt(i, d) {
+  const P = (edit.site.profile || []).filter(p => p.channel === i + 1);
+  let best = null;
+  P.forEach(p => { if (Math.abs(p.d - d) <= 6 && (!best || Math.abs(p.d - d) < Math.abs(best.d - d))) best = p; });
+  return best;
+}
+const permille = S => (S * 1000).toFixed(S < 0.001 ? 2 : 1);
 function withChannel(i, fn) { const keep = edit.ai; edit.ai = i; try { return fn(); } finally { edit.ai = keep; } }
 // Width of all channels together: at each cross-section the channels present there are added (side by side);
 // channels one after the other are not.
@@ -815,10 +828,14 @@ function renderEdit() {
     layers.push(L.polyline([xyToLL(...s.rgt), xyToLL(...s.lft)], { color: col, weight: 1.5, opacity: 0.9, interactive: false }));
     const m = L.circleMarker(s.cll, { radius: bankHandles ? 6 : 4, color: "#191919", weight: 1.5, fillColor: col, fillOpacity: 1,
       bubblingMouseEvents: false, className: bankHandles ? "mid-handle" : "" });
-    const label = `${Math.round(s.w)} m${set ? " ✎" : ""}`;
+    const pf = profileAt(edit.ai, s.d);
+    const label = `${Math.round(s.w)} m${pf ? ` · ${permille(pf.S)} ‰` : ""}${set ? " ✎" : ""}`;
+    const hyd = pf ? `; water level ${pf.z.toFixed(2)} m (RH 2000), slope ${permille(pf.S)} ‰ (${permille(pf.S_range[0])}–${permille(pf.S_range[1])}${pf.S_local ? "" : ", reach value"}),
+      Manning: depth ${pf.h95.toFixed(1)} m at Q95, velocity ${pf.v50.toFixed(2)} m/s at Q50${pf.bank && pf.bank.some(b => b !== null)
+        ? `; banks ${pf.bank.map((b, k) => `${k ? "right" : "left"} ${b === null ? "–" : Math.round(b) + "°"}`).join(", ")}` : ""}` : "";
     const rel = Math.round(s.d - edit.start);
     if (edit.showWidths && (i % every === 0)) m.bindTooltip(label, { permanent: true, direction: "right", offset: [6, 0], className: "w-label" });
-    else m.bindTooltip(`Width ${label}, ${rel} m below the release point – drag sideways to move the channel, click to type a width`);
+    else m.bindTooltip(`Width ${Math.round(s.w)} m, ${rel} m below the release point${hyd} – drag sideways to move the channel, click to type a width`);
     m.on("click", () => { if (!suppressClick) editWidth(s); });
     if (bankHandles) dragShape(m, (dx, dy, x, y) => {
       const t = (x - s.x) * s.nx + (y - s.y) * s.ny;      // new middle, measured from the SWORD line along the normal
@@ -853,13 +870,18 @@ function renderEdit() {
   });
   layers.push(endM);
 
-  // suggested 10 × 20 m zones: the narrowest cross-section of every channel (narrow = usually deepest and fastest)
+  // suggested 10 × 20 m zones: per channel the fastest cross-section (Manning with Lantmäteriet's
+  // local slope), or the narrowest one when there is no profile (narrow = usually deepest and fastest)
   const sugg = suggestedZones();
   sugg.forEach(z => {
     const corners = zoneCornersXY(z);
     const r = L.polygon(corners.map(c => xyToLL(c[0], c[1])), { color: ZONE_COLOR, weight: 2, dashArray: "4 3", fillColor: ZONE_COLOR,
       fillOpacity: 0.35, bubblingMouseEvents: false })
-      .bindTooltip(`Suggested zone${edit.chs.length > 1 ? `, channel ${z.ch + 1}` : ""}: narrowest point, ${Math.round(z.w)} m wide,
+      .bindTooltip(z.p
+        ? `Suggested zone${edit.chs.length > 1 ? `, channel ${z.ch + 1}` : ""}: ${Math.round(z.w)} m wide, slope ${permille(z.p.S)} ‰,
+          ${Math.round(z.d - edit.chs[z.ch].start)} m below its start – the fastest cross-section by Manning with its own
+          width and slope (depth ${z.p.h95.toFixed(1)} m at Q95, ${z.p.v50.toFixed(2)} m/s at Q50). Click to use it as the zone.`
+        : `Suggested zone${edit.chs.length > 1 ? `, channel ${z.ch + 1}` : ""}: narrowest point, ${Math.round(z.w)} m wide,
         ${Math.round(z.d - edit.chs[z.ch].start)} m below its start – usually the deepest and fastest water. Click to use it as the zone.`, { sticky: true });
     r.on("click", () => { if (suppressClick) return; edit.zone = { c: z.c.slice(), angle: z.angle }; edit.align = false; renderEdit(); });
     layers.push(r);

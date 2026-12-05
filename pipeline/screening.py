@@ -349,19 +349,41 @@ def section_profile(dem_ch, q_frac, site, n_mid):
         S, rng_ = slope_range(S0, lo, hi)
         h95 = float(solve_depth(max(site["Q95"] * q_frac, 0.01), B, S, n_mid))
         h50 = float(solve_depth(site["Q50"] * q_frac, B, S, n_mid))
-        out.append({"d": d, "B": B, "z": dem_ch["z"][k], "S": round(S, 6), "S_range": [round(x, 6) for x in rng_],
+        h50_lo = float(solve_depth(site["Q50"] * q_frac, B, rng_[0], n_mid))
+        bank = (dem_ch.get("bank") or [None] * len(dem_ch["d"]))[k]
+        out.append({"bank": [None if b is None else b[0] for b in bank] if bank else None,
+                    "v50_lo": round(site["Q50"] * q_frac / (B * h50_lo), 2), "d": d, "B": B, "z": dem_ch["z"][k], "S": round(S, 6), "S_range": [round(x, 6) for x in rng_],
                     "S_local": local, "h95": round(h95, 2), "v50": round(site["Q50"] * q_frac / (B * h50), 2)})
     return out
 
 
+def bank_indicator(dp):
+    """Bank slopes of the main channel from the ground model, as a hint for where to sound first. Not used in the
+    classification: steep banks often, but not always, go with deep water (a blasted tailrace has vertical walls
+    over a shallow bed), and extending a bank 50 m out to the middle overstates the depth of a wide river."""
+    br = (((dp or {}).get("channels") or [{}])[0]).get("bank_reach") or {}
+    if not br:
+        return None
+    sides = ", ".join(f"{k} {v['deg']:.0f}° ({v['class']})" for k, v in br.items())
+    steep = sum(v["class"] == "steep" for v in br.values())
+    gentle = sum(v["class"] == "gentle" for v in br.values())
+    hint = ("steep banks often go with deep water near them – a good place to sound first" if steep == len(br)
+            else "low, gentle banks often go with a shallow bed" if gentle == len(br)
+            else "moderate banks on both sides: no clear hint" if steep == 0 and gentle == 0
+            else "the deeper water is more likely on the steeper side")
+    return {"sides": br, "text": f"Banks in the ground model: {sides}; {hint}. An indicator only, not a depth."}
+
+
 def best_section(prof, min_width=12):
-    """Cross-section closest to passing both criteria: largest min(h95 / 5 m, v50 / 1.3 m/s); the end sections
-    are left out (strips split or merge there) and the 10 m zone must fit."""
-    c = CONFIG["criteria"]
+    """Fastest cross-section where the 10 m zone fits, ranked by the Manning velocity at Q50 with the lower end of
+    its slope range (so a section is not picked for a local slope that is only noise; ties by the nominal velocity); the
+    end sections are left out (strips split or merge there). Velocity decides the place: the Manning mean depth
+    is far below 5 m almost everywhere and would pull the zone to the flattest, slowest water, while the depth
+    is decided by the tailrace estimate or a sounding (step 3)."""
     cand = [p for p in prof[1:-1] if p["B"] >= min_width]
     if not cand:
         return None
-    return max(cand, key=lambda p: min(p["h95"] / c["min_depth_m"], p["v50"] / c["min_velocity_ms"]))
+    return max(cand, key=lambda p: (p["v50_lo"], p["v50"]))
 
 
 # ---------------------------------------------------------------- tailrace depth (second, independent estimate)
@@ -546,6 +568,7 @@ def main():
         # cross-section with its own width and slope (fetch_dem.py)
         dp = dem.get(site["id"])
         site["profile"], site["S_range"], dem_warn = [], None, None
+        site["banks"] = bank_indicator(dp)
         dch = (dp or {}).get("channels") or []
         if dp and (len(dch) != len(chans) or dp.get("channel_source") != ("auto" if is_auto else "website")):
             dem_warn = ("The channels have changed since the ground-model profile was read – run "
@@ -553,12 +576,20 @@ def main():
         elif dch and dch[0].get("flat"):
             dem_warn = ("Lantmäteriet's ground model holds one level along the reach (lake or still water set flat) – "
                         "no slope from it; the SWORD slope is used.")
+        elif dch and dch[0].get("reach_basis") == "no water surface in the model":
+            dem_warn = ("Lantmäteriet's ground model shows no water surface in the channel (levels across it spread "
+                        "more than 0.3 m: rock, rapids or bank) – check the channel on the satellite image; the SWORD slope is used.")
         elif dch and dch[0].get("S_reach") is not None:
             S, rng_ = slope_range(dch[0]["S_reach"], dch[0]["S_reach_lo"], dch[0]["S_reach_hi"])
             sv = dp.get("survey") or {}
             site["S"], site["S_range"] = S, rng_
             site["S_source"] = (f"Lantmäteriet ground model 1 m (laser {sv.get('date') or '?'}): water-surface fall "
-                                f"{dch[0]['fall_m']} m over {dch[0]['length_m']} m")
+                                f"{dch[0]['fall_m']} m over {dch[0]['length_m']} m"
+                                + (" (steps between levels the model sets flat)" if dch[0].get("reach_basis", "").startswith("steps") else ""))
+            land = (dch[0].get("share") or {}).get("land", 0)
+            if land > 0.3:
+                dem_warn = (f"{land:.0%} of the cross-sections show no water surface in the ground model (rock, rapids or "
+                            "bank) – check the channel on the satellite image.")
             if site["Q50"] and site["Q95"] is not None:
                 shares = [c.get("share") for c in site["channels"]] if site["channels"] else []
                 Bm = [c["B"] for c in site["channels"]] or [site["B"]]
@@ -580,9 +611,13 @@ def main():
                     best = best_section(prof)
                     zi = next((k for k, z in enumerate(site["zones"]) if z["channel"] == ci + 1), None)
                     if best:
-                        z = {"channel": ci + 1, "d": best["d"], "width": best["B"], "S": best["S"],
+                        # bank angles around the zone (median within +/- 30 m): indicator only
+                        near = [p["bank"] for p in prof if abs(p["d"] - best["d"]) <= 30 and p["bank"]]
+                        zb = [None if not v else round(float(np.median(v)), 1)
+                              for v in ([b[i] for b in near if b[i] is not None] for i in (0, 1))]
+                        z = {"channel": ci + 1, "d": best["d"], "width": best["B"], "S": best["S"], "bank_deg": zb,
                              "S_range": best["S_range"], "h95": best["h95"], "v50": best["v50"],
-                             "basis": "best cross-section by Manning with the local slope"}
+                             "basis": "fastest cross-section by Manning with the local slope"}
                         if zi is None:
                             site["zones"].append(z)
                         else:
@@ -737,6 +772,7 @@ def main():
             "zones": site["zones"],
             "profile": site["profile"],
             "S_range": site["S_range"],
+            "banks": site["banks"],
             "mc_basis": site["mc_basis"],
             "edited_at": site["edited_at"],
             "removed_at_step": step,

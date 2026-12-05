@@ -17,6 +17,7 @@ Current result: 55 outside the selection or without data, 47 impounded downstrea
 | 1b | **SMHI S-HYPE** (vattenwebb.smhi.se/nadia) | Modelled daily flow per sub-catchment since 1985 – a cross-check where no station exists. | Model. Downloaded through a form per SUBID; we found no documented API and no lookup from coordinate to SUBID. Not used automatically. |
 | 2 | **SWORD v17c** (zenodo.org/records/22259077) | Width, water-surface elevation and its variation, slope (per ~10 km reach), nodes every ~200 m, dam flags `obstr_type`, `lakeflag`/`type` (reservoir), topology (direction). Gives B, S, water-level variation and downstream impoundment. | Only rivers ≥ 30 m wide (51 of 147 plants are not covered). Slope at reach level. No depth. Dams missing for about half the plants. Some reaches are marked unreliable (type 5) with the centreline off by ~100 m. Only a global file (gpkg 4.2 GB). CC BY 4.0. |
 | 3 | **JRC Hydropower Database** (`data/jrc_se.csv`) | The selection (step 1): 147 Swedish plants. Types: HDAM 126, HROR 19, HPHS 2. 137 plants are ≥ 10 MW. | The coordinate points to the station or dam. **Lilla Edet, Ljusne and Forshaga are missing.** Dam height is missing for 75 plants, volume for 83 and annual generation for 69. No flow, no head. Juktan is listed as HDAM. |
+| 3b | **Lantmäteriet Markhöjdmodell, grid 1 m** (STAC: api.lantmateriet.se/stac-hojd/v1, collection `dtm-cog`) | Water-surface level along every channel on the survey day (laser does not reach the bed), so the water-surface slope S per cross-section over a 200 m window instead of one 90 m MERIT value per reach. Survey date and height uncertainty (about 0.1 m) per area in the tile metadata. | The level is for one unknown flow on the survey day. Lakes and still water are set to one level. The fall over 30 m is within the noise, so slope needs ~200 m. Data needs a Geotorget account with access to Markhöjdmodell Nedladdning (open data); the search and metadata are public. |
 | 4 | **Copernicus EU-Hydro** | Water surfaces and network: width at the outlet and flow direction, with finer detail than SWORD. | The site returned HTTP 503 when we checked. Overlaps SWORD. No depth, no slope. |
 
 ## What the data can support
@@ -26,7 +27,7 @@ Current result: 55 outside the selection or without data, 47 impounded downstrea
 | Flow regime | SMHI stations (S-HYPE as cross-check) | ✓ measured, scaled |
 | Downstream impoundment | SWORD + JRC cascade | ✓ |
 | Width | SWORD / EU-Hydro | ✓ coarse for narrow channels |
-| Slope | SWORD / DEM | ~ |
+| Slope | Lantmäteriet ground model (water surface on the survey day), else SWORD/MERIT | ✓ per cross-section where fetched |
 | Water-level variation | SWORD (wse_var, SWOT percentiles) | ~ |
 | Depth in a 10 × 20 m zone | – | ✕ echo sounder |
 | Velocity distribution | – | ✕ ADCP |
