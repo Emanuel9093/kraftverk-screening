@@ -432,6 +432,74 @@ function crossings(s, segs, span = 600) {
   }
   return ts.sort((a, b) => a - b);
 }
+// ---- automatic channels: every water strip in OpenStreetMap across the reach becomes its own channel.
+// Cross-sections every 10 m along the SWORD line; the water intervals on each are linked to the next where they
+// overlap. A strip that splits or merges ends there and the following strips start, so channels never overlap and
+// short side channels (avstickare) get their own start and length.
+const AUTO_STEP = 10, AUTO_MAX_SIDE = 400, AUTO_MIN_W = 3, AUTO_MIN_LEN = 30;
+function waterIntervals(s, segs) {
+  const ts = crossings(s, segs, AUTO_MAX_SIDE), out = [];
+  for (let k = 0; k + 1 < ts.length; k++) {
+    const mid = (ts[k] + ts[k + 1]) / 2;
+    const inside = ts.filter(t => t > mid).length % 2 === 1;
+    if (inside && ts[k + 1] - ts[k] >= AUTO_MIN_W) out.push([ts[k], ts[k + 1]]);   // [right side, left side] along the left normal
+  }
+  return out;
+}
+function detectChannels(segs) {
+  const a0 = edit.chs[0].start, a1 = Math.min(a0 + edit.reachLen, edit.D[edit.D.length - 1]);
+  const secs = [];
+  for (let d = a0; d <= a1 + 0.01; d += AUTO_STEP) {
+    const [x, y] = lineAt(d), [xa, ya] = lineAt(Math.max(edit.D[0], d - 5)), [xb, yb] = lineAt(Math.min(edit.D[edit.D.length - 1], d + 5));
+    let ux = xb - xa, uy = yb - ya; const n = Math.hypot(ux, uy) || 1; ux /= n; uy /= n;
+    const sec = { d, x, y, nx: -uy, ny: ux };
+    sec.iv = waterIntervals(sec, segs);
+    secs.push(sec);
+  }
+  const overlap = (p, q) => Math.min(p[1], q[1]) - Math.max(p[0], q[0]) > 0;
+  const chains = [];
+  let open = new Map();                                   // interval index in the previous section -> chain
+  secs.forEach((sec, i) => {
+    const prev = i ? secs[i - 1] : null, next = new Map();
+    sec.iv.forEach((iv, j) => {
+      const preds = prev ? prev.iv.map((p, k) => overlap(p, iv) ? k : -1).filter(k => k >= 0) : [];
+      const succOfPred = preds.length === 1 ? sec.iv.filter(q => overlap(prev.iv[preds[0]], q)).length : 0;
+      let ch;
+      if (preds.length === 1 && succOfPred === 1 && open.has(preds[0])) ch = open.get(preds[0]);   // the same strip continues
+      else { ch = { pts: [] }; chains.push(ch); }                                                    // split, merge or new strip
+      ch.pts.push([sec.d, iv[1], -iv[0]]);                 // d, left half-width, right half-width (from the SWORD line)
+      next.set(j, ch);
+    });
+    open = next;
+  });
+  return chains
+    .map(c => ({ c, len: c.pts[c.pts.length - 1][0] - c.pts[0][0] }))
+    .filter(o => o.len >= AUTO_MIN_LEN)
+    .sort((p, q) => q.len - p.len)
+    .map(({ c, len }) => {
+      const over = {};
+      c.pts.forEach((p, k) => { if (k % 3 === 0 || k === c.pts.length - 1) over[Math.round(p[0])] = [r1(p[1]), r1(p[2])]; });
+      return { start: c.pts[0][0], off: [0, 0], over, share: null, len: len >= edit.reachLen - 1 ? null : len };
+    });
+}
+async function autoChannels(auto) {
+  const msg = document.getElementById("rt-osm-msg");
+  const site = edit.site.id;
+  if (msg) msg.textContent = "Finding the water channels in OpenStreetMap…";
+  try {
+    const segs = await osmWaterEdges();
+    if (!edit || edit.site.id !== site) return;
+    const chs = segs.length ? detectChannels(segs) : [];
+    if (!chs.length) { if (msg) msg.textContent = "OpenStreetMap has no water mapped along this reach – set the banks by hand on the satellite image."; return; }
+    edit.chs = chs; edit.ai = 0;
+    const short = chs.filter(c => c.len).length;
+    if (msg) msg.textContent = `${auto ? "Found automatically: " : ""}${chs.length} channel${chs.length > 1 ? "s" : ""} from the OpenStreetMap water edge` +
+      (short ? ` (${short} shorter than the reach – side channels or strips that split or merge)` : "") +
+      ". Check them against the satellite image and drag the banks where they differ.";
+    buildChannelRow(); renderEdit();
+  } catch (e) { if (msg) msg.textContent = "Could not reach OpenStreetMap (" + e.message + "). Try the button again in a minute."; }
+}
+
 async function autoBanksOSM() {
   const msg = document.getElementById("rt-osm-msg");
   msg.textContent = "Fetching water areas from OpenStreetMap…";
@@ -568,6 +636,18 @@ function bindActiveChannel(e) {
     get() { return this.chs[this.ai][k]; }, set(v) { this.chs[this.ai][k] = v; }, configurable: true }));
 }
 function withChannel(i, fn) { const keep = edit.ai; edit.ai = i; try { return fn(); } finally { edit.ai = keep; } }
+// Width of all channels together: at each cross-section the channels present there are added (side by side);
+// channels one after the other are not.
+function combinedMedianWidth() {
+  const acc = {};
+  edit.chs.forEach((c, i) => withChannel(i, () => {
+    const end = reachEnd();
+    for (let d = edit.start; d <= end + 0.01; d += 10) { const k = Math.round(d / 10); acc[k] = (acc[k] || 0) + widthAt(Math.min(d, end)); }
+  }));
+  const ws = Object.values(acc).sort((a, b) => a - b);
+  if (!ws.length) return 0;
+  return ws.length % 2 ? ws[(ws.length - 1) / 2] : (ws[ws.length / 2 - 1] + ws[ws.length / 2]) / 2;
+}
 function medianWidth() {
   const total = reachEnd(), ws = [];
   for (let d = edit.start; d < total; d += 10) ws.push(widthAt(d));
@@ -718,7 +798,7 @@ function updatePanel(S, zoneText) {
   const shares = edit.chs.map(c => c.share).filter(v => v != null && v !== "");
   const multi = edit.chs.length > 1 ? `<br>Channels: ${meds.map((m, i) => `${i + 1}: ${fmt(m, 0)} m${edit.chs[i].share != null && edit.chs[i].share !== "" ? ` (${edit.chs[i].share} % of the flow)` : ""}`).join(", ")}.
     ${shares.length ? "Each channel is assessed with its share of the flow (channels left on auto split the rest); the best channel counts." :
-      `Same water level in all channels → assessed as one channel ${fmt(meds.reduce((a, b) => a + b, 0), 0)} m wide (land between excluded).`}` : "";
+      `Same water level in all channels → channels side by side are added per cross-section: median ${fmt(combinedMedianWidth(), 0)} m (land between excluded).`}` : "";
   $("rt-status").innerHTML = `${edit.chs.length > 1 ? `<b>Channel ${edit.ai + 1}:</b> ` : ""}${S.length} measurements, median width <b>${fmt(med, 0)} m</b>
     (SWORD at its outlet: ${fmt(edit.site.B_sword ?? edit.site.B, 0)} m).${multi}<br>
     Release point: ${Math.abs(edit.start) >= 1 ? `<b>${fmt(Math.abs(edit.start), 0)} m ${edit.start > 0 ? "downstream" : "upstream"}</b> of the SWORD outlet along the river` : "at the SWORD outlet"}${moved >= 1 ? `, shifted ${fmt(moved, 0)} m sideways` : ""}.
@@ -847,7 +927,7 @@ function buildTools() {
       <label id="rt-share-row" hidden>Share of the flow in this channel
         <input type="number" id="rt-share" min="0" max="100" step="5" placeholder="auto" style="width:64px"> %</label>
       <hr>
-      <div class="rt-row"><button class="close" id="rt-osm" title="Snap the banks of this channel to the water edge in OpenStreetMap (the Map layer)">Banks from map (OSM)</button></div>
+      <div class="rt-row"><button class="close" id="rt-osm" title="Find every water channel along the reach in OpenStreetMap (the Map layer) and fit their banks">Detect channels from map (OSM)</button></div>
       <div id="rt-osm-msg" class="sub"></div>
       <div class="rt-row"><button class="close" id="rt-zone">Place 10 × 20 m zone</button></div>
       <div id="rt-zone-ctl" hidden>
@@ -876,7 +956,7 @@ function buildTools() {
     const $ = id => d.querySelector("#" + id);
     $("rt-spacing").onchange = e => { edit.spacing = Number(e.target.value); renderEdit(); };
     $("rt-widths").onchange = e => { edit.showWidths = e.target.checked; renderEdit(); };
-    $("rt-osm").onclick = autoBanksOSM;
+    $("rt-osm").onclick = () => autoChannels(false);
     $("rt-zone").onclick = () => { if (edit.zone) { edit.zone = null; renderEdit(); } else placeZone(); };
     $("rt-align").onchange = e => { edit.align = e.target.checked; renderEdit(); };
     $("rt-angle").oninput = e => {
@@ -973,6 +1053,7 @@ function startEdit(s, g) {
   map.on("zoomend", edit.onZoom);
   buildTools();
   renderEdit();
+  if (!draft && !SAVED[s.id]) autoChannels(true);   // nothing set by hand yet: fit the channels automatically
 }
 
 function drawReach(s) {

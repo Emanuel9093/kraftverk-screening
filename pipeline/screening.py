@@ -196,6 +196,35 @@ def point_at(pts, D, d):
     return pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t
 
 
+def width_profile(g, manual, start=0.0, reach_len=None):
+    """(positions, widths) every WIDTH_STEP_M over one channel, or None."""
+    pts, D, length = river_line(g)
+    ctrl = {round(d): (p[2] / 2, p[2] / 2) for d, p in zip(D, pts)
+            if p[2] and p[2] > 0 and all(abs(d - m[0]) >= NODE_OVERRIDE_M for m in manual)}
+    for d, left, right in manual:
+        ctrl[round(d)] = (left, right)
+    if not ctrl:
+        return None
+    ks = sorted(ctrl)
+    end = min(start + (reach_len or length), D[-1])
+    xs = np.append(np.arange(start, end, WIDTH_STEP_M), end)
+    return xs, np.interp(xs, ks, [ctrl[k][0] for k in ks]) + np.interp(xs, ks, [ctrl[k][1] for k in ks])
+
+
+def combined_width_median(g, chans, ch_w):
+    """Channels side by side at the same water level: at each cross-section the widths of the channels present
+    there are added (land between excluded); channels one after the other are not. Median over the covered reach."""
+    acc = {}
+    for c, w in zip(chans, ch_w):
+        prof = width_profile(g, w, float(c.get("start") or 0), c.get("len"))
+        if prof is None:
+            continue
+        for x, b in zip(*prof):
+            k = round(x / WIDTH_STEP_M)
+            acc[k] = acc.get(k, 0.0) + float(b)
+    return float(np.median(list(acc.values()))) if acc else None
+
+
 def width_profile_median(g, manual, start=0.0, reach_len=None):
     """Median width over the assessed reach [start, start + reach length] along the SWORD centreline.
     Each bank (left/right half width) is linear through the SWORD nodes (half the width each side) and the
@@ -346,9 +375,9 @@ def main():
             if len(chans) > 1 and all(sh is None for sh in shares):
                 # parallel channels at the same water level and slope behave like one channel of the summed
                 # width (wide-channel Manning: same depth in each) – the land between is excluded
-                site["B"] = round(sum(widths), 1)
-                site["B_source"] = (f"{len(chans)} channels set on the website, summed width "
-                                    f"({' + '.join(f'{b:.0f}' for b in widths)} m, land between excluded)")
+                site["B"] = round(combined_width_median(g, chans, ch_w), 1)
+                site["B_source"] = (f"{len(chans)} channels set on the website ({', '.join(f'{b:.0f}' for b in widths)} m); "
+                                    "widths of channels side by side added per cross-section, land between excluded")
             elif len(chans) > 1:
                 site["B"] = round(widths[0], 1)   # replaced by the best channel below
                 site["B_source"] = f"{len(chans)} channels set on the website, each with its share of the flow"

@@ -95,11 +95,15 @@ Everything is done on the website. Open a plant and show its outlet on the satel
   middle dot to move the whole channel sideways, or click it to type a width;
 - **+ Add channel** where the water runs in two or more channels with land between (e.g. tailrace and old
   riverbed, as below Rusfors). Each channel has its own release point and banks; click a dashed channel to edit
-  it. Without flow shares the channels are assumed to have the same water level and are assessed as one channel
-  with the summed width (land excluded). With a share of the flow (%) per channel, each channel is assessed with
+  it. Without flow shares the channels are assumed to have the same water level: at each cross-section the widths of
+  the channels side by side are added (land excluded) and B is the median over the reach. With a share of the flow (%) per channel, each channel is assessed with
   its share and the best channel counts; channels left on auto split the rest. SWORD shows several channels in
   the reach for 27 plants – they get a warning until they are split;
-- **Banks from map (OSM)** snaps every cross-section of the active channel to the water edge in OpenStreetMap (the Map layer, fetched from Overpass); check and drag them against the satellite image;
+- **Automatic channels:** when a plant without edits is opened, every water strip along the reach in OpenStreetMap
+  (the Map layer, fetched from Overpass) becomes its own channel with banks on the water edge. Cross-sections every
+  10 m are linked where their water intervals overlap; where a strip splits or merges it ends and the next strips
+  start, so channels never overlap and short side channels get their own start and length. Check them against the
+  satellite image and drag the banks where they differ; **Detect channels from map (OSM)** reruns it;
 - place a 10 × 20 m zone, drag it, rotate it or align it with the flow, and see whether it fits inside the reach;
 - **Save for everyone.** The edit is committed to `docs/data/edits.json` on GitHub with your own token
   (fine-grained, this repository only, Contents: read and write; it is kept only in your browser).
