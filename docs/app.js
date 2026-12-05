@@ -590,7 +590,7 @@ function saveDraft() {
   try {
     if (sameRecord(edit, edit.saved)) localStorage.removeItem(key);
     else localStorage.setItem(key, JSON.stringify(recordOf(edit)));
-    localStorage.setItem("reach:view", JSON.stringify({ spacing: edit.spacing, showWidths: edit.showWidths }));
+    localStorage.setItem("reach:view2", JSON.stringify({ spacing: edit.spacing, showWidths: edit.showWidths }));
   } catch (e) { /* private mode */ }
 }
 
@@ -837,7 +837,7 @@ function buildTools() {
     const opt = v => `<option value="${v}"${edit.spacing === v ? " selected" : ""}>${v ? v + " m" : "SWORD nodes (~200 m)"}</option>`;
     const login = localStorage.getItem("gh_login");
     d.innerHTML = `<h2>Reach tools – ${esc(edit.site.name)}</h2><div class="rt-body">
-      <label>Measurement every <select id="rt-spacing">${[0, 100, 50, 25, 10].map(opt).join("")}</select></label>
+      <label>Measurement every <select id="rt-spacing">${[0, 100, 50, 30, 25, 10].map(opt).join("")}</select></label>
       <label><input type="checkbox" id="rt-widths"${edit.showWidths ? " checked" : ""}> Show width at each measurement</label>
       <div class="sub"><b>✥ = release point:</b> drag it along the river to where the water leaves the plant (e.g. the tunnel mouth).
         Drag the yellow area to shift it sideways. Drag the end dots of a cross-section to move one bank, the middle dot to move the
@@ -930,12 +930,12 @@ function buildChannelRow() {
 
 function startEdit(s, g) {
   const o = [g.window[0][0], g.window[0][1]], kx = KY * Math.cos(o[0] * Math.PI / 180);
-  const view = (() => { try { return JSON.parse(localStorage.getItem("reach:view") || "{}"); } catch (e) { return {}; } })();
+  const view = (() => { try { return JSON.parse(localStorage.getItem("reach:view2") || "{}"); } catch (e) { return {}; } })();
   const saved = stateFromRecord(SAVED[s.id]);
   let draft = null;
   try { draft = JSON.parse(localStorage.getItem("draft:" + s.id) || "null"); } catch (e) { /* ignore */ }
   edit = { site: s, o, kx, saved, ...stateFromRecord(draft || SAVED[s.id]), ai: 0,
-    spacing: view.spacing ?? 0, showWidths: view.showWidths ?? true, align: true, saveMsg: "" };
+    spacing: view.spacing ?? 30, showWidths: view.showWidths ?? true, align: true, saveMsg: "" };
   bindActiveChannel(edit);
   // the whole SWORD line: upstream part, the 1 km reach and 3 km further down (same as screening.py)
   const fore = g.fore && g.fore.length ? g.fore : [g.window[0]];

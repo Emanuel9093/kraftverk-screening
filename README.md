@@ -90,7 +90,7 @@ Everything is done on the website. Open a plant and show its outlet on the satel
   as a fixed point. No open dataset gives the release point: JRC marks the station or dam, SWORD follows the
   old riverbed and only 14 tailraces are tagged in OpenStreetMap in Sweden;
 - drag the yellow area to shift the reach sideways onto the river;
-- measure every 100, 50, 25 or 10 m instead of the ~200 m SWORD nodes, with the width shown at each cross-section;
+- measure every 30 m by default (or 100, 50, 25, 10 m or the SWORD nodes) instead of the ~200 m SWORD nodes, with the width shown at each cross-section;
 - drag the dot at either end of a cross-section onto the bank – the other bank stays where it is – drag the
   middle dot to move the whole channel sideways, or click it to type a width;
 - **+ Add channel** where the water runs in two or more channels with land between (e.g. tailrace and old
