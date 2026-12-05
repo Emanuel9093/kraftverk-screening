@@ -187,7 +187,7 @@ const TABLE_COLS = [
   { h: "Removed at step", v: s => outStep(s) ?? 99, t: s => outStep(s) ? outStep(s) + " – " + s.reason : "–", num: true },
   { h: "Next measurement", v: s => s.next_measurement ? PARAM_NAME[s.next_measurement.parameter] : "", t: s => s.next_measurement ? PARAM_NAME[s.next_measurement.parameter] : "–" },
 ];
-const tableSort = { col: -1, dir: 1 };
+const tableSort = { col: -1, dir: 1, river: "", cls: "" };
 function buildTable() {
   const t = document.getElementById("table");
   if (!document.getElementById("table-sort")) {
@@ -195,14 +195,22 @@ function buildTable() {
     bar.className = "table-sort";
     bar.innerHTML = `<label>Sort by <select id="table-sort"><option value="-1">original order</option>
       ${TABLE_COLS.map((c, i) => `<option value="${i}">${c.h}</option>`).join("")}</select></label>
-      <button class="close" id="table-dir" title="Reverse the order">↓ high first</button>`;
+      <button class="close" id="table-dir" title="Reverse the order">↓ high first</button>
+      <label>River <select id="table-river"><option value="">all</option>
+        ${[...new Set(DATA.sites.map(s => s.river).filter(Boolean))].sort((a, b) => a.localeCompare(b, "sv")).map(r => `<option>${r}</option>`).join("")}</select></label>
+      <label>Class <select id="table-class"><option value="">all</option>
+        ${Object.keys(CLASS).filter(k => DATA.sites.some(s => s.class === k)).map(k => `<option value="${k}">${CLASS[k].icon} ${CLASS[k].label}</option>`).join("")}</select></label>
+      <span id="table-count" class="sub"></span>`;
     t.parentElement.before(bar);
     document.getElementById("table-sort").onchange = e => {
       tableSort.col = +e.target.value; tableSort.dir = TABLE_COLS[tableSort.col]?.desc ? -1 : 1; buildTable();
     };
     document.getElementById("table-dir").onclick = () => { tableSort.dir *= -1; buildTable(); };
+    document.getElementById("table-river").onchange = e => { tableSort.river = e.target.value; buildTable(); };
+    document.getElementById("table-class").onchange = e => { tableSort.cls = e.target.value; buildTable(); };
   }
-  let sites = DATA.sites.slice();
+  let sites = DATA.sites.filter(s => (!tableSort.river || s.river === tableSort.river) && (!tableSort.cls || s.class === tableSort.cls));
+  document.getElementById("table-count").textContent = `${sites.length} of ${DATA.sites.length} sites`;
   const c = TABLE_COLS[tableSort.col];
   if (c) sites.sort((a, b) => {
     const x = c.v(a), y = c.v(b), ex = x == null || x === "" || Number.isNaN(x), ey = y == null || y === "" || Number.isNaN(y);
