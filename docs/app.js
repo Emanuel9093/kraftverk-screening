@@ -187,7 +187,7 @@ const TABLE_COLS = [
   { h: "Removed at step", v: s => outStep(s) ?? 99, t: s => outStep(s) ? outStep(s) + " – " + s.reason : "–", num: true },
   { h: "Next measurement", v: s => s.next_measurement ? PARAM_NAME[s.next_measurement.parameter] : "", t: s => s.next_measurement ? PARAM_NAME[s.next_measurement.parameter] : "–" },
 ];
-const tableSort = { col: -1, dir: 1, river: "", cls: "" };
+const tableSort = { col: -1, dir: 1, river: "", cls: "", mwMin: null, mwMax: null };
 function buildTable() {
   const t = document.getElementById("table");
   if (!document.getElementById("table-sort")) {
@@ -200,6 +200,8 @@ function buildTable() {
         ${[...new Set(DATA.sites.map(s => s.river).filter(Boolean))].sort((a, b) => a.localeCompare(b, "sv")).map(r => `<option>${r}</option>`).join("")}</select></label>
       <label>Class <select id="table-class"><option value="">all</option>
         ${Object.keys(CLASS).filter(k => DATA.sites.some(s => s.class === k)).map(k => `<option value="${k}">${CLASS[k].icon} ${CLASS[k].label}</option>`).join("")}</select></label>
+      <label>MW <input type="number" id="table-mw-min" min="0" step="10" placeholder="min" style="width:70px">
+        – <input type="number" id="table-mw-max" min="0" step="10" placeholder="max" style="width:70px"></label>
       <span id="table-count" class="sub"></span>`;
     t.parentElement.before(bar);
     document.getElementById("table-sort").onchange = e => {
@@ -208,8 +210,12 @@ function buildTable() {
     document.getElementById("table-dir").onclick = () => { tableSort.dir *= -1; buildTable(); };
     document.getElementById("table-river").onchange = e => { tableSort.river = e.target.value; buildTable(); };
     document.getElementById("table-class").onchange = e => { tableSort.cls = e.target.value; buildTable(); };
+    const num = v => (v === "" ? null : Number(v));
+    document.getElementById("table-mw-min").oninput = e => { tableSort.mwMin = num(e.target.value); buildTable(); };
+    document.getElementById("table-mw-max").oninput = e => { tableSort.mwMax = num(e.target.value); buildTable(); };
   }
-  let sites = DATA.sites.filter(s => (!tableSort.river || s.river === tableSort.river) && (!tableSort.cls || s.class === tableSort.cls));
+  let sites = DATA.sites.filter(s => (!tableSort.river || s.river === tableSort.river) && (!tableSort.cls || s.class === tableSort.cls)
+    && (tableSort.mwMin == null || s.capacity_mw >= tableSort.mwMin) && (tableSort.mwMax == null || s.capacity_mw <= tableSort.mwMax));
   document.getElementById("table-count").textContent = `${sites.length} of ${DATA.sites.length} sites`;
   const c = TABLE_COLS[tableSort.col];
   if (c) sites.sort((a, b) => {
