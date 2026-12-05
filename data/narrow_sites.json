@@ -1,0 +1,374 @@
+{
+ "h137": {
+  "status": "ok",
+  "B": null,
+  "river": "Rijtsemjåhkå",
+  "line_from_plant_m": 218,
+  "line_length_m": 1250,
+  "waterway_rank": 2,
+  "lake_within_m": null,
+  "n_width": 0
+ },
+ "h227": {
+  "status": "ok",
+  "B": null,
+  "river": "",
+  "line_from_plant_m": 68,
+  "line_length_m": 50,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 2
+ },
+ "h281": {
+  "status": "ok",
+  "B": null,
+  "river": "Inholmsbäcken",
+  "line_from_plant_m": 647,
+  "line_length_m": 1800,
+  "waterway_rank": 2,
+  "lake_within_m": null,
+  "n_width": 0
+ },
+ "h2490": {
+  "status": "no river or canal in OpenStreetMap within 1000 m of the plant"
+ },
+ "h334": {
+  "status": "no river or canal in OpenStreetMap within 1000 m of the plant"
+ },
+ "h456": {
+  "status": "no river or canal in OpenStreetMap within 1000 m of the plant"
+ },
+ "h482": {
+  "status": "OpenStreetMap waterway ends at the plant (no line downstream to edit)"
+ },
+ "h489": {
+  "status": "no river or canal in OpenStreetMap within 1000 m of the plant"
+ },
+ "h519": {
+  "status": "ok",
+  "B": 16.7,
+  "river": "",
+  "line_from_plant_m": 84,
+  "line_length_m": 3500,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 15,
+  "Q50": 198.0,
+  "Q95": 0.0,
+  "flow_source": "SMHI STORUMAN 2 (20010) × 1.00",
+  "flow_level": "station on the same river near the plant (OSM line)",
+  "Q_rel": 0.15,
+  "station_river": "Umeälven"
+ },
+ "h520": {
+  "status": "ok",
+  "B": null,
+  "river": "Grevensbäcken",
+  "line_from_plant_m": 149,
+  "line_length_m": 150,
+  "waterway_rank": 2,
+  "lake_within_m": null,
+  "n_width": 0
+ },
+ "h530": {
+  "status": "no river or canal in OpenStreetMap within 1000 m of the plant"
+ },
+ "h531": {
+  "status": "OpenStreetMap waterway ends at the plant (no line downstream to edit)"
+ },
+ "h576": {
+  "status": "no river or canal in OpenStreetMap within 1000 m of the plant"
+ },
+ "h578": {
+  "status": "ok",
+  "B": null,
+  "river": "",
+  "line_from_plant_m": 821,
+  "line_length_m": 3000,
+  "waterway_rank": 2,
+  "lake_within_m": null,
+  "n_width": 0
+ },
+ "h629": {
+  "status": "ok",
+  "B": null,
+  "river": "Norbergsån",
+  "line_from_plant_m": 127,
+  "line_length_m": 3950,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 0
+ },
+ "h651": {
+  "status": "ok",
+  "B": 69.6,
+  "river": "Umeälven",
+  "line_from_plant_m": 103,
+  "line_length_m": 650,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 13
+ },
+ "h654": {
+  "status": "ok",
+  "B": 47.2,
+  "river": "Kolbäcksån",
+  "line_from_plant_m": 237,
+  "line_length_m": 3200,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 21
+ },
+ "h715": {
+  "status": "no river or canal in OpenStreetMap within 1000 m of the plant"
+ },
+ "h724": {
+  "status": "no river or canal in OpenStreetMap within 1000 m of the plant"
+ },
+ "h733": {
+  "status": "ok",
+  "B": 70.0,
+  "river": "Sävarån",
+  "line_from_plant_m": 852,
+  "line_length_m": 4000,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 20,
+  "Q50": 4.6,
+  "Q95": 1.8,
+  "flow_source": "SMHI YTTERTRÄSK NEDRE (2236) × 1.00",
+  "flow_level": "station on the same river near the plant (OSM line)",
+  "Q_rel": 0.15,
+  "station_river": "Sävarån"
+ },
+ "h736": {
+  "status": "ok",
+  "B": 47.0,
+  "river": "Umeälven",
+  "line_from_plant_m": 75,
+  "line_length_m": 2150,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 21
+ },
+ "h772": {
+  "status": "ok",
+  "B": null,
+  "river": "Hättälven",
+  "line_from_plant_m": 859,
+  "line_length_m": 2350,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 0
+ },
+ "h882": {
+  "status": "ok",
+  "B": 54.1,
+  "river": "",
+  "line_from_plant_m": 241,
+  "line_length_m": 750,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 14
+ },
+ "h939": {
+  "status": "ok",
+  "B": null,
+  "river": "Norbergsån",
+  "line_from_plant_m": 127,
+  "line_length_m": 3950,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 0
+ },
+ "h1009": {
+  "status": "no river or canal in OpenStreetMap within 1000 m of the plant"
+ },
+ "h973": {
+  "status": "ok",
+  "B": 90.2,
+  "river": "Klarälven",
+  "line_from_plant_m": 412,
+  "line_length_m": 1950,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 21
+ },
+ "h1048": {
+  "status": "ok",
+  "B": 42.7,
+  "river": "Faxälven",
+  "line_from_plant_m": 714,
+  "line_length_m": 5150,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 21,
+  "Q50": 156.0,
+  "Q95": 53.7,
+  "flow_source": "SMHI STRÖMSVATTUDAL 3 (20014) × 1.00",
+  "flow_level": "station at the plant (within 3 km)",
+  "Q_rel": 0.25,
+  "station_river": "Ångermanälven"
+ },
+ "h1049": {
+  "status": "ok",
+  "B": 511.3,
+  "river": "",
+  "line_from_plant_m": 315,
+  "line_length_m": 3450,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 13
+ },
+ "h1133": {
+  "status": "no river or canal in OpenStreetMap within 1000 m of the plant"
+ },
+ "h1200": {
+  "status": "ok",
+  "B": null,
+  "river": "Rönne å",
+  "line_from_plant_m": 863,
+  "line_length_m": 2650,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 0,
+  "Q50": 2.1,
+  "Q95": 0.4,
+  "flow_source": "SMHI KLIPPAN 2 (1635) × 1.00",
+  "flow_level": "station at the plant (within 3 km)",
+  "Q_rel": 0.25,
+  "station_river": "Rönne Å"
+ },
+ "h125": {
+  "status": "ok",
+  "B": null,
+  "river": "",
+  "line_from_plant_m": 124,
+  "line_length_m": 450,
+  "waterway_rank": 2,
+  "lake_within_m": null,
+  "n_width": 0
+ },
+ "h1256": {
+  "status": "OpenStreetMap waterway ends at the plant (no line downstream to edit)"
+ },
+ "h1445": {
+  "status": "no river or canal in OpenStreetMap within 1000 m of the plant"
+ },
+ "h1467": {
+  "status": "ok",
+  "B": null,
+  "river": "",
+  "line_from_plant_m": 301,
+  "line_length_m": 300,
+  "waterway_rank": 2,
+  "lake_within_m": null,
+  "n_width": 0
+ },
+ "h1484": {
+  "status": "no river or canal in OpenStreetMap within 1000 m of the plant"
+ },
+ "h1548": {
+  "status": "no river or canal in OpenStreetMap within 1000 m of the plant"
+ },
+ "h1572": {
+  "status": "ok",
+  "B": 346.3,
+  "river": "",
+  "line_from_plant_m": 258,
+  "line_length_m": 1100,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 19
+ },
+ "h1605": {
+  "status": "OpenStreetMap waterway ends at the plant (no line downstream to edit)"
+ },
+ "h1741": {
+  "status": "no river or canal in OpenStreetMap within 1000 m of the plant"
+ },
+ "h1744": {
+  "status": "OpenStreetMap waterway ends at the plant (no line downstream to edit)"
+ },
+ "h1824": {
+  "status": "no river or canal in OpenStreetMap within 1000 m of the plant"
+ },
+ "h1840": {
+  "status": "ok",
+  "B": null,
+  "river": "Oreälven",
+  "line_from_plant_m": 141,
+  "line_length_m": 450,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 0,
+  "Q50": 4.0,
+  "Q95": 0.0,
+  "flow_source": "SMHI VÄSSINKOSKI KRV (2435) × 1.00",
+  "flow_level": "station at the plant (within 3 km)",
+  "Q_rel": 0.25,
+  "station_river": "Dalälven"
+ },
+ "h1862": {
+  "status": "ok",
+  "B": null,
+  "river": "",
+  "line_from_plant_m": 617,
+  "line_length_m": 3650,
+  "waterway_rank": 2,
+  "lake_within_m": null,
+  "n_width": 0
+ },
+ "h1873": {
+  "status": "no river or canal in OpenStreetMap within 1000 m of the plant"
+ },
+ "h2027": {
+  "status": "OpenStreetMap waterway ends at the plant (no line downstream to edit)"
+ },
+ "h2031": {
+  "status": "ok",
+  "B": 27.9,
+  "river": "Svartån",
+  "line_from_plant_m": 90,
+  "line_length_m": 900,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 19
+ },
+ "h2103": {
+  "status": "ok",
+  "B": 24.8,
+  "river": "",
+  "line_from_plant_m": 345,
+  "line_length_m": 4000,
+  "waterway_rank": 0,
+  "lake_within_m": 50,
+  "n_width": 18
+ },
+ "h2121": {
+  "status": "ok",
+  "B": 25.8,
+  "river": "Viskan",
+  "line_from_plant_m": 12,
+  "line_length_m": 4000,
+  "waterway_rank": 0,
+  "lake_within_m": 2000,
+  "n_width": 21
+ },
+ "h2489": {
+  "status": "ok",
+  "B": 36.0,
+  "river": "Gavleån",
+  "line_from_plant_m": 17,
+  "line_length_m": 4000,
+  "waterway_rank": 0,
+  "lake_within_m": null,
+  "n_width": 21,
+  "Q50": 14.2,
+  "Q95": 2.0,
+  "flow_source": "SMHI TOLVFORS KRV (1940) × 1.00",
+  "flow_level": "station on the same river near the plant (OSM line)",
+  "Q_rel": 0.15,
+  "station_river": "Gavleån"
+ }
+}

@@ -798,7 +798,10 @@ function showFactsheet(id, opts = {}) {
         ${s.next_measurement.blind_spot ? `<span><b>Blind spot:</b> ${esc(s.next_measurement.blind_spot)}</span>` : ""}
         ${s.next_measurement.then ? `<span><b>Then:</b> ${esc(s.next_measurement.then.measurement)}</span>` : ""}</div>` : ""}
       ${(s.warnings || []).map(v => `<div class="note-box warn"><span><b>Warning.</b> ${esc(v)}</span></div>`).join("")}
-      ${outStep(s) ? `<div class="note-box quiet"><span><b>Ruled out at ${SHORT[outStep(s)]}:</b> ${esc(s.reason)}</span></div>` : ""}
+      ${GEOM[s.id] && GEOM[s.id].src === "osm" ? `<div class="note-box"><span><b>River too narrow for SWORD.</b> The line is the OpenStreetMap waterway nearest the plant: draw the outlet and banks on the satellite image (switch years to see low water).</span></div>` : ""}
+      ${s.p_manual ? `<div class="note-box warn"><span><b>P(suitable) set by hand to ${fmt(s.p_manual.p)}</b>${s.p_manual.by ? ` by ${esc(s.p_manual.by)}` : ""}${s.p_manual.note ? `: ${esc(s.p_manual.note)}` : ""}.</span>
+        <span>The screening gave: ${esc(s.p_manual.computed.reason)}. Change or clear it under "Set P(suitable) by hand" in the reach tools.</span></div>`
+        : outStep(s) ? `<div class="note-box quiet"><span><b>Ruled out at ${SHORT[outStep(s)]}:</b> ${esc(s.reason)}</span></div>` : ""}
     </div>
     <div class="fs-grid">
       <div class="card">
@@ -1379,6 +1382,9 @@ function recordOf(e) {
   delete rec.share;
   if (chs.length > 1) rec.channels = chs;
   if (e.zone) rec.zone = { c: [+e.zone.c[0].toFixed(6), +e.zone.c[1].toFixed(6)], angle: Math.round(e.zone.angle) };
+  // P(suitable) set by hand (e.g. 0 where the outlet is a submerged tunnel), with the reason
+  if (e.pset && e.pset.p !== null && e.pset.p !== "" && !isNaN(e.pset.p))
+    rec.p_suitable = { p: Math.max(0, Math.min(1, Number(e.pset.p))), note: (e.pset.note || "").trim() };
   return rec;
 }
 const sameRecord = (a, b) => JSON.stringify(recordOf(a)) === JSON.stringify(recordOf(b));
@@ -1394,6 +1400,7 @@ function stateFromRecord(rec) {
   return {
     chs: (rec.channels && rec.channels.length ? rec.channels : [rec]).map(channelState),
     zone: rec.zone ? { c: rec.zone.c.slice(), angle: rec.zone.angle } : null,
+    pset: rec.p_suitable ? { p: rec.p_suitable.p, note: rec.p_suitable.note || "" } : { p: null, note: "" },
   };
 }
 // edit.start / edit.off / edit.over refer to the active channel.
@@ -1770,6 +1777,13 @@ function buildTools() {
       </div>
       <div id="rt-zone-status" class="sub"></div>
       <hr>
+      <details id="rt-pset-box"${edit.pset.p !== null ? " open" : ""}><summary>Set P(suitable) by hand</summary>
+        <div class="sub">Overrides the screening for this plant, e.g. 0 where the outlet is a submerged tunnel with no open
+          channel. Leave empty to use the computed value.</div>
+        <label>P(suitable) <input type="number" id="rt-pset" min="0" max="1" step="0.05" placeholder="computed" style="width:80px"></label>
+        <label>Reason <input type="text" id="rt-pset-note" placeholder="why" style="flex:1"></label>
+      </details>
+      <hr>
       <div id="rt-save-status" class="sub"></div>
       <div class="rt-row">
         <button class="close primary" id="rt-save">Save for everyone</button>
@@ -1800,8 +1814,12 @@ function buildTools() {
     };
     $("rt-share").oninput = e => { edit.share = e.target.value === "" ? null : Math.max(0, Math.min(100, Number(e.target.value))); scheduleRender(); };
     $("rt-save").onclick = saveForEveryone;
-    $("rt-undo").onclick = () => { Object.assign(edit, stateFromRecord(recordOf(edit.saved))); edit.ai = 0; buildChannelRow(); renderEdit(); };
-    $("rt-reset").onclick = () => { edit.chs = [channelState({})]; edit.ai = 0; edit.zone = null; buildChannelRow(); renderEdit(); };
+    $("rt-pset").value = edit.pset.p ?? "";
+    $("rt-pset-note").value = edit.pset.note || "";
+    $("rt-pset").oninput = e => { edit.pset.p = e.target.value === "" ? null : Math.max(0, Math.min(1, Number(e.target.value))); scheduleRender(); };
+    $("rt-pset-note").oninput = e => { edit.pset.note = e.target.value; scheduleRender(); };
+    $("rt-undo").onclick = () => { Object.assign(edit, stateFromRecord(recordOf(edit.saved))); edit.ai = 0; buildChannelRow(); $("rt-pset").value = edit.pset.p ?? ""; $("rt-pset-note").value = edit.pset.note || ""; renderEdit(); };
+    $("rt-reset").onclick = () => { edit.chs = [channelState({})]; edit.ai = 0; edit.zone = null; edit.pset = { p: null, note: "" }; buildChannelRow(); $("rt-pset").value = edit.pset.p ?? ""; $("rt-pset-note").value = edit.pset.note || ""; renderEdit(); };
     $("rt-token-ok").onclick = async () => {
       const t = $("rt-token").value.trim();
       if (!t) return;

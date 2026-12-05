@@ -28,6 +28,7 @@ SHYPE_DIR = ROOT / "data" / "shype"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "docs" / "data" / "results.json"
 GEOM_JSON = ROOT / "docs" / "data" / "geometry.json"
 HEADS_CSV = ROOT / "data" / "heads.csv"   # verified heads (id, head_m, source) – used before JRC and SWORD
+NARROW_JSON = ROOT / "data" / "narrow_sites.json"   # OSM line, width and flow for rivers too narrow for SWORD
 FLOW15_JSON = ROOT / "data" / "flow_15min.json"   # Q50/Q95 from SMHI 15-minute values (smhi_15min.py)
 SGU_JSON = ROOT / "docs" / "data" / "sgu_summary.json"        # deposits beside the river (fetch_sgu.py)
 AUTO_JSON = ROOT / "docs" / "data" / "auto_channels.json"   # channels from OSM water areas (osm_channels.py)
@@ -53,7 +54,7 @@ NEXT_MEASUREMENT = {
     "kv": "ADCP survey of the velocity field in the deepest channel",
 }
 STEPS = [
-    {"nr": 1, "name": "Selection and data", "description": "All 147 Swedish hydropower plants in JRC. Removed: pumped storage, river missing from SWORD (< 30 m wide) or no flow data. No capacity limit: the criteria depend on flow, and a low-head plant can be small in MW but large in flow."},
+    {"nr": 1, "name": "Selection and data", "description": "All 147 Swedish hydropower plants in JRC. Removed: pumped storage, or no flow data. Rivers too narrow for SWORD (< 30 m) are kept with a line from OpenStreetMap, to be drawn by hand on the satellite image. No capacity limit: the criteria depend on flow, and a low-head plant can be small in MW but large in flow."},
     {"nr": 2, "name": "Downstream impoundment", "description": "The next lake or dam downstream backs the water up over the 1 km zone: deep but slow, and Manning with terrain slope does not apply. It counts if it lies within the backwater length ≈ 10 m / slope (at least 1.5 km, at most 15 km), measured from the release point."},
     {"nr": 3, "name": "Depth criterion", "description": "Removed if P(depth ≥ 5 m) < 0.2. A local bed profile decides where one exists; otherwise the more favourable of two estimates: Manning (mean depth over the width at Q95) and the tailrace depth from the turbine flow (Q_design / (B·v)). Without a head there is no tailrace estimate, and Manning alone does not remove the plant (needs head data)."},
     {"nr": 4, "name": "Velocity criterion", "description": "Removed if P(v(Q50) > 1.3 m/s) < 0.2."},
@@ -238,6 +239,7 @@ TIER_TEXT = {
     "promising": "Promising: the best estimate says it can be deep and fast enough",
     "open": "Open: possible but not likely on the open-data estimates",
     "needs_data": "Needs head data: no tailrace depth estimate",
+    "draw_outlet": "Narrow river (not in SWORD): draw the outlet and banks on the satellite image",
 }
 
 
@@ -298,6 +300,8 @@ def classify(p):
 
 # ---------------------------------------------------------------- main flow
 FLOW15 = json.loads(FLOW15_JSON.read_text(encoding="utf-8")) if FLOW15_JSON.exists() else {}
+NARROW = json.loads(NARROW_JSON.read_text(encoding="utf-8")) if NARROW_JSON.exists() else {}
+NARROW_S_RANGE = [0.0005, 0.01]   # slope unknown without SWORD: a wide range for a small river below a plant
 
 
 def load_edits():
@@ -519,6 +523,23 @@ def load_sites():
             r[key] = float(v) if v else None
         r["impounded_downstream"] = r["impounded_downstream"].strip() == "1"
         r["depth_data"] = (r.get("depth_data") or "").strip()
+        nr = NARROW.get(r["id"])
+        if r.get("sword_status") != "ok" and nr and nr.get("status") == "ok":
+            # river < 30 m: line and width from OpenStreetMap (narrow_sites.py), flow from a station on it
+            r["sword_status"] = "osm"
+            r["narrow"] = nr
+            r["B"] = nr.get("B")
+            r["S"], r["S_range"] = sum(NARROW_S_RANGE) / 2, NARROW_S_RANGE
+            r["S_source"] = (f"unknown (river not in SWORD): {NARROW_S_RANGE[0]}–{NARROW_S_RANGE[1]} assumed – "
+                             "the Lantmäteriet ground model can give it once the outlet is drawn")
+            r["river"] = r["river"] or nr.get("river") or nr.get("station_river", "")
+            r["outlet_source"] = (f"OpenStreetMap river line nearest the plant ({nr['line_from_plant_m']} m away), "
+                                  "not checked – draw the outlet on the satellite image")
+            r["lake_within_m"] = nr.get("lake_within_m") if nr.get("lake_within_m") is not None else ""
+            r["dam_within_m"] = ""
+            if nr.get("Q50") is not None:
+                r["Q50"], r["Q95"], r["Q_rel"] = nr["Q50"], nr["Q95"], nr["Q_rel"]
+                r["flow_source"], r["flow_level"] = nr["flow_source"], nr["flow_level"]
     return rows
 
 
@@ -590,6 +611,9 @@ def main():
         if is_auto and site["B_source"] != "SWORD (median over 1 km)":
             site["B_source"] = (site["B_source"].replace("set on the website", "found automatically in OpenStreetMap")
                                 + f" – {auto[site['id']].get('auto', '')}; not checked by hand")
+        if site.get("narrow"):
+            site["B_source"] = site["B_source"].replace("SWORD (median over 1 km)", "OpenStreetMap water areas (median over 1 km)"
+                                                        ).replace("SWORD", "OpenStreetMap line")
         # suggested 10 x 20 m zones: the narrowest cross-section of each channel (usually deepest and fastest),
         # ends excluded (strips split or merge there), at least 12 m wide so the 10 m zone fits
         site["zones"] = []
@@ -618,7 +642,8 @@ def main():
             site["Q50"], site["Q95"] = sf["Q50"], max(sf["Q95"], 0.01)
             site["flow_source"] = sf["source"]
         # wider width uncertainty where SWORD is unreliable or the outlet is not verified
-        geo_flags = int(site.get("sword_unreliable") == "1") + int(site.get("outlet_source", "").startswith("nearest"))
+        geo_flags = (int(site.get("sword_unreliable") == "1") + int(site.get("outlet_source", "").startswith("nearest"))
+                     + int(bool(site.get("narrow"))))
         site["B_rel"] = CONFIG["uncertainty"]["B_rel"] + 0.15 * geo_flags if not outlet_checked else None
         width_measured = all(len(w) >= MIN_MANUAL_WIDTHS for w in ch_w) and not is_auto
         if width_measured:
@@ -626,7 +651,7 @@ def main():
         # water-surface slope from Lantmäteriet's ground model: reach slope of the main channel, and Manning per
         # cross-section with its own width and slope (fetch_dem.py)
         dp = dem.get(site["id"])
-        site["profile"], site["S_range"], dem_warn = [], None, None
+        site["profile"], site["S_range"], dem_warn = [], site.get("S_range"), None
         site["banks"] = bank_indicator(dp)
         dch = (dp or {}).get("channels") or []
         if dp and (len(dch) != len(chans) or dp.get("channel_source") != ("auto" if is_auto else "website")):
@@ -747,8 +772,14 @@ def main():
 
         if site["type"] not in s1["allowed_types"] or site["capacity_mw"] < s1["min_capacity_mw"]:
             step, k, reason = 1, "not_assessed", f"Type {site['type']}, {site['capacity_mw']:.0f} MW outside the selection"
-        elif site.get("sword_status", "ok") != "ok":
+        elif site.get("sword_status", "ok") not in ("ok", "osm"):
             step, k, reason = 1, "not_assessed", f"No geometry: {site['sword_status']}"
+        elif site.get("narrow") and not has_data:
+            # kept, not removed: the team draws these outlets by hand on the satellite image
+            step, k, tier = None, "uncertain", "draw_outlet"
+            missing = [w for w, ok in (("width (no water area in OpenStreetMap – set the banks)", site["B"]),
+                                       ("flow (no SMHI station on this river near the plant)", site["Q50"])) if not ok]
+            reason = TIER_TEXT[tier] + ("; missing " + " and ".join(missing) if missing else "")
         elif not has_data:
             step, k, reason = 1, "not_assessed", "No flow data (no usable SMHI station)"
         elif imp:
@@ -775,6 +806,16 @@ def main():
             step, k = None, classify(mc["P_suitable"])
             reason = f"P(suitable) = {mc['P_suitable']:.2f}"
 
+        # P(suitable) set by hand on the website (e.g. 0 where the outlet is a submerged tunnel): overrides the class
+        ps = (edits.get(site["id"]) or {}).get("p_suitable")
+        site["p_manual"] = None
+        if isinstance(ps, dict) and ps.get("p") is not None:
+            pm = min(max(float(ps["p"]), 0.0), 1.0)
+            site["p_manual"] = {"p": pm, "note": ps.get("note", ""), "by": (edits.get(site["id"]) or {}).get("by", ""),
+                                "computed": {"class": k, "reason": reason}}
+            step, k, tier = None, classify(pm), None
+            reason = (f"P(suitable) = {pm:.2f} set by hand" + (f" ({site['p_manual']['by']})" if site["p_manual"]["by"] else "")
+                      + (f": {ps['note']}" if ps.get("note") else "") + f" – the screening gave: {site['p_manual']['computed']['reason']}")
         p_w = (p_width_ok(site["B"], site.get("B_rel") or CONFIG["uncertainty"]["B_rel"], CONFIG["soft"]["max_width_m"])
                if mc is not None else None)
         nxt = None
@@ -785,6 +826,10 @@ def main():
         promise = round(tr["P_depth"] * mc["P_velocity"], 3) if (tr and mc and k == "uncertain") else None
 
         warnings = [warnings_imp] if warnings_imp else []
+        if site.get("narrow") and not outlet_checked:
+            warnings.append("River narrower than SWORD holds: the line is the OpenStreetMap waterway nearest the plant. "
+                            "It can be the old riverbed beside a tailrace that OSM lacks – check it on the satellite "
+                            "images (several years) and move the release point and banks to where the water leaves the plant.")
         if imp and site.get("outlet_source", "").startswith("nearest"):
             warnings.append("Impoundment rests on a SWORD outlet that is only the nearest point to the JRC coordinate – if the real outlet is further down, move the release point and the test is redone.")
         if site.get("outlet_source", "").startswith("nearest"):
@@ -839,6 +884,7 @@ def main():
             "reason": reason,
             "next_measurement": nxt,
             "tier": tier if k == "uncertain" else None,
+            "p_manual": site["p_manual"],
             "P_best": round(p_best, 3) if p_best is not None else None,
             "P_width": round(p_w, 3) if p_w is not None else None,
             "soft_score": round(p_best * p_w * site["bed_factor"], 3) if (p_best is not None and p_w is not None) else None,
@@ -868,8 +914,9 @@ def main():
     # Ranking "where do we go first?": remaining suitable and uncertain sites
     rank_order = {"suitable": 0, "uncertain": 1}
     ranked = sorted((s for s in out_sites if s["class"] in rank_order),
-                    key=lambda s: (rank_order[s["class"]], len(s["warnings"]), -round(s["mc"]["P_suitable"], 2),
-                                   s["mc"]["P_velocity"] < 0.5, -s["mc"]["h95_nominal"]))
+                    key=lambda s: (rank_order[s["class"]], s["mc"] is None, len(s["warnings"]),   # narrow rivers still to draw last
+                                   -round((s["mc"] or {}).get("P_suitable", 0), 2),
+                                   (s["mc"] or {}).get("P_velocity", 0) < 0.5, -(s["mc"] or {}).get("h95_nominal", 0)))
     for i, s in enumerate(ranked, 1):
         s["rank"] = i
 

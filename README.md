@@ -34,6 +34,7 @@ DATA_SOURCES.md           review and ranking of the data sources
 pip install numpy
 # SWORD v17c: download SWORD_v17c_gpkg.zip from https://zenodo.org/records/22259077 and unzip gpkg/sword_EU_v17c.gpkg
 python pipeline/build_sites.py <path>/sword_EU_v17c.gpkg   # all 147 plants, SWORD + SMHI (cached in data/smhi/)
+python pipeline/narrow_sites.py                          # rivers < 30 m (not in SWORD): line, width, flow from OSM + SMHI
 python pipeline/osm_channels.py                          # automatic channels from OpenStreetMap (cached in data/osm/)
 $env:LM_USER = "..."; $env:LM_PASSWORD = "..."          # Geotorget login with access to Markhöjdmodell Nedladdning
 python pipeline/fetch_dem.py                             # water-surface slope per cross-section (cached in data/dem/)
@@ -102,6 +103,28 @@ SWORD has no dam for about half of the plants, and some reaches are marked unrel
 Drag the reach into place on the website (see below). For a reach that SWORD gets completely wrong, a
 verified outlet can also be added to `data/manual_outlets.csv` and `build_sites.py` rerun with the SWORD file;
 the outlet is then snapped to the nearest SWORD point without searching for the plant's own dam.
+
+## Narrow rivers (not in SWORD)
+
+SWORD holds only rivers wider than about 30 m, but the team is interested in small outlets (20–30 m ideal,
+at most 70 m). `pipeline/narrow_sites.py` gives these plants a river line from OpenStreetMap: the river or
+canal nearest the plant, traced 4 km downstream along the waterway direction, with the width between the
+mapped water edges every 50 m, a lake check and flow from an SMHI station on the same line near the plant.
+The line goes into `docs/data/geometry.json` (marked `"src": "osm"`) and the rest into `data/narrow_sites.json`.
+Run it after `build_sites.py`, which rewrites geometry.json.
+
+The plants are no longer removed in step 1. With width and flow they go through the steps like the others,
+with an assumed slope range (0.0005–0.01) until the ground model gives one. Without them they stay as
+"Uncertain – narrow river, draw the outlet". The OSM line can be the old riverbed beside a tailrace that
+OSM lacks, so check it on the satellite image and draw the outlet and banks with the reach tools.
+
+## Satellite images from several years
+
+On the website the "Satellite image" box under the layer buttons (shown when Satellite is on) switches between
+the latest Esri image, the Esri World Imagery Wayback archive (newest release of each year since 2014, with
+the date the photo at the map centre was taken; years that reuse an older photo are marked) and Sentinel-2
+cloud-free summer mosaics 2016–2024 from EOX (10 m pixels, CC BY-NC-SA). A photo taken at low flow shows the
+bed, the banks and the real outlet channel.
 
 ## Reach tools on the website
 
