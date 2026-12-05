@@ -165,17 +165,59 @@ function buildPromising() {
   el.querySelectorAll("li[data-id]").forEach(li => li.onclick = () => showFactsheet(li.dataset.id, { scroll: "map" }));
 }
 
+// All-sites table: click a column header (or pick in the menu) to sort; click again to reverse.
+const TABLE_COLS = [
+  { h: "Relevance", v: s => s.relevance, t: s => s.relevance },
+  { h: "Plant", v: s => s.name, t: s => s.name },
+  { h: "JRC id", v: s => s.jrc_id, t: s => s.jrc_id },
+  { h: "River", v: s => s.river, t: s => s.river },
+  { h: "MW", v: s => s.capacity_mw, t: s => fmt(s.capacity_mw, 0), num: true, desc: true },
+  { h: "Q50", v: s => s.Q50, t: s => fmt(s.Q50, 0), num: true, desc: true },
+  { h: "Q95", v: s => s.Q95, t: s => fmt(s.Q95, 0), num: true, desc: true },
+  { h: "Width B m", v: s => s.B, t: s => fmt(s.B, 0), num: true },
+  { h: "Head m", v: s => s.tailrace?.head_m, t: s => fmt(s.tailrace?.head_m, 0), num: true, desc: true },
+  { h: "h(Q95) m", v: s => s.mc?.h95_nominal, t: s => fmt(s.mc?.h95_nominal), num: true, desc: true },
+  { h: "Tailrace depth m", v: s => s.tailrace?.h_nominal, t: s => fmt(s.tailrace?.h_nominal, 1), num: true, desc: true },
+  { h: "v(Q50) m/s", v: s => s.mc?.v50_nominal, t: s => fmt(s.mc?.v50_nominal), num: true, desc: true },
+  { h: "P(depth)", v: s => s.mc?.P_depth, t: s => fmt(s.mc?.P_depth), num: true, desc: true },
+  { h: "P(velocity)", v: s => s.mc?.P_velocity, t: s => fmt(s.mc?.P_velocity), num: true, desc: true },
+  { h: "P(suitable)", v: s => s.mc?.P_suitable, t: s => fmt(s.mc?.P_suitable), num: true, desc: true },
+  { h: "Promise", v: s => s.promise, t: s => fmt(s.promise), num: true, desc: true },
+  { h: "Class", v: s => s.class, t: s => `${CLASS[s.class].icon} ${CLASS[s.class].label}` },
+  { h: "Removed at step", v: s => outStep(s) ?? 99, t: s => outStep(s) ? outStep(s) + " – " + s.reason : "–", num: true },
+  { h: "Next measurement", v: s => s.next_measurement ? PARAM_NAME[s.next_measurement.parameter] : "", t: s => s.next_measurement ? PARAM_NAME[s.next_measurement.parameter] : "–" },
+];
+const tableSort = { col: -1, dir: 1 };
 function buildTable() {
-  const head = ["Relevance", "Plant", "JRC id", "River", "MW", "Q50", "Q95", "h(Q95) m", "v(Q50) m/s", "P(depth)", "P(velocity)", "P(suitable)", "Class", "Removed at step", "Next measurement"];
-  const rows = DATA.sites.map(s => `<tr data-id="${s.id}">
-    <td>${s.relevance}</td><td>${s.name}</td><td>${s.jrc_id}</td><td>${s.river}</td><td class="num">${fmt(s.capacity_mw, 0)}</td>
-    <td class="num">${fmt(s.Q50, 0)}</td><td class="num">${fmt(s.Q95, 0)}</td>
-    <td class="num">${fmt(s.mc.h95_nominal)}</td><td class="num">${fmt(s.mc.v50_nominal)}</td>
-    <td class="num">${fmt(s.mc.P_depth)}</td><td class="num">${fmt(s.mc.P_velocity)}</td><td class="num">${fmt(s.mc.P_suitable)}</td>
-    <td>${CLASS[s.class].icon} ${CLASS[s.class].label}</td><td>${outStep(s) ? outStep(s) + " – " + s.reason : "–"}</td>
-    <td>${s.next_measurement ? PARAM_NAME[s.next_measurement.parameter] : "–"}</td></tr>`).join("");
   const t = document.getElementById("table");
-  t.innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
+  if (!document.getElementById("table-sort")) {
+    const bar = document.createElement("div");
+    bar.className = "table-sort";
+    bar.innerHTML = `<label>Sort by <select id="table-sort"><option value="-1">original order</option>
+      ${TABLE_COLS.map((c, i) => `<option value="${i}">${c.h}</option>`).join("")}</select></label>
+      <button class="close" id="table-dir" title="Reverse the order">↓ high first</button>`;
+    t.parentElement.before(bar);
+    document.getElementById("table-sort").onchange = e => {
+      tableSort.col = +e.target.value; tableSort.dir = TABLE_COLS[tableSort.col]?.desc ? -1 : 1; buildTable();
+    };
+    document.getElementById("table-dir").onclick = () => { tableSort.dir *= -1; buildTable(); };
+  }
+  let sites = DATA.sites.slice();
+  const c = TABLE_COLS[tableSort.col];
+  if (c) sites.sort((a, b) => {
+    const x = c.v(a), y = c.v(b), ex = x == null || x === "" || Number.isNaN(x), ey = y == null || y === "" || Number.isNaN(y);
+    if (ex || ey) return ex - ey;                                   // missing values last either way
+    return (typeof x === "number" ? x - y : String(x).localeCompare(String(y), "sv")) * tableSort.dir;
+  });
+  document.getElementById("table-sort").value = tableSort.col;
+  document.getElementById("table-dir").textContent = tableSort.dir < 0 ? "↓ high first" : "↑ low first";
+  const rows = sites.map(s => `<tr data-id="${s.id}">${TABLE_COLS.map(col => `<td${col.num ? ' class="num"' : ""}>${col.t(s) ?? "–"}</td>`).join("")}</tr>`).join("");
+  t.innerHTML = `<thead><tr>${TABLE_COLS.map((col, i) => `<th data-col="${i}" class="sortable${i === tableSort.col ? " sorted" : ""}">${col.h}${i === tableSort.col ? (tableSort.dir < 0 ? " ▼" : " ▲") : ""}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
+  t.querySelectorAll("th[data-col]").forEach(th => th.onclick = () => {
+    const i = +th.dataset.col;
+    if (i === tableSort.col) tableSort.dir *= -1; else { tableSort.col = i; tableSort.dir = TABLE_COLS[i].desc ? -1 : 1; }
+    buildTable();
+  });
   t.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => showFactsheet(tr.dataset.id, { scroll: "map" }));
 }
 

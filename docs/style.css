@@ -100,3 +100,9 @@ footer { color: var(--ink-2); font-size: 13px; margin-top: 16px; }
 .reach-tools input[type=password] { font: inherit; font-size: 12px; flex: 1; min-width: 0; }
 .reach-tools a { color: var(--accent); }
 .mid-handle { cursor: move; }
+
+/* sortable all-sites table */
+.table-sort { display: flex; gap: 8px; align-items: center; margin: 0 0 8px; flex-wrap: wrap; }
+#table th.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
+#table th.sortable:hover { text-decoration: underline; }
+#table th.sorted { color: var(--accent, #1f6feb); }
