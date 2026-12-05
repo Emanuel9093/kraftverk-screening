@@ -28,6 +28,7 @@ SHYPE_DIR = ROOT / "data" / "shype"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "docs" / "data" / "results.json"
 GEOM_JSON = ROOT / "docs" / "data" / "geometry.json"
 HEADS_CSV = ROOT / "data" / "heads.csv"   # verified heads (id, head_m, source) – used before JRC and SWORD
+FLOW15_JSON = ROOT / "data" / "flow_15min.json"   # Q50/Q95 from SMHI 15-minute values (smhi_15min.py)
 AUTO_JSON = ROOT / "docs" / "data" / "auto_channels.json"   # channels from OSM water areas (osm_channels.py)
 EDITS_JSON = ROOT / "docs" / "data" / "edits.json"   # {site_id: {off: [dx, dy] m, widths: [[d, left, right], ...]}}
 WIDTH_STEP_M = 10            # the width profile is sampled every 10 m when taking the median
@@ -242,6 +243,9 @@ def classify(p):
 
 
 # ---------------------------------------------------------------- main flow
+FLOW15 = json.loads(FLOW15_JSON.read_text(encoding="utf-8")) if FLOW15_JSON.exists() else {}
+
+
 def load_edits():
     """Edits saved from the website: {site_id: {"off": [dx, dy], "widths": [[d, left, right], ...], ...}}."""
     if not EDITS_JSON.exists():
@@ -526,6 +530,12 @@ def main():
             site["Q50"] = float(np.percentile(series, 50))
             site["Q95"] = float(np.percentile(series, 5))
             site["flow_source"] = "S-HYPE"
+        elif site["id"] in FLOW15:
+            # 15-minute values at (or next to) the plant: the duration curve includes short-term regulation
+            f15 = FLOW15[site["id"]]
+            site["Q50"], site["Q95"] = f15["Q50_15min"], max(f15["Q95_15min"], 0.01)
+            site["flow_source"] = (f"SMHI {f15['station']} ({f15['station_id']}) 15-min values × {f15['scale']:.2f}, "
+                                   f"{f15['years']} (daily means gave Q50 {f15['Q50_daily']}, Q95 {f15['Q95_daily']})")
         # wider width uncertainty where SWORD is unreliable or the outlet is not verified
         geo_flags = int(site.get("sword_unreliable") == "1") + int(site.get("outlet_source", "").startswith("nearest"))
         site["B_rel"] = CONFIG["uncertainty"]["B_rel"] + 0.15 * geo_flags if not outlet_checked else None
