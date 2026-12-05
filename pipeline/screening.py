@@ -1,7 +1,8 @@
 """Hydropower outlet screening with Monte Carlo and "next measurement".
 
 Reads data/sites.csv (+ optional S-HYPE series in data/shype/<id>.csv and the edits saved from the
-website in docs/data/edits.json: moved reach and bank positions along the 1 km reach in geometry.json),
+website in docs/data/edits.json: moved reach and bank positions along the 1 km reach in geometry.json, and the
+water-surface profile from Lantmäteriet's ground model in docs/data/dem_profiles.json, see fetch_dem.py),
 runs the funnel steps and writes docs/data/results.json, which the website reads.
 
 Run:  python pipeline/screening.py
@@ -33,6 +34,9 @@ WIDTH_STEP_M = 10            # the width profile is sampled every 10 m when taki
 MIN_MANUAL_WIDTHS = 3        # this many manual widths -> the width counts as measured
 NODE_OVERRIDE_M = 50         # a SWORD node this close to a manual width is replaced by it
 B_REL_MEASURED = 0.10        # width uncertainty when measured bank to bank on satellite imagery
+DEM_JSON = ROOT / "docs" / "data" / "dem_profiles.json"   # water-surface levels and slope per cross-section (fetch_dem.py)
+S_MIN, S_MAX = 1e-5, 0.02    # slope limits for Manning (same as build_sites.py)
+S_REL_DEM_MIN = 0.2          # the ground model holds the water surface at one unknown flow: at least +/- 20 %
 
 PARAMS = ["B", "S", "Q", "n", "kh", "kv"]
 NEXT_MEASUREMENT = {
@@ -46,7 +50,7 @@ NEXT_MEASUREMENT = {
 STEPS = [
     {"nr": 1, "name": "Selection and data", "description": "All 147 Swedish hydropower plants in JRC. Removed: pumped storage, below 10 MW, river missing from SWORD (< 30 m wide) or no flow data."},
     {"nr": 2, "name": "Downstream impoundment", "description": "SWORD shows a lake/reservoir within 2 km or a dam within 15 km downstream of the outlet: deep but slow, and Manning with terrain slope does not apply."},
-    {"nr": 3, "name": "Depth criterion", "description": "Removed if P(h(Q95) ≥ 5 m) < 0.2 – but only where a local bed profile exists. Without depth data the criterion cannot be decided, and the site continues as uncertain."},
+    {"nr": 3, "name": "Depth criterion", "description": "Removed if P(depth ≥ 5 m) < 0.2. A local bed profile decides where one exists; otherwise the more favourable of two estimates: Manning (mean depth over the width at Q95) and the tailrace depth from the turbine flow (Q_design / (B·v)). Without a head there is no tailrace estimate, and Manning alone does not remove the plant (needs head data)."},
     {"nr": 4, "name": "Velocity criterion", "description": "Removed if P(v(Q50) > 1.3 m/s) < 0.2."},
     {"nr": 5, "name": "Classification", "description": "P(suitable) > 0.8 suitable, < 0.2 unsuitable, otherwise uncertain. Without local depth data the class is at best uncertain."},
     {"nr": 6, "name": "Next measurement", "description": "Sensitivity analysis for uncertain sites points out the measurement to make."},
@@ -123,7 +127,8 @@ def monte_carlo(site, rng):
     draws = {
         "n": rng.uniform(*u["n"], N),
         "B": site["B"] * rng.uniform(1 - u["B_rel"], 1 + u["B_rel"], N),
-        "S": site["S"] * rng.uniform(1 - u["S_rel"], 1 + u["S_rel"], N),
+        "S": (rng.uniform(*site["S_range"], N) if site.get("S_range")
+              else site["S"] * rng.uniform(1 - u["S_rel"], 1 + u["S_rel"], N)),
         "Q": rng.uniform(1 - u["Q_rel"], 1 + u["Q_rel"], N),  # common factor for Q50 and Q95
         # local zone (10 x 20 m) in the deepest channel relative to the cross-section mean
         "kh": rng.uniform(*u["k_depth"], N),
@@ -246,6 +251,43 @@ def width_profile_median(g, manual, start=0.0, reach_len=None):
     return float(np.median(left + right))
 
 
+def slope_range(S, lo, hi):
+    """Slope for Manning and the range drawn in the Monte Carlo: the fitted range, at least +/- S_REL_DEM_MIN,
+    within S_MIN..S_MAX (a water surface that looks level or rising is a slope below what the model resolves)."""
+    S = min(max(S, S_MIN), S_MAX)
+    lo = min(max(lo, S_MIN), S * (1 - S_REL_DEM_MIN))
+    hi = min(max(hi, S * (1 + S_REL_DEM_MIN)), S_MAX)
+    return S, [lo, hi]
+
+
+def section_profile(dem_ch, q_frac, site, n_mid):
+    """Manning per cross-section with its own width and water-surface slope: nominal depth at Q95 and velocity
+    at Q50 for the flow share q_frac of this channel. Sections without a local slope use the reach slope."""
+    out = []
+    for k, (d, B) in enumerate(zip(dem_ch["d"], dem_ch["B"])):
+        if B <= 0:
+            continue
+        local = dem_ch["S"][k] is not None
+        S0, lo, hi = ((dem_ch["S"][k], dem_ch["S_lo"][k], dem_ch["S_hi"][k]) if local
+                      else (dem_ch["S_reach"], dem_ch["S_reach_lo"], dem_ch["S_reach_hi"]))
+        S, rng_ = slope_range(S0, lo, hi)
+        h95 = float(solve_depth(max(site["Q95"] * q_frac, 0.01), B, S, n_mid))
+        h50 = float(solve_depth(site["Q50"] * q_frac, B, S, n_mid))
+        out.append({"d": d, "B": B, "z": dem_ch["z"][k], "S": round(S, 6), "S_range": [round(x, 6) for x in rng_],
+                    "S_local": local, "h95": round(h95, 2), "v50": round(site["Q50"] * q_frac / (B * h50), 2)})
+    return out
+
+
+def best_section(prof, min_width=12):
+    """Cross-section closest to passing both criteria: largest min(h95 / 5 m, v50 / 1.3 m/s); the end sections
+    are left out (strips split or merge there) and the 10 m zone must fit."""
+    c = CONFIG["criteria"]
+    cand = [p for p in prof[1:-1] if p["B"] >= min_width]
+    if not cand:
+        return None
+    return max(cand, key=lambda p: min(p["h95"] / c["min_depth_m"], p["v50"] / c["min_velocity_ms"]))
+
+
 # ---------------------------------------------------------------- tailrace depth (second, independent estimate)
 TAILRACE = {
     "efficiency": 0.90,          # turbine + generator
@@ -337,7 +379,10 @@ def main():
     geometry = json.loads(GEOM_JSON.read_text(encoding="utf-8")) if GEOM_JSON.exists() else {}
     edits = load_edits()
     auto = json.loads(AUTO_JSON.read_text(encoding="utf-8")) if AUTO_JSON.exists() else {}
-    print(f"  website edits for {len(edits)} sites, automatic OSM channels for {len(auto)}")
+    dem = json.loads(DEM_JSON.read_text(encoding="utf-8")) if DEM_JSON.exists() else {}
+    n_mid = sum(CONFIG["uncertainty"]["n"]) / 2
+    print(f"  website edits for {len(edits)} sites, automatic OSM channels for {len(auto)}, "
+          f"ground-model profiles for {len(dem)}")
 
     for site in load_sites():
         # edits from the website: the reach moved onto the river and banks set along it
@@ -415,7 +460,54 @@ def main():
         width_measured = all(len(w) >= MIN_MANUAL_WIDTHS for w in ch_w) and not is_auto
         if width_measured:
             site["B_rel"] = B_REL_MEASURED
+        # water-surface slope from Lantmäteriet's ground model: reach slope of the main channel, and Manning per
+        # cross-section with its own width and slope (fetch_dem.py)
+        dp = dem.get(site["id"])
+        site["profile"], site["S_range"], dem_warn = [], None, None
+        dch = (dp or {}).get("channels") or []
+        if dp and (len(dch) != len(chans) or dp.get("channel_source") != ("auto" if is_auto else "website")):
+            dem_warn = ("The channels have changed since the ground-model profile was read – run "
+                        "pipeline/fetch_dem.py again.")
+        elif dch and dch[0].get("flat"):
+            dem_warn = ("Lantmäteriet's ground model holds one level along the reach (lake or still water set flat) – "
+                        "no slope from it; the SWORD slope is used.")
+        elif dch and dch[0].get("S_reach") is not None:
+            S, rng_ = slope_range(dch[0]["S_reach"], dch[0]["S_reach_lo"], dch[0]["S_reach_hi"])
+            sv = dp.get("survey") or {}
+            site["S"], site["S_range"] = S, rng_
+            site["S_source"] = (f"Lantmäteriet ground model 1 m (laser {sv.get('date') or '?'}): water-surface fall "
+                                f"{dch[0]['fall_m']} m over {dch[0]['length_m']} m")
+            if site["Q50"] and site["Q95"] is not None:
+                shares = [c.get("share") for c in site["channels"]] if site["channels"] else []
+                Bm = [c["B"] for c in site["channels"]] or [site["B"]]
+                for ci, dc in enumerate(dch):
+                    if dc.get("S_reach") is None or dc.get("flat"):
+                        continue
+                    if len(dch) == 1:
+                        f = 1.0
+                    elif ci < len(shares) and shares[ci] is not None:
+                        f = shares[ci] / 100
+                    else:      # side by side at the same level: flow in proportion to width (wide-channel Manning)
+                        f = Bm[ci] / sum(Bm) if ci < len(Bm) and sum(Bm) else 0
+                    if f <= 0:
+                        continue
+                    prof = section_profile(dc, f, site, n_mid)
+                    for p in prof:
+                        p["channel"] = ci + 1
+                    site["profile"] += prof
+                    best = best_section(prof)
+                    zi = next((k for k, z in enumerate(site["zones"]) if z["channel"] == ci + 1), None)
+                    if best:
+                        z = {"channel": ci + 1, "d": best["d"], "width": best["B"], "S": best["S"],
+                             "S_range": best["S_range"], "h95": best["h95"], "v50": best["v50"],
+                             "basis": "best cross-section by Manning with the local slope"}
+                        if zi is None:
+                            site["zones"].append(z)
+                        else:
+                            site["zones"][zi] = z
         has_data = all(site[k] for k in ("Q50", "B", "S")) and site["Q95"] is not None
+        zone_of = lambda ci: next((z for z in site["zones"] if z["channel"] == ci + 1 and "S" in z), None)
+        site["mc_basis"] = "median width over the reach, one slope"
         if has_data:
             site["Q95"] = max(site["Q95"], 0.01)
             ps, qs, dc_src = duration_curve(site, series)
@@ -428,6 +520,9 @@ def main():
                         continue
                     f = c["share"] / 100
                     sub = {**site, "B": c["B"], "Q50": site["Q50"] * f, "Q95": max(site["Q95"] * f, 0.01)}
+                    zc = zone_of(i)
+                    if zc:
+                        sub.update(B=zc["width"], S=zc["S"], S_range=zc["S_range"])
                     m = monte_carlo(sub, np.random.default_rng(CONFIG["seed"] + i))
                     c["P_suitable"] = round(m["P_suitable"], 3)
                     c["P_velocity"] = round(m["P_velocity"], 3)
@@ -435,11 +530,36 @@ def main():
                         best = (i, m)
                 mc = best[1]
                 site["B"] = site["channels"][best[0]]["B"]
+                zc = zone_of(best[0])
+                if zc:
+                    site.update(B=zc["width"], S=zc["S"], S_range=zc["S_range"])
+                    site["mc_basis"] = f"zone section {zc['d']} m along the river (its own width and slope)"
                 site["B_source"] += f" (best: channel {best[0] + 1})"
             else:
+                zc = zone_of(0) if len(chans) == 1 else None
+                if zc:
+                    # the zone's own cross-section: its width and local water-surface slope
+                    site.update(B=zc["width"], S=zc["S"], S_range=zc["S_range"])
+                    site["mc_basis"] = f"zone section {zc['d']} m along the river (its own width and slope)"
                 mc = monte_carlo(site, rng)
         else:
             ps, qs, dc_src, mc = [], [], "", None
+
+        # second depth estimate from the turbine flow (tailrace built for Q_design)
+        tr = tailrace_estimate(site, np.random.default_rng(CONFIG["seed"] + 7)) if mc else None
+        # step 3 for every plant: a local bed profile decides if there is one; otherwise the more favourable of
+        # Manning (mean depth over the width) and the tailrace estimate, so Manning alone never removes a plant
+        p_man = mc["P_depth"] if mc else None
+        if mc is None:
+            p_depth_best, depth_basis = None, ""
+        elif site["depth_data"]:
+            p_depth_best, depth_basis = mc["P_depth"], "local bed profile"
+        elif tr:
+            p_depth_best = max(p_man, tr["P_depth"])
+            depth_basis = (f"P(depth) = {p_man:.2f} (Manning) / {tr['P_depth']:.2f} (tailrace) – "
+                           f"{'tailrace' if tr['P_depth'] >= p_man else 'Manning'} estimate decides")
+        else:
+            p_depth_best, depth_basis = None, f"P(depth) = {p_man:.2f} (Manning); no head, so no tailrace estimate – needs head data"
 
         if site["type"] not in s1["allowed_types"] or site["capacity_mw"] < s1["min_capacity_mw"]:
             step, k, reason = 1, "not_assessed", f"Type {site['type']}, {site['capacity_mw']:.0f} MW outside the selection"
@@ -449,15 +569,18 @@ def main():
             step, k, reason = 1, "not_assessed", "No flow data (no usable SMHI station)"
         elif site["impounded_downstream"]:
             step, k, reason = 2, "unsuitable", "Reservoir directly downstream (impoundment)"
-        elif site["depth_data"] and mc["P_depth"] < cut:
-            step, k, reason = 3, "unsuitable", f"P(depth) = {mc['P_depth']:.2f}"
+        elif p_depth_best is not None and p_depth_best < cut:
+            step, k = 3, "unsuitable"
+            reason = (f"P(depth) = {mc['P_depth']:.2f} (local bed profile)" if site["depth_data"] else
+                      f"P(depth) = {p_man:.2f} (Manning) / {tr['P_depth']:.2f} (tailrace)")
         elif mc["P_velocity"] < cut:
             step, k, reason = 4, "unsuitable", f"P(velocity) = {mc['P_velocity']:.2f}"
         elif not site["depth_data"]:
             # Without local depth data the depth criterion cannot be decided: classed as uncertain.
             step, k = None, "uncertain"
-            reason = (f"P(velocity) = {mc['P_velocity']:.2f}; no local depth data "
-                      f"(Manning gives a mean depth of {mc['h95_nominal']:.1f} m at Q95 across the full width)")
+            reason = (f"P(velocity) = {mc['P_velocity']:.2f}; {depth_basis}; no local depth data "
+                      f"(Manning gives a mean depth of {mc['h95_nominal']:.1f} m at Q95 across the "
+                      f"{'zone section' if site['mc_basis'].startswith('zone') else 'full width'})")
         else:
             step, k = None, classify(mc["P_suitable"])
             reason = f"P(suitable) = {mc['P_suitable']:.2f}"
@@ -477,8 +600,7 @@ def main():
             if mc["sensitivity"][ranked_par[0]] > 0:
                 nxt["then"] = {"parameter": ranked_par[0], "measurement": NEXT_MEASUREMENT[ranked_par[0]]}
 
-        # second depth estimate from the turbine flow and "promising to measure" score
-        tr = tailrace_estimate(site, np.random.default_rng(CONFIG["seed"] + 7)) if mc else None
+        # "promising to measure" score
         promise = round(tr["P_depth"] * mc["P_velocity"], 3) if (tr and mc and k == "uncertain") else None
 
         warnings = []
@@ -497,7 +619,9 @@ def main():
                             "Split it into channels on the website so the land between is excluded.")
         if site.get("sword_type") == "3":
             warnings.append("SWORD classes this reach as a lake on the river – deep but probably slow.")
-        if site["S"] and site["S"] >= 0.01:
+        if dem_warn:
+            warnings.append(dem_warn)
+        if site["S"] and site["S"] >= 0.01 and not site.get("S_source", "").startswith("Lantm"):
             warnings.append("Very steep reach in SWORD – the outlet may be in a tunnel/canal while SWORD follows a dried-up natural channel.")
         if site["Q95"] is not None and site["Q50"] and site["Q95"] < 0.05 * site["Q50"]:
             warnings.append("Q95 close to zero – the station may measure spill in the natural channel, not the release.")
@@ -509,7 +633,7 @@ def main():
             **{key: site[key] for key in ("id", "name", "river", "lat", "lon", "capacity_mw", "type",
                                            "impounded_downstream", "Q50", "Q95", "B", "S", "comment",
                                            "jrc_id", "relevance", "relevance_reason", "depth_data")},
-            "depth_basis": "local bed profile" if site["depth_data"] else "missing (Manning only)",
+            "depth_basis": depth_basis or "not assessed",
             **{key: site.get(key, "") for key in ("flow_source", "flow_level", "S_source", "wse_range_swot_m",
                                                    "lake_within_m", "dam_within_m", "facc_km2", "n_channels",
                                                    "jrc_lat", "jrc_lon", "sword_status", "outlet_source",
@@ -522,6 +646,9 @@ def main():
             "edited_by": site["edited_by"],
             "auto_channels": is_auto,
             "zones": site["zones"],
+            "profile": site["profile"],
+            "S_range": site["S_range"],
+            "mc_basis": site["mc_basis"],
             "edited_at": site["edited_at"],
             "removed_at_step": step,
             "class": k,

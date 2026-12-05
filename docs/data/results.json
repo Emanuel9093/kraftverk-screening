@@ -52,7 +52,7 @@
   {
    "nr": 3,
    "name": "Depth criterion",
-   "description": "Removed if P(h(Q95) ≥ 5 m) < 0.2 – but only where a local bed profile exists. Without depth data the criterion cannot be decided, and the site continues as uncertain."
+   "description": "Removed if P(depth ≥ 5 m) < 0.2. A local bed profile decides where one exists; otherwise the more favourable of two estimates: Manning (mean depth over the width at Q95) and the tailrace depth from the turbine flow (Q_design / (B·v)). Without a head there is no tailrace estimate, and Manning alone does not remove the plant (needs head data)."
   },
   {
    "nr": 4,
@@ -112,7 +112,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.19 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI BODENS KRV (2131) × 0.40",
    "flow_level": "same river, large scaling",
    "S_source": "MERIT DEM (SWORD)",
@@ -263,6 +263,9 @@
      "width": 27.5
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -440,7 +443,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 391 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.14 (Manning) / 1.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI STORNORRFORS KRV (1734) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -602,10 +605,13 @@
      "width": 98.3
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 1.00; no local depth data (Manning gives a mean depth of 2.1 m at Q95 across the full width)",
+   "reason": "P(velocity) = 1.00; P(depth) = 0.14 (Manning) / 1.00 (tailrace) – tailrace estimate decides; no local depth data (Manning gives a mean depth of 2.1 m at Q95 across the full width)",
    "next_measurement": {
     "parameter": "kh",
     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
@@ -768,7 +774,7 @@
    },
    "promise": 1.0,
    "promise_rank": 1,
-   "rank": 2
+   "rank": 1
   },
   {
    "warnings": [
@@ -791,7 +797,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.14 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI PORJUS KRAFTVERK (1702) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -986,6 +992,9 @@
      "width": 24.2
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -1163,7 +1172,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 231 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI BODENS KRV (2131) × 0.43",
    "flow_level": "same river, large scaling",
    "S_source": "MERIT DEM (SWORD)",
@@ -1303,19 +1312,14 @@
      "width": 38.7
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 0.97; no local depth data (Manning gives a mean depth of 0.7 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "kv",
-     "measurement": "ADCP survey of the velocity field in the deepest channel"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.973,
@@ -1467,8 +1471,7 @@
     ],
     "P_depth": 0.0
    },
-   "promise": 0.0,
-   "rank": 8
+   "promise": null
   },
   {
    "warnings": [
@@ -1491,7 +1494,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.25 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI LETSI KRV (2039) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -1521,6 +1524,9 @@
      "width": 67.0
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -1698,7 +1704,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.34 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI SPJUTMO KRV (2436) × 0.85",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -1874,6 +1880,9 @@
      "width": 14.1
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -2054,7 +2063,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "MERIT DEM (SWORD)",
@@ -2128,6 +2137,9 @@
      "width": 29.3
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -2161,7 +2173,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -2185,6 +2197,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -2220,7 +2235,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.17 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI KILFORSENS KRV (1944) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -2356,15 +2371,14 @@
      "width": 32.8
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 1.00; no local depth data (Manning gives a mean depth of 0.5 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile."
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.17 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -2516,8 +2530,7 @@
     ],
     "P_depth": 0.166
    },
-   "promise": 0.166,
-   "rank": 21
+   "promise": null
   },
   {
    "warnings": [],
@@ -2538,7 +2551,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 506 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.53 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI BODENS KRV (2131) × 0.93",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -2686,10 +2699,13 @@
      "width": 72.9
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 1.00; no local depth data (Manning gives a mean depth of 1.3 m at Q95 across the full width)",
+   "reason": "P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.53 (tailrace) – tailrace estimate decides; no local depth data (Manning gives a mean depth of 1.3 m at Q95 across the full width)",
    "next_measurement": {
     "parameter": "kh",
     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
@@ -2848,7 +2864,7 @@
    },
    "promise": 0.527,
    "promise_rank": 4,
-   "rank": 3
+   "rank": 2
   },
   {
    "warnings": [],
@@ -2869,7 +2885,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 388 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.83 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI HAMMARFORSEN (558) × 0.89",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -3002,10 +3018,13 @@
      "width": 15.1
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 1.00; no local depth data (Manning gives a mean depth of 0.8 m at Q95 across the full width)",
+   "reason": "P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.83 (tailrace) – tailrace estimate decides; no local depth data (Manning gives a mean depth of 0.8 m at Q95 across the full width)",
    "next_measurement": {
     "parameter": "kh",
     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
@@ -3164,7 +3183,7 @@
    },
    "promise": 0.829,
    "promise_rank": 3,
-   "rank": 7
+   "rank": 4
   },
   {
    "warnings": [
@@ -3188,7 +3207,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 1.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI SEITEVARE KRV (1969) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -3212,10 +3231,13 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 1.00; no local depth data (Manning gives a mean depth of 0.0 m at Q95 across the full width)",
+   "reason": "P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 1.00 (tailrace) – tailrace estimate decides; no local depth data (Manning gives a mean depth of 0.0 m at Q95 across the full width)",
    "next_measurement": {
     "parameter": "kh",
     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
@@ -3374,7 +3396,7 @@
    },
    "promise": 1.0,
    "promise_rank": 2,
-   "rank": 26
+   "rank": 9
   },
   {
    "warnings": [],
@@ -3395,7 +3417,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -3419,6 +3441,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -3452,7 +3477,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 259 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI HARRSELE KRV (1733) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -3601,19 +3626,14 @@
      "width": 24.6
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 0.85; no local depth data (Manning gives a mean depth of 0.5 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "n",
-     "measurement": "ADCP survey of the velocity field (local velocity)"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.8492,
@@ -3765,8 +3785,7 @@
     ],
     "P_depth": 0.0
    },
-   "promise": 0.0,
-   "rank": 12
+   "promise": null
   },
   {
    "warnings": [
@@ -3790,7 +3809,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI BODENS KRV (2131) × 0.95",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -3961,6 +3980,9 @@
      "width": 507.6
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -4138,7 +4160,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -4162,6 +4184,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -4197,7 +4222,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.02 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI HJÄLTA KRV (1557) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -4227,6 +4252,9 @@
      "width": 54.3
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -4406,7 +4434,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.85 (Manning) / 0.01 (tailrace) – Manning estimate decides",
    "flow_source": "SMHI BODENS KRV (2131) × 0.41",
    "flow_level": "same river, large scaling",
    "S_source": "MERIT DEM (SWORD)",
@@ -4533,6 +4561,9 @@
      "width": 14.8
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -4712,7 +4743,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "MERIT DEM (SWORD)",
@@ -4877,6 +4908,9 @@
      "width": 175.3
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -4912,7 +4946,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 453 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – Manning estimate decides",
    "flow_source": "SMHI BERGEFORSENS KRV (2185) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -5040,19 +5074,14 @@
      "width": 12.1
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 0.49; no local depth data (Manning gives a mean depth of 1.3 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "n",
-     "measurement": "ADCP survey of the velocity field (local velocity)"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0002,
     "P_velocity": 0.4904,
@@ -5204,8 +5233,7 @@
     ],
     "P_depth": 0.0
    },
-   "promise": 0.0,
-   "rank": 22
+   "promise": null
   },
   {
    "warnings": [
@@ -5228,7 +5256,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 168 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI KVISTFORSENS KRV (1870) × 1.01",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -5404,19 +5432,14 @@
      "width": 112.9
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 0.32; no local depth data (Manning gives a mean depth of 0.7 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "n",
-     "measurement": "ADCP survey of the velocity field (local velocity)"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.316,
@@ -5568,8 +5591,7 @@
     ],
     "P_depth": 0.0
    },
-   "promise": 0.0,
-   "rank": 24
+   "promise": null
   },
   {
    "warnings": [],
@@ -5590,7 +5612,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -5614,6 +5636,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -5649,7 +5674,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.46 (Manning) / 0.00 (tailrace) – Manning estimate decides",
    "flow_source": "SMHI HAMMARFORSEN (558) × 0.86",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -5825,6 +5850,9 @@
      "width": 207.3
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -6002,7 +6030,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.64 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI SOLLEFTEÅ KRV (2133) × 0.78",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -6204,6 +6232,9 @@
      "width": 114.8
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -6381,7 +6412,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -6405,6 +6436,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -6441,7 +6475,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "flow_source": "SMHI HJÄLTA KRV (1557) × 0.69",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -6612,10 +6646,13 @@
      "width": 96.4
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 0.26; no local depth data (Manning gives a mean depth of 0.4 m at Q95 across the full width)",
+   "reason": "P(velocity) = 0.26; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data; no local depth data (Manning gives a mean depth of 0.4 m at Q95 across the full width)",
    "next_measurement": {
     "parameter": "kh",
     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
@@ -6766,7 +6803,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 29
+   "rank": 10
   },
   {
    "warnings": [],
@@ -6787,7 +6824,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 183 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.35 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI LETSI KRV (2039) × 0.97",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -6963,10 +7000,13 @@
      "width": 49.9
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 1.00; no local depth data (Manning gives a mean depth of 0.5 m at Q95 across the full width)",
+   "reason": "P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.35 (tailrace) – tailrace estimate decides; no local depth data (Manning gives a mean depth of 0.5 m at Q95 across the full width)",
    "next_measurement": {
     "parameter": "kh",
     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
@@ -7125,7 +7165,7 @@
    },
    "promise": 0.347,
    "promise_rank": 5,
-   "rank": 11
+   "rank": 5
   },
   {
    "warnings": [
@@ -7148,7 +7188,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 443 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.92 (Manning) / 0.14 (tailrace) – Manning estimate decides",
    "flow_source": "SMHI HAMMARFORSEN (558) × 1.02",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -7324,6 +7364,9 @@
      "width": 62.7
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 4,
    "class": "unsuitable",
@@ -7503,7 +7546,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.02 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI LASELE KRV (1736) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -7624,6 +7667,9 @@
      "width": 70.4
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -7801,7 +7847,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 166 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.30 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI KVISTFORSENS KRV (1870) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -7965,10 +8011,13 @@
      "width": 14.0
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 0.99; no local depth data (Manning gives a mean depth of 1.0 m at Q95 across the full width)",
+   "reason": "P(velocity) = 0.99; P(depth) = 0.00 (Manning) / 0.30 (tailrace) – tailrace estimate decides; no local depth data (Manning gives a mean depth of 1.0 m at Q95 across the full width)",
    "next_measurement": {
     "parameter": "kh",
     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
@@ -8130,7 +8179,7 @@
     "P_depth": 0.3
    },
    "promise": 0.297,
-   "rank": 4
+   "rank": 3
   },
   {
    "warnings": [
@@ -8153,7 +8202,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 393 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI SOLLEFTEÅ KRV (2133) × 0.78",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -8359,19 +8408,14 @@
      "width": 82.2
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 0.96; no local depth data (Manning gives a mean depth of 1.2 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "n",
-     "measurement": "ADCP survey of the velocity field (local velocity)"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.9622,
@@ -8523,8 +8567,7 @@
     ],
     "P_depth": 0.001
    },
-   "promise": 0.001,
-   "rank": 16
+   "promise": null
   },
   {
    "warnings": [
@@ -8548,7 +8591,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.86 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI HAMMARFORSEN (558) × 1.02",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -8738,6 +8781,9 @@
      "width": 12.8
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -8915,7 +8961,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.15 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI KVISTFORSENS KRV (1870) × 0.77",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -9102,19 +9148,14 @@
      "width": 15.8
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 1.00; no local depth data (Manning gives a mean depth of 0.8 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "kv",
-     "measurement": "ADCP survey of the velocity field in the deepest channel"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.15 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.9956,
@@ -9266,8 +9307,7 @@
     ],
     "P_depth": 0.148
    },
-   "promise": 0.147,
-   "rank": 6
+   "promise": null
   },
   {
    "warnings": [],
@@ -9288,7 +9328,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI BORGA NEDRE (1581) × 1.66",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -9511,10 +9551,13 @@
      "width": 29.5
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 4,
+   "removed_at_step": 3,
    "class": "unsuitable",
-   "reason": "P(velocity) = 0.00",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
@@ -9691,7 +9734,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI MALGOMAJS KRV (2369) × 0.67",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -9881,19 +9924,14 @@
      "width": 26.6
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 0.97; no local depth data (Manning gives a mean depth of 0.0 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "kv",
-     "measurement": "ADCP survey of the velocity field in the deepest channel"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.9662,
@@ -10045,8 +10083,7 @@
     ],
     "P_depth": 0.0
    },
-   "promise": 0.0,
-   "rank": 27
+   "promise": null
   },
   {
    "warnings": [],
@@ -10067,7 +10104,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI HÖLJES KRV (2224) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -10278,19 +10315,14 @@
      "width": 47.7
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 0.92; no local depth data (Manning gives a mean depth of 0.6 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "n",
-     "measurement": "ADCP survey of the velocity field (local velocity)"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.9182,
@@ -10442,8 +10474,7 @@
     ],
     "P_depth": 0.0
    },
-   "promise": 0.0,
-   "rank": 9
+   "promise": null
   },
   {
    "warnings": [
@@ -10466,7 +10497,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 345 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.13 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI ÄLVKARLEBY KRV (2423) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -10597,19 +10628,14 @@
      "width": 74.3
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 0.89; no local depth data (Manning gives a mean depth of 1.1 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "n",
-     "measurement": "ADCP survey of the velocity field (local velocity)"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.13 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.887,
@@ -10761,8 +10787,7 @@
     ],
     "P_depth": 0.131
    },
-   "promise": 0.116,
-   "rank": 17
+   "promise": null
   },
   {
    "warnings": [],
@@ -10783,7 +10808,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -10807,6 +10832,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -10843,7 +10871,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – Manning estimate decides",
    "flow_source": "SMHI ÖSTRA NORN (1328) × 1.49",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -10899,6 +10927,9 @@
      "width": 30.4
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -11076,7 +11107,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -11100,6 +11131,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -11133,7 +11167,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -11157,6 +11191,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -11192,7 +11229,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI HJÄLTA KRV (1557) × 0.31",
    "flow_level": "same river, large scaling",
    "S_source": "MERIT DEM (SWORD)",
@@ -11349,6 +11386,9 @@
      "width": 141.9
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -11528,7 +11568,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – Manning estimate decides",
    "flow_source": "SMHI SKALLBÖLE KRV (1650) × 0.95",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -11699,6 +11739,9 @@
      "width": 130.7
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -11876,7 +11919,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 241 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI HARRSELE KRV (1733) × 0.93",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -12046,10 +12089,13 @@
      "width": 197.2
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 4,
+   "removed_at_step": 3,
    "class": "unsuitable",
-   "reason": "P(velocity) = 0.01",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
@@ -12225,7 +12271,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "MERIT DEM (SWORD)",
@@ -12401,6 +12447,9 @@
      "width": 69.6
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -12434,7 +12483,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -12458,6 +12507,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -12491,7 +12543,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -12515,6 +12567,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -12548,7 +12603,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -12572,6 +12627,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -12605,7 +12663,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -12629,6 +12687,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -12664,7 +12725,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI RÖÅN (1378) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -12830,6 +12891,9 @@
      "width": 184.2
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -13007,7 +13071,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -13031,6 +13095,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -13066,7 +13133,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 440 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "flow_source": "SMHI BERGEFORSENS KRV (2185) × 0.97",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -13242,10 +13309,13 @@
      "width": 101.3
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 0.87; no local depth data (Manning gives a mean depth of 1.4 m at Q95 across the full width)",
+   "reason": "P(velocity) = 0.87; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data; no local depth data (Manning gives a mean depth of 1.4 m at Q95 across the full width)",
    "next_measurement": {
     "parameter": "kh",
     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
@@ -13396,7 +13466,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 15
+   "rank": 6
   },
   {
    "warnings": [],
@@ -13417,7 +13487,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -13441,6 +13511,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -13476,7 +13549,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "flow_source": "SMHI HALVFARI KRV (2383) × 0.95",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -13650,6 +13723,9 @@
      "width": 28.2
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 4,
    "class": "unsuitable",
@@ -13818,7 +13894,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI LETSI KRV (2039) × 0.53",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -14012,6 +14088,9 @@
      "width": 25.4
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -14191,7 +14270,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI HAMMARFORSEN (558) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -14367,6 +14446,9 @@
      "width": 149.9
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -14544,7 +14626,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI LASELE KRV (1736) × 0.92",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -14725,6 +14807,9 @@
      "width": 43.8
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -14904,7 +14989,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.73 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI HAMMARFORSEN (558) × 1.01",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -15084,6 +15169,9 @@
      "width": 12.9
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -15261,7 +15349,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -15285,6 +15373,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -15320,7 +15411,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.33 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI HAMMARFORSEN (558) × 0.90",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -15484,6 +15575,9 @@
      "width": 91.4
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -15661,7 +15755,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -15685,6 +15779,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -15718,7 +15815,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -15742,6 +15839,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -15775,7 +15875,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI LASELE KRV (1736) × 0.93",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -15951,6 +16051,9 @@
      "width": 41.2
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -16128,7 +16231,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 542 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.18 (Manning) / 0.19 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI BODENS KRV (2131) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -16304,19 +16407,14 @@
      "width": 85.8
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 1.00; no local depth data (Manning gives a mean depth of 2.2 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "n",
-     "measurement": "ADCP survey of the velocity field (local velocity)"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.18 (Manning) / 0.19 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.181,
     "P_velocity": 0.9978,
@@ -16468,8 +16566,7 @@
     ],
     "P_depth": 0.191
    },
-   "promise": 0.191,
-   "rank": 1
+   "promise": null
   },
   {
    "warnings": [
@@ -16493,7 +16590,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.15 (Manning) / 0.00 (tailrace) – Manning estimate decides",
    "flow_source": "SMHI HAMMARFORSEN (558) × 0.86",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -16544,6 +16641,9 @@
      "width": 29.7
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -16721,7 +16821,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -16745,6 +16845,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -16780,7 +16883,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 507 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.05 (Manning); no head, so no tailrace estimate – needs head data",
    "flow_source": "SMHI SOLLEFTEÅ KRV (2133) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -16919,6 +17022,9 @@
      "width": 184.7
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 4,
    "class": "unsuitable",
@@ -17085,7 +17191,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -17109,6 +17215,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -17142,7 +17251,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -17166,6 +17275,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -17199,7 +17311,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -17223,6 +17335,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -17258,7 +17373,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 166 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "flow_source": "SMHI HJÄLTA KRV (1557) × 0.93",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -17434,10 +17549,13 @@
      "width": 47.2
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 0.95; no local depth data (Manning gives a mean depth of 0.9 m at Q95 across the full width)",
+   "reason": "P(velocity) = 0.95; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data; no local depth data (Manning gives a mean depth of 0.9 m at Q95 across the full width)",
    "next_measurement": {
     "parameter": "kh",
     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
@@ -17588,7 +17706,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 19
+   "rank": 7
   },
   {
    "warnings": [
@@ -17612,7 +17730,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 172 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "flow_source": "SMHI LASELE KRV (1736) × 0.97",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -17818,6 +17936,9 @@
      "width": 154.4
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 4,
    "class": "unsuitable",
@@ -17986,7 +18107,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 155 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "flow_source": "SMHI MALGOMAJS KRV (2369) × 2.02",
    "flow_level": "same river, large scaling",
    "S_source": "MERIT DEM (SWORD)",
@@ -18171,10 +18292,13 @@
      "width": 12.3
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 0.36; no local depth data (Manning gives a mean depth of 0.0 m at Q95 across the full width)",
+   "reason": "P(velocity) = 0.36; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data; no local depth data (Manning gives a mean depth of 0.0 m at Q95 across the full width)",
    "next_measurement": {
     "parameter": "kh",
     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
@@ -18325,7 +18449,7 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 25
+   "rank": 8
   },
   {
    "warnings": [],
@@ -18346,7 +18470,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -18370,6 +18494,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -18403,7 +18530,7 @@
    "relevance": "D",
    "relevance_reason": "Outside the selection (type or capacity)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -18427,6 +18554,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -18462,7 +18592,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.10 (Manning) / 0.00 (tailrace) – Manning estimate decides",
    "flow_source": "SMHI HISSMOFORS KRV (1357) × 1.01",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -18492,6 +18622,9 @@
      "width": 79.9
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -18669,7 +18802,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 154 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI KVISTFORSENS KRV (1870) × 0.93",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -18864,19 +18997,14 @@
      "width": 18.2
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 1.00; no local depth data (Manning gives a mean depth of 0.6 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "kv",
-     "measurement": "ADCP survey of the velocity field in the deepest channel"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.9984,
@@ -19028,8 +19156,7 @@
     ],
     "P_depth": 0.0
    },
-   "promise": 0.0,
-   "rank": 10
+   "promise": null
   },
   {
    "warnings": [],
@@ -19050,7 +19177,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 264 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "flow_source": "SMHI HARRSELE KRV (1733) × 1.02",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -19198,6 +19325,9 @@
      "width": 623.7
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 4,
    "class": "unsuitable",
@@ -19364,7 +19494,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -19388,6 +19518,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -19421,7 +19554,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI EDSVALLA KRV (2036) × 0.95",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -19581,6 +19714,9 @@
      "width": 112.5
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -19760,7 +19896,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI SKALLBÖLE KRV (1650) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -19938,6 +20074,9 @@
      "width": 75.3
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -20117,7 +20256,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 307 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.04 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI LÅNGHAG (1643) × 0.98",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -20293,19 +20432,14 @@
      "width": 96.6
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 0.41; no local depth data (Manning gives a mean depth of 1.2 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "n",
-     "measurement": "ADCP survey of the velocity field (local velocity)"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.04 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0004,
     "P_velocity": 0.4052,
@@ -20457,8 +20591,7 @@
     ],
     "P_depth": 0.043
    },
-   "promise": 0.017,
-   "rank": 23
+   "promise": null
   },
   {
    "warnings": [
@@ -20481,7 +20614,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 229 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI HARRSELE KRV (1733) × 0.88",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -20580,10 +20713,13 @@
      "width": 257.0
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 4,
+   "removed_at_step": 3,
    "class": "unsuitable",
-   "reason": "P(velocity) = 0.00",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
@@ -20757,7 +20893,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -20781,6 +20917,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -20816,7 +20955,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 345 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.01 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI ÄLVKARLEBY KRV (2423) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -20947,19 +21086,14 @@
      "width": 74.3
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 0.89; no local depth data (Manning gives a mean depth of 1.1 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "kv",
-     "measurement": "ADCP survey of the velocity field in the deepest channel"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.01 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.8948,
@@ -21111,8 +21245,7 @@
     ],
     "P_depth": 0.011
    },
-   "promise": 0.01,
-   "rank": 18
+   "promise": null
   },
   {
    "warnings": [],
@@ -21133,7 +21266,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "flow_source": "SMHI KVISTFORSENS KRV (1870) × 0.88",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -21369,6 +21502,9 @@
      "width": 15.4
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -21535,7 +21671,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -21559,6 +21695,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -21592,7 +21731,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI SIKFORS KRV (1788) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -21714,10 +21853,13 @@
      "width": 13.2
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 4,
+   "removed_at_step": 3,
    "class": "unsuitable",
-   "reason": "P(velocity) = 0.04",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
@@ -21891,7 +22033,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -21915,6 +22057,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -21948,7 +22093,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI GULLSPÅNGS KRV (1610) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -22082,19 +22227,14 @@
      "width": 13.6
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 0.31; no local depth data (Manning gives a mean depth of 0.2 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "n",
-     "measurement": "ADCP survey of the velocity field (local velocity)"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.312,
@@ -22246,8 +22386,7 @@
     ],
     "P_depth": 0.0
    },
-   "promise": 0.0,
-   "rank": 14
+   "promise": null
   },
   {
    "warnings": [],
@@ -22268,7 +22407,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI SVEGS KRV (2434) × 1.08",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -22464,6 +22603,9 @@
      "width": 71.7
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -22643,7 +22785,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI DÖNJE KRV (2384) × 0.97",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -22868,6 +23010,9 @@
      "width": 91.2
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -23045,7 +23190,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.12 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI DÖNJE KRV (2384) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -23246,6 +23391,9 @@
      "width": 30.9
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -23423,7 +23571,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 315 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.68 (Manning) / 0.00 (tailrace) – Manning estimate decides",
    "flow_source": "SMHI LÅNGHAG (1643) × 1.01",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -23594,6 +23742,9 @@
      "width": 141.1
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 4,
    "class": "unsuitable",
@@ -23771,7 +23922,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -23795,6 +23946,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -23828,7 +23982,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -23852,6 +24006,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -23885,7 +24042,7 @@
    "relevance": "D",
    "relevance_reason": "Outside the selection (type or capacity)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -23909,6 +24066,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -23942,7 +24102,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI KVISTFORSENS KRV (1870) × 0.84",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -24085,10 +24245,13 @@
      "width": 16.7
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 4,
+   "removed_at_step": 3,
    "class": "unsuitable",
-   "reason": "P(velocity) = 0.04",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
@@ -24265,7 +24428,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI SVEGS KRV (2434) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -24401,6 +24564,9 @@
      "width": 120.5
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -24580,7 +24746,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.01 (Manning) / 0.00 (tailrace) – Manning estimate decides",
    "flow_source": "SMHI VARGÖNS KRV (1954) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -24750,6 +24916,9 @@
      "width": 225.6
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -24927,7 +25096,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.01 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI SPJUTMO KRV (2436) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -25108,19 +25277,14 @@
      "width": 45.1
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 0.54; no local depth data (Manning gives a mean depth of 1.0 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "n",
-     "measurement": "ADCP survey of the velocity field (local velocity)"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.01 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.5384,
@@ -25272,8 +25436,7 @@
     ],
     "P_depth": 0.007
    },
-   "promise": 0.004,
-   "rank": 5
+   "promise": null
   },
   {
    "warnings": [
@@ -25296,7 +25459,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI DÖNJE KRV (2384) × 0.77",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -25481,6 +25644,9 @@
      "width": 12.7
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -25658,7 +25824,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI LAHOLMS KRV (2477) × 0.99",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -25840,6 +26006,9 @@
      "width": 263.5
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -26017,7 +26186,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -26041,6 +26210,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -26076,7 +26248,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "flow_source": "SMHI SKALLBÖLE KRV (1650) × 0.90",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -26267,6 +26439,9 @@
      "width": 142.3
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -26433,7 +26608,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -26457,6 +26632,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -26492,7 +26670,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI SKALLBÖLE KRV (1650) × 0.93",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -26568,10 +26746,13 @@
      "width": 22.9
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 4,
+   "removed_at_step": 3,
    "class": "unsuitable",
-   "reason": "P(velocity) = 0.00",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
@@ -26745,7 +26926,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 154 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI LASELE KRV (1736) × 0.87",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -26918,10 +27099,13 @@
      "width": 163.4
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 4,
+   "removed_at_step": 3,
    "class": "unsuitable",
-   "reason": "P(velocity) = 0.00",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
@@ -27097,7 +27281,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI BORGA NEDRE (1581) × 1.44",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -27221,6 +27405,9 @@
      "width": 24.6
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -27398,7 +27585,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -27422,6 +27609,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -27455,7 +27645,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -27479,6 +27669,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -27512,7 +27705,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.13 (Manning); no head, so no tailrace estimate – needs head data",
    "flow_source": "SMHI BODENS KRV (2131) × 1.00",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -27684,6 +27877,9 @@
      "width": 616.3
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -27850,7 +28046,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "flow_source": "SMHI HALVFARI KRV (2383) × 1.02",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -28007,6 +28203,9 @@
      "width": 17.9
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 4,
    "class": "unsuitable",
@@ -28173,7 +28372,7 @@
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 237 m³/s)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI HARRSELE KRV (1733) × 0.91",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -28356,10 +28555,13 @@
      "width": 16.9
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 4,
+   "removed_at_step": 3,
    "class": "unsuitable",
-   "reason": "P(velocity) = 0.00",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
@@ -28535,7 +28737,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 1.00 (Manning) / 0.82 (tailrace) – Manning estimate decides",
    "flow_source": "SMHI LÅNGHAG (1643) × 1.07",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -28681,6 +28883,9 @@
      "width": 12.1
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -28861,7 +29066,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.01 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI SKALLBÖLE KRV (1650) × 1.04",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -28989,19 +29194,14 @@
      "width": 20.5
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 0.20; no local depth data (Manning gives a mean depth of 0.7 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "n",
-     "measurement": "ADCP survey of the velocity field (local velocity)"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.01 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.2016,
@@ -29153,8 +29353,7 @@
     ],
     "P_depth": 0.005
    },
-   "promise": 0.001,
-   "rank": 28
+   "promise": null
   },
   {
    "warnings": [
@@ -29178,7 +29377,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "flow_source": "SMHI BORGA NEDRE (1581) × 1.90",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -29208,6 +29407,9 @@
      "width": 1082.3
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -29377,7 +29579,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI ALFTA KRV (1890) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -29562,6 +29764,9 @@
      "width": 37.7
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -29741,7 +29946,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI LETSI KRV (2039) × 0.53",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -29932,6 +30137,9 @@
      "width": 53.5
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -30109,7 +30317,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -30133,6 +30341,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -30166,7 +30377,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -30190,6 +30401,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -30223,7 +30437,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -30247,6 +30461,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -30280,7 +30497,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.08 (Manning) / 0.00 (tailrace) – Manning estimate decides",
    "flow_source": "SMHI LÅNGHAG (1643) × 0.98",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -30473,6 +30690,9 @@
      "width": 12.5
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -30650,7 +30870,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -30674,6 +30894,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -30707,7 +30930,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI SPJUTMO KRV (2436) × 0.96",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -30883,6 +31106,9 @@
      "width": 54.7
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -31060,7 +31286,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -31084,6 +31310,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -31117,7 +31346,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.06 (Manning) / 0.00 (tailrace) – Manning estimate decides",
    "flow_source": "SMHI LJUSNE STRÖMMAR KRV (2257) × 0.99",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -31204,6 +31433,9 @@
      "width": 244.0
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -31384,7 +31616,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI MOTALA KRV (1950) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -31414,6 +31646,9 @@
      "width": 1255.3
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -31591,7 +31826,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -31615,6 +31850,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -31650,7 +31888,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI DÖNJE KRV (2384) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -31776,6 +32014,9 @@
      "width": 520.9
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -31953,7 +32194,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI LAHOLMS KRV (2477) × 0.98",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -32127,6 +32368,9 @@
      "width": 362.0
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -32306,7 +32550,7 @@
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.10 (Manning) / 0.00 (tailrace) – Manning estimate decides",
    "flow_source": "SMHI HISSMOFORS KRV (1357) × 1.01",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -32336,6 +32580,9 @@
      "width": 79.9
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
@@ -32513,7 +32760,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI MOCKFJÄRD KRV (2203) × 1.01",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -32684,19 +32931,14 @@
      "width": 63.9
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 0.21; no local depth data (Manning gives a mean depth of 0.7 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "n",
-     "measurement": "ADCP survey of the velocity field (local velocity)"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.2118,
@@ -32848,8 +33090,7 @@
     ],
     "P_depth": 0.0
    },
-   "promise": 0.0,
-   "rank": 13
+   "promise": null
   },
   {
    "warnings": [
@@ -32872,7 +33113,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI SKALLBÖLE KRV (1650) × 0.91",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -32979,19 +33220,14 @@
      "width": 26.2
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": null,
-   "class": "uncertain",
-   "reason": "P(velocity) = 0.74; no local depth data (Manning gives a mean depth of 0.5 m at Q95 across the full width)",
-   "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
-    "then": {
-     "parameter": "n",
-     "measurement": "ADCP survey of the velocity field (local velocity)"
-    }
-   },
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
+   "next_measurement": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.7418,
@@ -33143,8 +33379,7 @@
     ],
     "P_depth": 0.0
    },
-   "promise": 0.0,
-   "rank": 20
+   "promise": null
   },
   {
    "warnings": [],
@@ -33165,7 +33400,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -33189,6 +33424,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -33222,7 +33460,7 @@
    "relevance": "D",
    "relevance_reason": "No geometry: the river is not in SWORD (< 30 m wide)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -33246,6 +33484,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -33281,7 +33522,7 @@
    "relevance": "B",
    "relevance_reason": "Free-flowing reach downstream but small or unknown flow",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "flow_source": "SMHI SKALLBÖLE KRV (1650) × 1.02",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -33437,6 +33678,9 @@
      "width": 16.3
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 4,
    "class": "unsuitable",
@@ -33603,7 +33847,7 @@
    "relevance": "D",
    "relevance_reason": "Outside the selection (type or capacity)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -33627,6 +33871,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -33660,7 +33907,7 @@
    "relevance": "D",
    "relevance_reason": "Outside the selection (type or capacity)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -33684,6 +33931,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -33717,7 +33967,7 @@
    "relevance": "D",
    "relevance_reason": "Outside the selection (type or capacity)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -33741,6 +33991,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -33774,7 +34027,7 @@
    "relevance": "D",
    "relevance_reason": "Outside the selection (type or capacity)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -33798,6 +34051,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -33831,7 +34087,7 @@
    "relevance": "D",
    "relevance_reason": "Outside the selection (type or capacity)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI HARRSELE KRV (1733) × 0.90",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -34020,6 +34276,9 @@
      "width": 19.0
     }
    ],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -34197,7 +34456,7 @@
    "relevance": "D",
    "relevance_reason": "Outside the selection (type or capacity)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -34221,6 +34480,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -34254,7 +34516,7 @@
    "relevance": "D",
    "relevance_reason": "Outside the selection (type or capacity)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -34278,6 +34540,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -34311,7 +34576,7 @@
    "relevance": "D",
    "relevance_reason": "Outside the selection (type or capacity)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -34335,6 +34600,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -34368,7 +34636,7 @@
    "relevance": "D",
    "relevance_reason": "Outside the selection (type or capacity)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -34392,6 +34660,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
@@ -34425,7 +34696,7 @@
    "relevance": "D",
    "relevance_reason": "Outside the selection (type or capacity)",
    "depth_data": "",
-   "depth_basis": "missing (Manning only)",
+   "depth_basis": "not assessed",
    "flow_source": "missing",
    "flow_level": "",
    "S_source": "",
@@ -34449,6 +34720,9 @@
    "edited_by": "",
    "auto_channels": false,
    "zones": [],
+   "profile": [],
+   "S_range": null,
+   "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",

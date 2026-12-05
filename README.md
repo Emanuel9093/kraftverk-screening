@@ -21,6 +21,7 @@ data/shype/<id>.csv       optional: S-HYPE daily series from Vattenwebb (date;Q)
 pipeline/config.json      criteria, uncertainty ranges, class limits
 pipeline/fetch_jrc.py     downloads the Swedish plants from JRC
 pipeline/build_sites.py   JRC + SWORD + SMHI -> data/sites.csv and docs/data/geometry.json
+pipeline/fetch_dem.py     Lantmäteriet ground model -> water-surface level and slope per cross-section (docs/data/dem_profiles.json)
 pipeline/screening.py     Manning + Monte Carlo + sensitivity -> docs/data/results.json
 docs/                     the website (index.html, app.js, style.css, data/)
 docs/data/edits.json      edits saved from the website (moved reach, banks, zone) – read by screening.py
@@ -34,6 +35,8 @@ pip install numpy
 # SWORD v17c: download SWORD_v17c_gpkg.zip from https://zenodo.org/records/22259077 and unzip gpkg/sword_EU_v17c.gpkg
 python pipeline/build_sites.py <path>/sword_EU_v17c.gpkg   # all 147 plants, SWORD + SMHI (cached in data/smhi/)
 python pipeline/osm_channels.py                          # automatic channels from OpenStreetMap (cached in data/osm/)
+$env:LM_USER = "..."; $env:LM_PASSWORD = "..."          # Geotorget login with access to Markhöjdmodell Nedladdning
+python pipeline/fetch_dem.py                             # water-surface slope per cross-section (cached in data/dem/)
 python pipeline/screening.py
 python -m http.server 8000 -d docs                         # open http://localhost:8000
 ```
@@ -59,7 +62,7 @@ python -m http.server 8000 -d docs                         # open http://localho
 
 1. Selection and data (type, capacity ≥ 10 MW, river in SWORD, flow available)
 2. Downstream impoundment
-3. Depth criterion: removed if P(h(Q95) ≥ 5 m) < 0.2 – only where a local bed profile exists
+3. Depth criterion: removed if P(depth ≥ 5 m) < 0.2 – local bed profile if any, else the more favourable of Manning and the tailrace estimate (no head: not removed, needs head data)
 4. Velocity criterion: removed if P(v(Q50) > 1.3 m/s) < 0.2
 5. Classification: P > 0.8 suitable, < 0.2 unsuitable, otherwise uncertain
 6. Next measurement: first-order sensitivity index per parameter (B, S, Q, n, local depth, local velocity)
