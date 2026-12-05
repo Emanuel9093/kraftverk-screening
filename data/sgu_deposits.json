@@ -1,0 +1,10097 @@
+{
+ "h27": {
+  "name": "Harsprånget",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 66.88218,
+    "lon": 19.82108,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 66.88198,
+    "lon": 19.82262,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.88238,
+    "lon": 19.81954,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 66.88029,
+    "lon": 19.8195,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 66.88013,
+    "lon": 19.82107,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.88045,
+    "lon": 19.81793,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 66.87866,
+    "lon": 19.81842,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.87862,
+    "lon": 19.82004,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 66.8787,
+    "lon": 19.8168,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 66.87691,
+    "lon": 19.81814,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 66.87692,
+    "lon": 19.81976,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 66.8769,
+    "lon": 19.81652,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 66.87516,
+    "lon": 19.81822,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 66.87517,
+    "lon": 19.81984,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 66.87515,
+    "lon": 19.8166,
+    "jordart": "Berg"
+   }
+  ],
+  "banks": {
+   "Berg": 5,
+   "Vatten": 3,
+   "Fyllning": 2
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h48": {
+  "name": "Stornorrfors",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.8529,
+    "lon": 20.05111,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 63.85335,
+    "lon": 20.05153,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 63.85245,
+    "lon": 20.05069,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 63.85217,
+    "lon": 20.0551,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 63.85261,
+    "lon": 20.05557,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 63.85173,
+    "lon": 20.05463,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "centre",
+    "lat": 63.8514,
+    "lon": 20.05878,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 63.85186,
+    "lon": 20.05912,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 63.85094,
+    "lon": 20.05844,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.85088,
+    "lon": 20.06246,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 63.85135,
+    "lon": 20.06273,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 63.85041,
+    "lon": 20.06219,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.85044,
+    "lon": 20.06644,
+    "jordart": "Svallsediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 63.85091,
+    "lon": 20.06671,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 63.84997,
+    "lon": 20.06617,
+    "jordart": "Svallsediment, grus"
+   }
+  ],
+  "banks": {
+   "Morän": 6,
+   "Fyllning": 2,
+   "Lera--silt": 1,
+   "Svallsediment, grus": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h68": {
+  "name": "Porjus",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 66.95526,
+    "lon": 19.79119,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 66.95489,
+    "lon": 19.79291,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.95563,
+    "lon": 19.78947,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 66.95376,
+    "lon": 19.78909,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 66.95345,
+    "lon": 19.79088,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 66.95407,
+    "lon": 19.7873,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 66.9522,
+    "lon": 19.78732,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.95158,
+    "lon": 19.78846,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 66.95282,
+    "lon": 19.78618,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 66.9512,
+    "lon": 19.78375,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 66.95073,
+    "lon": 19.7853,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 66.95167,
+    "lon": 19.7822,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 66.9498,
+    "lon": 19.78097,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.94971,
+    "lon": 19.78292,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 66.94989,
+    "lon": 19.77902,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 66.94804,
+    "lon": 19.78045,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.94795,
+    "lon": 19.7824,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 66.94813,
+    "lon": 19.7785,
+    "jordart": "Morän"
+   }
+  ],
+  "banks": {
+   "Berg": 7,
+   "Vatten": 2,
+   "Morän": 2,
+   "Fyllning": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h71": {
+  "name": "Messaure",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 66.68026,
+    "lon": 20.32686,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 66.68087,
+    "lon": 20.32848,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.67965,
+    "lon": 20.32524,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 66.67882,
+    "lon": 20.3303,
+    "jordart": "Isälvssediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 66.67946,
+    "lon": 20.33183,
+    "jordart": "Isälvssediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 66.67818,
+    "lon": 20.32877,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 66.67753,
+    "lon": 20.33373,
+    "jordart": "Isälvssediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 66.67829,
+    "lon": 20.33485,
+    "jordart": "Isälvssediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 66.67677,
+    "lon": 20.33261,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 66.67666,
+    "lon": 20.33749,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 66.67749,
+    "lon": 20.33822,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.67583,
+    "lon": 20.33676,
+    "jordart": "Isälvssediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 66.6761,
+    "lon": 20.34157,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.67693,
+    "lon": 20.3423,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.67527,
+    "lon": 20.34084,
+    "jordart": "Fyllning"
+   }
+  ],
+  "banks": {
+   "Fyllning": 4,
+   "Morän": 3,
+   "Isälvssediment, sand": 3
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h78": {
+  "name": "Letsi",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 66.49995,
+    "lon": 20.385,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 66.50049,
+    "lon": 20.38543,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.49941,
+    "lon": 20.38457,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 66.49935,
+    "lon": 20.38973,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 66.49989,
+    "lon": 20.39013,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.49881,
+    "lon": 20.38933,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 66.49883,
+    "lon": 20.39413,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 66.49935,
+    "lon": 20.3947,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.49831,
+    "lon": 20.39356,
+    "jordart": "Isälvssediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 66.49812,
+    "lon": 20.39819,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 66.49862,
+    "lon": 20.39886,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "right",
+    "lat": 66.49762,
+    "lon": 20.39752,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 66.49733,
+    "lon": 20.40192,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 66.49783,
+    "lon": 20.40259,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "right",
+    "lat": 66.49683,
+    "lon": 20.40125,
+    "jordart": "Fyllning"
+   }
+  ],
+  "banks": {
+   "Fyllning": 7,
+   "Isälvssediment": 2,
+   "Isälvssediment, sand": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h126": {
+  "name": "Trängslet",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 61.37701,
+    "lon": 13.73153,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 61.37693,
+    "lon": 13.73223,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 61.37709,
+    "lon": 13.73083,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 61.37525,
+    "lon": 13.73067,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 61.37515,
+    "lon": 13.73136,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 61.37535,
+    "lon": 13.72998,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 61.37362,
+    "lon": 13.72965,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 61.37358,
+    "lon": 13.73037,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 61.37366,
+    "lon": 13.72893,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 61.37173,
+    "lon": 13.72924,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 61.37174,
+    "lon": 13.72996,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 61.37172,
+    "lon": 13.72852,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 61.36998,
+    "lon": 13.72936,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 61.36999,
+    "lon": 13.73008,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 61.36997,
+    "lon": 13.72864,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Berg": 6,
+   "Vatten": 3,
+   "Morän": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h162": {
+  "name": "Kilforsen",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.53866,
+    "lon": 16.67714,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 63.53892,
+    "lon": 16.67808,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 63.5384,
+    "lon": 16.6762,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 63.53702,
+    "lon": 16.67941,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 63.53708,
+    "lon": 16.68051,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 63.53696,
+    "lon": 16.67831,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 63.53526,
+    "lon": 16.67991,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 63.53512,
+    "lon": 16.68097,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 63.5354,
+    "lon": 16.67885,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 63.53352,
+    "lon": 16.67873,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 63.53327,
+    "lon": 16.67969,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 63.53377,
+    "lon": 16.67777,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 63.53193,
+    "lon": 16.67668,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 63.53168,
+    "lon": 16.67764,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 63.53218,
+    "lon": 16.67572,
+    "jordart": null
+   }
+  ],
+  "banks": {},
+  "no_data": 15,
+  "errors": 0
+ },
+ "h175": {
+  "name": "Porsi",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 66.42633,
+    "lon": 20.652,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.42673,
+    "lon": 20.65369,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.42593,
+    "lon": 20.65031,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 66.42459,
+    "lon": 20.65456,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.42514,
+    "lon": 20.65597,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.42404,
+    "lon": 20.65315,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 66.42328,
+    "lon": 20.65776,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.42386,
+    "lon": 20.65908,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.4227,
+    "lon": 20.65644,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 66.42205,
+    "lon": 20.66114,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.42263,
+    "lon": 20.66246,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.42147,
+    "lon": 20.65982,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 66.42082,
+    "lon": 20.66452,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.4214,
+    "lon": 20.66584,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.42024,
+    "lon": 20.6632,
+    "jordart": "Fyllning"
+   }
+  ],
+  "banks": {
+   "Fyllning": 10
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h202": {
+  "name": "Krångede",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.1465,
+    "lon": 16.06902,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.14719,
+    "lon": 16.06896,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.14581,
+    "lon": 16.06908,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.14657,
+    "lon": 16.07289,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 63.14726,
+    "lon": 16.0729,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 63.14588,
+    "lon": 16.07288,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 63.14656,
+    "lon": 16.07676,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 63.14725,
+    "lon": 16.07698,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 63.14587,
+    "lon": 16.07654,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.14629,
+    "lon": 16.08091,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 63.14697,
+    "lon": 16.08117,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.14561,
+    "lon": 16.08065,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.14599,
+    "lon": 16.08477,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 63.14667,
+    "lon": 16.08503,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 63.14531,
+    "lon": 16.08451,
+    "jordart": "Morän"
+   }
+  ],
+  "banks": {
+   "Vatten": 3,
+   "Morän": 3,
+   "Fyllning": 2,
+   "Berg": 1,
+   "Älvsediment, grus": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h222": {
+  "name": "Seitevare",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 66.97362,
+    "lon": 18.57863,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 66.97381,
+    "lon": 18.57914,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 66.97343,
+    "lon": 18.57812,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 66.97219,
+    "lon": 18.58208,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 66.97238,
+    "lon": 18.58259,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 66.972,
+    "lon": 18.58157,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 66.9709,
+    "lon": 18.5852,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 66.97107,
+    "lon": 18.58576,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 66.97073,
+    "lon": 18.58464,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 66.96946,
+    "lon": 18.58801,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 66.96954,
+    "lon": 18.58868,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 66.96938,
+    "lon": 18.58734,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 66.96773,
+    "lon": 18.58938,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 66.96781,
+    "lon": 18.59005,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 66.96765,
+    "lon": 18.58871,
+    "jordart": null
+   }
+  ],
+  "banks": {},
+  "no_data": 15,
+  "errors": 0
+ },
+ "h234": {
+  "name": "Harrsele",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 64.00235,
+    "lon": 19.58399,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.00256,
+    "lon": 19.58641,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 64.00214,
+    "lon": 19.58157,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.00061,
+    "lon": 19.58477,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.00118,
+    "lon": 19.58686,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.00004,
+    "lon": 19.58268,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 63.99957,
+    "lon": 19.58624,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.99951,
+    "lon": 19.5887,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.99963,
+    "lon": 19.58378,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.99779,
+    "lon": 19.58603,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.99763,
+    "lon": 19.58847,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.99795,
+    "lon": 19.58359,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.9959,
+    "lon": 19.5854,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.99586,
+    "lon": 19.58786,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.99594,
+    "lon": 19.58294,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.99401,
+    "lon": 19.58525,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.99397,
+    "lon": 19.58771,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.99405,
+    "lon": 19.58279,
+    "jordart": "Älvsediment, sand"
+   }
+  ],
+  "banks": {
+   "Vatten": 7,
+   "Älvsediment, sand": 4,
+   "Morän": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h275": {
+  "name": "Laxede",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 66.26973,
+    "lon": 20.8377,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.27061,
+    "lon": 20.8446,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 66.26885,
+    "lon": 20.8308,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 66.26798,
+    "lon": 20.83908,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.26887,
+    "lon": 20.84598,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 66.26709,
+    "lon": 20.83218,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 66.26637,
+    "lon": 20.84036,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.26777,
+    "lon": 20.84671,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 66.26497,
+    "lon": 20.83401,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 66.26489,
+    "lon": 20.84237,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.26691,
+    "lon": 20.84758,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 66.26287,
+    "lon": 20.83716,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 66.26355,
+    "lon": 20.84558,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.26557,
+    "lon": 20.85079,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 66.26153,
+    "lon": 20.84037,
+    "jordart": "Älvsediment, sand"
+   }
+  ],
+  "banks": {
+   "Älvsediment, sand": 7,
+   "Vatten": 3
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h3287": {
+  "name": "Faxälven",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.18389,
+    "lon": 17.09899,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 63.18418,
+    "lon": 17.09806,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 63.1836,
+    "lon": 17.09992,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 63.18533,
+    "lon": 17.10116,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 63.1857,
+    "lon": 17.10039,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.18496,
+    "lon": 17.10193,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 63.18642,
+    "lon": 17.10375,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 63.18674,
+    "lon": 17.10287,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.1861,
+    "lon": 17.10463,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 63.18782,
+    "lon": 17.10621,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 63.18808,
+    "lon": 17.10524,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.18756,
+    "lon": 17.10718,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.18941,
+    "lon": 17.10829,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 63.18971,
+    "lon": 17.10738,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.18911,
+    "lon": 17.1092,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "centre",
+    "lat": 63.19072,
+    "lon": 17.11043,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 63.19102,
+    "lon": 17.10952,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.19042,
+    "lon": 17.11134,
+    "jordart": "Morän"
+   }
+  ],
+  "banks": {
+   "Älvsediment, grus": 3,
+   "Fyllning": 2,
+   "Vatten": 2,
+   "Morän": 2,
+   "Berg": 1,
+   "Älvsediment, sand": 1,
+   "Lera--silt": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h285": {
+  "name": "Ligga",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 66.80255,
+    "lon": 19.9092,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.80323,
+    "lon": 19.91015,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 66.80187,
+    "lon": 19.90825,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 66.80165,
+    "lon": 19.91334,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.80225,
+    "lon": 19.91459,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 66.80105,
+    "lon": 19.91209,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 66.80044,
+    "lon": 19.91707,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.80106,
+    "lon": 19.91825,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 66.79982,
+    "lon": 19.91589,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 66.79941,
+    "lon": 19.92057,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.79984,
+    "lon": 19.92221,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 66.79898,
+    "lon": 19.91893,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 66.79808,
+    "lon": 19.92284,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.79851,
+    "lon": 19.92448,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 66.79765,
+    "lon": 19.9212,
+    "jordart": "Isälvssediment"
+   }
+  ],
+  "banks": {
+   "Vatten": 4,
+   "Berg": 3,
+   "Isälvssediment": 2,
+   "Morän": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h307": {
+  "name": "Bergeforsen",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 62.52274,
+    "lon": 17.3911,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.52327,
+    "lon": 17.38902,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.52221,
+    "lon": 17.39318,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.52446,
+    "lon": 17.39315,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.52514,
+    "lon": 17.39129,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.52378,
+    "lon": 17.39501,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.5259,
+    "lon": 17.39561,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.52644,
+    "lon": 17.39355,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.52536,
+    "lon": 17.39767,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.52735,
+    "lon": 17.3974,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.528,
+    "lon": 17.3955,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.5267,
+    "lon": 17.3993,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.52879,
+    "lon": 17.39973,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.52944,
+    "lon": 17.39783,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.52814,
+    "lon": 17.40163,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Vatten": 10
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h319": {
+  "name": "Sällsjö",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 64.74686,
+    "lon": 20.95357,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.74774,
+    "lon": 20.95345,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.74598,
+    "lon": 20.95369,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.74697,
+    "lon": 20.95799,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.74781,
+    "lon": 20.95854,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.74613,
+    "lon": 20.95744,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.74652,
+    "lon": 20.96177,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.74739,
+    "lon": 20.96192,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.74565,
+    "lon": 20.96162,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.74639,
+    "lon": 20.96586,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.74724,
+    "lon": 20.96532,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 64.74554,
+    "lon": 20.9664,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.74687,
+    "lon": 20.96996,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.74772,
+    "lon": 20.96942,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 64.74602,
+    "lon": 20.9705,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   }
+  ],
+  "banks": {
+   "Älvsediment, grovsilt--finsand": 7,
+   "Vatten": 3
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h320": {
+  "name": "Midskog Vermunt",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.23899,
+    "lon": 15.24384,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.24057,
+    "lon": 15.24553,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 63.23741,
+    "lon": 15.24215,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 63.23815,
+    "lon": 15.24771,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.23943,
+    "lon": 15.25036,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 63.23687,
+    "lon": 15.24506,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.2369,
+    "lon": 15.25069,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.23834,
+    "lon": 15.25292,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.23546,
+    "lon": 15.24846,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.23587,
+    "lon": 15.25396,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.23737,
+    "lon": 15.25598,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.23437,
+    "lon": 15.25194,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.23497,
+    "lon": 15.25724,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.23647,
+    "lon": 15.25926,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.23347,
+    "lon": 15.25522,
+    "jordart": "Morän"
+   }
+  ],
+  "banks": {
+   "Morän": 6,
+   "Vatten": 3,
+   "Fyllning": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h326": {
+  "name": "Forsmo",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.26682,
+    "lon": 17.19942,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 63.26655,
+    "lon": 17.20064,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 63.26709,
+    "lon": 17.1982,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.26536,
+    "lon": 17.19783,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 63.26493,
+    "lon": 17.19879,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 63.26579,
+    "lon": 17.19687,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.26406,
+    "lon": 17.19495,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 63.26372,
+    "lon": 17.19608,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 63.2644,
+    "lon": 17.19382,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.26261,
+    "lon": 17.19276,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 63.26232,
+    "lon": 17.19396,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 63.2629,
+    "lon": 17.19156,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.26102,
+    "lon": 17.19087,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 63.2608,
+    "lon": 17.19214,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.26124,
+    "lon": 17.1896,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.25943,
+    "lon": 17.18953,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 63.25921,
+    "lon": 17.1908,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 63.25965,
+    "lon": 17.18826,
+    "jordart": "Älvsediment, sand"
+   }
+  ],
+  "banks": {
+   "Vatten": 6,
+   "Fyllning": 5,
+   "Älvsediment, sand": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h336": {
+  "name": "Ramsele",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.54138,
+    "lon": 16.45233,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.54141,
+    "lon": 16.45454,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.54135,
+    "lon": 16.45012,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 63.53963,
+    "lon": 16.45246,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.53962,
+    "lon": 16.45468,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.53964,
+    "lon": 16.45024,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.53788,
+    "lon": 16.45243,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.53804,
+    "lon": 16.45462,
+    "jordart": "Svämsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 63.53772,
+    "lon": 16.45024,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 63.53626,
+    "lon": 16.45302,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.53656,
+    "lon": 16.45513,
+    "jordart": "Svämsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 63.53596,
+    "lon": 16.45091,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 63.5345,
+    "lon": 16.45429,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 63.5348,
+    "lon": 16.4564,
+    "jordart": "Svämsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 63.5342,
+    "lon": 16.45218,
+    "jordart": "Älvsediment, sand"
+   }
+  ],
+  "banks": {
+   "Älvsediment, sand": 6,
+   "Svämsediment, grovsilt--finsand": 3,
+   "Vatten": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h359": {
+  "name": "Akkats",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 66.62831,
+    "lon": 19.81993,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.6283,
+    "lon": 19.82128,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.62832,
+    "lon": 19.81858,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 66.62643,
+    "lon": 19.81988,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.62635,
+    "lon": 19.82121,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 66.62651,
+    "lon": 19.81855,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 66.62481,
+    "lon": 19.8193,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.62464,
+    "lon": 19.82058,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 66.62498,
+    "lon": 19.81802,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 66.62305,
+    "lon": 19.81784,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.62312,
+    "lon": 19.81917,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 66.62298,
+    "lon": 19.81651,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 66.6213,
+    "lon": 19.81841,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.62137,
+    "lon": 19.81974,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 66.62123,
+    "lon": 19.81708,
+    "jordart": "Morän"
+   }
+  ],
+  "banks": {
+   "Berg": 5,
+   "Morän": 3,
+   "Fyllning": 1,
+   "Vatten": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h360": {
+  "name": "Hölleforsen",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 62.94826,
+    "lon": 16.6706,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.94829,
+    "lon": 16.67184,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.94823,
+    "lon": 16.66936,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 62.94637,
+    "lon": 16.67083,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.94644,
+    "lon": 16.67206,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 62.9463,
+    "lon": 16.6696,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 62.94461,
+    "lon": 16.67134,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.94467,
+    "lon": 16.67258,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 62.94455,
+    "lon": 16.6701,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.94286,
+    "lon": 16.67176,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.94287,
+    "lon": 16.673,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 62.94285,
+    "lon": 16.67052,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 62.94111,
+    "lon": 16.67181,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.94112,
+    "lon": 16.67305,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.9411,
+    "lon": 16.67057,
+    "jordart": "Älvsediment, sand"
+   }
+  ],
+  "banks": {
+   "Vatten": 3,
+   "Fyllning": 3,
+   "Älvsediment, sand": 3,
+   "Älvsediment, grus": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h361": {
+  "name": "Lasele",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.55703,
+    "lon": 16.82653,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.55682,
+    "lon": 16.82791,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.55724,
+    "lon": 16.82515,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.5553,
+    "lon": 16.82522,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 63.55517,
+    "lon": 16.82665,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 63.55543,
+    "lon": 16.82379,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 63.55343,
+    "lon": 16.82433,
+    "jordart": "Svämsediment"
+   },
+   {
+    "role": "left",
+    "lat": 63.55345,
+    "lon": 16.82579,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.55341,
+    "lon": 16.82287,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.55167,
+    "lon": 16.82444,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.55175,
+    "lon": 16.82589,
+    "jordart": "Svämsediment"
+   },
+   {
+    "role": "right",
+    "lat": 63.55159,
+    "lon": 16.82299,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 63.54992,
+    "lon": 16.8249,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.55,
+    "lon": 16.82635,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.54984,
+    "lon": 16.82345,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Vatten": 4,
+   "Fyllning": 3,
+   "Älvsediment, sand": 2,
+   "Svämsediment": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h378": {
+  "name": "Kvistforsen",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 64.74897,
+    "lon": 20.85966,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.74946,
+    "lon": 20.85931,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.74848,
+    "lon": 20.86001,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.74946,
+    "lon": 20.86344,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.74993,
+    "lon": 20.86295,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.74899,
+    "lon": 20.86393,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.75017,
+    "lon": 20.86715,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.75056,
+    "lon": 20.86635,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.74978,
+    "lon": 20.86795,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.7515,
+    "lon": 20.87068,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "left",
+    "lat": 64.752,
+    "lon": 20.87043,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.751,
+    "lon": 20.87093,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.75181,
+    "lon": 20.87414,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "left",
+    "lat": 64.7523,
+    "lon": 20.87376,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.75132,
+    "lon": 20.87452,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.75235,
+    "lon": 20.87792,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "left",
+    "lat": 64.75284,
+    "lon": 20.87754,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.75186,
+    "lon": 20.8783,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   }
+  ],
+  "banks": {
+   "Vatten": 6,
+   "Älvsediment, grovsilt--finsand": 6
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h385": {
+  "name": "Moforsen",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.36629,
+    "lon": 16.99166,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.36681,
+    "lon": 16.99284,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "right",
+    "lat": 63.36577,
+    "lon": 16.99048,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 63.3649,
+    "lon": 16.99469,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.36517,
+    "lon": 16.99623,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "right",
+    "lat": 63.36463,
+    "lon": 16.99315,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 63.36327,
+    "lon": 16.9961,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.36362,
+    "lon": 16.99755,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 63.36292,
+    "lon": 16.99465,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 63.36177,
+    "lon": 16.99792,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.36208,
+    "lon": 16.99942,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 63.36146,
+    "lon": 16.99642,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 63.36026,
+    "lon": 16.99949,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.36028,
+    "lon": 17.00114,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.36024,
+    "lon": 16.99784,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.35851,
+    "lon": 16.9996,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.35853,
+    "lon": 17.00125,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.35849,
+    "lon": 16.99795,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Isälvssediment": 6,
+   "Vatten": 4,
+   "Älvsediment, grovsilt--finsand": 2
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h388": {
+  "name": "Stadsforsen",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 62.97482,
+    "lon": 16.65631,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.975,
+    "lon": 16.6574,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 62.97464,
+    "lon": 16.65522,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 62.97305,
+    "lon": 16.65773,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.97341,
+    "lon": 16.65858,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 62.97269,
+    "lon": 16.65688,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 62.97163,
+    "lon": 16.66063,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.97203,
+    "lon": 16.66137,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.97123,
+    "lon": 16.65989,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 62.97042,
+    "lon": 16.66382,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.97074,
+    "lon": 16.66474,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.9701,
+    "lon": 16.6629,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 62.96905,
+    "lon": 16.66616,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.96937,
+    "lon": 16.66707,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.96873,
+    "lon": 16.66525,
+    "jordart": "Isälvssediment"
+   }
+  ],
+  "banks": {
+   "Vatten": 3,
+   "Fyllning": 2,
+   "Älvsediment, grus": 2,
+   "Älvsediment, sand": 1,
+   "Berg": 1,
+   "Isälvssediment": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h392": {
+  "name": "Vargfors",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 65.00132,
+    "lon": 19.6765,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 65.00174,
+    "lon": 19.67701,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 65.0009,
+    "lon": 19.67599,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 65.0005,
+    "lon": 19.68029,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 65.00085,
+    "lon": 19.68104,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 65.00015,
+    "lon": 19.67954,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.99933,
+    "lon": 19.68335,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.9998,
+    "lon": 19.68344,
+    "jordart": "Oklassat område"
+   },
+   {
+    "role": "right",
+    "lat": 64.99886,
+    "lon": 19.68326,
+    "jordart": "Oklassat område"
+   },
+   {
+    "role": "centre",
+    "lat": 64.99919,
+    "lon": 19.68743,
+    "jordart": "Oklassat område"
+   },
+   {
+    "role": "left",
+    "lat": 64.99965,
+    "lon": 19.68769,
+    "jordart": "Oklassat område"
+   },
+   {
+    "role": "right",
+    "lat": 64.99873,
+    "lon": 19.68717,
+    "jordart": "Oklassat område"
+   },
+   {
+    "role": "centre",
+    "lat": 64.99878,
+    "lon": 19.69158,
+    "jordart": "Oklassat område"
+   },
+   {
+    "role": "left",
+    "lat": 64.99924,
+    "lon": 19.69184,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.99832,
+    "lon": 19.69132,
+    "jordart": "Oklassat område"
+   }
+  ],
+  "banks": {
+   "Oklassat område": 5,
+   "Vatten": 3,
+   "Älvsediment, sand": 2
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h395": {
+  "name": "Korsselbränna",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 64.46891,
+    "lon": 15.56708,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.4692,
+    "lon": 15.56986,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.46862,
+    "lon": 15.5643,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.46716,
+    "lon": 15.56806,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.46784,
+    "lon": 15.57045,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.46648,
+    "lon": 15.56567,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.46554,
+    "lon": 15.57053,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.4662,
+    "lon": 15.57294,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.46488,
+    "lon": 15.56812,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.46418,
+    "lon": 15.57254,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.46492,
+    "lon": 15.57483,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.46344,
+    "lon": 15.57025,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.46283,
+    "lon": 15.57489,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.46338,
+    "lon": 15.57745,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.46228,
+    "lon": 15.57233,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.4612,
+    "lon": 15.57676,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.46175,
+    "lon": 15.57932,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.46065,
+    "lon": 15.5742,
+    "jordart": null
+   }
+  ],
+  "banks": {},
+  "no_data": 18,
+  "errors": 0
+ },
+ "h402": {
+  "name": "Stalon",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 64.94262,
+    "lon": 15.82581,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.94322,
+    "lon": 15.82638,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.94202,
+    "lon": 15.82524,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.94196,
+    "lon": 15.82972,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.94243,
+    "lon": 15.83079,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.94149,
+    "lon": 15.82865,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.94082,
+    "lon": 15.8325,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.94142,
+    "lon": 15.83312,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.94022,
+    "lon": 15.83188,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.94013,
+    "lon": 15.83621,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.94072,
+    "lon": 15.83685,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.93954,
+    "lon": 15.83557,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.93939,
+    "lon": 15.83999,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.93998,
+    "lon": 15.84063,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.9388,
+    "lon": 15.83935,
+    "jordart": null
+   }
+  ],
+  "banks": {},
+  "no_data": 15,
+  "errors": 0
+ },
+ "h409": {
+  "name": "Höljes",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 60.94943,
+    "lon": 12.54519,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 60.94944,
+    "lon": 12.54624,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 60.94942,
+    "lon": 12.54414,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 60.94768,
+    "lon": 12.54523,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 60.94774,
+    "lon": 12.54627,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 60.94762,
+    "lon": 12.54419,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 60.94593,
+    "lon": 12.54565,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 60.94613,
+    "lon": 12.54662,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 60.94573,
+    "lon": 12.54468,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 60.94421,
+    "lon": 12.54716,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 60.94444,
+    "lon": 12.54809,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 60.94398,
+    "lon": 12.54623,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 60.94262,
+    "lon": 12.54885,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 60.94288,
+    "lon": 12.54975,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 60.94236,
+    "lon": 12.54795,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 60.94104,
+    "lon": 12.55078,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 60.9413,
+    "lon": 12.55168,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 60.94078,
+    "lon": 12.54988,
+    "jordart": "Morän"
+   }
+  ],
+  "banks": {
+   "Fyllning": 6,
+   "Morän": 4,
+   "Vatten": 2
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h450": {
+  "name": "Älvkarleby",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 60.56685,
+    "lon": 17.44304,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.56667,
+    "lon": 17.44148,
+    "jordart": "Sandig morän"
+   },
+   {
+    "role": "right",
+    "lat": 60.56703,
+    "lon": 17.4446,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 60.56876,
+    "lon": 17.44214,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.56871,
+    "lon": 17.44054,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.56881,
+    "lon": 17.44374,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 60.57038,
+    "lon": 17.44191,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.57036,
+    "lon": 17.44031,
+    "jordart": "Blockmark"
+   },
+   {
+    "role": "right",
+    "lat": 60.5704,
+    "lon": 17.44351,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 60.57213,
+    "lon": 17.44184,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.57246,
+    "lon": 17.44038,
+    "jordart": "Isälvssediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 60.5718,
+    "lon": 17.4433,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 60.57372,
+    "lon": 17.44331,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.57405,
+    "lon": 17.44185,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.57339,
+    "lon": 17.44477,
+    "jordart": "Isälvssediment"
+   }
+  ],
+  "banks": {
+   "Vatten": 4,
+   "Isälvssediment": 3,
+   "Sandig morän": 1,
+   "Blockmark": 1,
+   "Isälvssediment, sand": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h465": {
+  "name": "Järpströmmen",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.33482,
+    "lon": 13.44511,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.33525,
+    "lon": 13.44609,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.33439,
+    "lon": 13.44413,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.33346,
+    "lon": 13.44808,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.334,
+    "lon": 13.44872,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.33292,
+    "lon": 13.44744,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.33266,
+    "lon": 13.45142,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.33325,
+    "lon": 13.45182,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.33207,
+    "lon": 13.45102,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.33216,
+    "lon": 13.45504,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 63.33275,
+    "lon": 13.45541,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.33157,
+    "lon": 13.45467,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.33171,
+    "lon": 13.45864,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.33214,
+    "lon": 13.45962,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.33128,
+    "lon": 13.45766,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.33043,
+    "lon": 13.46141,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.33086,
+    "lon": 13.46239,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.33,
+    "lon": 13.46043,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Vatten": 9,
+   "Morän": 2,
+   "Isälvssediment, grus": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h676": {
+  "name": "Storfinfors Storfinnforsen",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.59274,
+    "lon": 16.17158,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 63.59452,
+    "lon": 16.17158,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 63.59096,
+    "lon": 16.17158,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 63.59274,
+    "lon": 16.17558,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 63.59426,
+    "lon": 16.17768,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 63.59122,
+    "lon": 16.17348,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 63.59187,
+    "lon": 16.17877,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 63.59306,
+    "lon": 16.18175,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 63.59068,
+    "lon": 16.17579,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 63.59051,
+    "lon": 16.18152,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 63.59214,
+    "lon": 16.18314,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 63.58888,
+    "lon": 16.1799,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 63.58981,
+    "lon": 16.18507,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 63.59147,
+    "lon": 16.18654,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 63.58815,
+    "lon": 16.1836,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 63.58916,
+    "lon": 16.18879,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 63.59082,
+    "lon": 16.19026,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 63.5875,
+    "lon": 16.18732,
+    "jordart": null
+   }
+  ],
+  "banks": {},
+  "no_data": 18,
+  "errors": 0
+ },
+ "h497": {
+  "name": "Torpshammar",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 62.47106,
+    "lon": 16.32344,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.47183,
+    "lon": 16.3245,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.47029,
+    "lon": 16.32238,
+    "jordart": "Lera"
+   },
+   {
+    "role": "centre",
+    "lat": 62.47003,
+    "lon": 16.32694,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.4708,
+    "lon": 16.328,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "right",
+    "lat": 62.46926,
+    "lon": 16.32588,
+    "jordart": "Lera"
+   },
+   {
+    "role": "centre",
+    "lat": 62.46916,
+    "lon": 16.32991,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.46995,
+    "lon": 16.33088,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.46837,
+    "lon": 16.32894,
+    "jordart": "Lera"
+   },
+   {
+    "role": "centre",
+    "lat": 62.46827,
+    "lon": 16.33332,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.46907,
+    "lon": 16.33425,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.46747,
+    "lon": 16.33239,
+    "jordart": "Lera"
+   },
+   {
+    "role": "centre",
+    "lat": 62.46736,
+    "lon": 16.337,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.46816,
+    "lon": 16.33793,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.46656,
+    "lon": 16.33607,
+    "jordart": "Lera"
+   }
+  ],
+  "banks": {
+   "Lera": 5,
+   "Vatten": 4,
+   "Isälvssediment": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h502": {
+  "name": "Tuggen",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 64.47946,
+    "lon": 18.87687,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.47919,
+    "lon": 18.87871,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.47973,
+    "lon": 18.87503,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 64.47783,
+    "lon": 18.87556,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.47771,
+    "lon": 18.87749,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 64.47795,
+    "lon": 18.87363,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 64.47607,
+    "lon": 18.87495,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.47617,
+    "lon": 18.87689,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 64.47597,
+    "lon": 18.87301,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 64.47432,
+    "lon": 18.87544,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.47475,
+    "lon": 18.87712,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 64.47389,
+    "lon": 18.87376,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 64.47274,
+    "lon": 18.87762,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.47317,
+    "lon": 18.8793,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 64.47231,
+    "lon": 18.87594,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Berg": 5,
+   "Isälvssediment, grus": 3,
+   "Vatten": 2
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h533": {
+  "name": "Langbjörn",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.6347,
+    "lon": 16.78616,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 63.63591,
+    "lon": 16.78755,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.63349,
+    "lon": 16.78477,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 63.63384,
+    "lon": 16.78998,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.63453,
+    "lon": 16.79262,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.63315,
+    "lon": 16.78734,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 63.63234,
+    "lon": 16.79197,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.63278,
+    "lon": 16.79486,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.6319,
+    "lon": 16.78908,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.63071,
+    "lon": 16.79324,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.63113,
+    "lon": 16.79616,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.63029,
+    "lon": 16.79032,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 63.62908,
+    "lon": 16.79442,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.62976,
+    "lon": 16.79708,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.6284,
+    "lon": 16.79176,
+    "jordart": "Svämsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 63.62757,
+    "lon": 16.79637,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.62825,
+    "lon": 16.79903,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.62689,
+    "lon": 16.79371,
+    "jordart": "Älvsediment, grus"
+   }
+  ],
+  "banks": {
+   "Älvsediment, grus": 5,
+   "Älvsediment, sand": 3,
+   "Vatten": 3,
+   "Svämsediment, sand": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h577": {
+  "name": "Järkvissle",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 62.79483,
+    "lon": 16.66301,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.79455,
+    "lon": 16.66481,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 62.79511,
+    "lon": 16.66121,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.79296,
+    "lon": 16.6616,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.79314,
+    "lon": 16.66346,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.79278,
+    "lon": 16.65974,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.79132,
+    "lon": 16.66237,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 62.79206,
+    "lon": 16.66338,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.79058,
+    "lon": 16.66136,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 62.79036,
+    "lon": 16.66571,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 62.79118,
+    "lon": 16.66632,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.78954,
+    "lon": 16.6651,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 62.78982,
+    "lon": 16.66921,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 62.79064,
+    "lon": 16.66982,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.789,
+    "lon": 16.6686,
+    "jordart": "Morän"
+   }
+  ],
+  "banks": {
+   "Vatten": 6,
+   "Morän": 3,
+   "Isälvssediment, grus": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h584": {
+  "name": "Mittan",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 62.45554,
+    "lon": 13.19747,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 62.45599,
+    "lon": 13.19774,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.45509,
+    "lon": 13.1972,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 62.45506,
+    "lon": 13.20128,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 62.45553,
+    "lon": 13.20133,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.45459,
+    "lon": 13.20123,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 62.45497,
+    "lon": 13.20507,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 62.45535,
+    "lon": 13.20565,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 62.45459,
+    "lon": 13.20449,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 62.45391,
+    "lon": 13.20833,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 62.45432,
+    "lon": 13.20881,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.4535,
+    "lon": 13.20785,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 62.45311,
+    "lon": 13.21158,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.45352,
+    "lon": 13.21206,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 62.4527,
+    "lon": 13.2111,
+    "jordart": "Morän"
+   }
+  ],
+  "banks": {
+   "Morän": 6,
+   "Vatten": 3,
+   "Isälvssediment, grus": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h590": {
+  "name": "Randi",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 66.71107,
+    "lon": 19.54191,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.71151,
+    "lon": 19.54088,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.71063,
+    "lon": 19.54294,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 66.71228,
+    "lon": 19.54524,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.71271,
+    "lon": 19.54417,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 66.71185,
+    "lon": 19.54631,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 66.71359,
+    "lon": 19.54857,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.71406,
+    "lon": 19.54761,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.71312,
+    "lon": 19.54953,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 66.71466,
+    "lon": 19.55191,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 66.71515,
+    "lon": 19.55102,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 66.71417,
+    "lon": 19.5528,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 66.71571,
+    "lon": 19.55559,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 66.7162,
+    "lon": 19.5547,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 66.71522,
+    "lon": 19.55648,
+    "jordart": "Fyllning"
+   }
+  ],
+  "banks": {
+   "Fyllning": 8,
+   "Vatten": 1,
+   "Berg": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h594": {
+  "name": "Hammarforsens",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.11143,
+    "lon": 16.35921,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.11208,
+    "lon": 16.36122,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.11078,
+    "lon": 16.3572,
+    "jordart": "Silt"
+   },
+   {
+    "role": "centre",
+    "lat": 63.10979,
+    "lon": 16.36179,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.11,
+    "lon": 16.36421,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.10958,
+    "lon": 16.35937,
+    "jordart": "Silt"
+   },
+   {
+    "role": "centre",
+    "lat": 63.10803,
+    "lon": 16.36253,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.10783,
+    "lon": 16.36495,
+    "jordart": "Silt"
+   },
+   {
+    "role": "right",
+    "lat": 63.10823,
+    "lon": 16.36011,
+    "jordart": "Silt"
+   },
+   {
+    "role": "centre",
+    "lat": 63.10629,
+    "lon": 16.36184,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.10651,
+    "lon": 16.36425,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.10607,
+    "lon": 16.35943,
+    "jordart": "Silt"
+   },
+   {
+    "role": "centre",
+    "lat": 63.10466,
+    "lon": 16.36256,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.10488,
+    "lon": 16.36497,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.10444,
+    "lon": 16.36015,
+    "jordart": "Silt"
+   }
+  ],
+  "banks": {
+   "Silt": 6,
+   "Vatten": 2,
+   "Älvsediment, sand": 2
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h617": {
+  "name": "Hällby",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.88144,
+    "lon": 17.19016,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 63.88108,
+    "lon": 17.19145,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 63.8818,
+    "lon": 17.18887,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.87978,
+    "lon": 17.18777,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 63.87942,
+    "lon": 17.18905,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.88014,
+    "lon": 17.18649,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 63.8782,
+    "lon": 17.18547,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 63.87786,
+    "lon": 17.18678,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.87854,
+    "lon": 17.18416,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.87661,
+    "lon": 17.18333,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 63.87631,
+    "lon": 17.1847,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.87691,
+    "lon": 17.18196,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.87502,
+    "lon": 17.18155,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.87472,
+    "lon": 17.18292,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.87532,
+    "lon": 17.18018,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Isälvssediment, grus": 5,
+   "Vatten": 4,
+   "Morän": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h628": {
+  "name": "Svarthalsforsens",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.0277,
+    "lon": 16.57695,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.02846,
+    "lon": 16.57678,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.02694,
+    "lon": 16.57712,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 63.02788,
+    "lon": 16.58082,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.02858,
+    "lon": 16.58014,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.02718,
+    "lon": 16.5815,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 63.0286,
+    "lon": 16.58441,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.02931,
+    "lon": 16.5838,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.02789,
+    "lon": 16.58502,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 63.02923,
+    "lon": 16.588,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.03,
+    "lon": 16.58804,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.02846,
+    "lon": 16.58796,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.02919,
+    "lon": 16.59186,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.02996,
+    "lon": 16.5919,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.02842,
+    "lon": 16.59182,
+    "jordart": "Isälvssediment"
+   }
+  ],
+  "banks": {
+   "Vatten": 4,
+   "Isälvssediment": 3,
+   "Älvsediment, grus": 2,
+   "Fyllning": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h641": {
+  "name": "Gammelänge",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.14195,
+    "lon": 16.1626,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.14286,
+    "lon": 16.16233,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 63.14104,
+    "lon": 16.16287,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 63.14219,
+    "lon": 16.16648,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 63.1431,
+    "lon": 16.16621,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.14128,
+    "lon": 16.16675,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 63.14244,
+    "lon": 16.17065,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 63.14335,
+    "lon": 16.17058,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.14153,
+    "lon": 16.17072,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 63.1425,
+    "lon": 16.17452,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 63.14341,
+    "lon": 16.17462,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.14159,
+    "lon": 16.17442,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 63.14241,
+    "lon": 16.17839,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.14332,
+    "lon": 16.17849,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "right",
+    "lat": 63.1415,
+    "lon": 16.17829,
+    "jordart": "Morän"
+   }
+  ],
+  "banks": {
+   "Älvsediment, grovsilt--finsand": 4,
+   "Vatten": 3,
+   "Berg": 1,
+   "Isälvssediment": 1,
+   "Morän": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h697": {
+  "name": "Hallby Gulsele",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.81709,
+    "lon": 17.12022,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 63.81662,
+    "lon": 17.12114,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.81756,
+    "lon": 17.1193,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.81585,
+    "lon": 17.11696,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 63.81533,
+    "lon": 17.11773,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.81637,
+    "lon": 17.11619,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.81488,
+    "lon": 17.11361,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 63.81428,
+    "lon": 17.11391,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.81548,
+    "lon": 17.11331,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.81449,
+    "lon": 17.10961,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.8139,
+    "lon": 17.11005,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.81508,
+    "lon": 17.10917,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.81391,
+    "lon": 17.10561,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 63.81332,
+    "lon": 17.10605,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.8145,
+    "lon": 17.10517,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Isälvssediment, grus": 5,
+   "Vatten": 5
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h706": {
+  "name": "Boden",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 65.80488,
+    "lon": 21.6702,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 65.80461,
+    "lon": 21.67154,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 65.80515,
+    "lon": 21.66886,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 65.80314,
+    "lon": 21.6681,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 65.80298,
+    "lon": 21.66954,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 65.8033,
+    "lon": 21.66666,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 65.80153,
+    "lon": 21.66703,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 65.80177,
+    "lon": 21.6684,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 65.80129,
+    "lon": 21.66566,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 65.7999,
+    "lon": 21.66874,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 65.80034,
+    "lon": 21.66977,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 65.79946,
+    "lon": 21.66771,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 65.79858,
+    "lon": 21.67212,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 65.79902,
+    "lon": 21.67315,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 65.79814,
+    "lon": 21.67109,
+    "jordart": "Morän"
+   }
+  ],
+  "banks": {
+   "Älvsediment, grovsilt--finsand": 7,
+   "Morän": 2,
+   "Vatten": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h707": {
+  "name": "Näverede",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.22082,
+    "lon": 15.32843,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.22183,
+    "lon": 15.32916,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.21981,
+    "lon": 15.3277,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 63.22025,
+    "lon": 15.3323,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.22118,
+    "lon": 15.33342,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.21932,
+    "lon": 15.33118,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 63.21945,
+    "lon": 15.33558,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.2203,
+    "lon": 15.33698,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.2186,
+    "lon": 15.33418,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 63.21826,
+    "lon": 15.33914,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.21914,
+    "lon": 15.34046,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.21738,
+    "lon": 15.33782,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 63.21723,
+    "lon": 15.34251,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.21811,
+    "lon": 15.34383,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.21635,
+    "lon": 15.34119,
+    "jordart": "Isälvssediment, grus"
+   }
+  ],
+  "banks": {
+   "Vatten": 5,
+   "Isälvssediment, grus": 5
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h716": {
+  "name": "Solleftea",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.16848,
+    "lon": 17.27734,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.16953,
+    "lon": 17.27572,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.16743,
+    "lon": 17.27896,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 63.16954,
+    "lon": 17.2807,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.17055,
+    "lon": 17.27897,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.16853,
+    "lon": 17.28243,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 63.17061,
+    "lon": 17.28377,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 63.17175,
+    "lon": 17.28252,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.16947,
+    "lon": 17.28502,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 63.17142,
+    "lon": 17.28741,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 63.1727,
+    "lon": 17.28738,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.17014,
+    "lon": 17.28744,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.17144,
+    "lon": 17.29128,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 63.17272,
+    "lon": 17.29125,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 63.17016,
+    "lon": 17.29131,
+    "jordart": "Isälvssediment, grus"
+   }
+  ],
+  "banks": {
+   "Vatten": 4,
+   "Älvsediment, grovsilt--finsand": 2,
+   "Älvsediment, grus": 2,
+   "Isälvssediment, grus": 2
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h737": {
+  "name": "Edsele",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.35447,
+    "lon": 16.59301,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.35469,
+    "lon": 16.59406,
+    "jordart": "Svämsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 63.35425,
+    "lon": 16.59196,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 63.35297,
+    "lon": 16.59461,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.35317,
+    "lon": 16.59569,
+    "jordart": "Svämsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 63.35277,
+    "lon": 16.59353,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 63.35134,
+    "lon": 16.59608,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.35159,
+    "lon": 16.5971,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.35109,
+    "lon": 16.59506,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 63.34976,
+    "lon": 16.59801,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "left",
+    "lat": 63.35014,
+    "lon": 16.59881,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.34938,
+    "lon": 16.59721,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 63.34845,
+    "lon": 16.60109,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "left",
+    "lat": 63.34883,
+    "lon": 16.60189,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.34807,
+    "lon": 16.60029,
+    "jordart": "Isälvssediment"
+   }
+  ],
+  "banks": {
+   "Isälvssediment": 5,
+   "Vatten": 3,
+   "Svämsediment, grovsilt--finsand": 2
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h757": {
+  "name": "Edensforsen",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.68865,
+    "lon": 16.87147,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.68763,
+    "lon": 16.87155,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.68967,
+    "lon": 16.87139,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.68859,
+    "lon": 16.86753,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 63.68757,
+    "lon": 16.86769,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.68961,
+    "lon": 16.86737,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.68847,
+    "lon": 16.86357,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.68745,
+    "lon": 16.86378,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.68949,
+    "lon": 16.86336,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.68831,
+    "lon": 16.85962,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.68729,
+    "lon": 16.85974,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.68933,
+    "lon": 16.8595,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.68822,
+    "lon": 16.85567,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.68721,
+    "lon": 16.85538,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.68923,
+    "lon": 16.85596,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.68844,
+    "lon": 16.85174,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.68743,
+    "lon": 16.85145,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.68945,
+    "lon": 16.85203,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Älvsediment, sand": 6,
+   "Vatten": 6
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h766": {
+  "name": "Stenkullafors",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 64.2845,
+    "lon": 17.24805,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 64.28491,
+    "lon": 17.24881,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.28409,
+    "lon": 17.24729,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 64.28324,
+    "lon": 17.25166,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 64.28368,
+    "lon": 17.25233,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.2828,
+    "lon": 17.25099,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 64.28228,
+    "lon": 17.25499,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 64.28269,
+    "lon": 17.25574,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.28187,
+    "lon": 17.25424,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 64.28124,
+    "lon": 17.25801,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.2816,
+    "lon": 17.25889,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "right",
+    "lat": 64.28088,
+    "lon": 17.25713,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 64.27988,
+    "lon": 17.261,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 64.28024,
+    "lon": 17.26188,
+    "jordart": "Oklassat område"
+   },
+   {
+    "role": "right",
+    "lat": 64.27952,
+    "lon": 17.26012,
+    "jordart": "Morän"
+   }
+  ],
+  "banks": {
+   "Morän": 5,
+   "Vatten": 3,
+   "Isälvssediment": 1,
+   "Oklassat område": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h805": {
+  "name": "Kattstrupeforsen",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.32486,
+    "lon": 14.58723,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.3256,
+    "lon": 14.58859,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 63.32412,
+    "lon": 14.58587,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "centre",
+    "lat": 63.32364,
+    "lon": 14.59054,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.32438,
+    "lon": 14.59191,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.3229,
+    "lon": 14.58917,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.32263,
+    "lon": 14.59325,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.32343,
+    "lon": 14.59443,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.32183,
+    "lon": 14.59207,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "centre",
+    "lat": 63.32165,
+    "lon": 14.59656,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.32256,
+    "lon": 14.59722,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.32074,
+    "lon": 14.5959,
+    "jordart": "Moränlera eller lerig morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.3211,
+    "lon": 14.60031,
+    "jordart": "Moränlera eller lerig morän"
+   },
+   {
+    "role": "left",
+    "lat": 63.32175,
+    "lon": 14.60188,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.32045,
+    "lon": 14.59874,
+    "jordart": "Moränlera eller lerig morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.31981,
+    "lon": 14.60297,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.32046,
+    "lon": 14.60454,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.31916,
+    "lon": 14.6014,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Vatten": 6,
+   "Lera--silt": 2,
+   "Moränlera eller lerig morän": 2,
+   "Fyllning": 1,
+   "Morän": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h831": {
+  "name": "Krangfors",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 64.75503,
+    "lon": 20.47472,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.75563,
+    "lon": 20.47533,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.75443,
+    "lon": 20.47411,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.75438,
+    "lon": 20.47824,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.75503,
+    "lon": 20.47839,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.75373,
+    "lon": 20.47809,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.75422,
+    "lon": 20.48202,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.75484,
+    "lon": 20.48154,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.7536,
+    "lon": 20.4825,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 64.75475,
+    "lon": 20.4858,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.75534,
+    "lon": 20.48515,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.75416,
+    "lon": 20.48645,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 64.75556,
+    "lon": 20.48986,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.75608,
+    "lon": 20.48895,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 64.75504,
+    "lon": 20.49077,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.75659,
+    "lon": 20.49314,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.75711,
+    "lon": 20.49223,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 64.75607,
+    "lon": 20.49405,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   }
+  ],
+  "banks": {
+   "Vatten": 6,
+   "Älvsediment, grovsilt--finsand": 6
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h839": {
+  "name": "Pengfors krv",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.92605,
+    "lon": 19.66932,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.92862,
+    "lon": 19.66913,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.92348,
+    "lon": 19.66951,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.92611,
+    "lon": 19.6736,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.9278,
+    "lon": 19.67801,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.92442,
+    "lon": 19.66919,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.9246,
+    "lon": 19.6766,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.92632,
+    "lon": 19.68095,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.92288,
+    "lon": 19.67225,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 63.92301,
+    "lon": 19.67986,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.92418,
+    "lon": 19.68508,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.92184,
+    "lon": 19.67464,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 63.92114,
+    "lon": 19.68203,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.92231,
+    "lon": 19.68725,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 63.91997,
+    "lon": 19.67681,
+    "jordart": "Älvsediment, sand"
+   }
+  ],
+  "banks": {
+   "Älvsediment, sand": 6,
+   "Morän": 2,
+   "Vatten": 2
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h888": {
+  "name": "Frykfors Fryken",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 59.54295,
+    "lon": 13.29938,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 59.54229,
+    "lon": 13.30025,
+    "jordart": "Glacial lera"
+   },
+   {
+    "role": "right",
+    "lat": 59.54361,
+    "lon": 13.29851,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 59.54189,
+    "lon": 13.29625,
+    "jordart": "Glacial lera"
+   },
+   {
+    "role": "left",
+    "lat": 59.54123,
+    "lon": 13.29714,
+    "jordart": "Glacial lera"
+   },
+   {
+    "role": "right",
+    "lat": 59.54255,
+    "lon": 13.29536,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 59.54089,
+    "lon": 13.29338,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 59.54028,
+    "lon": 13.2944,
+    "jordart": "Glacial lera"
+   },
+   {
+    "role": "right",
+    "lat": 59.5415,
+    "lon": 13.29236,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 59.53968,
+    "lon": 13.29059,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 59.53919,
+    "lon": 13.29183,
+    "jordart": "Glacial lera"
+   },
+   {
+    "role": "right",
+    "lat": 59.54017,
+    "lon": 13.28935,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 59.53834,
+    "lon": 13.28854,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 59.53785,
+    "lon": 13.28978,
+    "jordart": "Glacial lera"
+   },
+   {
+    "role": "right",
+    "lat": 59.53883,
+    "lon": 13.2873,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Glacial lera": 5,
+   "Vatten": 5
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h895": {
+  "name": "Skallböle",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 62.36301,
+    "lon": 16.96812,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 62.36369,
+    "lon": 16.9676,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.36233,
+    "lon": 16.96864,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 62.36363,
+    "lon": 16.97193,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.3643,
+    "lon": 16.97135,
+    "jordart": "Svämsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 62.36296,
+    "lon": 16.97251,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.36428,
+    "lon": 16.97546,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "left",
+    "lat": 62.36496,
+    "lon": 16.97599,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.3636,
+    "lon": 16.97493,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 62.36371,
+    "lon": 16.9789,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "left",
+    "lat": 62.36436,
+    "lon": 16.97957,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.36306,
+    "lon": 16.97823,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 62.36295,
+    "lon": 16.98233,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "left",
+    "lat": 62.3636,
+    "lon": 16.983,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.3623,
+    "lon": 16.98166,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Vatten": 6,
+   "Isälvssediment": 2,
+   "Morän": 1,
+   "Svämsediment, grovsilt--finsand": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h901": {
+  "name": "Kvarnsveden",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 60.48592,
+    "lon": 15.45292,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.48629,
+    "lon": 15.45446,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 60.48555,
+    "lon": 15.45138,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 60.4843,
+    "lon": 15.45454,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.48483,
+    "lon": 15.45587,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.48377,
+    "lon": 15.45321,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 60.48295,
+    "lon": 15.45677,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.48343,
+    "lon": 15.45818,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.48247,
+    "lon": 15.45536,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 60.48146,
+    "lon": 15.45887,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.48196,
+    "lon": 15.46025,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.48096,
+    "lon": 15.45749,
+    "jordart": "Glacial silt"
+   },
+   {
+    "role": "centre",
+    "lat": 60.47997,
+    "lon": 15.46111,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.48047,
+    "lon": 15.46249,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.47947,
+    "lon": 15.45973,
+    "jordart": "Glacial silt"
+   }
+  ],
+  "banks": {
+   "Fyllning": 4,
+   "Vatten": 4,
+   "Glacial silt": 2
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h938": {
+  "name": "Rusfors",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 64.71452,
+    "lon": 18.25891,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 64.71547,
+    "lon": 18.26113,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.71357,
+    "lon": 18.25669,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 64.71329,
+    "lon": 18.2618,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 64.71435,
+    "lon": 18.26374,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 64.71223,
+    "lon": 18.25986,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 64.7122,
+    "lon": 18.26506,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 64.71323,
+    "lon": 18.26707,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 64.71117,
+    "lon": 18.26305,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 64.71104,
+    "lon": 18.26833,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.71222,
+    "lon": 18.26985,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.70986,
+    "lon": 18.26681,
+    "jordart": "Isälvssediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.7102,
+    "lon": 18.27188,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 64.71153,
+    "lon": 18.2724,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.70887,
+    "lon": 18.27136,
+    "jordart": "Isälvssediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.70993,
+    "lon": 18.27568,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.71126,
+    "lon": 18.2762,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.7086,
+    "lon": 18.27516,
+    "jordart": "Isälvssediment, sand"
+   }
+  ],
+  "banks": {
+   "Vatten": 6,
+   "Isälvssediment, grus": 3,
+   "Isälvssediment, sand": 3
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h940": {
+  "name": "Untra",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 60.56685,
+    "lon": 17.44304,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.56667,
+    "lon": 17.44148,
+    "jordart": "Sandig morän"
+   },
+   {
+    "role": "right",
+    "lat": 60.56703,
+    "lon": 17.4446,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 60.56876,
+    "lon": 17.44214,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.56871,
+    "lon": 17.44054,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.56881,
+    "lon": 17.44374,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 60.57038,
+    "lon": 17.44191,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.57036,
+    "lon": 17.44031,
+    "jordart": "Blockmark"
+   },
+   {
+    "role": "right",
+    "lat": 60.5704,
+    "lon": 17.44351,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 60.57213,
+    "lon": 17.44184,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.57246,
+    "lon": 17.44038,
+    "jordart": "Isälvssediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 60.5718,
+    "lon": 17.4433,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 60.57372,
+    "lon": 17.44331,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.57405,
+    "lon": 17.44185,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.57339,
+    "lon": 17.44477,
+    "jordart": "Isälvssediment"
+   }
+  ],
+  "banks": {
+   "Vatten": 4,
+   "Isälvssediment": 3,
+   "Sandig morän": 1,
+   "Blockmark": 1,
+   "Isälvssediment, sand": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h972": {
+  "name": "Batfors",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 64.83192,
+    "lon": 20.22043,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 64.83214,
+    "lon": 20.22359,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.8317,
+    "lon": 20.21727,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.83017,
+    "lon": 20.2211,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 64.8305,
+    "lon": 20.2242,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 64.82984,
+    "lon": 20.218,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.82843,
+    "lon": 20.22211,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.82876,
+    "lon": 20.22521,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.8281,
+    "lon": 20.21901,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.82682,
+    "lon": 20.22306,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.82738,
+    "lon": 20.22597,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 64.82626,
+    "lon": 20.22015,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.82521,
+    "lon": 20.22478,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.82567,
+    "lon": 20.22779,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.82475,
+    "lon": 20.22177,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.8236,
+    "lon": 20.22613,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.82406,
+    "lon": 20.22914,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.82314,
+    "lon": 20.22312,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   }
+  ],
+  "banks": {
+   "Älvsediment, grovsilt--finsand": 6,
+   "Vatten": 4,
+   "Morän": 1,
+   "Älvsediment, grus": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1033": {
+  "name": "Sikfors",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 65.52447,
+    "lon": 21.18581,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 65.52359,
+    "lon": 21.18627,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 65.52535,
+    "lon": 21.18535,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 65.5241,
+    "lon": 21.18165,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 65.52375,
+    "lon": 21.18365,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 65.52445,
+    "lon": 21.17965,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 65.52268,
+    "lon": 21.1802,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 65.52293,
+    "lon": 21.18229,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 65.52243,
+    "lon": 21.17811,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 65.52106,
+    "lon": 21.18135,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 65.52144,
+    "lon": 21.18332,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 65.52068,
+    "lon": 21.17938,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 65.51944,
+    "lon": 21.18318,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 65.51955,
+    "lon": 21.18534,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 65.51933,
+    "lon": 21.18102,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 65.51769,
+    "lon": 21.18369,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 65.5178,
+    "lon": 21.18585,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 65.51758,
+    "lon": 21.18153,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   }
+  ],
+  "banks": {
+   "Älvsediment, grovsilt--finsand": 4,
+   "Vatten": 4,
+   "Älvsediment, sand": 4
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h974": {
+  "name": "Skagern – gullspang",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 58.98696,
+    "lon": 14.10723,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 58.98653,
+    "lon": 14.10656,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 58.98739,
+    "lon": 14.1079,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 58.98749,
+    "lon": 14.10596,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 58.98694,
+    "lon": 14.10595,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 58.98804,
+    "lon": 14.10597,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 58.9875,
+    "lon": 14.10431,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 58.98702,
+    "lon": 14.1038,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 58.98798,
+    "lon": 14.10482,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 58.98788,
+    "lon": 14.10297,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 58.98733,
+    "lon": 14.10306,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 58.98843,
+    "lon": 14.10288,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 58.98784,
+    "lon": 14.10201,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 58.98733,
+    "lon": 14.10162,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 58.98835,
+    "lon": 14.1024,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 58.98801,
+    "lon": 14.10116,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 58.98758,
+    "lon": 14.1005,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 58.98844,
+    "lon": 14.10182,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 58.98848,
+    "lon": 14.10001,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 58.9882,
+    "lon": 14.0991,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 58.98876,
+    "lon": 14.10092,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "centre",
+    "lat": 58.98933,
+    "lon": 14.09901,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 58.98919,
+    "lon": 14.09798,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 58.98947,
+    "lon": 14.10004,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "centre",
+    "lat": 58.99017,
+    "lon": 14.09858,
+    "jordart": "Svämsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 58.99028,
+    "lon": 14.09754,
+    "jordart": "Svämsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 58.99006,
+    "lon": 14.09962,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "centre",
+    "lat": 58.99102,
+    "lon": 14.09891,
+    "jordart": "Svämsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 58.99113,
+    "lon": 14.09787,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 58.99091,
+    "lon": 14.09995,
+    "jordart": "Lera--silt"
+   }
+  ],
+  "banks": {
+   "Berg": 6,
+   "Morän": 5,
+   "Vatten": 4,
+   "Lera--silt": 4,
+   "Svämsediment, sand": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h975": {
+  "name": "Langströmmen",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 62.12176,
+    "lon": 14.99726,
+    "jordart": "Oklassat område"
+   },
+   {
+    "role": "left",
+    "lat": 62.12254,
+    "lon": 14.9975,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 62.12098,
+    "lon": 14.99702,
+    "jordart": "Oklassat område"
+   },
+   {
+    "role": "centre",
+    "lat": 62.1215,
+    "lon": 15.00105,
+    "jordart": "Oklassat område"
+   },
+   {
+    "role": "left",
+    "lat": 62.12229,
+    "lon": 15.00105,
+    "jordart": "Oklassat område"
+   },
+   {
+    "role": "right",
+    "lat": 62.12071,
+    "lon": 15.00105,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 62.1215,
+    "lon": 15.00479,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 62.12229,
+    "lon": 15.00479,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 62.12071,
+    "lon": 15.00479,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.1215,
+    "lon": 15.00853,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 62.12229,
+    "lon": 15.00853,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 62.12071,
+    "lon": 15.00853,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.1215,
+    "lon": 15.01227,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "left",
+    "lat": 62.12229,
+    "lon": 15.01219,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "right",
+    "lat": 62.12071,
+    "lon": 15.01235,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 62.12158,
+    "lon": 15.01601,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "left",
+    "lat": 62.12237,
+    "lon": 15.01593,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "right",
+    "lat": 62.12079,
+    "lon": 15.01609,
+    "jordart": "Isälvssediment"
+   }
+  ],
+  "banks": {
+   "Isälvssediment": 5,
+   "Oklassat område": 2,
+   "Älvsediment, sand": 2,
+   "Vatten": 2,
+   "Berg": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h976": {
+  "name": "Norrange",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 61.47138,
+    "lon": 16.38326,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 61.47199,
+    "lon": 16.38563,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 61.47077,
+    "lon": 16.38089,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "centre",
+    "lat": 61.46974,
+    "lon": 16.38511,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 61.47057,
+    "lon": 16.38716,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 61.46891,
+    "lon": 16.38306,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 61.46837,
+    "lon": 16.38753,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 61.46906,
+    "lon": 16.38979,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 61.46768,
+    "lon": 16.38527,
+    "jordart": "Blockmark"
+   },
+   {
+    "role": "centre",
+    "lat": 61.46701,
+    "lon": 16.38936,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 61.46763,
+    "lon": 16.39171,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 61.46639,
+    "lon": 16.38701,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 61.46564,
+    "lon": 16.39094,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 61.46617,
+    "lon": 16.39339,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 61.46511,
+    "lon": 16.38849,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 61.46415,
+    "lon": 16.39235,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 61.46468,
+    "lon": 16.3948,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "right",
+    "lat": 61.46362,
+    "lon": 16.3899,
+    "jordart": "Älvsediment, sand"
+   }
+  ],
+  "banks": {
+   "Älvsediment, sand": 8,
+   "Fyllning": 1,
+   "Vatten": 1,
+   "Blockmark": 1,
+   "Lera--silt": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h977": {
+  "name": "Dönje",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 61.37645,
+    "lon": 16.39432,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 61.37658,
+    "lon": 16.3952,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 61.37632,
+    "lon": 16.39344,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 61.37482,
+    "lon": 16.3954,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 61.375,
+    "lon": 16.39625,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.37464,
+    "lon": 16.39455,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 61.37319,
+    "lon": 16.39687,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 61.37322,
+    "lon": 16.39779,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 61.37316,
+    "lon": 16.39595,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 61.37144,
+    "lon": 16.39713,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 61.37156,
+    "lon": 16.39802,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.37132,
+    "lon": 16.39624,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 61.36981,
+    "lon": 16.39811,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 61.36987,
+    "lon": 16.39902,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.36975,
+    "lon": 16.3972,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 61.36819,
+    "lon": 16.39861,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 61.36825,
+    "lon": 16.39952,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.36813,
+    "lon": 16.3977,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Vatten": 7,
+   "Isälvssediment": 2,
+   "Fyllning": 1,
+   "Älvsediment, sand": 1,
+   "Morän": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1034": {
+  "name": "Skedvi",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 60.39134,
+    "lon": 15.84746,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.39227,
+    "lon": 15.84873,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 60.39041,
+    "lon": 15.84619,
+    "jordart": "Svämsediment, ler--silt"
+   },
+   {
+    "role": "centre",
+    "lat": 60.39038,
+    "lon": 15.85035,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.39142,
+    "lon": 15.84948,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.38934,
+    "lon": 15.85122,
+    "jordart": "Glacial silt"
+   },
+   {
+    "role": "centre",
+    "lat": 60.39105,
+    "lon": 15.85364,
+    "jordart": "Sandig morän"
+   },
+   {
+    "role": "left",
+    "lat": 60.39215,
+    "lon": 15.8532,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.38995,
+    "lon": 15.85408,
+    "jordart": "Glacial silt"
+   },
+   {
+    "role": "centre",
+    "lat": 60.39137,
+    "lon": 15.85691,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.39247,
+    "lon": 15.85648,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.39027,
+    "lon": 15.85734,
+    "jordart": "Glacial silt"
+   },
+   {
+    "role": "centre",
+    "lat": 60.39171,
+    "lon": 15.86046,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.39281,
+    "lon": 15.86003,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.39061,
+    "lon": 15.86089,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   }
+  ],
+  "banks": {
+   "Vatten": 4,
+   "Glacial silt": 3,
+   "Fyllning": 1,
+   "Svämsediment, ler--silt": 1,
+   "Älvsediment, grovsilt--finsand": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1058": {
+  "name": "Rengard",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 64.92986,
+    "lon": 20.0451,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.93046,
+    "lon": 20.0464,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.92926,
+    "lon": 20.0438,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 64.92877,
+    "lon": 20.04791,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.92933,
+    "lon": 20.04931,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "right",
+    "lat": 64.92821,
+    "lon": 20.04651,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.92751,
+    "lon": 20.05072,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.92815,
+    "lon": 20.05193,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.92687,
+    "lon": 20.04951,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 64.92641,
+    "lon": 20.05393,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.92705,
+    "lon": 20.05513,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 64.92577,
+    "lon": 20.05273,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.92522,
+    "lon": 20.05746,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.92588,
+    "lon": 20.0586,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.92456,
+    "lon": 20.05632,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.92421,
+    "lon": 20.06073,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.92487,
+    "lon": 20.06187,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.92355,
+    "lon": 20.05959,
+    "jordart": "Älvsediment, sand"
+   }
+  ],
+  "banks": {
+   "Vatten": 6,
+   "Älvsediment, sand": 5,
+   "Älvsediment, grovsilt--finsand": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1063": {
+  "name": "Sveg",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 62.02258,
+    "lon": 14.22914,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.02346,
+    "lon": 14.22693,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.0217,
+    "lon": 14.23135,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.02407,
+    "lon": 14.23184,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.02495,
+    "lon": 14.22962,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.02319,
+    "lon": 14.23406,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.02543,
+    "lon": 14.2343,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.02631,
+    "lon": 14.23209,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.02455,
+    "lon": 14.23651,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.02679,
+    "lon": 14.23677,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.02766,
+    "lon": 14.23454,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.02592,
+    "lon": 14.239,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.02815,
+    "lon": 14.23919,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.02902,
+    "lon": 14.23696,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.02728,
+    "lon": 14.24142,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Vatten": 10
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1064": {
+  "name": "Vargön",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 58.3534,
+    "lon": 12.37604,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 58.35462,
+    "lon": 12.37787,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 58.35218,
+    "lon": 12.37421,
+    "jordart": "Urberg"
+   },
+   {
+    "role": "centre",
+    "lat": 58.35219,
+    "lon": 12.37897,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 58.35291,
+    "lon": 12.38158,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 58.35147,
+    "lon": 12.37636,
+    "jordart": "Glacial lera"
+   },
+   {
+    "role": "centre",
+    "lat": 58.35061,
+    "lon": 12.38055,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 58.35105,
+    "lon": 12.38338,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 58.35017,
+    "lon": 12.37772,
+    "jordart": "Glacial lera"
+   },
+   {
+    "role": "centre",
+    "lat": 58.34902,
+    "lon": 12.38144,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 58.3491,
+    "lon": 12.38439,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 58.34894,
+    "lon": 12.37849,
+    "jordart": "Glacial lera"
+   },
+   {
+    "role": "centre",
+    "lat": 58.34727,
+    "lon": 12.38162,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 58.34735,
+    "lon": 12.38457,
+    "jordart": "Postglacial lera"
+   },
+   {
+    "role": "right",
+    "lat": 58.34719,
+    "lon": 12.37867,
+    "jordart": "Glacial lera"
+   }
+  ],
+  "banks": {
+   "Fyllning": 4,
+   "Glacial lera": 4,
+   "Urberg": 1,
+   "Postglacial lera": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1103": {
+  "name": "Spjutmo",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 61.0812,
+    "lon": 14.32502,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 61.08147,
+    "lon": 14.32574,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.08093,
+    "lon": 14.3243,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 61.0796,
+    "lon": 14.32762,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 61.07986,
+    "lon": 14.32836,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 61.07934,
+    "lon": 14.32688,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 61.07813,
+    "lon": 14.32987,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 61.07841,
+    "lon": 14.33057,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 61.07785,
+    "lon": 14.32917,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 61.0768,
+    "lon": 14.33215,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 61.07711,
+    "lon": 14.33279,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.07649,
+    "lon": 14.33151,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 61.07547,
+    "lon": 14.33493,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 61.07578,
+    "lon": 14.33557,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.07516,
+    "lon": 14.33429,
+    "jordart": "Isälvssediment"
+   }
+  ],
+  "banks": {
+   "Isälvssediment, grus": 6,
+   "Vatten": 3,
+   "Isälvssediment": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1116": {
+  "name": "Laforsen",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 61.93645,
+    "lon": 15.52204,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "left",
+    "lat": 61.93711,
+    "lon": 15.52254,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.93579,
+    "lon": 15.52154,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 61.93582,
+    "lon": 15.52575,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "left",
+    "lat": 61.93652,
+    "lon": 15.52584,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.93512,
+    "lon": 15.52566,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 61.93571,
+    "lon": 15.52946,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 61.93641,
+    "lon": 15.52955,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.93501,
+    "lon": 15.52937,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 61.9356,
+    "lon": 15.53318,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 61.93629,
+    "lon": 15.53306,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.93491,
+    "lon": 15.5333,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 61.93574,
+    "lon": 15.53689,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 61.93643,
+    "lon": 15.53677,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.93505,
+    "lon": 15.53701,
+    "jordart": "Isälvssediment"
+   }
+  ],
+  "banks": {
+   "Vatten": 5,
+   "Isälvssediment": 5
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1122": {
+  "name": "Karsefors",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 56.49873,
+    "lon": 13.11937,
+    "jordart": "Postglacial sand"
+   },
+   {
+    "role": "left",
+    "lat": 56.49796,
+    "lon": 13.12146,
+    "jordart": "Postglacial sand"
+   },
+   {
+    "role": "right",
+    "lat": 56.4995,
+    "lon": 13.11728,
+    "jordart": "Sandig morän"
+   },
+   {
+    "role": "centre",
+    "lat": 56.49723,
+    "lon": 13.11754,
+    "jordart": "Postglacial sand"
+   },
+   {
+    "role": "left",
+    "lat": 56.49632,
+    "lon": 13.11944,
+    "jordart": "Postglacial sand"
+   },
+   {
+    "role": "right",
+    "lat": 56.49814,
+    "lon": 13.11564,
+    "jordart": "Svallsediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 56.49591,
+    "lon": 13.11547,
+    "jordart": "Urberg"
+   },
+   {
+    "role": "left",
+    "lat": 56.49477,
+    "lon": 13.11691,
+    "jordart": "Postglacial sand"
+   },
+   {
+    "role": "right",
+    "lat": 56.49705,
+    "lon": 13.11403,
+    "jordart": "Sandig morän"
+   },
+   {
+    "role": "centre",
+    "lat": 56.4949,
+    "lon": 13.11286,
+    "jordart": "Postglacial sand"
+   },
+   {
+    "role": "left",
+    "lat": 56.49351,
+    "lon": 13.11294,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 56.49629,
+    "lon": 13.11278,
+    "jordart": "Sandig morän"
+   },
+   {
+    "role": "centre",
+    "lat": 56.49485,
+    "lon": 13.10994,
+    "jordart": "Sandig morän"
+   },
+   {
+    "role": "left",
+    "lat": 56.49356,
+    "lon": 13.10901,
+    "jordart": "Svallsediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 56.49614,
+    "lon": 13.11087,
+    "jordart": "Sandig morän"
+   },
+   {
+    "role": "centre",
+    "lat": 56.4955,
+    "lon": 13.10698,
+    "jordart": "Svallsediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 56.49421,
+    "lon": 13.10605,
+    "jordart": "Svallsediment, grus"
+   },
+   {
+    "role": "right",
+    "lat": 56.49679,
+    "lon": 13.10791,
+    "jordart": "Svämsediment, sand"
+   }
+  ],
+  "banks": {
+   "Sandig morän": 4,
+   "Postglacial sand": 3,
+   "Svallsediment, grus": 3,
+   "Vatten": 1,
+   "Svämsediment, sand": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1198": {
+  "name": "Parteboda",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 62.51563,
+    "lon": 15.69092,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 62.5162,
+    "lon": 15.69191,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 62.51506,
+    "lon": 15.68993,
+    "jordart": "Silt"
+   },
+   {
+    "role": "centre",
+    "lat": 62.51445,
+    "lon": 15.6941,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 62.51518,
+    "lon": 15.69429,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 62.51372,
+    "lon": 15.69391,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.51426,
+    "lon": 15.69759,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.51499,
+    "lon": 15.69754,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 62.51353,
+    "lon": 15.69764,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 62.51431,
+    "lon": 15.70138,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.51493,
+    "lon": 15.70054,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.51369,
+    "lon": 15.70222,
+    "jordart": "Silt"
+   },
+   {
+    "role": "centre",
+    "lat": 62.5153,
+    "lon": 15.70483,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.51592,
+    "lon": 15.70399,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 62.51468,
+    "lon": 15.70567,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Morän": 4,
+   "Vatten": 3,
+   "Silt": 2,
+   "Isälvssediment, grus": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1217": {
+  "name": "Öjeforsen",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 62.49195,
+    "lon": 16.11947,
+    "jordart": "Lera"
+   },
+   {
+    "role": "left",
+    "lat": 62.49523,
+    "lon": 16.11737,
+    "jordart": "Lera"
+   },
+   {
+    "role": "right",
+    "lat": 62.48867,
+    "lon": 16.12157,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 62.49251,
+    "lon": 16.12357,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 62.4958,
+    "lon": 16.12562,
+    "jordart": "Lera"
+   },
+   {
+    "role": "right",
+    "lat": 62.48922,
+    "lon": 16.12152,
+    "jordart": "Lera"
+   },
+   {
+    "role": "centre",
+    "lat": 62.49201,
+    "lon": 16.12733,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.49505,
+    "lon": 16.13071,
+    "jordart": "Lera"
+   },
+   {
+    "role": "right",
+    "lat": 62.48897,
+    "lon": 16.12395,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 62.49119,
+    "lon": 16.13079,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.49458,
+    "lon": 16.13171,
+    "jordart": "Lera"
+   },
+   {
+    "role": "right",
+    "lat": 62.4878,
+    "lon": 16.12987,
+    "jordart": "Lera"
+   },
+   {
+    "role": "centre",
+    "lat": 62.49099,
+    "lon": 16.13426,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.49438,
+    "lon": 16.13518,
+    "jordart": "Lera"
+   },
+   {
+    "role": "right",
+    "lat": 62.4876,
+    "lon": 16.13334,
+    "jordart": "Lera"
+   }
+  ],
+  "banks": {
+   "Lera": 8,
+   "Morän": 2
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1218": {
+  "name": "Asele",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 64.1002,
+    "lon": 17.28396,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.09945,
+    "lon": 17.2845,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.10095,
+    "lon": 17.28342,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 64.09965,
+    "lon": 17.27991,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.09886,
+    "lon": 17.28007,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 64.10044,
+    "lon": 17.27975,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 64.09949,
+    "lon": 17.2759,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 64.09871,
+    "lon": 17.27564,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 64.10027,
+    "lon": 17.27616,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 64.09974,
+    "lon": 17.27191,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 64.09899,
+    "lon": 17.27133,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 64.10049,
+    "lon": 17.27249,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.10032,
+    "lon": 17.26796,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 64.09957,
+    "lon": 17.26738,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 64.10107,
+    "lon": 17.26854,
+    "jordart": "Älvsediment, sand"
+   }
+  ],
+  "banks": {
+   "Älvsediment, sand": 5,
+   "Vatten": 4,
+   "Berg": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1240": {
+  "name": "Dabbsjö",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 64.60711,
+    "lon": 15.46395,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.60737,
+    "lon": 15.46532,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.60685,
+    "lon": 15.46258,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.60549,
+    "lon": 15.46562,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.60579,
+    "lon": 15.46695,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.60519,
+    "lon": 15.46429,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.60387,
+    "lon": 15.46761,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.60425,
+    "lon": 15.46883,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.60349,
+    "lon": 15.46639,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.60238,
+    "lon": 15.4701,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.60254,
+    "lon": 15.47156,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.60222,
+    "lon": 15.46864,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.60076,
+    "lon": 15.47107,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.60092,
+    "lon": 15.47253,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.6006,
+    "lon": 15.46961,
+    "jordart": null
+   }
+  ],
+  "banks": {},
+  "no_data": 15,
+  "errors": 0
+ },
+ "h1287": {
+  "name": "Vittjärv",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 65.84544,
+    "lon": 21.56132,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 65.8465,
+    "lon": 21.56104,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 65.84438,
+    "lon": 21.5616,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 65.84564,
+    "lon": 21.56592,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "left",
+    "lat": 65.84667,
+    "lon": 21.56658,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 65.84461,
+    "lon": 21.56526,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 65.84522,
+    "lon": 21.56983,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 65.84592,
+    "lon": 21.5718,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 65.84452,
+    "lon": 21.56786,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 65.8439,
+    "lon": 21.57263,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 65.84436,
+    "lon": 21.57497,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 65.84344,
+    "lon": 21.57029,
+    "jordart": "Älvsediment, grovsilt--finsand"
+   },
+   {
+    "role": "centre",
+    "lat": 65.84228,
+    "lon": 21.57454,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 65.84274,
+    "lon": 21.57688,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 65.84182,
+    "lon": 21.5722,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Vatten": 8,
+   "Älvsediment, grovsilt--finsand": 2
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1338": {
+  "name": "Halvfari",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 62.41654,
+    "lon": 13.52976,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 62.41705,
+    "lon": 13.52965,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.41603,
+    "lon": 13.52987,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 62.41671,
+    "lon": 13.53351,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 62.41722,
+    "lon": 13.53361,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.4162,
+    "lon": 13.53341,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 62.41656,
+    "lon": 13.53729,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 62.41703,
+    "lon": 13.53777,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.41609,
+    "lon": 13.53681,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 62.4158,
+    "lon": 13.5407,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.4161,
+    "lon": 13.5416,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.4155,
+    "lon": 13.5398,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 62.41427,
+    "lon": 13.54311,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.41457,
+    "lon": 13.54401,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 62.41397,
+    "lon": 13.54221,
+    "jordart": "Älvsediment, sand"
+   }
+  ],
+  "banks": {
+   "Älvsediment, sand": 6,
+   "Vatten": 4
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1351": {
+  "name": "Hällforsens",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 64.58249,
+    "lon": 18.68996,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.58348,
+    "lon": 18.6944,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 64.5815,
+    "lon": 18.68552,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 64.58091,
+    "lon": 18.69187,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.58206,
+    "lon": 18.6961,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.57976,
+    "lon": 18.68764,
+    "jordart": "Isälvssediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.57933,
+    "lon": 18.6942,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.58027,
+    "lon": 18.69871,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.57839,
+    "lon": 18.68969,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 64.57783,
+    "lon": 18.69589,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.57956,
+    "lon": 18.69886,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.5761,
+    "lon": 18.69292,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 64.5768,
+    "lon": 18.69915,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.57859,
+    "lon": 18.70193,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.57501,
+    "lon": 18.69637,
+    "jordart": "Isälvssediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 64.57577,
+    "lon": 18.70275,
+    "jordart": "Isälvssediment, sand"
+   },
+   {
+    "role": "left",
+    "lat": 64.57756,
+    "lon": 18.70553,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.57398,
+    "lon": 18.69997,
+    "jordart": "Isälvssediment, sand"
+   }
+  ],
+  "banks": {
+   "Vatten": 7,
+   "Isälvssediment, sand": 3,
+   "Morän": 2
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1355": {
+  "name": "Näs",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 60.1745,
+    "lon": 16.48151,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.17502,
+    "lon": 16.48154,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.17398,
+    "lon": 16.48148,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 60.17444,
+    "lon": 16.48529,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.17488,
+    "lon": 16.48471,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.174,
+    "lon": 16.48587,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 60.17544,
+    "lon": 16.48831,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.17581,
+    "lon": 16.48757,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.17507,
+    "lon": 16.48905,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 60.17662,
+    "lon": 16.49073,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.17694,
+    "lon": 16.4899,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.1763,
+    "lon": 16.49156,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 60.17808,
+    "lon": 16.49298,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.1784,
+    "lon": 16.49215,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.17776,
+    "lon": 16.49381,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Vatten": 9,
+   "Morän": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1382": {
+  "name": "Matfors",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 62.29147,
+    "lon": 17.34314,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.29092,
+    "lon": 17.34409,
+    "jordart": "Silt"
+   },
+   {
+    "role": "right",
+    "lat": 62.29202,
+    "lon": 17.34219,
+    "jordart": "Älvsediment"
+   },
+   {
+    "role": "centre",
+    "lat": 62.2904,
+    "lon": 17.34028,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.28976,
+    "lon": 17.34091,
+    "jordart": "Silt"
+   },
+   {
+    "role": "right",
+    "lat": 62.29104,
+    "lon": 17.33965,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.28965,
+    "lon": 17.33677,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.28919,
+    "lon": 17.33791,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 62.29011,
+    "lon": 17.33563,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.28837,
+    "lon": 17.33436,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.28851,
+    "lon": 17.33585,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 62.28823,
+    "lon": 17.33287,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.28697,
+    "lon": 17.33496,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.28735,
+    "lon": 17.33624,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.28659,
+    "lon": 17.33368,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 62.2855,
+    "lon": 17.33696,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.28588,
+    "lon": 17.33824,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 62.28512,
+    "lon": 17.33568,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Vatten": 5,
+   "Älvsediment, sand": 4,
+   "Silt": 2,
+   "Älvsediment": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1383": {
+  "name": "Volgsjöfors",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 64.30966,
+    "lon": 15.72221,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.3119,
+    "lon": 15.73345,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.30742,
+    "lon": 15.71097,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.30804,
+    "lon": 15.72393,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.31137,
+    "lon": 15.73363,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.30471,
+    "lon": 15.71423,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.30668,
+    "lon": 15.72641,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.30986,
+    "lon": 15.73637,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.3035,
+    "lon": 15.71645,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.30532,
+    "lon": 15.72872,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.30692,
+    "lon": 15.74052,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.30372,
+    "lon": 15.71692,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.3037,
+    "lon": 15.72989,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.30661,
+    "lon": 15.74028,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.30079,
+    "lon": 15.7195,
+    "jordart": null
+   },
+   {
+    "role": "centre",
+    "lat": 64.30221,
+    "lon": 15.73211,
+    "jordart": null
+   },
+   {
+    "role": "left",
+    "lat": 64.30512,
+    "lon": 15.7425,
+    "jordart": null
+   },
+   {
+    "role": "right",
+    "lat": 64.2993,
+    "lon": 15.72172,
+    "jordart": null
+   }
+  ],
+  "banks": {},
+  "no_data": 18,
+  "errors": 0
+ },
+ "h1389": {
+  "name": "Alfta",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 61.34432,
+    "lon": 16.00677,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 61.34466,
+    "lon": 16.00686,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 61.34398,
+    "lon": 16.00668,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 61.34409,
+    "lon": 16.01069,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 61.34441,
+    "lon": 16.01097,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 61.34377,
+    "lon": 16.01041,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 61.34342,
+    "lon": 16.01403,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 61.34373,
+    "lon": 16.01433,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 61.34311,
+    "lon": 16.01373,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 61.34268,
+    "lon": 16.01737,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 61.34296,
+    "lon": 16.01778,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 61.3424,
+    "lon": 16.01696,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 61.34155,
+    "lon": 16.0207,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 61.34183,
+    "lon": 16.02111,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 61.34127,
+    "lon": 16.02029,
+    "jordart": "Morän"
+   }
+  ],
+  "banks": {
+   "Morän": 10
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1436": {
+  "name": "Parki",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 66.82837,
+    "lon": 18.97077,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.82925,
+    "lon": 18.97156,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 66.82749,
+    "lon": 18.96998,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 66.82779,
+    "lon": 18.97492,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.82869,
+    "lon": 18.97555,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 66.82689,
+    "lon": 18.97429,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 66.8273,
+    "lon": 18.9794,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.82823,
+    "lon": 18.97913,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 66.82637,
+    "lon": 18.97967,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 66.8275,
+    "lon": 18.98383,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.82843,
+    "lon": 18.98369,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 66.82657,
+    "lon": 18.98397,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 66.8276,
+    "lon": 18.98826,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 66.82852,
+    "lon": 18.98781,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "right",
+    "lat": 66.82668,
+    "lon": 18.98871,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 66.82796,
+    "lon": 18.99301,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "left",
+    "lat": 66.82888,
+    "lon": 18.99256,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "right",
+    "lat": 66.82704,
+    "lon": 18.99346,
+    "jordart": "Isälvssediment"
+   }
+  ],
+  "banks": {
+   "Vatten": 9,
+   "Isälvssediment": 3
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1526": {
+  "name": "Bullerforsen",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 60.50644,
+    "lon": 15.43899,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.50662,
+    "lon": 15.44129,
+    "jordart": "Glacial silt"
+   },
+   {
+    "role": "right",
+    "lat": 60.50626,
+    "lon": 15.43669,
+    "jordart": "Glacial silt"
+   },
+   {
+    "role": "centre",
+    "lat": 60.50455,
+    "lon": 15.43961,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.50455,
+    "lon": 15.44194,
+    "jordart": "Glacial silt"
+   },
+   {
+    "role": "right",
+    "lat": 60.50455,
+    "lon": 15.43728,
+    "jordart": "Glacial silt"
+   },
+   {
+    "role": "centre",
+    "lat": 60.50267,
+    "lon": 15.4396,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.50284,
+    "lon": 15.44191,
+    "jordart": "Svämsediment, sand"
+   },
+   {
+    "role": "right",
+    "lat": 60.5025,
+    "lon": 15.43729,
+    "jordart": "Glacial silt"
+   },
+   {
+    "role": "centre",
+    "lat": 60.50092,
+    "lon": 15.44013,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.50144,
+    "lon": 15.44221,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.5004,
+    "lon": 15.43805,
+    "jordart": "Glacial silt"
+   },
+   {
+    "role": "centre",
+    "lat": 60.49929,
+    "lon": 15.44183,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.49981,
+    "lon": 15.44391,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.49877,
+    "lon": 15.43975,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Glacial silt": 6,
+   "Vatten": 3,
+   "Svämsediment, sand": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1568": {
+  "name": "Blybergs kraftverk",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 61.14445,
+    "lon": 14.1491,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 61.14473,
+    "lon": 14.14997,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 61.14417,
+    "lon": 14.14823,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 61.14285,
+    "lon": 14.15133,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 61.14321,
+    "lon": 14.15207,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.14249,
+    "lon": 14.15059,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 61.14152,
+    "lon": 14.15413,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 61.14188,
+    "lon": 14.15487,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.14116,
+    "lon": 14.15339,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 61.14032,
+    "lon": 14.15667,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 61.14071,
+    "lon": 14.15735,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.13993,
+    "lon": 14.15599,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 61.13917,
+    "lon": 14.15949,
+    "jordart": "Isälvssediment, grus"
+   },
+   {
+    "role": "left",
+    "lat": 61.13956,
+    "lon": 14.16017,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.13878,
+    "lon": 14.15881,
+    "jordart": "Isälvssediment, grus"
+   }
+  ],
+  "banks": {
+   "Isälvssediment, grus": 5,
+   "Vatten": 4,
+   "Berg": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1578": {
+  "name": "Landafors",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 61.25918,
+    "lon": 16.64922,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 61.25993,
+    "lon": 16.65019,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.25843,
+    "lon": 16.64825,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 61.25827,
+    "lon": 16.65225,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 61.25901,
+    "lon": 16.65322,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.25753,
+    "lon": 16.65128,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "centre",
+    "lat": 61.25719,
+    "lon": 16.65582,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 61.25799,
+    "lon": 16.65659,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.25639,
+    "lon": 16.65505,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 61.25639,
+    "lon": 16.65942,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 61.25726,
+    "lon": 16.65968,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.25552,
+    "lon": 16.65916,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 61.25614,
+    "lon": 16.66304,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 61.25701,
+    "lon": 16.6633,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.25527,
+    "lon": 16.66278,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Vatten": 8,
+   "Isälvssediment": 2
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1596": {
+  "name": "Motala",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 58.55694,
+    "lon": 15.08627,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 58.56365,
+    "lon": 15.08045,
+    "jordart": "Sandig morän"
+   },
+   {
+    "role": "right",
+    "lat": 58.55023,
+    "lon": 15.09209,
+    "jordart": "Glacial lera"
+   },
+   {
+    "role": "centre",
+    "lat": 58.55773,
+    "lon": 15.08962,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 58.56499,
+    "lon": 15.08724,
+    "jordart": "Postglacial silt"
+   },
+   {
+    "role": "right",
+    "lat": 58.55047,
+    "lon": 15.092,
+    "jordart": "Glacial lera"
+   },
+   {
+    "role": "centre",
+    "lat": 58.55803,
+    "lon": 15.09298,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 58.5653,
+    "lon": 15.09075,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 58.55076,
+    "lon": 15.09521,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 58.55831,
+    "lon": 15.09633,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 58.56432,
+    "lon": 15.08816,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 58.5523,
+    "lon": 15.1045,
+    "jordart": "Sandig morän"
+   },
+   {
+    "role": "centre",
+    "lat": 58.55938,
+    "lon": 15.09922,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 58.56539,
+    "lon": 15.09105,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 58.55337,
+    "lon": 15.10739,
+    "jordart": "Sandig morän"
+   }
+  ],
+  "banks": {
+   "Vatten": 4,
+   "Sandig morän": 3,
+   "Glacial lera": 2,
+   "Postglacial silt": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1646": {
+  "name": "Lottefors",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 61.42349,
+    "lon": 16.41962,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 61.42553,
+    "lon": 16.42362,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 61.42145,
+    "lon": 16.41562,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 61.42219,
+    "lon": 16.42251,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 61.42406,
+    "lon": 16.42686,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 61.42032,
+    "lon": 16.41816,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "centre",
+    "lat": 61.42084,
+    "lon": 16.42504,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 61.42107,
+    "lon": 16.43086,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 61.42061,
+    "lon": 16.41922,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 61.41923,
+    "lon": 16.42532,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 61.41898,
+    "lon": 16.43114,
+    "jordart": "Morän"
+   },
+   {
+    "role": "right",
+    "lat": 61.41948,
+    "lon": 16.4195,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 61.41748,
+    "lon": 16.42499,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 61.41723,
+    "lon": 16.43081,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 61.41773,
+    "lon": 16.41917,
+    "jordart": "Lera--silt"
+   }
+  ],
+  "banks": {
+   "Morän": 6,
+   "Lera--silt": 2,
+   "Älvsediment, sand": 1,
+   "Vatten": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1665": {
+  "name": "Skogaby",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 56.51886,
+    "lon": 13.18043,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "left",
+    "lat": 56.5168,
+    "lon": 13.17987,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "right",
+    "lat": 56.52092,
+    "lon": 13.18099,
+    "jordart": "Blockmark"
+   },
+   {
+    "role": "centre",
+    "lat": 56.5191,
+    "lon": 13.1775,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 56.51716,
+    "lon": 13.1789,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "right",
+    "lat": 56.52104,
+    "lon": 13.1761,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 56.51846,
+    "lon": 13.1746,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 56.51654,
+    "lon": 13.17607,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "right",
+    "lat": 56.52038,
+    "lon": 13.17313,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 56.51779,
+    "lon": 13.17171,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 56.51597,
+    "lon": 13.17357,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "right",
+    "lat": 56.51961,
+    "lon": 13.16985,
+    "jordart": "Svämsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 56.51689,
+    "lon": 13.16882,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 56.51493,
+    "lon": 13.17013,
+    "jordart": "Isälvssediment"
+   },
+   {
+    "role": "right",
+    "lat": 56.51885,
+    "lon": 13.16751,
+    "jordart": "Älvsediment, grus"
+   },
+   {
+    "role": "centre",
+    "lat": 56.5163,
+    "lon": 13.16593,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "left",
+    "lat": 56.51434,
+    "lon": 13.16724,
+    "jordart": "Sandig morän"
+   },
+   {
+    "role": "right",
+    "lat": 56.51826,
+    "lon": 13.16462,
+    "jordart": "Isälvssediment"
+   }
+  ],
+  "banks": {
+   "Isälvssediment": 6,
+   "Älvsediment, grus": 2,
+   "Blockmark": 1,
+   "Älvsediment, sand": 1,
+   "Svämsediment, sand": 1,
+   "Sandig morän": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1669": {
+  "name": "Sils",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 63.32486,
+    "lon": 14.58723,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.3256,
+    "lon": 14.58859,
+    "jordart": "Fyllning"
+   },
+   {
+    "role": "right",
+    "lat": 63.32412,
+    "lon": 14.58587,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "centre",
+    "lat": 63.32364,
+    "lon": 14.59054,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.32438,
+    "lon": 14.59191,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.3229,
+    "lon": 14.58917,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.32263,
+    "lon": 14.59325,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.32343,
+    "lon": 14.59443,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.32183,
+    "lon": 14.59207,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "centre",
+    "lat": 63.32165,
+    "lon": 14.59656,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.32256,
+    "lon": 14.59722,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.32074,
+    "lon": 14.5959,
+    "jordart": "Moränlera eller lerig morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.3211,
+    "lon": 14.60031,
+    "jordart": "Moränlera eller lerig morän"
+   },
+   {
+    "role": "left",
+    "lat": 63.32175,
+    "lon": 14.60188,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.32045,
+    "lon": 14.59874,
+    "jordart": "Moränlera eller lerig morän"
+   },
+   {
+    "role": "centre",
+    "lat": 63.31981,
+    "lon": 14.60297,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 63.32046,
+    "lon": 14.60454,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 63.31916,
+    "lon": 14.6014,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Vatten": 6,
+   "Lera--silt": 2,
+   "Moränlera eller lerig morän": 2,
+   "Fyllning": 1,
+   "Morän": 1
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1670": {
+  "name": "Mockfjärd",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 60.51584,
+    "lon": 14.99368,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "left",
+    "lat": 60.51646,
+    "lon": 14.99317,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.51522,
+    "lon": 14.99419,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "centre",
+    "lat": 60.51653,
+    "lon": 14.99718,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "left",
+    "lat": 60.51717,
+    "lon": 14.99678,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.51589,
+    "lon": 14.99758,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "centre",
+    "lat": 60.51707,
+    "lon": 15.00073,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "left",
+    "lat": 60.51774,
+    "lon": 15.00069,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.5164,
+    "lon": 15.00077,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "centre",
+    "lat": 60.51712,
+    "lon": 15.00401,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "left",
+    "lat": 60.51778,
+    "lon": 15.00423,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.51646,
+    "lon": 15.00379,
+    "jordart": "Lera--silt"
+   },
+   {
+    "role": "centre",
+    "lat": 60.51684,
+    "lon": 15.00756,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 60.5175,
+    "lon": 15.00778,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 60.51618,
+    "lon": 15.00734,
+    "jordart": "Lera--silt"
+   }
+  ],
+  "banks": {
+   "Vatten": 5,
+   "Lera--silt": 5
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1699": {
+  "name": "Hermansboda",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 62.54143,
+    "lon": 15.84898,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.54203,
+    "lon": 15.84957,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.54083,
+    "lon": 15.84839,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.54065,
+    "lon": 15.85274,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.54121,
+    "lon": 15.85351,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.54009,
+    "lon": 15.85197,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.53963,
+    "lon": 15.85621,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.54015,
+    "lon": 15.85709,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.53911,
+    "lon": 15.85533,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.53848,
+    "lon": 15.85939,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.53912,
+    "lon": 15.85978,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.53784,
+    "lon": 15.859,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "centre",
+    "lat": 62.53803,
+    "lon": 15.86287,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.53867,
+    "lon": 15.86326,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.53739,
+    "lon": 15.86248,
+    "jordart": "Vatten"
+   }
+  ],
+  "banks": {
+   "Vatten": 10
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1798": {
+  "name": "Viforsens",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 62.30603,
+    "lon": 17.17705,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.30671,
+    "lon": 17.17747,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.30535,
+    "lon": 17.17663,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 62.30552,
+    "lon": 17.18083,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.30621,
+    "lon": 17.18052,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.30483,
+    "lon": 17.18114,
+    "jordart": "Älvsediment, sand"
+   },
+   {
+    "role": "centre",
+    "lat": 62.30586,
+    "lon": 17.18433,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.30644,
+    "lon": 17.18347,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.30528,
+    "lon": 17.18519,
+    "jordart": "Älvsediment"
+   },
+   {
+    "role": "centre",
+    "lat": 62.3069,
+    "lon": 17.18759,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 62.30761,
+    "lon": 17.18749,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.30619,
+    "lon": 17.18769,
+    "jordart": "Älvsediment"
+   },
+   {
+    "role": "centre",
+    "lat": 62.30702,
+    "lon": 17.19136,
+    "jordart": "Älvsediment"
+   },
+   {
+    "role": "left",
+    "lat": 62.30773,
+    "lon": 17.19126,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 62.30631,
+    "lon": 17.19146,
+    "jordart": "Älvsediment"
+   }
+  ],
+  "banks": {
+   "Vatten": 5,
+   "Älvsediment": 3,
+   "Älvsediment, sand": 2
+  },
+  "no_data": 0,
+  "errors": 0
+ },
+ "h1967": {
+  "name": "Balforsens krv",
+  "points": [
+   {
+    "role": "centre",
+    "lat": 64.65386,
+    "lon": 18.48619,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 64.65451,
+    "lon": 18.48715,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 64.65321,
+    "lon": 18.48523,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 64.6529,
+    "lon": 18.48974,
+    "jordart": "Morän"
+   },
+   {
+    "role": "left",
+    "lat": 64.65364,
+    "lon": 18.49027,
+    "jordart": "Berg"
+   },
+   {
+    "role": "right",
+    "lat": 64.65216,
+    "lon": 18.48921,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 64.6524,
+    "lon": 18.49356,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 64.65314,
+    "lon": 18.49407,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.65166,
+    "lon": 18.49305,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 64.65193,
+    "lon": 18.49727,
+    "jordart": "Berg"
+   },
+   {
+    "role": "left",
+    "lat": 64.65258,
+    "lon": 18.49823,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.65128,
+    "lon": 18.49631,
+    "jordart": "Berg"
+   },
+   {
+    "role": "centre",
+    "lat": 64.651,
+    "lon": 18.5007,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.65147,
+    "lon": 18.50211,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.65053,
+    "lon": 18.49929,
+    "jordart": "Morän"
+   },
+   {
+    "role": "centre",
+    "lat": 64.64949,
+    "lon": 18.50346,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "left",
+    "lat": 64.64996,
+    "lon": 18.50487,
+    "jordart": "Vatten"
+   },
+   {
+    "role": "right",
+    "lat": 64.64902,
+    "lon": 18.50205,
+    "jordart": "Morän"
+   }
+  ],
+  "banks": {
+   "Berg": 4,
+   "Morän": 4,
+   "Vatten": 4
+  },
+  "no_data": 0,
+  "errors": 0
+ }
+}

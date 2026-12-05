@@ -29,6 +29,7 @@ OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "docs" / "data" / "resu
 GEOM_JSON = ROOT / "docs" / "data" / "geometry.json"
 HEADS_CSV = ROOT / "data" / "heads.csv"   # verified heads (id, head_m, source) – used before JRC and SWORD
 FLOW15_JSON = ROOT / "data" / "flow_15min.json"   # Q50/Q95 from SMHI 15-minute values (smhi_15min.py)
+SGU_JSON = ROOT / "docs" / "data" / "sgu_summary.json"        # deposits beside the river (fetch_sgu.py)
 AUTO_JSON = ROOT / "docs" / "data" / "auto_channels.json"   # channels from OSM water areas (osm_channels.py)
 EDITS_JSON = ROOT / "docs" / "data" / "edits.json"   # {site_id: {off: [dx, dy] m, widths: [[d, left, right], ...]}}
 WIDTH_STEP_M = 10            # the width profile is sampled every 10 m when taking the median
@@ -129,7 +130,7 @@ def monte_carlo(site, rng):
         u["B_rel"] = site["B_rel"]
     N = CONFIG["n_draws"]
     draws = {
-        "n": rng.uniform(*u["n"], N),
+        "n": rng.uniform(*(site.get("n_range") or u["n"]), N),
         "B": site["B"] * rng.uniform(1 - u["B_rel"], 1 + u["B_rel"], N),
         "S": (rng.uniform(*site["S_range"], N) if site.get("S_range")
               else site["S"] * rng.uniform(1 - u["S_rel"], 1 + u["S_rel"], N)),
@@ -157,7 +158,7 @@ def monte_carlo(site, rng):
         y, target = margin, "the margin to the criteria"   # every draw gives the same pass/fail
     sens = {p: first_order_index(draws[p], y) for p in PARAMS}
     tot = sum(sens.values())
-    n_mid = sum(CONFIG["uncertainty"]["n"]) / 2
+    n_mid = sum(site.get("n_range") or CONFIG["uncertainty"]["n"]) / 2
     h95_nom = float(solve_depth(site["Q95"], site["B"], site["S"], n_mid))
     h50_nom = float(solve_depth(site["Q50"], site["B"], site["S"], n_mid))
     return {
@@ -235,6 +236,23 @@ def p_width_ok(B, b_rel, max_width):
     if hi <= lo:
         return 1.0 if B <= max_width else 0.0
     return float(min(1.0, max(0.0, (max_width - lo) / (hi - lo))))
+
+
+def bed_from_deposits(summary):
+    """From the SGU deposits beside the river: Manning n range, stability factor and a label.
+    A group (coarse = bedrock/till/gravel, sand, fine = silt/clay) that makes up at least bed.dominant_share of
+    the land points sets n; otherwise the default range is kept. The stability factor only drops for sand/silt
+    banks: 1 - bed_penalty x (share of sand and silt/clay) - a bed that can scour and fill in will not hold a
+    5 m deep, 1.3 m/s zone for long. No soil-map data or fill only: no change."""
+    groups = (summary or {}).get("groups") or {}
+    cfg = CONFIG["bed"]
+    n_range, label = None, None
+    for g, share in groups.items():
+        if g in cfg["n_by_deposit"] and share >= cfg["dominant_share"]:
+            n_range, label = cfg["n_by_deposit"][g], g
+    soft_share = groups.get("sand", 0) + groups.get("fine", 0)
+    factor = 1 - CONFIG["soft"]["bed_penalty"] * soft_share
+    return n_range, round(factor, 3), label
 
 
 def classify(p):
@@ -479,12 +497,14 @@ def main():
     auto = json.loads(AUTO_JSON.read_text(encoding="utf-8")) if AUTO_JSON.exists() else {}
     dem = json.loads(DEM_JSON.read_text(encoding="utf-8")) if DEM_JSON.exists() else {}
     n_mid = sum(CONFIG["uncertainty"]["n"]) / 2
+    sgu = json.loads(SGU_JSON.read_text(encoding="utf-8")) if SGU_JSON.exists() else {}
     print(f"  website edits for {len(edits)} sites, automatic OSM channels for {len(auto)}, "
           f"ground-model profiles for {len(dem)}")
 
     for site in load_sites():
         # edits from the website: the reach moved onto the river and banks set along it
         site["B_sword"] = site["B"]
+        site["n_range"], site["bed_factor"], site["bed_group"] = bed_from_deposits(sgu.get(site["id"]))
         is_auto = not edits.get(site["id"]) and site["id"] in auto
         e = edits.get(site["id"]) or auto.get(site["id"]) or {}
         # one channel in the flat form, or several as "channels" (e.g. tailrace and old riverbed)
@@ -782,7 +802,11 @@ def main():
             "tier": tier if k == "uncertain" else None,
             "P_best": round(p_best, 3) if p_best is not None else None,
             "P_width": round(p_w, 3) if p_w is not None else None,
-            "soft_score": round(p_best * p_w, 3) if (p_best is not None and p_w is not None) else None,
+            "soft_score": round(p_best * p_w * site["bed_factor"], 3) if (p_best is not None and p_w is not None) else None,
+            "bed_factor": site["bed_factor"],
+            "bed_group": site["bed_group"],
+            "n_range": site["n_range"],
+            "deposits": (sgu.get(site["id"]) or {}).get("text"),
             "mc": mc,
             "duration": {"exceedance_pct": ps, "Q": qs, "source": dc_src},
             "tailrace": tr,

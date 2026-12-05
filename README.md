@@ -67,6 +67,17 @@ python -m http.server 8000 -d docs                         # open http://localho
 5. Classification: P > 0.8 suitable, < 0.2 unsuitable, otherwise uncertain
 6. Next measurement: first-order sensitivity index per parameter (B, S, Q, n, local depth, local velocity)
 
+## Deposits beside the river (SGU)
+
+`pipeline/fetch_sgu.py` reads the SGU soil map (jordarter 1:25 000-1:100 000, layer "Jordart, grundlager") on the
+centreline and both banks at each SWORD node of the 1 km reach and writes `data/sgu_deposits.json` (every point) and
+`docs/data/sgu_summary.json` (share per deposit for the website: factsheet row and table column "Bank deposit").
+It shows the banks, not the bed, and has no coverage for a few northern plants. Two uses (`bed` and `soft.bed_penalty`
+in config.json): where one group (coarse = bedrock/till/gravel, sand, silt/clay) is at least 60 % of the bank points, the
+Monte Carlo draws Manning n from a narrower range (coarse 0.03-0.05, sand 0.02-0.035, silt/clay 0.02-0.03) instead of
+0.025-0.05; and the soft score is multiplied by a bed factor 1 - 0.5 x (share of sand and silt/clay), since a bed that can
+scour and fill in will not hold a 5 m deep, 1.3 m/s zone for long.
+
 ## Soft width criterion
 
 Not a step and nothing is removed. The remaining plants are ranked by score = best-case P(suitable)

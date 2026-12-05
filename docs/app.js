@@ -23,7 +23,7 @@ const css = (name) => getComputedStyle(document.documentElement).getPropertyValu
 const resolve = (c) => c.startsWith("var(") ? css(c.slice(4, -1)) : c;
 const ALL_DESC = "Every plant in the selection before anything has been removed.";
 
-let DATA, GEOM = {}, SAVED = {}, AUTO = {}, map, markers = {}, currentStep = 6;
+let DATA, GEOM = {}, SGU = {}, SAVED = {}, AUTO = {}, map, markers = {}, currentStep = 6;
 let baseLayers, reachLayer = null, reachLegend = null;
 
 // Step at which a site drops out (class unsuitable in step 5 counts as removed there).
@@ -35,7 +35,8 @@ Promise.all([
   fetch("data/geometry.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   fetch("data/edits.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   fetch("data/auto_channels.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-]).then(([data, geom, edits, auto]) => { GEOM = geom; SAVED = edits || {}; AUTO = auto || {}; init(data); });
+  fetch("data/sgu_summary.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+]).then(([data, geom, edits, auto, sgu]) => { SGU = sgu || {}; GEOM = geom; SAVED = edits || {}; AUTO = auto || {}; init(data); });
 // what the screening uses for a plant: edits saved on the website, else the automatic OSM channels
 const baseRecord = id => SAVED[id] || AUTO[id];
 
@@ -300,12 +301,14 @@ function buildSoft() {
   const list = DATA.sites.filter(s => s.soft_rank).sort((a, b) => a.soft_rank - b.soft_rank);
   el.innerHTML = list.map(s => {
     const t = s.tailrace;
+    const dep = s.deposits ? `Banks: ${s.deposits}${s.n_range ? ` · n ${s.n_range[0]}–${s.n_range[1]}` : ""}` : "Banks: no soil-map data";
     const tail = t ? `Tailrace depth ≈ ${fmt(t.h_nominal, 1)} m (${fmt(t.h_p05_p95[0], 1)}–${fmt(t.h_p05_p95[1], 1)}) · turbine flow ${fmt(t.Q_design, 0)} m³/s · head ${fmt(t.head_m, 0)} m (${t.head_source})${t.Q_capped ? ", capped at 2.5 × Q50" : ""}`
                      : "No tailrace estimate (no head)";
     return `<li data-id="${s.id}"><b>${s.name}</b>
     <span class="pill">${s.soft_score === null ? "–" : Math.round(s.soft_score * 100) + " %"}</span>
-    <span class="meta">${classLabel(s)} · width ${fmt(s.B, 0)} m: P(width ≤ ${w} m) = ${fmt(s.P_width)} · P(depth × velocity) = ${fmt(s.P_best)} · P(velocity) = ${fmt(s.mc.P_velocity)}${s.warnings.length ? ` · ⚠ ${s.warnings.length}` : ""}</span>
+    <span class="meta">${classLabel(s)} · width ${fmt(s.B, 0)} m: P(width ≤ ${w} m) = ${fmt(s.P_width)} · P(depth × velocity) = ${fmt(s.P_best)} · P(velocity) = ${fmt(s.mc.P_velocity)}${s.bed_factor < 1 ? ` · soft bed ×${fmt(s.bed_factor)}` : ""}${s.warnings.length ? ` · ⚠ ${s.warnings.length}` : ""}</span>
     <span class="meta">${tail}</span>
+    <span class="meta">${dep}</span>
     <span class="meta">${s.next_measurement ? "Next: " + s.next_measurement.measurement : "Confirm on site"}</span></li>`;
   }).join("");
   el.querySelectorAll("li[data-id]").forEach(li => li.onclick = () => showFactsheet(li.dataset.id, { scroll: "map" }));
@@ -329,7 +332,9 @@ const TABLE_COLS = [
   { h: "P(velocity)", v: s => s.mc?.P_velocity, t: s => fmt(s.mc?.P_velocity), num: true, desc: true },
   { h: "P(suitable)", v: s => s.mc?.P_suitable, t: s => fmt(s.mc?.P_suitable), num: true, desc: true },
   { h: "Promise", v: s => s.promise, t: s => fmt(s.promise), num: true, desc: true },
+  { h: "Bank deposit (SGU)", v: s => (SGU[s.id] || {}).text || "", t: s => (SGU[s.id] || {}).text || "–" },
   { h: "P(width ok)", v: s => s.P_width, t: s => fmt(s.P_width), num: true, desc: true },
+  { h: "Bed factor", v: s => s.bed_factor, t: s => fmt(s.bed_factor), num: true },
   { h: "Soft score", v: s => s.soft_score, t: s => fmt(s.soft_score), num: true, desc: true },
   { h: "Class", v: s => s.class, t: s => `${CLASS[s.class].icon} ${classLabel(s)}` },
   { h: "Removed at step", v: s => outStep(s) ?? 99, t: s => outStep(s) ? outStep(s) + " – " + s.reason : "–", num: true },
@@ -406,6 +411,7 @@ function showFactsheet(id, opts = { scroll: "sheet" }) {
         <h3>Criteria</h3>
         <dl class="kv">
           <dt>Depth basis</dt><dd>${s.depth_basis}</dd>
+          ${SGU[s.id] ? `<dt>Deposits beside the river</dt><dd>${SGU[s.id].text}<br><span class="sub">SGU soil map along the 1 km reach (${SGU[s.id].n} bank points; water and unclassified left out). It shows the banks, not the bed: till, bedrock and gravel suggest a hard, stable bed; sand and silt a bed that can scour and fill in; fill is embankments or the tailrace.</span></dd>` : ""}
           <dt>Mean depth at Q95</dt><dd>${fmt(s.mc.h95_nominal)} m (local requirement ≥ ${fmt(c.min_depth_m, 1)} m)</dd>
           <dt>Local depth, 5–95 %</dt><dd>${fmt(s.mc.h95_p05_p95[0])} – ${fmt(s.mc.h95_p05_p95[1])} m</dd>
           <dt>Mean velocity at Q50</dt><dd>${fmt(s.mc.v50_nominal)} m/s (requirement &gt; ${fmt(c.min_velocity_ms, 1)} m/s)</dd>

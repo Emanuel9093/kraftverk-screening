@@ -11,7 +11,16 @@
     "pool_head_m": 10
   },
   "soft": {
-    "max_width_m": 70
+    "max_width_m": 70,
+    "bed_penalty": 0.5
+  },
+  "bed": {
+    "dominant_share": 0.6,
+    "n_by_deposit": {
+      "coarse": [0.03, 0.05],
+      "sand": [0.02, 0.035],
+      "fine": [0.02, 0.03]
+    }
   },
   "criteria": {
     "min_depth_m": 5.0,
