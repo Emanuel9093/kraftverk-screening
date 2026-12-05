@@ -27,6 +27,7 @@ SHYPE_DIR = ROOT / "data" / "shype"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "docs" / "data" / "results.json"
 GEOM_JSON = ROOT / "docs" / "data" / "geometry.json"
 HEADS_CSV = ROOT / "data" / "heads.csv"   # verified heads (id, head_m, source) – used before JRC and SWORD
+AUTO_JSON = ROOT / "docs" / "data" / "auto_channels.json"   # channels from OSM water areas (osm_channels.py)
 EDITS_JSON = ROOT / "docs" / "data" / "edits.json"   # {site_id: {off: [dx, dy] m, widths: [[d, left, right], ...]}}
 WIDTH_STEP_M = 10            # the width profile is sampled every 10 m when taking the median
 MIN_MANUAL_WIDTHS = 3        # this many manual widths -> the width counts as measured
@@ -335,12 +336,14 @@ def main():
 
     geometry = json.loads(GEOM_JSON.read_text(encoding="utf-8")) if GEOM_JSON.exists() else {}
     edits = load_edits()
-    print(f"  website edits for {len(edits)} sites")
+    auto = json.loads(AUTO_JSON.read_text(encoding="utf-8")) if AUTO_JSON.exists() else {}
+    print(f"  website edits for {len(edits)} sites, automatic OSM channels for {len(auto)}")
 
     for site in load_sites():
         # edits from the website: the reach moved onto the river and banks set along it
         site["B_sword"] = site["B"]
-        e = edits.get(site["id"]) or {}
+        is_auto = not edits.get(site["id"]) and site["id"] in auto
+        e = edits.get(site["id"]) or auto.get(site["id"]) or {}
         # one channel in the flat form, or several as "channels" (e.g. tailrace and old riverbed)
         chans = e.get("channels") or [e]
         ch_w = [sorted((float(d), float(l), float(r)) for d, l, r in c.get("widths", []) if l + r > 0) for c in chans]
@@ -348,16 +351,16 @@ def main():
         c0 = chans[0]
         off = c0.get("off") or [0, 0]
         start = float(c0.get("start") or 0)
-        moved = math.hypot(*off) >= 1 or abs(start) >= 1 or len(chans) > 1
+        moved = (math.hypot(*off) >= 1 or abs(start) >= 1 or len(chans) > 1) and not is_auto
         g = geometry.get(site["id"])
         site["manual_widths"] = [[round(d), round(l, 1), round(r, 1)] for d, l, r in ch_w[0]]
         site["B_source"] = "SWORD (median over 1 km)"
-        if moved and g and g.get("window"):
+        if (moved or (is_auto and abs(start) >= 1)) and g and g.get("window"):
             pts, D, _ = river_line(g)
             lat0, lon0 = point_at(pts, D, start)
             site["lat"] = round(lat0 + off[1] / 111320, 5)
             site["lon"] = round(lon0 + off[0] / (111320 * math.cos(math.radians(lat0))), 5)
-            site["outlet_source"] = (f"release point set on the website, {start:.0f} m along the river from the SWORD outlet"
+            site["outlet_source"] = (f"release point {'from the OpenStreetMap water areas' if is_auto else 'set on the website'}, {start:.0f} m along the river from the SWORD outlet"
                                      + (f" and shifted {math.hypot(*off):.0f} m" if math.hypot(*off) >= 1 else ""))
         site["edited_by"] = e.get("by", "")
         site["edited_at"] = e.get("at", "")
@@ -385,6 +388,22 @@ def main():
                 site["B"] = round(widths[0], 1)
                 site["B_source"] = (f"SWORD + {len(mw)} bank position{'s' if len(mw) != 1 else ''} set on the website (median over the reach)"
                                     if mw else "SWORD along the reach from the release point set on the website")
+        if is_auto and site["B_source"] != "SWORD (median over 1 km)":
+            site["B_source"] = (site["B_source"].replace("set on the website", "found automatically in OpenStreetMap")
+                                + f" – {auto[site['id']].get('auto', '')}; not checked by hand")
+        # suggested 10 x 20 m zones: the narrowest cross-section of each channel (usually deepest and fastest),
+        # ends excluded (strips split or merge there), at least 12 m wide so the 10 m zone fits
+        site["zones"] = []
+        if g and g.get("window"):
+            for ci, (c, w) in enumerate(zip(chans, ch_w)):
+                prof = width_profile(g, w, float(c.get("start") or 0), c.get("len"))
+                if prof is None:
+                    continue
+                xs, ws = prof
+                cand = [(b, x) for x, b in list(zip(xs, ws))[1:-1] if b >= 12]
+                if cand:
+                    b, x = min(cand)
+                    site["zones"].append({"channel": ci + 1, "d": round(float(x)), "width": round(float(b), 1)})
         series = read_series(SHYPE_DIR / f"{site['id']}.csv")
         if series is not None:
             site["Q50"] = float(np.percentile(series, 50))
@@ -393,7 +412,7 @@ def main():
         # wider width uncertainty where SWORD is unreliable or the outlet is not verified
         geo_flags = int(site.get("sword_unreliable") == "1") + int(site.get("outlet_source", "").startswith("nearest"))
         site["B_rel"] = CONFIG["uncertainty"]["B_rel"] + 0.15 * geo_flags if not outlet_checked else None
-        width_measured = all(len(w) >= MIN_MANUAL_WIDTHS for w in ch_w)
+        width_measured = all(len(w) >= MIN_MANUAL_WIDTHS for w in ch_w) and not is_auto
         if width_measured:
             site["B_rel"] = B_REL_MEASURED
         has_data = all(site[k] for k in ("Q50", "B", "S")) and site["Q95"] is not None
@@ -501,6 +520,8 @@ def main():
             "manual_widths": site["manual_widths"],
             "channels": site["channels"],
             "edited_by": site["edited_by"],
+            "auto_channels": is_auto,
+            "zones": site["zones"],
             "edited_at": site["edited_at"],
             "removed_at_step": step,
             "class": k,

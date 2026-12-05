@@ -15,7 +15,7 @@ const css = (name) => getComputedStyle(document.documentElement).getPropertyValu
 const resolve = (c) => c.startsWith("var(") ? css(c.slice(4, -1)) : c;
 const ALL_DESC = "Every plant in the selection before anything has been removed.";
 
-let DATA, GEOM = {}, SAVED = {}, map, markers = {}, currentStep = 6;
+let DATA, GEOM = {}, SAVED = {}, AUTO = {}, map, markers = {}, currentStep = 6;
 let baseLayers, reachLayer = null, reachLegend = null;
 
 // Step at which a site drops out (class unsuitable in step 5 counts as removed there).
@@ -26,7 +26,10 @@ Promise.all([
   fetch("data/results.json", { cache: "no-cache" }).then(r => r.json()),
   fetch("data/geometry.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
   fetch("data/edits.json", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
-]).then(([data, geom, edits]) => { GEOM = geom; SAVED = edits || {}; init(data); });
+  fetch("data/auto_channels.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+]).then(([data, geom, edits, auto]) => { GEOM = geom; SAVED = edits || {}; AUTO = auto || {}; init(data); });
+// what the screening uses for a plant: edits saved on the website, else the automatic OSM channels
+const baseRecord = id => SAVED[id] || AUTO[id];
 
 function init(data) {
   DATA = data;
@@ -446,8 +449,28 @@ function waterIntervals(s, segs) {
   }
   return out;
 }
+const AUTO_NEAR = 150, AUTO_GAP = 150;
+// Release point: water at the SWORD outlet, then a dry stretch, then water again = the first water is the reservoir
+// above the dam; without water at the SWORD outlet the reach starts at the first water downstream.
+function autoStart(segs) {
+  const wet = [];
+  for (let d = 0; d <= edit.D[edit.D.length - 1] - 100; d += AUTO_STEP) {
+    const [x, y] = lineAt(d), [xa, ya] = lineAt(Math.max(edit.D[0], d - 5)), [xb, yb] = lineAt(d + 5);
+    let ux = xb - xa, uy = yb - ya; const n = Math.hypot(ux, uy) || 1;
+    const iv = waterIntervals({ x, y, nx: -uy / n, ny: ux / n }, segs);
+    wet.push([d, iv.some(([a, b]) => a - AUTO_NEAR <= 0 && 0 <= b + AUTO_NEAR)]);
+  }
+  if (!wet.length) return 0;
+  if (!wet[0][1]) { const f = wet.find(w => w[1]); return f ? f[0] : 0; }
+  let gap = null;
+  for (const [d, w] of wet) {
+    if (!w && gap === null) gap = d;
+    else if (w && gap !== null) { if (d - gap >= AUTO_GAP) return d; gap = null; }
+  }
+  return 0;
+}
 function detectChannels(segs) {
-  const a0 = edit.chs[0].start, a1 = Math.min(a0 + edit.reachLen, edit.D[edit.D.length - 1]);
+  const a0 = autoStart(segs), a1 = Math.min(a0 + edit.reachLen, edit.D[edit.D.length - 1]);
   const secs = [];
   for (let d = a0; d <= a1 + 0.01; d += AUTO_STEP) {
     const [x, y] = lineAt(d), [xa, ya] = lineAt(Math.max(edit.D[0], d - 5)), [xb, yb] = lineAt(Math.min(edit.D[edit.D.length - 1], d + 5));
@@ -544,6 +567,16 @@ function nearestAlongLine(x, y) {
     if (!best || dist < best.dist) best = { dist, d: edit.D[i - 1] + (edit.D[i] - edit.D[i - 1]) * t };
   }
   return best ? best.d : 0;
+}
+
+// Narrowest cross-section of each channel that still holds the 10 m wide zone (with 1 m to spare on each side).
+function suggestedZones() {
+  return edit.chs.map((c, i) => withChannel(i, () => {
+    const all = samples(), S = (all.length > 2 ? all.slice(1, -1) : all).filter(s => s.w >= ZONE_WID + 2);   // ends sit where strips split or merge
+    if (!S.length) return null;
+    const s = S.reduce((a, b) => (b.w < a.w ? b : a));
+    return { ch: i, d: s.d, w: s.w, c: s.cll, angle: Math.atan2(-s.nx, s.ny) * 180 / Math.PI };
+  })).filter(Boolean);
 }
 
 function zoneCornersXY(z) {
@@ -746,6 +779,18 @@ function renderEdit() {
   });
   layers.push(endM);
 
+  // suggested 10 × 20 m zones: the narrowest cross-section of every channel (narrow = usually deepest and fastest)
+  const sugg = suggestedZones();
+  sugg.forEach(z => {
+    const corners = zoneCornersXY(z);
+    const r = L.polygon(corners.map(c => xyToLL(c[0], c[1])), { color: ZONE_COLOR, weight: 2, dashArray: "4 3", fillColor: ZONE_COLOR,
+      fillOpacity: 0.35, bubblingMouseEvents: false })
+      .bindTooltip(`Suggested zone${edit.chs.length > 1 ? `, channel ${z.ch + 1}` : ""}: narrowest point, ${Math.round(z.w)} m wide,
+        ${Math.round(z.d - edit.chs[z.ch].start)} m below its start – usually the deepest and fastest water. Click to use it as the zone.`, { sticky: true });
+    r.on("click", () => { if (suppressClick) return; edit.zone = { c: z.c.slice(), angle: z.angle }; edit.align = false; renderEdit(); });
+    layers.push(r);
+  });
+
   // 10 × 20 m zone
   let zoneText = "";
   if (edit.zone) {
@@ -897,7 +942,7 @@ async function saveForEveryone() {
     SAVED = await ghSaveRecord(site.id, empty ? null : rec,
       `Website edit: ${site.name} (${site.jrc_id})${empty ? " reset to SWORD" : ""}`);
     if (edit !== e) return;
-    e.saved = stateFromRecord(SAVED[site.id]);
+    e.saved = stateFromRecord(baseRecord(site.id));
     e.saveMsg = `<b>Saved for everyone.</b> GitHub is rerunning the screening – the new class and ranking show up after a reload in about 2 minutes.`;
   } catch (err) {
     if (edit !== e) return;
@@ -1011,10 +1056,10 @@ function buildChannelRow() {
 function startEdit(s, g) {
   const o = [g.window[0][0], g.window[0][1]], kx = KY * Math.cos(o[0] * Math.PI / 180);
   const view = (() => { try { return JSON.parse(localStorage.getItem("reach:view2") || "{}"); } catch (e) { return {}; } })();
-  const saved = stateFromRecord(SAVED[s.id]);
+  const saved = stateFromRecord(baseRecord(s.id));
   let draft = null;
   try { draft = JSON.parse(localStorage.getItem("draft:" + s.id) || "null"); } catch (e) { /* ignore */ }
-  edit = { site: s, o, kx, saved, ...stateFromRecord(draft || SAVED[s.id]), ai: 0,
+  edit = { site: s, o, kx, saved, ...stateFromRecord(draft || baseRecord(s.id)), ai: 0,
     spacing: view.spacing ?? 30, showWidths: view.showWidths ?? true, align: true, saveMsg: "" };
   bindActiveChannel(edit);
   // the whole SWORD line: upstream part, the 1 km reach and 3 km further down (same as screening.py)
@@ -1053,7 +1098,8 @@ function startEdit(s, g) {
   map.on("zoomend", edit.onZoom);
   buildTools();
   renderEdit();
-  if (!draft && !SAVED[s.id]) autoChannels(true);   // nothing set by hand yet: fit the channels automatically
+  if (!SAVED[s.id] && AUTO[s.id]) { const m = document.getElementById("rt-osm-msg");
+    if (m) m.textContent = `Channels found automatically in OpenStreetMap (${AUTO[s.id].auto}). Check them on the satellite image.`; }
 }
 
 function drawReach(s) {
