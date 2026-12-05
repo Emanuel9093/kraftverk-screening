@@ -303,13 +303,14 @@ const ZONE_COLOR = "#00e5ff";
 const ZONE_LEN = 20, ZONE_WID = 10;              // m, long side along the flow
 const NODE_OVERRIDE_M = 50;                      // a SWORD node this close to a set bank is replaced (as in screening.py)
 const REPO = "Emanuel9093/kraftverk-screening", EDITS_PATH = "docs/data/edits.json";
-let edit = null, editLayer = null, editCtl = null, suppressClick = false, renderQueued = false;
+let edit = null, editLayer = null, suppressClick = false, renderQueued = false;
 
 function clearReach() {
   [reachLayer, editLayer, edit && edit.handle, edit && edit.zoneHandle].forEach(l => l && map.removeLayer(l));
   reachLayer = editLayer = null;
   if (reachLegend) { map.removeControl(reachLegend); reachLegend = null; }
-  if (editCtl) { map.removeControl(editCtl); editCtl = null; }
+  const tools = document.getElementById("reach-tools");
+  if (tools) { tools.hidden = true; tools.innerHTML = ""; }
   if (edit) map.off("zoomend", edit.onZoom);
   edit = null;
 }
@@ -723,13 +724,13 @@ async function saveForEveryone() {
 }
 
 function buildTools() {
-  editCtl = L.control({ position: "topleft" });
-  editCtl.onAdd = () => {
-    const d = L.DomUtil.create("div", "legend reach-legend reach-tools");
-    const open = map.getSize().x >= 700 ? " open" : "";
+  // the panel sits in the side column under "Remaining after each step"
+  {
+    const d = document.getElementById("reach-tools");
+    d.hidden = false;
     const opt = v => `<option value="${v}"${edit.spacing === v ? " selected" : ""}>${v ? v + " m" : "SWORD nodes (~200 m)"}</option>`;
     const login = localStorage.getItem("gh_login");
-    d.innerHTML = `<details${open}><summary><b>Reach tools</b></summary><div class="rt-body">
+    d.innerHTML = `<h2>Reach tools – ${esc(edit.site.name)}</h2><div class="rt-body">
       <label>Measurement every <select id="rt-spacing">${[0, 100, 50, 25, 10].map(opt).join("")}</select></label>
       <label><input type="checkbox" id="rt-widths"${edit.showWidths ? " checked" : ""}> Show width at each measurement</label>
       <div class="sub"><b>✥ = release point:</b> drag it along the river to where the water leaves the plant (e.g. the tunnel mouth).
@@ -763,9 +764,7 @@ function buildTools() {
         <div id="rt-token-msg"></div>
       </div>
       <div class="sub" id="rt-login">${login ? `Saving as ${esc(login)} · <a href="#" id="rt-logout">forget token</a>` : ""}</div>
-    </div></details>`;
-    L.DomEvent.disableClickPropagation(d);
-    L.DomEvent.disableScrollPropagation(d);
+    </div>`;
     const $ = id => d.querySelector("#" + id);
     $("rt-spacing").onchange = e => { edit.spacing = Number(e.target.value); renderEdit(); };
     $("rt-widths").onchange = e => { edit.showWidths = e.target.checked; renderEdit(); };
@@ -797,9 +796,7 @@ function buildTools() {
       localStorage.removeItem("gh_token"); localStorage.removeItem("gh_login");
       $("rt-login").textContent = "Token removed from this browser.";
     });
-    return d;
-  };
-  editCtl.addTo(map);
+  }
   buildChannelRow();
 }
 

@@ -76,14 +76,15 @@ footer { color: var(--ink-2); font-size: 13px; margin-top: 16px; }
 .reach-legend .ln { width: 18px; border-top: 2px dashed #fff; flex: none; }
 .reach-legend .ln.dot { border-top-style: dotted; }
 .leaflet-control-layers { font: inherit; font-size: 13px; }
-.reach-tools { max-width: 280px; }
+.reach-tools .sub { font-size: 13px; margin: 0; }
+.reach-tools label { color: var(--ink); }
 .reach-tools summary { cursor: pointer; }
 .reach-tools .rt-body { display: flex; flex-direction: column; align-items: stretch; gap: 4px; margin-top: 4px; }
 .reach-tools div.sub, .reach-tools #rt-zone-ctl { display: block; }
 .reach-tools [hidden] { display: none !important; }
-.reach-tools label { display: flex; align-items: center; gap: 6px; font-size: 12px; }
-.reach-tools select, .reach-tools input[type=range] { font: inherit; font-size: 12px; }
-.reach-tools hr { border: 0; border-top: 1px solid #474747; margin: 4px 0; width: 100%; }
+.reach-tools label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.reach-tools select, .reach-tools input { font: inherit; font-size: 13px; }
+.reach-tools hr { border: 0; border-top: 1px solid var(--grid); margin: 4px 0; width: 100%; }
 .reach-tools .rt-row { display: flex; gap: 6px; flex-wrap: wrap; }
 .reach-tools .close { float: none; }
 .reach-legend .ln.solid { border-top-style: solid; }
@@ -97,5 +98,5 @@ footer { color: var(--ink-2); font-size: 13px; margin-top: 16px; }
 .reach-tools .close.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .reach-tools .close:disabled { opacity: .45; cursor: default; }
 .reach-tools input[type=password] { font: inherit; font-size: 12px; flex: 1; min-width: 0; }
-.reach-tools a { color: #8cc4ff; }
+.reach-tools a { color: var(--accent); }
 .mid-handle { cursor: move; }
