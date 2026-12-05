@@ -18,6 +18,17 @@ const classColor = (s) => s.class === "uncertain" && s.tier ? TIER[s.tier].color
 const PARAM_NAME = { head: "Head and design flow",  B: "Width (B)", S: "Slope (S)", Q: "Flow (Q)", n: "Roughness (n)",
   kh: "Local depth (deep channel)", kv: "Local velocity" };
 const RELEVANCE = { A: "A – investigate first", B: "B – next", C: "C – impounded downstream", D: "D – outside the selection" };
+// Expected value of the next measurement: does going there actually decide anything?
+const VALUE = {
+  high: { label: "Decides the site", cls: "val-high" },
+  medium: { label: "Worth a look first", cls: "val-med" },
+  low: { label: "Low value", cls: "val-low" },
+  blocked: { label: "Fix the input first", cls: "val-blocked" },
+};
+const valuePill = s => {
+  const v = s.next_measurement && VALUE[s.next_measurement.expected_value];
+  return v ? `<span class="pill ${v.cls}">${v.label}</span>` : "";
+};
 const fmt = (x, d = 2) => (x === null || x === undefined || x === "" || isNaN(Number(x))) ? "–"
   : Number(x).toLocaleString("en-GB", { minimumFractionDigits: d, maximumFractionDigits: d });
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -26,10 +37,58 @@ const ALL_DESC = "Every plant in the selection before anything has been removed.
 
 let DATA, GEOM = {}, DEM = {}, SGU = {}, SAVED = {}, AUTO = {}, map, markers = {}, currentStep = 6;
 let baseLayers, reachLayer = null, reachLegend = null;
+let selected = null;            // id of the plant shown in the panel
+let listTab = "uncertain";      // which tab the List view is on
+// Flow of the wireframe: Sweden -> river -> plant. The campaign river is a team decision taken
+// from the design brief, not something the model computes.
+const CAMPAIGN_RIVER = "Luleälven";
+let river = CAMPAIGN_RIVER, view = "river", riverLayer = null;
+const SHORT = ["All", "Selection", "Reservoir downstream", "Depth", "Velocity", "Classification", "What to measure"];
+const riverSites = r => DATA.sites.filter(s => s.river === r);
+const uncertainOn = r => riverSites(r).filter(isUncertain);
+const $ = id => document.getElementById(id);
+// The map is not readable by a screen reader, so every change of state is spoken here.
+const announce = msg => { const l = $("live"); if (l) l.textContent = msg; };
 
 // Step at which a site drops out (class unsuitable in step 5 counts as removed there).
 const outStep = (s) => s.removed_at_step ?? (s.class === "unsuitable" ? 5 : null);
-const isOut = (s, k) => outStep(s) !== null && outStep(s) <= k;
+const passedStep = (s, k) => !(k >= 1 && isGone(s)) && (outStep(s) === null || outStep(s) > k);
+const isOut = (s, k) => showDiscarded ? !isGone(s) : criteria.size ? !matches(s) : !passedStep(s, k);
+
+// ---- discarded by hand ------------------------------------------------------
+// The screening can be wrong (a reach copied from the wrong water, say), so a person can overrule it.
+// A discarded plant leaves every step after "All candidates". Kept in this browser; the data is untouched.
+const DISCARD_KEY = "alv-discarded";
+const discarded = (() => { try { return JSON.parse(localStorage.getItem(DISCARD_KEY)) || {}; } catch { return {}; } })();
+const isGone = s => !!discarded[s.id];
+const isUncertain = s => s.class === "uncertain" && !isGone(s);
+let showDiscarded = false;
+const goneSites = () => DATA.sites.filter(isGone);
+
+// ---- depth and velocity can be filtered together ----------------------------
+// Only plants that reach the two criteria (past selection and reservoir) are compared. "Passes" is the
+// screening rule: probability of at least 0.2. Depth uses the more favourable of the two estimates,
+// as the depth step does; without a head there is no tailrace estimate and depth stays unknown (kept).
+const PASS_P = 0.2;
+const criteria = new Set();
+function depthP(s) {
+  if (s.depth_data) return s.mc.P_depth;
+  return s.tailrace ? Math.max(s.mc.P_depth || 0, s.tailrace.P_depth) : null;
+}
+const CRITERIA = {
+  depth: { label: "Depth", chip: "Depth \u2265 5 m", p: depthP, pass: s => depthP(s) === null || depthP(s) >= PASS_P },
+  velocity: { label: "Velocity", chip: "Velocity > 1.3 m/s", p: s => s.mc.P_velocity, pass: s => s.mc.P_velocity >= PASS_P },
+};
+const compared = s => passedStep(s, 2);
+const matches = s => compared(s) && [...criteria].every(k => CRITERIA[k].pass(s));
+// how good a plant is on the chosen criteria; null when one of them is unknown
+function score(s) {
+  const ps = [...criteria].map(k => CRITERIA[k].p(s));
+  return ps.some(p => p === null || p === undefined) ? null : ps.reduce((x, y) => x * y, 1);
+}
+const ranked = () => DATA.sites.filter(matches)
+  .sort((a, b) => (score(b) ?? -1) - (score(a) ?? -1) || (b.capacity_mw || 0) - (a.capacity_mw || 0));
+const criteriaName = () => [...criteria].map(k => CRITERIA[k].label).join(" + ");
 
 Promise.all([
   fetch("data/results.json", { cache: "no-cache" }).then(r => r.json()),
@@ -45,63 +104,251 @@ const baseRecord = id => SAVED[id] || AUTO[id];
 function init(data) {
   DATA = data;
   data.sites.forEach(s => { s.mc = s.mc || { sensitivity: {}, h95_p05_p95: [null, null], v50_p05_p95: [null, null] }; });
-  document.getElementById("generated").textContent = data.generated;
+  $("generated").textContent = data.generated;
   const u = data.config.uncertainty;
-  document.getElementById("mc-desc").textContent =
+  $("mc-desc").textContent =
     `${data.config.n_draws.toLocaleString("en-GB")} draws per site: n ∈ [${fmt(u.n[0], 3)}, ${fmt(u.n[1], 3)}], ` +
     `B ±${u.B_rel * 100} %, Q ±${u.Q_rel * 100} %, S ±${u.S_rel * 100} % (uniform distributions).`;
-  document.getElementById("measure-table").innerHTML = Object.entries(data.next_measurement_map)
-    .map(([p, m]) => `<tr><td>${PARAM_NAME[p]}</td><td>${m}</td></tr>`).join("");
-  const b = document.getElementById("demo-banner");
-  b.hidden = false;
-  b.textContent = `${data.sites.length} hydropower plants from JRC. Flow: measured daily discharge from SMHI ${data.config.flow_period || ""}, scaled to the plant. ` +
-    `Width, slope and impoundment: SWORD v17c. Depth and velocity in a local 10 × 20 m zone are not in open data – so no site can be better than uncertain without a measurement.`;
+  const PARAM = { head: "Head and design flow", B: "Width (B)", S: "Slope (S)", Q: "Flow (Q)", n: "Roughness (n)",
+                  kh: "Local depth factor", kv: "Local velocity factor" };
+  $("measure-table").innerHTML = Object.entries(data.next_measurement_map || {})
+    .map(([k, v]) => `<tr><td><b>${esc(PARAM[k] || k)}</b></td><td>${esc(v)}</td></tr>`).join("");
+  $("src-line").textContent =
+    `${data.sites.length} JRC plants, SMHI ${data.config.flow_period || ""}, SWORD v17c`;
+  $("demo-banner").textContent =
+    `Flow: measured daily discharge from SMHI ${data.config.flow_period || ""}, scaled to the plant. ` +
+    `Width, slope and impoundment: SWORD v17c. Depth and velocity inside a local 10 × 20 m zone are not in ` +
+    `open data, so no site can be better than uncertain until someone measures it.`;
+  buildAnswer();
+  buildStepsTable();
   buildSteps();
   buildMap();
+  buildListTabs();
+  wireListFilters();
   buildTable();
-  setStep(6);
+  wireChrome();
+  const incoming = location.search;
+  setStep(6, { quiet: true });
+  fitRiver(CAMPAIGN_RIVER);
+  restoreFromUrl(incoming);
+}
+
+// Answer first (DESIGN.md §2): the conclusion, then the method one click away.
+function buildAnswer() {
+  const n = DATA.sites.length;
+  const fit = DATA.sites.filter(s => s.class === "suitable").length;
+  const here = uncertainOn(CAMPAIGN_RIVER).length;
+  $("answer-head").textContent = here ? `Start with the ${CAMPAIGN_RIVER}: ${here} uncertain plant${here > 1 ? "s" : ""} on one river`
+    : `No uncertain plants left on the ${CAMPAIGN_RIVER}`;
+}
+
+
+function buildStepsTable() {
+  const rows = [{ nr: 0, name: "All candidates", description: ALL_DESC }, ...DATA.steps];
+  $("steps-table").innerHTML =
+    `<thead><tr><th>Step</th><th class="num">Left</th><th>What it does</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td><b>${esc(r.name)}</b></td>
+      <td class="num">${remainingAfter(r.nr)}</td><td>${esc(r.description)}</td></tr>`).join("") +
+    `</tbody>`;
 }
 
 // ------------------------------------------------------------------ steps
 function buildSteps() {
   const nav = document.getElementById("steps");
   const all = [{ nr: 0, name: "All candidates", description: ALL_DESC }, ...DATA.steps];
-  nav.innerHTML = all.map(s => `<button data-step="${s.nr}" aria-pressed="false">${s.nr ? s.nr + ". " : ""}${s.name}</button>`).join("");
-  nav.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setStep(+b.dataset.step); });
+  const key = { 3: "depth", 4: "velocity" };
+  // The count is the point of each step, so it belongs on the chip, not only in the funnel.
+  nav.innerHTML = all.map(s => {
+    const k = key[s.nr];
+    if (k) {
+      const n = DATA.sites.filter(x => compared(x) && CRITERIA[k].pass(x)).length;
+      return `<button type="button" data-step="${s.nr}" data-criterion="${k}" class="criterion" aria-pressed="false"
+        aria-label="${CRITERIA[k].chip}: ${n} plants. Can be combined with the other criterion.">
+        <span class="tick" aria-hidden="true">+</span> ${CRITERIA[k].chip} (${n})</button>`;
+    }
+    const n = remainingAfter(s.nr);
+    return `<button type="button" data-step="${s.nr}" aria-pressed="false"
+      aria-label="${esc(s.name)}: ${n} plants left">${SHORT[s.nr] || esc(s.name)} (${n})</button>`;
+  }).join("") + `<button type="button" id="chip-discarded" class="discarded-chip" aria-pressed="false">View discarded (${goneSites().length})</button>`;
+  nav.onclick = e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.id === "chip-discarded") return toggleDiscarded();
+    if (b.dataset.criterion) toggleCriterion(b.dataset.criterion); else setStep(+b.dataset.step);
+  };
 }
 
-function setStep(k) {
+function paintChips() {
+  document.querySelectorAll("#steps button").forEach(b => {
+    const k = b.dataset.criterion;
+    const on = b.id === "chip-discarded" ? showDiscarded
+      : !showDiscarded && (k ? criteria.has(k) : !criteria.size && +b.dataset.step === currentStep);
+    b.setAttribute("aria-pressed", String(on));
+    if (k) b.querySelector(".tick").textContent = on ? "\u2713" : "+";
+  });
+}
+
+function toggleDiscarded() {
+  if (showDiscarded) { setStep(6); fitRiver(CAMPAIGN_RIVER); return; }
+  showDiscarded = true;
+  criteria.clear();
+  if (selected) clearSummary();
+  if (!document.body.classList.contains("view-list")) view = "sweden";
+  showDiscardedState();
+  const gone = goneSites();
+  if (gone.length) map.fitBounds(L.latLngBounds(gone.map(s => [s.lat, s.lon])).pad(0.2), { maxZoom: 8 });
+}
+
+function showDiscardedState() {
+  const n = goneSites().length;
+  paintChips();
+  $("step-desc").textContent = "Plants a person ruled out by hand. They are left out of every step until restored. Saved in this browser only.";
+  $("showing").textContent = `Showing: Discarded (${n})`;
+  updateMarkers(); buildLegend(); buildBest(); buildRiverLayer(); buildTable();
+  $("panel").scrollTop = 0;
+  announce(`${n} discarded plants.`);
+}
+
+function buildDiscardedCard(host) {
+  const gone = goneSites();
+  host.innerHTML = `<h2>Discarded plants</h2>
+    <p class="sub">${gone.length ? "Ruled out by hand. Restore one to bring it back into the screening."
+      : "Nothing discarded yet. Open a plant and choose Discard plant."}</p>
+    <ul class="plain-list">${gone.map(s => `<li class="gone-row">
+      <button type="button" class="best-row" data-id="${s.id}"><span></span>
+        <span><b>${esc(s.name)}</b><span class="meta">${esc(s.river)}. ${esc(discarded[s.id].reason || "No reason written")} (${esc(discarded[s.id].date)})</span></span><span></span></button>
+      <button type="button" class="btn" data-restore="${s.id}" aria-label="Restore ${esc(s.name)}">Restore</button></li>`).join("")}</ul>`;
+  host.querySelectorAll("[data-id]").forEach(b => b.onclick = () => showSummary(b.dataset.id));
+  host.querySelectorAll("[data-restore]").forEach(b => b.onclick = () => setDiscarded(b.dataset.restore, null));
+}
+
+// reason = null restores the plant
+function setDiscarded(id, reason) {
+  if (reason === null) delete discarded[id];
+  else discarded[id] = { reason, date: new Date().toISOString().slice(0, 10) };
+  try { localStorage.setItem(DISCARD_KEY, JSON.stringify(discarded)); } catch { /* private mode: lasts until reload */ }
+  const name = DATA.sites.find(s => s.id === id).name;
+  const open = selected === id, wasShowing = showDiscarded, chosen = [...criteria];
+  buildAnswer(); buildStepsTable(); buildSteps(); buildListTabs();
+  if (wasShowing) showDiscardedState();
+  else if (chosen.length) { criteria.delete(chosen[0]); toggleCriterion(chosen[0]); }
+  else setStep(currentStep, { quiet: true });
+  if (open) showSummary(id); else buildPlanLists();
+  buildCrumb();
+  announce(`${name} ${reason === null ? "restored" : "discarded"}.`);
+}
+
+// the discard control under a plant's summary
+function wireDiscard(s) {
+  const box = $("discard-box");
+  if (isGone(s)) {
+    const x = discarded[s.id];
+    box.innerHTML = `<div class="note-box gone-note"><span><b>Discarded by hand on ${esc(x.date)}.</b> ${esc(x.reason || "No reason written.")}</span>
+      <span><button type="button" class="btn" id="sum-restore">Restore plant</button></span></div>`;
+    $("sum-restore").onclick = () => setDiscarded(s.id, null);
+    $("sum-discard").hidden = true;
+    return;
+  }
+  $("sum-discard").onclick = () => {
+    $("sum-discard").hidden = true;
+    box.innerHTML = `<div class="pcard discard-form">
+      <label for="discard-reason">Why discard ${esc(s.name)}? (optional)</label>
+      <input type="text" id="discard-reason" maxlength="160" placeholder="Wrong river, outlet in a tunnel...">
+      <p><button type="button" class="btn btn-danger" id="discard-ok">Discard</button>
+        <button type="button" class="btn" id="discard-cancel">Cancel</button></p></div>`;
+    const ok = () => setDiscarded(s.id, $("discard-reason").value.trim());
+    $("discard-ok").onclick = ok;
+    $("discard-reason").onkeydown = e => { if (e.key === "Enter") ok(); };
+    $("discard-cancel").onclick = () => { box.innerHTML = ""; $("sum-discard").hidden = false; $("sum-discard").focus(); };
+    $("discard-reason").focus();
+    box.scrollIntoView({ block: "nearest" });
+  };
+}
+
+function toggleCriterion(k) {
+  showDiscarded = false;
+  criteria.has(k) ? criteria.delete(k) : criteria.add(k);
+  if (!criteria.size) { setStep(6); fitRiver(CAMPAIGN_RIVER); return; }
+  if (selected) clearSummary();
+  if (view !== "sweden" && !document.body.classList.contains("view-list")) view = "sweden";
+  paintChips();
+  const n = DATA.sites.filter(matches).length;
+  $("step-desc").textContent = `Comparing the ${DATA.sites.filter(compared).length} plants that pass selection and reservoir. ` +
+    `A plant matches when each chosen criterion has a probability of at least ${PASS_P}. Choose both to combine them.`;
+  $("showing").textContent = `Showing: ${criteriaName()} (${n})`;
+  updateMarkers(); buildLegend(); buildBest(); buildRiverLayer(); buildTable();
+  $("panel").scrollTop = 0;
+  map.fitBounds(L.latLngBounds(DATA.sites.filter(matches).map(s => [s.lat, s.lon])).pad(0.1), { maxZoom: 7 });
+  announce(`${criteriaName()}: ${n} plants match.`);
+}
+
+// the best plants on the chosen criteria, first in the side panel
+function buildBest() {
+  const host = $("best");
+  host.hidden = !criteria.size && !showDiscarded;
+  if (showDiscarded) return buildDiscardedCard(host);
+  if (!criteria.size) { host.innerHTML = ""; return; }
+  const list = ranked();
+  const pct = (k, s) => { const p = CRITERIA[k].p(s); return `${CRITERIA[k].label} ${p === null ? "unknown (no head)" : fmt(p)}`; };
+  host.innerHTML = `<h2>Best by ${criteriaName().toLowerCase()}</h2>
+    <p class="sub">${list.length} plants match. Ranked by ${criteria.size > 1 ? "P(depth) \u00d7 P(velocity)" : "P(" + criteriaName().toLowerCase() + ")"}.
+      A high value is a reason to measure, not a confirmation.</p>
+    <ol class="plain-list">${list.slice(0, 5).map((s, i) => `<li><button type="button" class="best-row" data-id="${s.id}">
+      <span class="rank">${i + 1}</span>
+      <span><b>${esc(s.name)}</b><span class="meta">${esc(s.river)}. ${[...criteria].map(k => pct(k, s)).join(", ")}</span>
+        ${(s.warnings || []).length ? `<span class="meta warn-text">Check before trusting: see warnings in the plant</span>` : ""}</span>
+      <span class="val">${score(s) === null ? "\u2013" : fmt(score(s))}</span></button></li>`).join("")}</ol>
+    <p><button type="button" class="btn" id="best-all">See all ${list.length} in the list</button></p>`;
+  host.querySelectorAll("[data-id]").forEach(b => b.onclick = () => showSummary(b.dataset.id));
+  $("best-all").onclick = () => setView("list");
+}
+
+function setStep(k, opts = {}) {
   currentStep = k;
-  document.querySelectorAll("#steps button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.step === k)));
+  criteria.clear();
+  showDiscarded = false;
+  paintChips();
+  buildBest();
   const s = DATA.steps.find(x => x.nr === k);
-  document.getElementById("step-desc").textContent = s ? s.description : ALL_DESC;
+  const desc = s ? s.description : ALL_DESC;
+  $("step-desc").textContent = desc;
+  $("showing").textContent = `Showing: ${SHORT[k]} (${remainingAfter(k)})`;
   updateMarkers();
   buildFunnel();
   buildLegend();
-  buildRanking();
-  buildSoft();
+  buildPlanLists();
+  buildRiverLayer();
+  buildTable();
+  syncUrl();
+  if (!opts.quiet) announce(`Step ${k}: ${remainingAfter(k)} plants left. ${desc}`);
 }
 
 function remainingAfter(k) {
-  if (k === 6) return DATA.sites.filter(s => s.class === "uncertain").length;
-  return DATA.sites.filter(s => !isOut(s, k)).length;
+  if (k === 6) return DATA.sites.filter(isUncertain).length;
+  return DATA.sites.filter(s => passedStep(s, k)).length;
 }
 
 function buildFunnel() {
-  const rows = [{ nr: 0, name: "All candidates" }, ...DATA.steps.map(s => ({ nr: s.nr, name: s.nr === 6 ? "6. Uncertain, to measure" : `${s.nr}. ${s.name}` }))];
+  const names = ["All candidates", "Selection and data", "Reservoir downstream", "Depth",
+                 "Velocity", "Classification", "Uncertain, to measure"];
   const max = DATA.sites.length;
-  document.getElementById("funnel").innerHTML = rows.map(r => {
-    const n = remainingAfter(r.nr);
-    return `<div class="funnel-row ${r.nr === currentStep ? "active" : ""}" data-step="${r.nr}" title="${n} left after: ${r.name}">
-      <span class="label">${r.name}</span><div class="bar" style="width:${(n / max) * 100}%"></div><span class="n">${n}</span></div>`;
+  $("funnel").innerHTML = names.map((name, nr) => {
+    const n = remainingAfter(nr), on = nr === currentStep;
+    const none = nr === 3 && n === remainingAfter(2) ? ` <span class="quiet">(rules out none)</span>` : "";
+    return `<button type="button" class="funnel-row ${on ? "active" : ""} ${nr === 6 ? "last" : ""}" data-step="${nr}"
+        aria-pressed="${on}" aria-label="${name}: ${n} plants left. Show this step on the map.">
+      <span class="label">${name}${none}</span>
+      <span class="track"><span class="bar" style="width:${(n / max) * 100}%"></span></span>
+      <span class="n">${n}</span></button>`;
   }).join("");
   document.querySelectorAll(".funnel-row").forEach(el => el.onclick = () => setStep(+el.dataset.step));
 }
 
 // ------------------------------------------------------------------ map
 function siteStyle(s, k) {
+  if (showDiscarded && isGone(s)) return { color: "#A40E26", fillColor: "#CF222E", fillOpacity: 1, radius: 9, weight: 2 };
   if (isOut(s, k)) return { color: resolve("var(--out)"), fillColor: resolve("var(--out)"), fillOpacity: 0.15, radius: 6, weight: 2 };
-  const c = k >= 5 ? resolve(classColor(s)) : resolve("var(--accent)");
+  const c = !criteria.size && k >= 5 ? resolve(classColor(s)) : resolve("var(--accent)");
   return { color: resolve("var(--surface)"), fillColor: c, fillOpacity: 1, radius: 9, weight: 2 };
 }
 
@@ -174,7 +421,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const niceDate = d => `${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
 
 function imageryControl(group) {
-  const ctl = L.control({ position: "topright" });
+  const ctl = L.control({ position: "bottomright" });
   let sel, info, layer = group.getLayers()[0], labelledAt = "";
   const setInfo = async () => {
     if (imageryKey.startsWith("s2-")) {
@@ -254,7 +501,9 @@ function imageryControl(group) {
 }
 
 function buildMap() {
-  map = L.map("map", { scrollWheelZoom: true });
+  map = L.map("map", { scrollWheelZoom: true, zoomControl: false });
+  // Top corners belong to the breadcrumb and the view switch; Leaflet stacks controls sharing a corner.
+  L.control.zoom({ position: "bottomright" }).addTo(map);
   const streets = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19, attribution: "© OpenStreetMap contributors",
   });
@@ -265,20 +514,32 @@ function buildMap() {
   });
   baseLayers = { "Map": streets, "Satellite": satellite };
   streets.addTo(map);
-  L.control.layers(baseLayers, { "Place names": labels }, { position: "topright", collapsed: false }).addTo(map);
+  // The Map / Satellite switch in .map-top replaces Leaflet's own control: one visible way of
+  // changing the base layer, reachable with the keyboard, instead of two that disagree.
+  L.control.layers({}, { "Place names": labels }, { position: "bottomright", collapsed: true }).addTo(map);
   imageryControl(satellite).addTo(map);
   DATA.sites.forEach(s => {
     const m = L.circleMarker([s.lat, s.lon], siteStyle(s, currentStep)).addTo(map);
-    m.on("click", () => showFactsheet(s.id, { scroll: false }));
+    m.on("click", () => showSummary(s.id));
     markers[s.id] = m;
   });
   map.fitBounds(L.latLngBounds(DATA.sites.map(s => [s.lat, s.lon])).pad(0.15));
+  // zooming by hand switches between the numbered overview and the river view too
+  map.on("zoomend", () => {
+    if (selected) return;
+    const pts = riverSites(river).map(s => [s.lat, s.lon]);
+    const riverZoom = Math.min(10, map.getBoundsZoom(L.latLngBounds(pts).pad(0.2)));
+    const want = map.getZoom() < riverZoom ? "sweden" : "river";
+    if (want === "river" && view === "river") return;
+    view = want;
+    buildRiverLayer(); buildCrumb();
+  });
   viewButtons().addTo(map);
 }
 
 // Map buttons under the zoom: centre on the outlet of the open plant, and back to all of Sweden.
 function viewButtons() {
-  const ctl = L.control({ position: "topleft" });
+  const ctl = L.control({ position: "bottomright" });
   ctl.onAdd = () => {
     const div = L.DomUtil.create("div", "leaflet-bar view-buttons");
     div.innerHTML = `<a href="#" role="button" data-v="outlet" title="Centre on the outlet of the open plant">⌖</a>
@@ -306,158 +567,241 @@ function updateMarkers() {
     const m = markers[s.id];
     m.setStyle(siteStyle(s, currentStep));
     const out = isOut(s, currentStep);
-    const status = out ? `Removed at step ${outStep(s)}: ${s.reason}`
+    const status = isGone(s) && currentStep >= 1 ? `Discarded by hand${discarded[s.id].reason ? ": " + discarded[s.id].reason : ""}`
+      : showDiscarded ? "Not discarded"
+      : criteria.size ? (out ? "Does not match the filter" : `Matches ${criteriaName().toLowerCase()}`)
+      : out ? `Removed at ${SHORT[outStep(s)]}: ${s.reason}`
       : currentStep >= 5 ? `${classLabel(s)} – ${s.reason}` : "Remaining";
-    m.bindTooltip(`<b>${s.name}</b> (${s.river})<br>${status}`);
+    m.bindTooltip(`<b>${esc(s.name)}</b> (${esc(s.river)})<br>${esc(status)}`);
+    // Leaflet draws circle markers as bare SVG paths, which no keyboard can reach, and the path only
+    // exists once the layer has been rendered - so the promotion to a button happens here, not in
+    // buildMap. Plants already ruled out keep their label but leave the tab order: 147 stops would
+    // bury the ones still in play. The List view remains the readable equivalent of the whole map.
+    const el = m.getElement();
+    if (el) {
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", `${s.name}, ${s.river}. ${status}. See the summary.`);
+      el.setAttribute("tabindex", out ? "-1" : "0");
+      if (!el.dataset.keyed) {
+        el.dataset.keyed = "1";
+        el.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showSummary(s.id); }
+        });
+      }
+    }
     if (!out) m.bringToFront();
   });
 }
 
 function buildLegend() {
-  const items = currentStep >= 5
-    ? [`<div><span class="dot suitable" style="background:${CLASS.suitable.color}">${CLASS.suitable.icon}</span>Suitable</div>`,
-       `<div><span class="dot" style="background:${TIER.promising.color}">?</span>Uncertain – promising</div>`,
-       `<div><span class="dot uncertain" style="background:${CLASS.uncertain.color}">?</span>Uncertain – open / needs head data</div>`,
-       `<div><span class="dot unsuitable" style="background:${CLASS.unsuitable.color}">${CLASS.unsuitable.icon}</span>Unsuitable</div>`]
-    : [`<div><span class="dot" style="background:var(--accent)"></span>Remaining</div>`];
-  items.push(`<div><span class="dot out">–</span>Removed</div>`);
-  document.getElementById("legend").innerHTML = items.join("");
+  // Every marker carries a letter as well as a colour: class must never depend on colour alone.
+  const items = criteria.size
+    ? [`<div><span class="dot" style="background:var(--brand-500)" aria-hidden="true"></span>Matches the filter</div>`]
+    : currentStep >= 5
+    ? ["suitable", "uncertain", "unsuitable"].map(k =>
+        `<div><span class="dot ${k}" style="background:${CLASS[k].color}" aria-hidden="true">${CLASS[k].icon}</span>${CLASS[k].label}</div>`)
+    : [`<div><span class="dot" style="background:var(--brand-500)" aria-hidden="true"></span>Still in</div>`];
+  if (!criteria.size && currentStep >= 5)
+    items.splice(1, 0, `<div><span class="dot" style="background:${TIER.promising.color}" aria-hidden="true">?</span>Uncertain, promising</div>`);
+  items.push(`<div><span class="dot out" aria-hidden="true">–</span>Ruled out</div>`);
+  if (criteria.size) items[items.length - 1] = `<div><span class="dot out" aria-hidden="true">\u2013</span>Does not match</div>`;
+  if (showDiscarded) items.splice(0, items.length, `<div><span class="dot" style="background:#CF222E" aria-hidden="true"></span>Discarded by hand</div>`,
+    `<div><span class="dot out" aria-hidden="true">\u2013</span>Not discarded</div>`);
+  $("legend").innerHTML = `<div class="legend-title">How to read the map</div>` + items.join("");
 }
 
 // ------------------------------------------------------------------ ranking & table
-function buildRanking() {
-  const ranked = DATA.sites.filter(s => s.rank).sort((a, b) => a.rank - b.rank);
-  const el = document.getElementById("ranking");
-  if (!ranked.length) {
-    el.innerHTML = `<li class="empty" style="list-style:none;margin-left:-22px">No site passes the screening with the current input. See the table for where they drop out.</li>`;
-    return;
-  }
-  el.innerHTML = ranked.map(s => `<li data-id="${s.id}"><b>${s.name}</b> <span class="pill">${CLASS[s.class].icon} ${classLabel(s)}</span>
-    <span class="meta">Relevance ${s.relevance} · ${s.river} · P(velocity) = ${fmt(s.mc.P_velocity)} · depth: ${s.depth_basis}${s.warnings.length ? ` · ⚠ ${s.warnings.length}` : ""}</span>
-    <span class="meta">${s.next_measurement ? "Next: " + s.next_measurement.measurement : "Confirm on site"}</span></li>`).join("");
-  el.querySelectorAll("li[data-id]").forEach(li => li.onclick = () => showFactsheet(li.dataset.id, { scroll: "map" }));
-}
 
-// Scoreboard: remaining plants ranked by P(depth, best estimate) x P(velocity) x P(width <= config.soft.max_width_m).
+const classBadge = s => `<span class="badge ${s.class}"><span aria-hidden="true">${CLASS[s.class].icon}</span>${classLabel(s)} (P ${fmt(s.mc.P_suitable)})</span>`;
+
+// Uncertain sites whose tailrace, built for the turbine flow, is probably deep enough: where to measure first.
+function buildPlanLists() {
+  $("field-river").textContent = CAMPAIGN_RIVER;
+  const list = uncertainOn(CAMPAIGN_RIVER).filter(s => s.next_measurement)
+    .sort((a, b) => (b.promise || 0) - (a.promise || 0));
+  $("field").innerHTML = list.map(s => `<li><button type="button" class="field-row" data-id="${s.id}" aria-current="${s.id === selected}">
+      <span><b>${esc(s.name)}, ${fmt(s.capacity_mw, 0)} MW</b><span class="meta">${tailraceText(s)}</span></span>
+      <span class="pot"><span class="meta">Potential ${s.promise === null || s.promise === undefined ? "–" : fmt(s.promise)}</span>
+        <span class="prob-track"><span class="prob-fill" style="width:${Math.round((s.promise || 0) * 100)}%"></span></span></span>
+      <span class="act">${actionText(s)}</span></button></li>`).join("");
+  const others = {};
+  DATA.sites.filter(s => isUncertain(s) && s.river !== CAMPAIGN_RIVER)
+    .forEach(s => { (others[s.river] = others[s.river] || []).push(s); });
+  const rows = Object.entries(others).sort((a, b) => b[1].length - a[1].length);
+  $("others-count").textContent = rows.reduce((m, r) => m + r[1].length, 0);
+  $("others").innerHTML = rows.map(([r, l]) => `<li><button type="button" class="river-row" data-river="${esc(r)}">
+      <b>${l.length}</b><span>${esc(r)}<span class="meta">${l.slice(0, 2).map(s => esc(s.name)).join(", ")}${l.length > 2 ? ` and ${l.length - 2} more` : ""}</span></span>
+      <span class="link">See on the map</span></button></li>`).join("");
+  buildSoft();
+  $("field").querySelectorAll("[data-id]").forEach(b => b.onclick = () => showSummary(b.dataset.id));
+  $("others").querySelectorAll("[data-river]").forEach(b => b.onclick = () => goRiver(b.dataset.river));
+}
+// the team's scoreboard: remaining plants ranked by depth x velocity x width x bed factor
 function buildSoft() {
-  const el = document.getElementById("soft");
-  if (!el) return;
+  const el = $("soft");
   const w = DATA.config.soft ? DATA.config.soft.max_width_m : 70;
-  document.getElementById("soft-width").textContent = w;
-  const list = DATA.sites.filter(s => s.soft_rank).sort((a, b) => a.soft_rank - b.soft_rank);
-  el.innerHTML = list.map(s => {
-    const t = s.tailrace;
-    const dep = s.deposits ? `Banks: ${s.deposits}${s.n_range ? ` · n ${s.n_range[0]}–${s.n_range[1]}` : ""}` : "Banks: no soil-map data";
-    const tail = t ? `Tailrace depth ≈ ${fmt(t.h_nominal, 1)} m (${fmt(t.h_p05_p95[0], 1)}–${fmt(t.h_p05_p95[1], 1)}) · turbine flow ${fmt(t.Q_design, 0)} m³/s · head ${fmt(t.head_m, 0)} m (${t.head_source})${t.Q_capped ? ", capped at 2.5 × Q50" : ""}`
-                     : "No tailrace estimate (no head)";
-    // the team's preference: 20–30 m at the placement, at most 70 m; the narrowest section is where a zone goes
-    const zw = (s.zones || []).map(z => z.width).filter(v => v), nw = zw.length ? Math.min(...zw) : null;
-    const ideal = nw !== null && nw >= 20 && nw <= 30;
-    return `<li data-id="${s.id}"><b>${s.name}</b>${ideal ? ` <span class="pill">ideal width</span>` : ""}
-    <span class="pill">${s.soft_score === null ? "–" : Math.round(s.soft_score * 100) + " %"}</span>
-    <span class="meta">${classLabel(s)} · width ${fmt(s.B, 0)} m${nw !== null ? `, narrowest ${fmt(nw, 0)} m` : ""}: P(width ≤ ${w} m) = ${fmt(s.P_width)} · P(depth × velocity) = ${fmt(s.P_best)} · P(velocity) = ${fmt(s.mc.P_velocity)}${s.bed_factor < 1 ? ` · soft bed ×${fmt(s.bed_factor)}` : ""}${s.warnings.length ? ` · ⚠ ${s.warnings.length}` : ""}</span>
-    <span class="meta">${tail}</span>
-    <span class="meta">${dep}</span>
-    <span class="meta">${s.next_measurement ? "Next: " + s.next_measurement.measurement : "Confirm on site"}</span></li>`;
-  }).join("");
-  el.querySelectorAll("li[data-id]").forEach(li => li.onclick = () => showFactsheet(li.dataset.id, { scroll: "map" }));
+  $("soft-width").textContent = w;
+  const list = DATA.sites.filter(s => s.soft_rank && !isGone(s)).sort((x, y) => x.soft_rank - y.soft_rank);
+  $("soft-count").textContent = list.length;
+  // the team's preference: 20–30 m wide at the placement; the narrowest section is where a zone goes
+  const narrow = s => { const z = (s.zones || []).map(x => x.width).filter(v => v); return z.length ? Math.min(...z) : null; };
+  el.innerHTML = list.map((s, i) => `<li><button type="button" class="best-row" data-id="${s.id}">
+      <span class="rank">${i + 1}</span>
+      <span><b>${esc(s.name)}</b><span class="meta">${esc(s.river)}. ${esc(classLabel(s))}. Width ${fmt(s.B, 0)} m${narrow(s) !== null ? `, narrowest ${fmt(narrow(s), 0)} m` : ""}${narrow(s) >= 20 && narrow(s) <= 30 ? " (ideal width)" : ""}${s.deposits ? ". Banks: " + esc(s.deposits) : ""}</span></span>
+      <span class="val">${s.soft_score === null || s.soft_score === undefined ? "–" : Math.round(s.soft_score * 100) + " %"}</span></button></li>`).join("");
+  el.querySelectorAll("[data-id]").forEach(b => b.onclick = () => showSummary(b.dataset.id));
+}
+function tailraceText(s) {
+  return s.tailrace ? `Tailrace depth estimate ${fmt(s.tailrace.h_nominal, 1)} m` : "No tailrace estimate";
+}
+// the measurement as written in the data, shortened to the instrument name
+function actionText(s) {
+  return s.next_measurement ? esc(s.next_measurement.measurement.split(":")[0]) : "–";
 }
 
-// All-sites table: click a column header (or pick in the menu) to sort; click again to reverse.
-const TABLE_COLS = [
-  { h: "Relevance", v: s => s.relevance, t: s => s.relevance },
-  { h: "Plant", v: s => s.name, t: s => s.name },
-  { h: "JRC id", v: s => s.jrc_id, t: s => s.jrc_id },
-  { h: "River", v: s => s.river, t: s => s.river },
+// ------------------------------------------------------------------ list view
+// The accessible equivalent of the map: the same plants as rows, filterable and searchable.
+const TABS = [
+  { k: "uncertain", label: "Uncertain", test: isUncertain },
+  { k: "suitable", label: "Suitable", test: s => s.class === "suitable" && !isGone(s) },
+  { k: "out", label: "Ruled out", test: s => s.class === "unsuitable" || s.class === "not_assessed" },
+  { k: "all", label: "All", test: () => true },
+];
+
+function buildListTabs() {
+  $("list-tabs").innerHTML = TABS.map(t => {
+    const n = DATA.sites.filter(t.test).length;
+    const on = t.k === listTab;
+    return `<button type="button" role="tab" id="lt-${t.k}" data-tab="${t.k}"
+      aria-selected="${on}" aria-controls="list-panel" tabindex="${on ? 0 : -1}">${t.label} ${n}</button>`;
+  }).join("");
+  const btns = [...$("list-tabs").querySelectorAll("button")];
+  btns.forEach((b, i) => {
+    b.onclick = () => { listTab = b.dataset.tab; buildListTabs(); buildTable(); b.focus(); };
+    b.onkeydown = e => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      btns[(i + d + btns.length) % btns.length].click();
+    };
+  });
+  $("list-panel").setAttribute("aria-labelledby", "lt-" + listTab);
+}
+
+// Sorting and filtering of the list, ported from the team's all-sites table.
+const LIST_COLS = [
+  { h: "Plant", v: s => s.name },
+  { h: "River", v: s => s.river, t: s => esc(s.river) },
   { h: "MW", v: s => s.capacity_mw, t: s => fmt(s.capacity_mw, 0), num: true, desc: true },
-  { h: "Q50", v: s => s.Q50, t: s => fmt(s.Q50, 0), num: true, desc: true },
-  { h: "Q95", v: s => s.Q95, t: s => fmt(s.Q95, 0), num: true, desc: true },
-  { h: "Width B m", v: s => s.B, t: s => fmt(s.B, 0), num: true },
-  { h: "Head m", v: s => s.tailrace?.head_m, t: s => fmt(s.tailrace?.head_m, 0), num: true, desc: true },
-  { h: "h(Q95) m", v: s => s.mc?.h95_nominal, t: s => fmt(s.mc?.h95_nominal), num: true, desc: true },
-  { h: "Tailrace depth m", v: s => s.tailrace?.h_nominal, t: s => fmt(s.tailrace?.h_nominal, 1), num: true, desc: true },
-  { h: "v(Q50) m/s", v: s => s.mc?.v50_nominal, t: s => fmt(s.mc?.v50_nominal), num: true, desc: true },
-  { h: "P(depth)", v: s => s.mc?.P_depth, t: s => fmt(s.mc?.P_depth), num: true, desc: true },
-  { h: "P(velocity)", v: s => s.mc?.P_velocity, t: s => fmt(s.mc?.P_velocity), num: true, desc: true },
-  { h: "P(suitable)", v: s => s.mc?.P_suitable, t: s => fmt(s.mc?.P_suitable), num: true, desc: true },
-  { h: "Promise", v: s => s.promise, t: s => fmt(s.promise), num: true, desc: true },
-  { h: "Bank deposit (SGU)", v: s => (SGU[s.id] || {}).text || "", t: s => (SGU[s.id] || {}).text || "–" },
+  { h: "Class", v: s => s.class, t: s => classBadge(s) },
+  { h: "P(suitable)", v: s => s.mc.P_suitable, t: s => fmt(s.mc.P_suitable), num: true, desc: true },
+  { h: "Next measurement, or why it was ruled out", long: true,
+    v: s => s.next_measurement ? s.next_measurement.measurement : s.reason || "",
+    t: s => s.next_measurement ? esc(s.next_measurement.measurement) : outStep(s) ? `${SHORT[outStep(s)]}: ${esc(s.reason)}` : "–" },
+  { h: "Potential", v: s => s.promise, t: s => fmt(s.promise), num: true, desc: true },
+  { h: "P(depth)", v: s => s.mc.P_depth, t: s => fmt(s.mc.P_depth), num: true, desc: true },
+  { h: "P(velocity)", v: s => s.mc.P_velocity, t: s => fmt(s.mc.P_velocity), num: true, desc: true },
+  { h: "h(Q95) m", v: s => s.mc.h95_nominal, t: s => fmt(s.mc.h95_nominal), num: true, desc: true },
+  { h: "Tailrace depth m", v: s => s.tailrace && s.tailrace.h_nominal, t: s => fmt(s.tailrace && s.tailrace.h_nominal, 1), num: true, desc: true },
+  { h: "v(Q50) m/s", v: s => s.mc.v50_nominal, t: s => fmt(s.mc.v50_nominal), num: true, desc: true },
+  { h: "Q50 m³/s", v: s => s.Q50, t: s => fmt(s.Q50, 0), num: true, desc: true },
+  { h: "Q95 m³/s", v: s => s.Q95, t: s => fmt(s.Q95, 0), num: true, desc: true },
+  { h: "Width m", v: s => s.B, t: s => fmt(s.B, 0), num: true },
+  { h: "Head m", v: s => s.tailrace && s.tailrace.head_m, t: s => fmt(s.tailrace && s.tailrace.head_m, 0), num: true, desc: true },
+  { h: "Bank deposit (SGU)", v: s => (SGU[s.id] || {}).text || "", t: s => esc((SGU[s.id] || {}).text || "–") },
   { h: "P(width ok)", v: s => s.P_width, t: s => fmt(s.P_width), num: true, desc: true },
   { h: "Bed factor", v: s => s.bed_factor, t: s => fmt(s.bed_factor), num: true },
-  { h: "Soft score", v: s => s.soft_score, t: s => fmt(s.soft_score), num: true, desc: true },
-  { h: "Class", v: s => s.class, t: s => `${CLASS[s.class].icon} ${classLabel(s)}` },
-  { h: "Removed at step", v: s => outStep(s) ?? 99, t: s => outStep(s) ? outStep(s) + " – " + s.reason : "–", num: true },
-  { h: "Next measurement", v: s => s.next_measurement ? PARAM_NAME[s.next_measurement.parameter] : "", t: s => s.next_measurement ? PARAM_NAME[s.next_measurement.parameter] : "–" },
+  { h: "Score", v: s => s.soft_score, t: s => fmt(s.soft_score), num: true, desc: true },
+  { h: "Relevance", v: s => s.relevance, t: s => esc(s.relevance) },
+  { h: "JRC id", v: s => s.jrc_id, t: s => esc(s.jrc_id) },
 ];
-const tableSort = { col: -1, dir: 1, river: "", cls: "", mwMin: null, mwMax: null };
+const listSort = { col: -1, dir: 1, river: "", mwMin: null, mwMax: null };
+
+function wireListFilters() {
+  $("list-river").innerHTML = `<option value="">All rivers</option>` + [...new Set(DATA.sites.map(s => s.river).filter(Boolean))]
+    .sort((x, y) => x.localeCompare(y, "sv")).map(r => `<option>${esc(r)}</option>`).join("");
+  $("list-sort").innerHTML = `<option value="-1">Original order</option>` + LIST_COLS.map((c, i) => `<option value="${i}">${c.h}</option>`).join("");
+  $("list-river").onchange = e => { listSort.river = e.target.value; buildTable(); };
+  $("list-sort").onchange = e => sortBy(+e.target.value);
+  $("list-dir").onclick = () => { listSort.dir *= -1; buildTable(); };
+  const num = v => (v === "" ? null : Number(v));
+  $("list-mw-min").oninput = e => { listSort.mwMin = num(e.target.value); buildTable(); };
+  $("list-mw-max").oninput = e => { listSort.mwMax = num(e.target.value); buildTable(); };
+}
+function sortBy(i) {
+  listSort.col = i;
+  listSort.dir = LIST_COLS[i] && LIST_COLS[i].desc ? -1 : 1;
+  buildTable();
+}
+
 function buildTable() {
-  const t = document.getElementById("table");
-  if (!document.getElementById("table-sort")) {
-    const bar = document.createElement("div");
-    bar.className = "table-sort";
-    bar.innerHTML = `<label>Sort by <select id="table-sort"><option value="-1">original order</option>
-      ${TABLE_COLS.map((c, i) => `<option value="${i}">${c.h}</option>`).join("")}</select></label>
-      <button class="close" id="table-dir" title="Reverse the order">↓ high first</button>
-      <label>River <select id="table-river"><option value="">all</option>
-        ${[...new Set(DATA.sites.map(s => s.river).filter(Boolean))].sort((a, b) => a.localeCompare(b, "sv")).map(r => `<option>${r}</option>`).join("")}</select></label>
-      <label>Class <select id="table-class"><option value="">all</option>
-        ${Object.keys(CLASS).filter(k => DATA.sites.some(s => s.class === k)).map(k => `<option value="${k}">${CLASS[k].icon} ${CLASS[k].label}</option>`).join("")}</select></label>
-      <label>MW <input type="number" id="table-mw-min" min="0" step="10" placeholder="min" style="width:70px">
-        – <input type="number" id="table-mw-max" min="0" step="10" placeholder="max" style="width:70px"></label>
-      <span id="table-count" class="sub"></span>`;
-    t.parentElement.before(bar);
-    document.getElementById("table-sort").onchange = e => {
-      tableSort.col = +e.target.value; tableSort.dir = TABLE_COLS[tableSort.col]?.desc ? -1 : 1; buildTable();
-    };
-    document.getElementById("table-dir").onclick = () => { tableSort.dir *= -1; buildTable(); };
-    document.getElementById("table-river").onchange = e => { tableSort.river = e.target.value; buildTable(); };
-    document.getElementById("table-class").onchange = e => { tableSort.cls = e.target.value; buildTable(); };
-    const num = v => (v === "" ? null : Number(v));
-    document.getElementById("table-mw-min").oninput = e => { tableSort.mwMin = num(e.target.value); buildTable(); };
-    document.getElementById("table-mw-max").oninput = e => { tableSort.mwMax = num(e.target.value); buildTable(); };
-  }
-  let sites = DATA.sites.filter(s => (!tableSort.river || s.river === tableSort.river) && (!tableSort.cls || s.class === tableSort.cls)
-    && (tableSort.mwMin == null || s.capacity_mw >= tableSort.mwMin) && (tableSort.mwMax == null || s.capacity_mw <= tableSort.mwMax));
-  document.getElementById("table-count").textContent = `${sites.length} of ${DATA.sites.length} sites`;
-  const c = TABLE_COLS[tableSort.col];
-  if (c) sites.sort((a, b) => {
-    const x = c.v(a), y = c.v(b), ex = x == null || x === "" || Number.isNaN(x), ey = y == null || y === "" || Number.isNaN(y);
-    if (ex || ey) return ex - ey;                                   // missing values last either way
-    return (typeof x === "number" ? x - y : String(x).localeCompare(String(y), "sv")) * tableSort.dir;
+  const tab = TABS.find(t => t.k === listTab) || TABS[0];
+  const q = ($("list-search").value || "").trim().toLowerCase();
+  const sites = (showDiscarded ? goneSites() : criteria.size ? ranked() : DATA.sites.filter(tab.test))
+    .filter(s => !q || (s.name + " " + s.river).toLowerCase().includes(q))
+    .filter(s => (!listSort.river || s.river === listSort.river)
+      && (listSort.mwMin === null || s.capacity_mw >= listSort.mwMin)
+      && (listSort.mwMax === null || s.capacity_mw <= listSort.mwMax));
+  const by = LIST_COLS[listSort.col];
+  if (by) sites.sort((a, b) => {
+    const x = by.v(a), y = by.v(b), none = v => v === null || v === undefined || v === "" || Number.isNaN(v);
+    if (none(x) || none(y)) return none(x) - none(y); // missing values last either way
+    return (typeof x === "number" ? x - y : String(x).localeCompare(String(y), "sv")) * listSort.dir;
   });
-  document.getElementById("table-sort").value = tableSort.col;
-  document.getElementById("table-dir").textContent = tableSort.dir < 0 ? "↓ high first" : "↑ low first";
-  const rows = sites.map(s => `<tr data-id="${s.id}">${TABLE_COLS.map(col => `<td${col.num ? ' class="num"' : ""}>${col.t(s) ?? "–"}</td>`).join("")}</tr>`).join("");
-  t.innerHTML = `<thead><tr>${TABLE_COLS.map((col, i) => `<th data-col="${i}" class="sortable${i === tableSort.col ? " sorted" : ""}">${col.h}${i === tableSort.col ? (tableSort.dir < 0 ? " ▼" : " ▲") : ""}</th>`).join("")}</tr></thead><tbody>${rows}</tbody>`;
-  t.querySelectorAll("th[data-col]").forEach(th => th.onclick = () => {
-    const i = +th.dataset.col;
-    if (i === tableSort.col) tableSort.dir *= -1; else { tableSort.col = i; tableSort.dir = TABLE_COLS[i].desc ? -1 : 1; }
-    buildTable();
+  $("list-sort").value = listSort.col;
+  $("list-dir").textContent = listSort.dir < 0 ? "High first ↓" : "Low first ↑";
+  $("list-dir").disabled = !by;
+  const head = LIST_COLS.map((c, i) => {
+    const on = i === listSort.col;
+    return `<th scope="col" aria-sort="${on ? (listSort.dir < 0 ? "descending" : "ascending") : "none"}">
+      <button type="button" class="th-sort" data-col="${i}">${c.h}${on ? (listSort.dir < 0 ? " ▼" : " ▲") : ""}</button></th>`;
+  }).join("");
+  const rows = sites.map(s => `<tr data-id="${s.id}" aria-current="${s.id === selected}">
+      <th scope="row">${esc(s.name)}</th>${LIST_COLS.slice(1).map(c =>
+        `<td class="${c.num ? "num" : c.long ? "long" : ""}">${c.t(s)}</td>`).join("")}</tr>`).join("");
+  const t = $("table");
+  t.innerHTML = `<caption>${sites.length} of ${DATA.sites.length} plants. Choose a row to see the plant in the panel.</caption>
+    <thead><tr>${head}</tr></thead>
+    <tbody>${rows || `<tr><td colspan="${LIST_COLS.length}" class="empty">No plant matches these filters.</td></tr>`}</tbody>`;
+  t.querySelectorAll("button[data-col]").forEach(b => b.onclick = () => {
+    const i = +b.dataset.col;
+    if (i === listSort.col) { listSort.dir *= -1; buildTable(); } else sortBy(i);
+    const again = t.querySelector(`button[data-col="${i}"]`);
+    if (again) again.focus();
   });
-  t.querySelectorAll("tbody tr").forEach(tr => tr.onclick = () => showFactsheet(tr.dataset.id, { scroll: "map" }));
+  t.querySelectorAll("tbody tr[data-id]").forEach(tr => {
+    tr.tabIndex = 0;
+    tr.onclick = () => showSummary(tr.dataset.id);
+    tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showSummary(tr.dataset.id); } };
+  });
+  $("list-title").textContent = showDiscarded ? "Discarded plants" : criteria.size ? `Plants matching ${criteriaName().toLowerCase()}, best first` : `${tab.label} plants`;
+  $("list-tabs").hidden = criteria.size > 0 || showDiscarded;
 }
 
 // ------------------------------------------------------------------ fact sheet
-function showFactsheet(id, opts = { scroll: "sheet" }) {
+function showFactsheet(id, opts = {}) {
   const s = DATA.sites.find(x => x.id === id);
   focusId = id;
   const c = DATA.config.criteria;
-  const el = document.getElementById("factsheet");
-  const K = CLASS[s.class];
+  const el = $("factsheet");
   const has = v => v !== "" && v !== null && v !== undefined;
-  el.hidden = false;
+  selected = id;
+  $("fs-crumb").innerHTML = `Sweden (${DATA.sites.length}) &rsaquo; ${esc(s.river)} &rsaquo; <b id="fs-name">${esc(s.name)}</b>`;
+  el.scrollTop = 0;
   el.innerHTML = `
-    <button class="close" aria-label="Close fact sheet">Close</button>
-    <h2>${s.name} <span class="pill"><span class="dot ${s.class}" style="background:${classColor(s)}">${K.icon}</span>${classLabel(s)}</span></h2>
-    <p class="sub">${s.river} · ${fmt(s.capacity_mw, 0)} MW · type ${s.type}${s.comment ? " · " + s.comment : ""}</p>
-    <p><b>Relevance ${RELEVANCE[s.relevance]}.</b> ${s.relevance_reason}</p>
-    ${GEOM[s.id] ? `<p><button class="close show-reach" style="float:none">Show the outlet and 1 km downstream on the satellite map</button></p>${GEOM[s.id].src === "osm" ? `<p class="sub">River too narrow for SWORD: the line is the OpenStreetMap waterway nearest the plant. Draw the outlet and banks on the satellite image (switch years to see low water).</p>` : ""}` : `<p class="sub">No river line for this site (no SWORD river and no waterway in OpenStreetMap near the plant).</p>`}
-    ${s.next_measurement ? `<p class="next"><b>Recommended next measurement:</b> ${s.next_measurement.measurement}<br><span class="sub">${s.next_measurement.why}</span>
-      ${s.next_measurement.then ? `<br><b>Then:</b> ${s.next_measurement.then.measurement}` : ""}</p>` : ""}
-    ${(s.warnings || []).map(v => `<p class="next" style="border-color:var(--warn)">⚠ ${v}</p>`).join("")}
-    ${outStep(s) ? `<p class="next" style="border-color:var(--out)"><b>Removed at step ${outStep(s)}:</b> ${s.reason}</p>` : ""}
+    <div class="card fs-head">
+      <div class="fs-title"><h2>${esc(s.name)}</h2> ${classBadge(s)} ${valuePill(s)}</div>
+      <p class="sub">${esc(s.river)}, ${fmt(s.capacity_mw, 0)} MW, type ${esc(s.type)}${s.comment ? ". " + esc(s.comment) : ""}</p>
+      <p><b>Relevance ${RELEVANCE[s.relevance]}.</b> ${esc(s.relevance_reason)}</p>
+      ${s.next_measurement ? `<div class="note-box"><span><b>Recommended next measurement:</b> ${esc(s.next_measurement.measurement)}</span>
+        <span>${esc(s.next_measurement.why)}</span>
+        ${s.next_measurement.blind_spot ? `<span><b>Blind spot:</b> ${esc(s.next_measurement.blind_spot)}</span>` : ""}
+        ${s.next_measurement.then ? `<span><b>Then:</b> ${esc(s.next_measurement.then.measurement)}</span>` : ""}</div>` : ""}
+      ${(s.warnings || []).map(v => `<div class="note-box warn"><span><b>Warning.</b> ${esc(v)}</span></div>`).join("")}
+      ${outStep(s) ? `<div class="note-box quiet"><span><b>Ruled out at ${SHORT[outStep(s)]}:</b> ${esc(s.reason)}</span></div>` : ""}
+    </div>
     <div class="fs-grid">
-      <div>
+      <div class="card">
         <h3>Criteria</h3>
         <dl class="kv">
           <dt>Depth basis</dt><dd>${s.depth_basis}</dd>
@@ -466,11 +810,18 @@ function showFactsheet(id, opts = { scroll: "sheet" }) {
           <dt>Local depth, 5–95 %</dt><dd>${fmt(s.mc.h95_p05_p95[0])} – ${fmt(s.mc.h95_p05_p95[1])} m</dd>
           <dt>Mean velocity at Q50</dt><dd>${fmt(s.mc.v50_nominal)} m/s (requirement &gt; ${fmt(c.min_velocity_ms, 1)} m/s)</dd>
           <dt>Local velocity, 5–95 %</dt><dd>${fmt(s.mc.v50_p05_p95[0])} – ${fmt(s.mc.v50_p05_p95[1])} m/s</dd>
-          <dt>P(depth)</dt><dd>${fmt(s.mc.P_depth)}</dd>
-          <dt>P(velocity)</dt><dd>${fmt(s.mc.P_velocity)}</dd>
-          <dt><b>P(suitable)</b></dt><dd><b>${fmt(s.mc.P_suitable)}</b></dd>
         </dl>
-        <h3>Input data</h3>
+        <div class="probs">${[["P(depth)", s.mc.P_depth], ["P(velocity)", s.mc.P_velocity], ["<b>P(suitable)</b>", s.mc.P_suitable]]
+          .map(([l, v]) => `<span>${l}</span><span class="prob-track"><span class="prob-fill" style="width:${Math.round((v || 0) * 100)}%;background:${probColor(v)}"></span></span><span class="prob-val">${fmt(v)}</span>`).join("")}</div>
+        <h3>Inputs</h3>
+        <dl class="kv">
+          <dt>Q50 / Q95</dt><dd>${fmt(s.Q50, 0)} / ${fmt(s.Q95, 0)} m³/s</dd>
+          <dt>Width B</dt><dd>${fmt(s.B, 0)} m</dd>
+          <dt>Slope S</dt><dd>${fmt(s.S * 1000, 2)} ‰</dd>
+          <dt>Flow source</dt><dd>${s.flow_source || "–"}</dd>
+          <dt>Estimate level</dt><dd>${s.flow_level || "–"}</dd>
+        </dl>
+        <details><summary>All inputs</summary>
         <dl class="kv">
           <dt>Q50 / Q95</dt><dd>${fmt(s.Q50, 0)} / ${fmt(s.Q95, 0)} m³/s</dd>
           <dt>Width B</dt><dd>${fmt(s.B, 0)} m${s.manual_widths && s.manual_widths.length ? ` <span class="sub">(${s.B_source}; SWORD alone ${fmt(s.B_sword, 0)} m)</span>` : ""}</dd>
@@ -480,6 +831,7 @@ function showFactsheet(id, opts = { scroll: "sheet" }) {
           <dt>Flow source</dt><dd>${s.flow_source || "–"}</dd>
           <dt>Flow estimate level</dt><dd>${s.flow_level || "–"}</dd>
           <dt>Slope from</dt><dd>${s.S_source || "–"}</dd>
+          <dt>Model basis</dt><dd>${esc(s.mc_basis || "–")}</dd>
           <dt>Catchment area</dt><dd>${s.facc_km2 ? fmt(s.facc_km2, 0) + " km² (SWORD)" : "–"}</dd>
           <dt>Water-surface variation</dt><dd>${s.wse_range_swot_m ? fmt(s.wse_range_swot_m, 1) + " m (SWOT p10–p90)" : "–"}</dd>
           <dt>Lake/reservoir downstream</dt><dd>${has(s.lake_within_m) ? fmt(s.lake_within_m, 0) + " m" : "none within 2 km"}</dd>
@@ -491,28 +843,142 @@ function showFactsheet(id, opts = { scroll: "sheet" }) {
           <dt>JRC id</dt><dd>${s.jrc_id}</dd>
           <dt>JRC coordinate</dt><dd>${s.jrc_lat ? fmt(s.jrc_lat, 3) + ", " + fmt(s.jrc_lon, 3) : "–"}</dd>
         </dl>
+        </details>
       </div>
-      <div>
+      <div class="card">
         <h3>Flow duration curve</h3>
         <div class="chart" id="dc"></div>
-        <p class="sub" style="font-size:12px">Source: ${s.duration.source || "–"}</p>
+        <p class="sub" style="font-size:12px">Source: ${esc(s.duration.source || "–")}</p>
       </div>
-      <div>
+      <div class="card">
         <h3>What drives the uncertainty?</h3>
         <div class="chart" id="sens"></div>
-        <p class="sub" style="font-size:12px">Share of the variance in the outcome for ${s.mc.sensitivity_target || "–"} that disappears if the parameter were known exactly (normalised to 100 %).</p>
+        <p class="sub" style="font-size:12px">Share of the variance in the outcome for ${esc(s.mc.sensitivity_target || "–")} that disappears if the parameter were known exactly (normalised to 100 %). The longest bar is what is worth measuring.</p>
+        <h3>Sources</h3>
+        <table class="plain"><tbody>
+          <tr><td>Location and capacity</td><td>JRC</td></tr>
+          <tr><td>Width and slope</td><td>${esc(s.B_source || "SWORD v17c")}</td></tr>
+          <tr><td>Flow</td><td>SMHI ${DATA.config.flow_period || ""}</td></tr>
+          <tr><td>Field measurement</td><td>Not measured</td></tr>
+        </tbody></table>
       </div>
+    </div>
+    ${GEOM[s.id] ? `<div class="card reach-card">
+      <div><h3>Reach on satellite</h3>
+        <p class="sub">${s.auto_channels ? "Banks found automatically in OpenStreetMap, not checked by hand." : "Check that the reach sits on the water the plant releases into."}</p></div>
+      <button type="button" class="btn btn-primary btn-lg" id="fs-edit">Edit on the map</button>
+    </div>` : ""}`;
+  if (s.duration.Q.length) drawDurationCurve($("dc"), s);
+  else $("dc").innerHTML = `<p class="empty">No flow data for this site.</p>`;
+  drawSensitivity($("sens"), s);
+  const btn = $("fs-edit");
+  if (btn) btn.onclick = () => { closeFactsheet(); showSummary(id); startEditing(s); };
+  if (!opts.keepOpen) openModal("factsheet-overlay", $("fs-close"));
+  announce(`Factsheet for ${s.name}. ${CLASS[s.class].label}.`);
+  syncUrl();
+}
+
+function closeFactsheet() { closeModal("factsheet-overlay"); }
+
+// ------------------------------------------------------------------ panel summary
+// Screen 2 of the wireframe: clicking a plant fills the panel, the modal stays shut.
+// The 3D flow model exists only for plants listed in data/flow/index.json (written by flow_model.py).
+// Green when there is one for this plant, grey and disabled when there is not.
+const flowSites = new Set();
+const flowReady = fetch("data/flow/index.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {})
+  .then(x => Object.keys(x).forEach(id => flowSites.add(id))) // { "<site id>": {...} }
+  .catch(() => {});
+function flowButton(s) {
+  return flowSites.has(s.id)
+    ? `<a class="btn btn-lg flow-3d on" href="flow.html?site=${encodeURIComponent(s.id)}">3D flow model (synthetic bed)</a>`
+    : `<button type="button" class="btn btn-lg flow-3d" disabled>3D flow model (synthetic bed)</button>
+       <p class="flow-note">No 3D data for this plant yet.</p>`;
+}
+
+function showSummary(id) {
+  const s = DATA.sites.find(x => x.id === id);
+  if (!s) return;
+  selected = id;
+  river = s.river; view = "river";
+  focusId = id;
+  setEditing(false);
+  const c = DATA.config.criteria;
+  const n = s.next_measurement;
+  const bar = (label, v) => `<span>${label}</span>
+    <span class="prob-track"><span class="prob-fill" style="width:${Math.round((v || 0) * 100)}%;background:${probColor(v)}"></span></span>
+    <span class="prob-val">${fmt(v)}</span>`;
+  $("panel-plan").hidden = true;
+  const host = $("panel-site");
+  host.hidden = false;
+  host.innerHTML = `
+    <div class="panel-section">
+      <p><button type="button" class="btn btn-quiet" id="sum-back">&larr; Back to the plan (${DATA.sites.length} plants)</button></p>
+      <div class="pcard">
+      <div class="fs-title"><h2>${esc(s.name)}</h2> ${classBadge(s)}</div>
+      <p class="sub">${esc(s.river)}, ${fmt(s.capacity_mw, 0)} MW, type ${esc(s.type)}, Q50 ${fmt(s.Q50, 0)} / Q95 ${fmt(s.Q95, 0)} m³/s</p>
+      <p><b>Relevance ${RELEVANCE[s.relevance]}.</b> ${esc(s.relevance_reason)}</p>
+      </div>
+      ${n ? `<div class="note-box">
+        <span><b>Recommended next measurement:</b> ${esc(n.measurement)} ${valuePill(s)}</span>
+        <span>${esc(n.why)}</span>
+        ${n.blind_spot ? `<span><b>Blind spot:</b> ${esc(n.blind_spot)}</span>` : ""}
+      </div>` : `<div class="note-box quiet"><span>No measurement is recommended: ${esc(s.reason || "this plant left the screening earlier.")}</span></div>`}
+      <div class="criteria-box pcard">
+      <h3>Does it meet the criteria?</h3>
+      <dl class="kv">
+        <dt>Depth at Q95</dt><dd>${fmt(s.mc.h95_nominal)} m <span class="q">(≥ ${fmt(c.min_depth_m, 1)} m required)</span></dd>
+        <dt>Velocity at Q50</dt><dd>${fmt(s.mc.v50_nominal)} m/s <span class="q">(&gt; ${fmt(c.min_velocity_ms, 1)} m/s required)</span></dd>
+      </dl>
+      <div class="probs">
+        ${bar("P(depth)", s.mc.P_depth)}
+        ${bar("P(velocity)", s.mc.P_velocity)}
+        ${bar("<b>P(suitable)</b>", s.mc.P_suitable)}
+      </div>
+      </div>
+      ${GEOM[s.id] && GEOM[s.id].src === "osm" ? `<div class="note-box quiet"><span>River too narrow for SWORD: the line is the OpenStreetMap waterway nearest the plant. Draw the outlet and banks to assess it.</span></div>` : ""}
+      <div id="flow-slot">${flowButton(s)}</div>
+      <div class="two-up">
+        <button type="button" class="btn btn-primary btn-lg" id="sum-full">See full factsheet</button>
+        ${GEOM[s.id] ? `<button type="button" class="btn btn-lg" id="sum-edit">Edit reach on the map</button>` : ""}
+      </div>
+      <div class="sum-foot">
+        <button type="button" class="btn btn-quiet" id="sum-river">See ${esc(s.river)} characteristics</button>
+        <button type="button" class="btn btn-danger" id="sum-discard">Discard plant</button>
+      </div>
+      <div id="discard-box"></div>
     </div>`;
-  el.querySelector(".close").onclick = () => { el.hidden = true; clearReach(); };
-  if (s.duration.Q.length) drawDurationCurve(document.getElementById("dc"), s);
-  else document.getElementById("dc").innerHTML = `<p class="empty">No flow data for this site.</p>`;
-  drawSensitivity(document.getElementById("sens"), s);
-  const btn = el.querySelector(".show-reach");
-  const toMap = () => document.querySelector(".map-wrap").scrollIntoView({ behavior: "smooth", block: "start" });
-  if (btn) btn.onclick = () => { drawReach(s); toMap(); };
-  drawReach(s);
-  if (opts.scroll === "map") toMap();
-  else if (opts.scroll === "sheet") el.scrollIntoView({ behavior: "smooth", block: "start" });
+  $("sum-river").onclick = () => showRiver(s.river);
+  wireDiscard(s);
+  flowReady.then(() => { if (selected === id) $("flow-slot").innerHTML = flowButton(s); });
+  $("sum-back").onclick = clearSummary;
+  $("sum-full").onclick = () => showFactsheet(id);
+  const e = $("sum-edit");
+  if (e) e.onclick = () => startEditing(s);
+  // Screen 2 of the wireframe: selecting a plant zooms to the first km below the outlet and draws
+  // the reach, the cross-sections and their widths, so you see where the points actually sit.
+  // Without SWORD geometry there is nothing to draw, so just centre on the plant.
+  if (GEOM[s.id]) { drawReach(s); syncViewSwitch("sat"); }
+  else {
+    const m = markers[id];
+    if (m) map.setView(m.getLatLng(), Math.max(map.getZoom(), 11));
+  }
+  buildPlanLists(); buildTable();
+  announce(`${s.name}. ${CLASS[s.class].label}, P ${fmt(s.mc.P_suitable)}. ${n ? "Next: " + n.measurement : ""}`);
+  syncUrl();
+}
+
+const probColor = v => v >= 0.8 ? "var(--suitable-fg)" : v >= 0.2 ? "var(--uncertain-fg)" : "var(--fg-muted)";
+
+function clearSummary() {
+  selected = null;
+  setEditing(false);
+  $("panel-site").hidden = true;
+  $("panel-site").innerHTML = "";
+  $("panel-plan").hidden = false;
+  clearReach();
+  buildPlanLists(); buildTable();
+  syncUrl();
+  announce("Back to the plan.");
 }
 
 function drawDurationCurve(host, s) {
@@ -598,6 +1064,7 @@ function clearReach() {
   if (tools) { tools.hidden = true; tools.innerHTML = ""; }
   if (edit) map.off("zoomend", edit.onZoom);
   edit = null;
+  if (DATA) buildCrumb();
 }
 
 // Local metric frame with the SWORD outlet as origin (x east, y north, metres).
@@ -1318,7 +1785,7 @@ function buildTools() {
         <button class="close" id="rt-token-ok">Use token</button></div>
         <div id="rt-token-msg"></div>
       </div>
-      <div class="sub" id="rt-login">${login ? `Saving as ${esc(login)} · <a href="#" id="rt-logout">forget token</a>` : ""}</div>
+      <div class="sub" id="rt-login">${login ? `Saving as ${esc(login)}, <a href="#" id="rt-logout">forget token</a>` : ""}</div>
     </div>`;
     const $ = id => d.querySelector("#" + id);
     $("rt-spacing").onchange = e => { edit.spacing = Number(e.target.value); renderEdit(); };
@@ -1444,7 +1911,7 @@ function drawReach(s) {
   reachLegend = L.control({ position: "bottomright" });
   reachLegend.onAdd = () => {
     const d = L.DomUtil.create("div", "legend reach-legend");
-    d.innerHTML = `<details${map.getSize().x >= 700 ? " open" : ""}><summary><b>${s.name}</b> – legend</summary>
+    d.innerHTML = `<details><summary><b>${s.name}</b> – legend</summary>
       <div><span class="dot" style="background:#191919;border:2px solid ${warn};color:${warn}">✥</span>Release point (drag along the river)</div>
       <div><span class="sw" style="background:${warn}"></span>Assessed reach below the release point</div>
       <div><span class="dot" style="background:${warn};border-color:#191919"></span>Outlet according to SWORD (fixed)</div>
@@ -1459,10 +1926,410 @@ function drawReach(s) {
     return d;
   };
   reachLegend.addTo(map);
+  // shown above "How to read the map", not among the zoom controls where it floated mid-map
+  $("reach-slot").appendChild(reachLegend.getContainer());
   if (!map.hasLayer(baseLayers["Satellite"])) {
     map.removeLayer(baseLayers["Map"]);
     map.addLayer(baseLayers["Satellite"]);
   }
   map.fitBounds(L.latLngBounds([...g.fore.map(ll), ...g.window.map(ll), g.jrc]).pad(0.3), { maxZoom: 16 });
   startEdit(s, g);
+  buildCrumb();
+}
+
+// ============================================================ chrome, modals, a11y
+// Focus management for the two dialogs: the focus is moved in, trapped while they are open,
+// Esc closes, and the element that opened the dialog gets the focus back (WCAG 2.4.3 / 2.1.2).
+let modalReturn = null;
+const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
+function openModal(overlayId, firstFocus) {
+  const ov = $(overlayId);
+  if (!ov.hidden) { if (firstFocus) firstFocus.focus(); return; }
+  modalReturn = document.activeElement;
+  ov.hidden = false;
+  document.body.style.overflow = "hidden";
+  (firstFocus || ov.querySelector(FOCUSABLE)).focus();
+}
+
+function closeModal(overlayId) {
+  const ov = $(overlayId);
+  if (ov.hidden) return;
+  ov.hidden = true;
+  document.body.style.overflow = "";
+  if (modalReturn && document.contains(modalReturn)) modalReturn.focus();
+  modalReturn = null;
+}
+
+function trapFocus(e, overlayId) {
+  const ov = $(overlayId);
+  if (ov.hidden || e.key !== "Tab") return;
+  const items = [...ov.querySelectorAll(FOCUSABLE)].filter(el => el.offsetParent !== null);
+  if (!items.length) return;
+  const first = items[0], last = items[items.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+}
+
+// drawReach swaps the base layer itself; this keeps the segmented control telling the truth.
+function syncViewSwitch(view) {
+  document.querySelectorAll("#view-switch button").forEach(b =>
+    b.setAttribute("aria-checked", String(b.dataset.view === view)));
+}
+
+// Back out of the 1 km reach to the whole river, keeping the plant selected in the panel.
+function zoomOut() {
+  clearReach();
+  syncViewSwitch("map");
+  if (baseLayers) {
+    if (!map.hasLayer(baseLayers["Map"])) map.addLayer(baseLayers["Map"]);
+    if (map.hasLayer(baseLayers["Satellite"])) map.removeLayer(baseLayers["Satellite"]);
+  }
+  const s = DATA.sites.find(x => x.id === selected);
+  setEditing(false);
+  fitRiver(s ? s.river : river);
+  // the button that had the focus is gone, so hand it to the first crumb
+  const first = $("crumb").querySelector("button");
+  if (first) first.focus();
+  announce(s ? `River view: ${s.river}.` : "Back to the whole map.");
+}
+
+function setView(view) {
+  syncViewSwitch(view);
+  if (view !== "sat" && reachLayer) clearReach();
+  $("list-view").hidden = view !== "list";
+  document.body.classList.toggle("view-list", view === "list");
+  if (view === "list") {
+    // focus() on its own scrolls the table into view and hides the heading, search and tabs
+    // above it, so the scroll position is kept at the top deliberately.
+    $("list-view").scrollTop = 0;
+    $("list-panel").focus({ preventScroll: true });
+    announce(`List view. ${$("table").querySelectorAll("tbody tr[data-id]").length} plants.`);
+    return;
+  }
+  if (baseLayers) {
+    const want = view === "sat" ? "Satellite" : "Map";
+    Object.entries(baseLayers).forEach(([k, l]) => {
+      if (k === want && !map.hasLayer(l)) map.addLayer(l);
+      if (k !== want && map.hasLayer(l)) map.removeLayer(l);
+    });
+  }
+  map.invalidateSize();
+  announce(view === "sat" ? "Satellite view." : "Map view.");
+}
+
+function buildCrumb() {
+  const s = selected && DATA.sites.find(x => x.id === selected);
+  const parts = [`<button type="button" class="btn btn-quiet" data-crumb="sweden">Sweden (${DATA.sites.length})</button>`];
+  if (view !== "sweden") {
+    parts.push(`<span class="sep" aria-hidden="true">›</span><button type="button" class="btn btn-quiet" data-crumb="river">${esc(river)} (${uncertainOn(river).length})</button>`);
+    if (s) parts.push(`<span class="sep" aria-hidden="true">›</span><span aria-current="page">${esc(s.name)}</span>`);
+  }
+  if (s && reachLayer) parts.push(`<button type="button" class="btn btn-quiet" data-crumb="out">&larr; Back to river view</button>`);
+  $("crumb").innerHTML = parts.join("");
+  // zoomed into a reach: the plant name labels and the step pill would sit on top of it
+  $("shell").classList.toggle("reach-open", !!reachLayer);
+  const on = (k, fn) => { const b = $("crumb").querySelector(`[data-crumb=${k}]`); if (b) b.onclick = fn; };
+  on("sweden", goSweden);
+  on("river", () => showRiver(river));
+  on("out", zoomOut);
+}
+
+function wireChrome() {
+  $("edit-done").onclick = () => { setEditing(false); const b = $("sum-edit"); if (b) b.focus(); };
+  document.querySelectorAll("#view-switch button").forEach(b => {
+    b.onclick = () => setView(b.dataset.view);
+    b.onkeydown = e => {
+      const all = [...document.querySelectorAll("#view-switch button")];
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const nx = all[(all.indexOf(b) + d + all.length) % all.length];
+      nx.focus(); nx.click();
+    };
+  });
+
+  $("panel-hide").onclick = () => {
+    $("shell").classList.add("panel-hidden");
+    $("panel-show").hidden = false;
+    $("panel-show").focus();
+    map.invalidateSize();
+  };
+  $("panel-show").onclick = () => {
+    $("shell").classList.remove("panel-hidden");
+    $("panel-show").hidden = true;
+    $("panel-hide").focus();
+    map.invalidateSize();
+  };
+
+  $("fs-close").onclick = closeFactsheet;
+  $("fs-prev").onclick = () => stepPlant(-1);
+  $("fs-next").onclick = () => stepPlant(1);
+  $("open-method").onclick = () => openModal("method-overlay", $("method-close"));
+  $("method-close").onclick = () => closeModal("method-overlay");
+
+  // Clicking the dim area closes the dialog, as the pointer equivalent of Esc.
+  ["factsheet-overlay", "method-overlay"].forEach(id =>
+    $(id).addEventListener("mousedown", e => { if (e.target === $(id)) closeModal(id); }));
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      if (!$("factsheet-overlay").hidden) return closeModal("factsheet-overlay");
+      if (!$("method-overlay").hidden) return closeModal("method-overlay");
+      if (!$("share-menu").hidden) return toggleShare(false);
+    }
+    trapFocus(e, "factsheet-overlay");
+    trapFocus(e, "method-overlay");
+  });
+
+  wireMethodTabs();
+  wireShare();
+  $("list-search").addEventListener("input", buildTable);
+  window.addEventListener("popstate", restoreFromUrl);
+}
+
+function stepPlant(d) {
+  const list = DATA.sites.filter(isUncertain);
+  const i = list.findIndex(s => s.id === selected);
+  const nx = list[((i < 0 ? 0 : i) + d + list.length) % list.length];
+  if (nx) { showSummary(nx.id); showFactsheet(nx.id, { keepOpen: true }); }
+}
+
+function wireMethodTabs() {
+  const tabs = [...document.querySelectorAll('#method-overlay [role="tab"]')];
+  const select = t => {
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute("aria-selected", String(on));
+      x.tabIndex = on ? 0 : -1;
+      $(x.getAttribute("aria-controls")).hidden = !on;
+    });
+    t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.onclick = () => select(t);
+    t.onkeydown = e => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      select(tabs[(i + d + tabs.length) % tabs.length]);
+    };
+  });
+}
+
+function toggleShare(open) {
+  const want = open === undefined ? $("share-menu").hidden : open;
+  $("share-menu").hidden = !want;
+  $("open-share").setAttribute("aria-expanded", String(want));
+  if (want) $("share-menu").querySelector("button").focus();
+  else $("open-share").focus();
+}
+
+function wireShare() {
+  $("open-share").setAttribute("aria-controls", "share-menu");
+  $("open-share").onclick = () => toggleShare();
+  $("share-menu").querySelectorAll("[data-share]").forEach(b => b.onclick = () => {
+    const kind = b.dataset.share;
+    toggleShare(false); // closed first, so it is not on the printed page
+    if (kind === "csv") downloadPlanCsv();
+    else if (kind === "email") {
+      // opens the person's own mail program; nothing is sent from the page
+      const subject = "Measurement plan: " + CAMPAIGN_RIVER;
+      const body = [$("answer-head").textContent, "", "Open the plan: " + location.href].join(String.fromCharCode(10));
+      location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    } else window.print();
+  });
+  // a dropdown closes when you click elsewhere, or press Escape
+  document.addEventListener("click", e => {
+    if (!$("share-menu").hidden && !e.target.closest(".share-wrap")) {
+      $("share-menu").hidden = true;
+      $("open-share").setAttribute("aria-expanded", "false");
+    }
+  });
+  document.querySelector(".share-wrap").addEventListener("keydown", e => {
+    if (e.key === "Escape" && !$("share-menu").hidden) { e.stopPropagation(); toggleShare(false); }
+  });
+}
+
+// The field team needs coordinates and what to do at each point, not a screenshot.
+function downloadPlanCsv() {
+  const head = ["plant", "jrc_id", "river", "capacity_mw", "lat", "lon", "class",
+                "p_suitable", "next_measurement", "why", "data_date"];
+  const q = v => `"${String(v === null || v === undefined ? "" : v).replace(/"/g, '""')}"`;
+  const rows = DATA.sites.filter(s => s.next_measurement && !isGone(s)).map(s => {
+    const n = s.next_measurement;
+    return [s.name, s.jrc_id, s.river, s.capacity_mw, s.lat, s.lon, s.class,
+            s.mc.P_suitable, n.measurement, n.why, DATA.generated].map(q).join(",");
+  });
+  const blob = new Blob(["\uFEFF" + head.join(",") + "\n" + rows.join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "alv-measurement-plan.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  announce(`CSV with ${rows.length} plants downloaded.`);
+}
+
+// ---- shareable state: every screen can be opened straight from a link, for the demo and for the team
+function syncUrl() {
+  const p = new URLSearchParams();
+  if (currentStep !== 6) p.set("step", currentStep);
+  if (selected) p.set("sel", selected);
+  const url = location.pathname + (p.toString() ? "?" + p : "");
+  history.replaceState(null, "", url);
+  buildCrumb();
+}
+
+function restoreFromUrl(search) {
+  const p = new URLSearchParams(typeof search === "string" ? search : location.search);
+  const step = Number(p.get("step"));
+  if (!Number.isNaN(step) && p.get("step") !== null) setStep(step, { quiet: true });
+  const sel = p.get("sel");
+  if (sel && DATA.sites.some(s => s.id === sel)) showSummary(sel);
+  else buildCrumb();
+}
+
+// ============================================================ flow: Sweden -> river -> plant
+function fitRiver(r) {
+  const pts = riverSites(r).map(s => [s.lat, s.lon]);
+  if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.2), { maxZoom: 10 });
+}
+function leaveSite() {
+  selected = null;
+  setEditing(false);
+  clearReach();
+  $("panel-site").hidden = true;
+  $("panel-site").innerHTML = "";
+}
+// Screen 7: the uncertain plants grouped by river. Only rivers with a real cluster get a bubble,
+// so bubbles do not pile on top of each other.
+function goSweden() {
+  leaveSite();
+  $("panel-plan").hidden = false;
+  view = "sweden";
+  setView("map");
+  map.fitBounds(L.latLngBounds(DATA.sites.map(s => [s.lat, s.lon])).pad(0.05));
+  buildRiverLayer(); buildPlanLists(); syncUrl();
+  announce("Sweden overview.");
+}
+function goRiver(r) {
+  leaveSite();
+  $("panel-plan").hidden = false;
+  river = r; view = "river";
+  setView("map");
+  fitRiver(r);
+  buildRiverLayer(); buildPlanLists(); syncUrl();
+  announce(`${r}: ${uncertainOn(r).length} uncertain plants.`);
+}
+// Zoomed out: numbered bubbles, grouped by river. Zoomed in: the plant names of the river in view.
+// Rivers whose bubbles would overlap at this zoom share one bubble, so the numbers always add up
+// to all uncertain plants. The campaign river keeps a bubble of its own.
+function riverGroups() {
+  const by = {};
+  DATA.sites.filter(isUncertain).forEach(s => { (by[s.river] = by[s.river] || []).push(s); });
+  const centre = l => [l.reduce((m, s) => m + s.lat, 0) / l.length, l.reduce((m, s) => m + s.lon, 0) / l.length];
+  const groups = [];
+  Object.entries(by)
+    .sort((a, b) => (b[0] === CAMPAIGN_RIVER) - (a[0] === CAMPAIGN_RIVER) || b[1].length - a[1].length)
+    .forEach(([r, l]) => {
+      const p = map.project(centre(l), map.getZoom());
+      const near = groups.find(g => g.rivers[0] !== CAMPAIGN_RIVER && r !== CAMPAIGN_RIVER && g.p.distanceTo(p) < 44);
+      if (near) { near.rivers.push(r); near.sites.push(...l); }
+      else groups.push({ p, at: centre(l), rivers: [r], sites: [...l] });
+    });
+  return groups;
+}
+function buildRiverLayer() {
+  if (!map) return;
+  if (riverLayer) map.removeLayer(riverLayer);
+  riverLayer = L.layerGroup();
+  updateMarkers(); // back to hover tooltips before adding the permanent names
+  Object.values(markers).forEach(m => { const el = m.getElement(); if (el) el.style.display = ""; });
+  if (criteria.size || showDiscarded) { riverLayer.addTo(map); return; } // filtering: one dot per matching plant
+  if (view === "sweden") {
+    const groups = riverGroups();
+    groups.forEach(g => {
+      // the name goes to the left when another bubble sits where it would be written on the right
+      const crowded = groups.some(o => o !== g && o.p.x > g.p.x && o.p.x - g.p.x < 140 && Math.abs(o.p.y - g.p.y) < 28);
+      const r = g.rivers[0], n = g.sites.length, more = g.rivers.length - 1;
+      const label = `${g.rivers.join(", ")}: ${n} uncertain. Zoom in.`;
+      const mk = L.marker(g.at, { title: label, alt: label, keyboard: true,
+        icon: L.divIcon({ className: "river-bubble" + (r === CAMPAIGN_RIVER ? " start" : ""), html: String(n), iconSize: [32, 32] }) });
+      mk.on("click keypress", () => {
+        if (!more) return goRiver(r);
+        river = r;
+        map.fitBounds(L.latLngBounds(g.sites.map(s => [s.lat, s.lon])).pad(0.3), { maxZoom: 8 });
+      });
+      mk.bindTooltip(r === CAMPAIGN_RIVER ? `${esc(r)}: start here` : esc(r) + (more ? ` +${more}` : ""),
+        { direction: crowded ? "left" : "right", offset: [crowded ? -16 : 16, 0], permanent: true, className: "name-label" });
+      riverLayer.addLayer(mk);
+      // the bubble stands for these plants, so their dots are put away
+      g.sites.forEach(s => { const el = markers[s.id] && markers[s.id].getElement(); if (el) el.style.display = "none"; });
+    });
+  } else {
+    uncertainOn(river).forEach(s => {
+      const m = markers[s.id];
+      if (!m || isOut(s, currentStep)) return;
+      m.unbindTooltip();
+      m.bindTooltip(esc(s.name), { permanent: true, direction: "right", offset: [10, 0], className: "name-label" });
+    });
+  }
+  riverLayer.addTo(map);
+}
+// Screen 5: river data in the panel. Only what the inputs actually contain.
+function showRiver(r) {
+  leaveSite();
+  river = r; view = "river";
+  setView("map");
+  fitRiver(r);
+  const all = riverSites(r), unc = uncertainOn(r);
+  const fit = all.filter(s => s.class === "suitable").length;
+  const big = all.filter(s => s.Q50).sort((a, b) => b.Q50 - a.Q50)[0];
+  $("panel-plan").hidden = true;
+  const host = $("panel-site");
+  host.hidden = false;
+  host.innerHTML = `<div class="panel-section">
+    <p><button type="button" class="btn" id="river-back">&larr; Back to the plan</button></p>
+    <h2>${esc(r)}</h2>
+    <p class="river-legend">
+      <span>${all.length} plants on the river</span>
+      <span><i class="uncertain" aria-hidden="true">?</i>${unc.length} uncertain, to measure</span>
+      <span><i class="suitable" aria-hidden="true">✓</i>${fit} suitable without measuring</span>
+    </p>
+    <div class="pcard">
+    <h3>River characteristics</h3>
+    <dl class="kv rows">
+      <dt>Flow</dt><dd>${big ? `Q50 ${fmt(big.Q50, 0)}, Q95 ${fmt(big.Q95, 0)} m³/s at ${esc(big.name)} <span class="q">(SMHI ${DATA.config.flow_period || ""})</span>` : "–"}</dd>
+      <dt>Regime</dt><dd>Daily flow data: changes within the day are not visible.</dd>
+      <dt>Capacity</dt><dd>${fmt(all.reduce((m, s) => m + (Number(s.capacity_mw) || 0), 0), 0)} MW across ${all.length} plants</dd>
+      <dt>Ice, access</dt><dd class="q">No data in this version</dd>
+    </dl>
+    </div>
+    <div class="pcard">
+    <h3>Plants on this river</h3>
+    <ul class="plain-list">${unc.map(s => `<li><button type="button" class="river-plant" data-id="${s.id}">
+      <span><b>${esc(s.name)}</b>, uncertain: ${actionText(s)}</span><span aria-hidden="true">›</span></button></li>`).join("")}</ul>
+    <p class="sub">${all.length - unc.length} others on this river are ruled out or not assessed. The List view shows why.</p>
+    </div>
+  </div>`;
+  $("river-back").onclick = () => goRiver(r);
+  host.querySelectorAll("[data-id]").forEach(b => b.onclick = () => showSummary(b.dataset.id));
+  buildRiverLayer(); syncUrl();
+  announce(`${r}. ${unc.length} uncertain plants.`);
+}
+// Screen 4: editing takes the whole width, with the reach tools floating on the satellite map.
+function setEditing(on) {
+  const shell = $("shell");
+  if (shell.classList.contains("editing") === on) return;
+  shell.classList.toggle("editing", on);
+  $("edit-card").hidden = !on;
+  if (map) setTimeout(() => map.invalidateSize(), 0);
+}
+function startEditing(s) {
+  if (!reachLayer) drawReach(s);
+  setEditing(true);
+  syncViewSwitch("sat");
+  buildCrumb();
+  $("edit-done").focus();
+  announce(`Editing the reach of ${s.name}.`);
 }

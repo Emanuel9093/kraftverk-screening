@@ -3,99 +3,232 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hydropower outlet screening – next measurement</title>
+<title>älv – where should the survey team look next?</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=47">
 </head>
 <body>
-<header>
-  <h1>Hydropower outlet screening</h1>
-  <p class="sub">Which Swedish hydropower plants have an outlet with at least 5 m depth at low water and more than 1.3 m/s at median flow – and which measurement would turn uncertain cases into certain ones?</p>
-  <p class="sub"><a href="flow.html">3D flow model</a> – bed, water surface and flow at equilibrium with the best 10 × 20 m positions (synthetic bed until real soundings exist).</p>
-  <p id="demo-banner" class="banner" hidden></p>
+
+<a class="skip" href="#panel">Skip to the plan</a>
+
+<header class="app-header">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"></div>
+    <h1 class="product">älv</h1>
+  </div>
+  <p class="src-line" id="src-line"></p>
 </header>
 
-<nav id="steps" aria-label="Screening steps"></nav>
-<p id="step-desc" class="step-desc"></p>
+<section class="answer-bar">
+  <div>
+    <h2 id="answer-head">147 plants, 0 that a boat day could confirm today</h2>
+  </div>
+  <div class="answer-actions">
+    <button type="button" class="btn" id="open-method">Methodology and data</button>
+    <div class="share-wrap">
+      <button type="button" class="btn btn-primary" id="open-share" aria-expanded="false">Share plan &#9662;</button>
+      <div class="share-menu" id="share-menu" role="group" aria-label="Share the plan" hidden>
+        <p class="share-note">The plan includes: plants, what to measure at each, coordinates and the data date.</p>
+        <button type="button" class="share-opt" data-share="email"><span class="t">Email to the field team</span><span class="d">With a link to the plan</span></button>
+        <button type="button" class="share-opt" data-share="print"><span class="t">Download PDF</span><span class="d">To present to the utility or attach to the permit application</span></button>
+        <button type="button" class="share-opt" data-share="csv"><span class="t">Download CSV with coordinates</span><span class="d">To load the points into the GPS or drone</span></button>
+      </div>
+    </div>
+  </div>
+</section>
 
-<main>
+
+<div class="steps-bar">
+  <nav id="steps" aria-label="Screening steps"></nav>
+  <p id="step-desc" class="step-desc"></p>
+</div>
+
+<!-- Live region: every selection and view change is announced, because the map itself
+     cannot be read by a screen reader. The List view is the accessible equivalent. -->
+<p id="live" class="visually-hidden" role="status" aria-live="polite"></p>
+
+<main class="shell" id="shell">
   <section class="map-wrap">
-    <div id="map" role="region" aria-label="Map of hydropower plants"></div>
-    <div class="legend" id="legend"></div>
+    <div id="map" role="application" aria-label="Map of hydropower plants. Use the List view for a readable version."></div>
+
+    <div class="list-view" id="list-view" hidden>
+      <div class="list-head">
+        <h2 id="list-title">All plants</h2>
+        <label class="visually-hidden" for="list-search">Search plant or river</label>
+        <input id="list-search" type="search" placeholder="Search plant or river" autocomplete="off">
+      </div>
+      <div class="tabs" role="tablist" aria-label="Filter the list by class" id="list-tabs"></div>
+      <div class="list-filters" role="group" aria-label="Filter and sort the list">
+        <label>River <select id="list-river"></select></label>
+        <label>MW from <input id="list-mw-min" type="number" min="0" step="10" placeholder="min"></label>
+        <label>to <input id="list-mw-max" type="number" min="0" step="10" placeholder="max"></label>
+        <label>Sort by <select id="list-sort"></select></label>
+        <button type="button" class="btn" id="list-dir">Low first &uarr;</button>
+      </div>
+      <div class="table-wrap" role="tabpanel" id="list-panel" tabindex="0">
+        <table id="table"></table>
+      </div>
+    </div>
+
+    <div class="map-top">
+      <nav class="crumb" id="crumb" aria-label="Where you are"></nav>
+      <div class="map-tools">
+        <div class="segmented" role="radiogroup" aria-label="How to show the plants" id="view-switch">
+          <button type="button" role="radio" aria-checked="true" data-view="map">Map</button>
+          <button type="button" role="radio" aria-checked="false" data-view="sat">Satellite</button>
+          <button type="button" role="radio" aria-checked="false" data-view="list">List</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend-stack"><div id="reach-slot"></div><div class="legend" id="legend"></div></div>
+    <p class="showing" id="showing"></p>
+    <section class="edit-card" id="edit-card" aria-label="Reach tools" hidden>
+      <button type="button" class="btn" id="edit-done">&lsaquo; Done, show panel</button>
+      <div class="reach-tools" id="reach-tools" hidden></div>
+    </section>
+    <div id="peek-host"></div>
+    <button type="button" class="panel-show" id="panel-show" hidden>&lsaquo; Show panel</button>
   </section>
 
-  <aside>
-    <section class="card">
-      <h2>Remaining after each step</h2>
-      <div id="funnel"></div>
-    </section>
-    <section class="card reach-tools" id="reach-tools" hidden></section>
-    <section class="card">
-      <h2>Scoreboard – where to measure first</h2>
-      <p class="sub">All remaining plants in one ranking. Score = P(depth ≥ 5 m, best of Manning and the tailrace estimate Q<sub>design</sub>/(B·v)) × P(velocity) × P(width ≤ <span id="soft-width">70</span> m), a soft criterion with the width uncertainty from the Monte Carlo – × a bed factor (1 − 0.5 × the share of sand and silt/clay banks, from the SGU soil map: a bed that can scour and fill in is unlikely to hold a 5 m deep, 1.3 m/s zone). Where bank deposits are mostly bedrock/till/gravel, sand or silt/clay the Manning roughness n is narrowed accordingly. Plants without a tailrace estimate come last, ordered by P(width). The team wants 20–30 m at the placement: "ideal width" marks plants whose narrowest section (where the suggested zone goes) is 20–30 m wide.</p>
-      <ol id="soft" class="ranking"></ol>
-    </section>
-    <section class="card">
-      <h2>Where do we go first?</h2>
-      <ol id="ranking" class="ranking"></ol>
-    </section>
+  <aside id="panel" aria-label="Plan and plant details">
+    <div class="panel-head">
+      <button type="button" class="btn btn-quiet" id="panel-hide" title="Hide the panel to see more map">Hide panel &rsaquo;</button>
+    </div>
+    <div class="panel-body">
+
+      <div id="panel-site" hidden></div>
+
+      <div id="panel-plan">
+        <div class="panel-section pcard" id="best" hidden></div>
+        <div class="panel-section pcard">
+          <h2>How the 147 plants are filtered</h2>
+          <p class="sub">Plants remaining after each step. Choose a step to see it on the map.</p>
+          <div id="funnel" role="group" aria-label="Screening funnel"></div>
+        </div>
+
+        <div class="panel-section pcard">
+          <h2>Go to the field: <span id="field-river"></span></h2>
+          <p class="sub">One trip along the same river. Choose a plant to see it.
+            Potential = P(tailrace depth &ge; 5 m) &times; P(velocity).</p>
+          <p class="field-legend"><span><span class="swatch" aria-hidden="true">?</span>Uncertain: not measured yet</span>
+            <span><span class="swatch-bar" aria-hidden="true"></span>Longer bar: higher potential</span></p>
+          <ul id="field" class="plain-list"></ul>
+        </div>
+
+        <details class="pcard" id="scoreboard">
+          <summary>Scoreboard: where to measure first <span class="badge" id="soft-count"></span></summary>
+          <p class="sub">Score = P(depth ≥ 5 m, best estimate) × P(velocity) × P(width ≤ <span id="soft-width">70</span> m) × bed factor from the soil map.</p>
+          <ol id="soft" class="plain-list"></ol>
+        </details>
+        <details class="pcard">
+          <summary>Other rivers for future campaigns <span class="badge uncertain"><span id="others-count"></span> uncertain</span></summary>
+          <ul id="others" class="plain-list"></ul>
+        </details>
+      </div>
+    </div>
   </aside>
 </main>
 
-<section id="factsheet" class="card factsheet" hidden></section>
+<footer class="app-footer">
+<div class="footer-meta">
+  <p id="demo-banner"></p>
+  <p>Generated <span id="generated"></span>. Data: JRC Hydropower Database, SWORD v17c (CC BY 4.0),
+     SMHI hydrological observations (CC BY 4.0). Map © OpenStreetMap contributors.</p>
+</div>
+</footer>
 
-<section class="card">
-  <h2>All sites</h2>
-  <div class="table-wrap"><table id="table"></table></div>
-</section>
+<!-- ---------------------------------------------------------- factsheet modal -->
+<div class="overlay" id="factsheet-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="fs-name" id="factsheet-modal">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <button type="button" class="btn" id="fs-close">&times; Close and back to the map</button>
+        <span class="src-line" id="fs-crumb"></span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn" id="fs-prev">&lsaquo; Previous</button>
+        <button type="button" class="btn" id="fs-next">Next plant &rsaquo;</button>
+      </div>
+    </div>
+    <div class="modal-body" id="factsheet"></div>
+  </div>
+</div>
 
-<section class="card method" id="data-sources">
-  <h2>Data sources – ranked by relevance</h2>
-  <div class="table-wrap"><table class="plain">
-    <thead><tr><th>#</th><th>Source</th><th>Gives us</th><th>Criteria it supports</th><th>Limitations we found</th></tr></thead>
-    <tbody>
-      <tr><td>1</td><td><b>SMHI measured discharge</b> (open API, opendata-download-hydroobs.smhi.se)</td><td>Daily discharge 1995–2024 at gauging stations, often at the plant itself ("KRV") → Q<sub>50</sub>, Q<sub>95</sub>, flow duration curve</td><td>The flow regime behind <i>both</i> criteria. Measured, not modelled. Scaled by catchment area when the station is not at the plant.</td><td>Daily values miss short-term regulation. No station for some plants. The station may measure spill in the natural channel rather than the release. CC BY 4.0.</td></tr>
-      <tr><td>1b</td><td><b>SMHI S-HYPE</b> (Vattenwebb)</td><td>Modelled daily flow per sub-catchment since 1985</td><td>Cross-check of flow where no station exists.</td><td>Model. Downloaded through a form (SUBID), no documented API – not used automatically.</td></tr>
-      <tr><td>2</td><td><b>SWORD v17c</b> (SWOT River Database)</td><td>Width, water-surface elevation (wse) and its variation, slope per ~10 km reach, nodes every ~200 m, dam flags (obstr_type), lake/reservoir (lakeflag, type), flow direction</td><td>Width B, slope S, water-level variation and downstream impoundment (step 2). 1 km downstream ≈ 5 nodes.</td><td>Only rivers ≥ 30 m wide. Slope applies to the whole reach, not the outlet. No depth. One global 4.2 GB file (gpkg) – no separate Europe file.</td></tr>
-      <tr><td>3</td><td><b>JRC Hydropower Database</b></td><td>147 Swedish plants: name, coordinate, capacity, type (HDAM 126, HROR 19, HPHS 2), dam height, annual generation</td><td>Only the selection (step 1). None of the hydraulic criteria.</td><td>The coordinate points to the station/dam, not the outlet. Lilla Edet, Ljusne and Forshaga are missing. Dam height is missing for 75 plants and annual generation for 69. No flow, no head.</td></tr>
-      <tr><td>4</td><td><b>Copernicus EU-Hydro</b></td><td>River network and water surfaces (polygons) from satellite imagery</td><td>Width at the outlet and flow direction – overlaps SWORD but with finer detail for narrow outlet channels.</td><td>The site did not respond (HTTP 503) when we checked. No depth, no slope. Requires a spatial join and a direction check.</td></tr>
-    </tbody>
-  </table></div>
-  <h3>What the data can support</h3>
-  <table class="plain">
-    <thead><tr><th>What the model needs</th><th>Source</th><th>Status</th></tr></thead>
-    <tbody>
-      <tr><td>Flow regime (Q<sub>50</sub>, Q<sub>95</sub>)</td><td>SMHI stations (S-HYPE as a cross-check)</td><td>✓ Supported (measured, scaled)</td></tr>
-      <tr><td>Downstream impoundment</td><td>SWORD (dam flags, reservoirs) + JRC (cascade)</td><td>✓ Supported</td></tr>
-      <tr><td>Channel width</td><td>SWORD / EU-Hydro</td><td>✓ Supported (coarse for narrow channels)</td></tr>
-      <tr><td>Slope</td><td>SWORD / DEM</td><td>~ Coarse, reach average</td></tr>
-      <tr><td>Water-level variation</td><td>SWORD (wse_var, SWOT percentiles)</td><td>~ Partly</td></tr>
-      <tr><td>Depth in a 10 × 20 m zone</td><td>No open dataset</td><td>✕ Missing → echo sounder</td></tr>
-      <tr><td>Velocity distribution across the section</td><td>No open dataset</td><td>✕ Missing → ADCP</td></tr>
-      <tr><td>Within-day release</td><td>Power company</td><td>✕ Missing → release data</td></tr>
-    </tbody>
-  </table>
-  <p>That is why a site without a local bed profile is classed as at best <b>uncertain</b>: open data cannot show whether a 5 m deep zone exists, only that the mean depth across the full width is lower.</p>
-</section>
+<!-- ------------------------------------------------------- methodology modal -->
+<div class="overlay" id="method-overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="method-title" id="method-modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="method-title">How we got to this plan</h2>
+        <p class="src-line">Which Swedish plants have, at their outlet, at least 5 m of depth at low flow and
+          more than 1.3 m/s at median flow – and which measurement turns an uncertain case into a certain one?</p>
+      </div>
+      <button type="button" class="btn" id="method-close">&times; Close</button>
+    </div>
+    <div class="modal-body">
+      <div class="tabs" role="tablist" aria-label="Methodology sections">
+        <button type="button" role="tab" id="tab-steps" aria-controls="pane-steps" aria-selected="true">Filter steps</button>
+        <button type="button" role="tab" id="tab-data" aria-controls="pane-data" aria-selected="false" tabindex="-1">Data sources</button>
+        <button type="button" role="tab" id="tab-method" aria-controls="pane-method" aria-selected="false" tabindex="-1">Method and measurements</button>
+        <button type="button" role="tab" id="tab-limits" aria-controls="pane-limits" aria-selected="false" tabindex="-1">Limitations</button>
+      </div>
 
-<section class="card method">
-  <h2>Method</h2>
-  <ol>
-    <li><b>Selection.</b> Plants from the JRC Hydropower Database (coordinate, capacity, type). Pumped storage and small plants are removed. The coordinate often points to the dam, so the outlet is checked on aerial imagery.</li>
-    <li><b>Flow regime.</b> Flow duration curve 1995–2024 from SMHI's measured daily discharge: first the station at the plant, otherwise a station on the same river path scaled by catchment area (SWORD), and last a nearby station using specific runoff (larger uncertainty). Q<sub>95</sub> governs depth, Q<sub>50</sub> governs velocity.</li>
-    <li><b>Geometry.</b> The plant is snapped to the nearest SWORD node, and we follow the river past the plant's own dam to the outlet. Width B = median over 1 km downstream, slope S = SWORD reach slope (MERIT DEM). A lake/reservoir or dam downstream means impoundment (step 2) if it lies within the backwater length, about 10 m / slope (at least 1.5 km, at most 15 km).</li>
-    <li><b>Hydraulics.</b> Rectangular channel, Manning: Q = (1/n)·B·h·(B·h/(B+2h))<sup>2/3</sup>·S<sup>1/2</sup>, v = Q/(B·h). Criteria: h(Q<sub>95</sub>) ≥ 5 m and v(Q<sub>50</sub>) &gt; 1.3 m/s.</li>
-    <li><b>Uncertainty.</b> <span id="mc-desc"></span> P(suitable) = the share of draws that pass both criteria.</li>
-    <li><b>Classification.</b> P &gt; 0.8 suitable, P &lt; 0.2 unsuitable, otherwise uncertain. Without a bed profile P(suitable) is the best-case depth probability (as in step 3) times P(velocity); it can remove a plant that fails jointly but never gives &ldquo;suitable&rdquo;, since an estimate is not a measurement. Uncertain plants are split into <b>promising</b> (best-case P ≥ 0.5), <b>open</b>, and <b>needs head data</b> (no tailrace estimate).</li>
-    <li><b>Next measurement.</b> First-order sensitivity index Var(E[Y|X<sub>i</sub>])/Var(Y): how much of the uncertainty disappears if the parameter were known exactly. The measurement is chosen per plant: head and design flow first where there is no tailrace estimate; velocity (ADCP) where P(velocity) &lt; 0.6; the echo sounder where depth is promising; a width check where it is only open. The largest sensitivity share gives the follow-up. Where every draw passes or fails alike, the sensitivity is computed on the margin to the criteria.</li>
-  </ol>
-  <table class="plain">
-    <thead><tr><th>Dominant parameter</th><th>Next measurement</th></tr></thead>
-    <tbody id="measure-table"></tbody>
-  </table>
-</section>
+      <section class="card" id="pane-steps" role="tabpanel" aria-labelledby="tab-steps" tabindex="0">
+        <h2>Plants remaining after each step</h2>
+        <div class="table-wrap"><table class="plain" id="steps-table"></table></div>
+      </section>
 
-<section class="card method" id="depth-estimates">
+      <section class="card" id="pane-data" role="tabpanel" aria-labelledby="tab-data" tabindex="0" hidden>
+        <h2>Data sources, ranked by relevance</h2>
+        <div class="table-wrap"><table class="plain">
+          <thead><tr><th>#</th><th>Source</th><th>Gives us</th><th>Criteria it supports</th><th>Limitations we found</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><b>SMHI measured discharge</b> (opendata-download-hydroobs.smhi.se)</td><td>Daily discharge 1995–2024 at gauging stations, often at the plant itself ("KRV") → Q<sub>50</sub>, Q<sub>95</sub>, flow duration curve</td><td>The flow regime behind <i>both</i> criteria. Measured, not modelled. Scaled by catchment area when the station is not at the plant.</td><td>Daily values miss short-term regulation. No station for some plants. The station may measure spill in the natural channel rather than the release. CC BY 4.0.</td></tr>
+            <tr><td>2</td><td><b>SWORD v17c</b> (SWOT River Database)</td><td>Width, water-surface elevation and its variation, slope per ~10 km reach, nodes every ~200 m, dam flags, lake/reservoir flags, flow direction</td><td>Width B, slope S, water-level variation and downstream impoundment (step 2). 1 km downstream ≈ 5 nodes.</td><td>Only rivers ≥ 30 m wide. Slope applies to the whole reach, not the outlet. No depth. One global 4.2 GB file.</td></tr>
+            <tr><td>3</td><td><b>JRC Hydropower Database</b></td><td>147 Swedish plants: name, coordinate, capacity, type (HDAM 126, HROR 19, HPHS 2), dam height, annual generation</td><td>Only the selection (step 1). None of the hydraulic criteria.</td><td>The coordinate points to the station or dam, not the outlet. Lilla Edet, Ljusne and Forshaga are missing. Dam height is missing for 75 plants and annual generation for 69. No flow, no head.</td></tr>
+            <tr><td>4</td><td><b>Copernicus EU-Hydro</b></td><td>River network and water surfaces from satellite imagery</td><td>Width at the outlet and flow direction – overlaps SWORD but finer for narrow channels.</td><td>The site answered HTTP 503 when we checked. No depth, no slope.</td></tr>
+          </tbody>
+        </table></div>
+        <h3>What open data can support</h3>
+        <div class="table-wrap"><table class="plain">
+          <thead><tr><th>What the model needs</th><th>Source</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Flow regime (Q<sub>50</sub>, Q<sub>95</sub>)</td><td>SMHI stations (S-HYPE as a cross-check)</td><td>Yes – measured and scaled</td></tr>
+            <tr><td>Downstream impoundment</td><td>SWORD + JRC cascade</td><td>Yes</td></tr>
+            <tr><td>Channel width</td><td>SWORD / EU-Hydro</td><td>Yes – coarse for narrow channels</td></tr>
+            <tr><td>Slope</td><td>SWORD / DEM</td><td>Partly – reach average over ~10 km</td></tr>
+            <tr><td>Water-level variation</td><td>SWORD (wse_var, SWOT percentiles)</td><td>Partly</td></tr>
+            <tr><td>Depth in a 10 × 20 m zone</td><td>No open dataset</td><td>Missing → echo sounder</td></tr>
+            <tr><td>Velocity across the section</td><td>No open dataset</td><td>Missing → ADCP</td></tr>
+            <tr><td>Within-day release</td><td>The power company</td><td>Missing → ask for release data</td></tr>
+          </tbody>
+        </table></div>
+        <p>At the depth step a plant is removed when the more favourable of the Manning and tailrace estimates gives P(depth &ge; 5 m) below 0.2; without a head it is kept.</p>
+        <p>That is why a site without a local bed profile is classed at best <b>uncertain</b>: open data cannot show
+          whether a 5 m deep zone exists, only that the mean depth across the full width is lower.</p>
+      </section>
+
+      <section class="card method" id="pane-method" role="tabpanel" aria-labelledby="tab-method" tabindex="0" hidden>
+        <h2>Method</h2>
+        <ol>
+          <li><b>Selection.</b> Plants from the JRC Hydropower Database. Pumped storage and small plants are removed. The coordinate often points to the dam, so the outlet is checked on aerial imagery.</li>
+          <li><b>Flow regime.</b> Flow duration curve 1995–2024 from SMHI's measured daily discharge: first the station at the plant, otherwise a station on the same river scaled by catchment area, and last a nearby one using specific runoff. Q<sub>95</sub> governs depth, Q<sub>50</sub> governs velocity.</li>
+          <li><b>Geometry.</b> The plant is snapped to the nearest SWORD node and the river is followed past the plant's own dam to the outlet. Width B = median over 1 km downstream, slope S = SWORD reach slope.</li>
+          <li><b>Hydraulics.</b> Rectangular channel, Manning: Q = (1/n)·B·h·(B·h/(B+2h))<sup>2/3</sup>·S<sup>1/2</sup>, v = Q/(B·h). Criteria: h(Q<sub>95</sub>) ≥ 5 m and v(Q<sub>50</sub>) &gt; 1.3 m/s.</li>
+          <li><b>Uncertainty.</b> <span id="mc-desc"></span> P(suitable) = the share of draws that pass both criteria.</li>
+          <li><b>Classification.</b> P &gt; 0.8 suitable, P &lt; 0.2 unsuitable, otherwise uncertain.</li>
+          <li><b>Next measurement.</b> First-order sensitivity index Var(E[Y|X<sub>i</sub>])/Var(Y): how much of the uncertainty disappears if the parameter were known exactly.</li>
+        </ol>
+        <h3>Measurement for each uncertain parameter</h3>
+        <div class="table-wrap"><table class="plain">
+          <thead><tr><th>Parameter</th><th>Measurement</th></tr></thead>
+          <tbody id="measure-table"></tbody>
+        </table></div>
+            <div id="depth-estimates">
   <h2>Two depth estimates</h2>
   <p>Open data gives no measured depth, so step 3 uses the more favourable of two estimates. They err in opposite directions:
     Manning assumes a natural channel at low flow, the tailrace estimate a dug channel at full turbine flow. A real bed survey replaces both.</p>
@@ -147,24 +280,26 @@
   </svg>
   <p class="sub">The tailrace estimate varies v over 1–2 m/s and the head by ±5–30 % (published, JRC or SWORD head), so it is a range
     (here 7–15 m). It assumes the channel is as wide as the river reach and that the water leaves through a dug channel.</p>
-</section>
+</div>
+      </section>
 
-<section class="card method">
-  <h2>Weaknesses we report openly</h2>
-  <ul>
-    <li><b>Means underestimate local values.</b> Manning gives mean depth and mean velocity across the whole cross-section, but a 10 × 20 m zone may lie in the deepest and fastest channel. The model therefore draws a local depth factor (1.0–2.5 × mean depth) and a local velocity factor (1.0–1.4 × mean velocity) in the Monte Carlo. These ranges are assumptions to be calibrated against measurements.</li>
-    <li><b>Daily data miss short-term regulation.</b> The flow series are daily values, but plants vary their release within the day.</li>
-    <li><b>Downstream impoundment.</b> Where the next reservoir or dam backs the water up over the 1 km zone (backwater length ≈ 10 m / slope, 1.5–15 km, measured from the release point) it is deep but slow, and Manning with terrain slope is wrong. Those sites are removed in step 2.</li>
-    <li><b>The outlet can be in the wrong place.</b> Where a plant leads the water through a tunnel, SWORD often follows the old natural channel. Such sites are flagged (⚠) and ranked last.</li>
-    <li><b>The flow is scaled.</b> Where there is no station at the plant, the flow is scaled by catchment area. The Q uncertainty in the Monte Carlo is increased accordingly (±10 % at a plant station, ±15–25 % on the same river, ±40 % regional).</li>
-  </ul>
-</section>
+      <section class="card method" id="pane-limits" role="tabpanel" aria-labelledby="tab-limits" tabindex="0" hidden>
+        <h2>What the model does not know, said openly</h2>
+        <ul>
+          <li><b>Means underestimate local values.</b> Manning gives mean depth and velocity across the whole cross-section, but a 10 × 20 m zone may lie in the deepest and fastest channel. The model draws a local depth factor (1.0–2.5 ×) and a local velocity factor (1.0–1.4 ×). These ranges are assumptions to be calibrated against measurements.</li>
+          <li><b>Daily data miss short-term regulation.</b> The series are daily, but plants vary their release within the day.</li>
+          <li><b>Downstream impoundment.</b> Where the next reservoir starts directly downstream the water is deep but slow, and Manning with terrain slope is wrong. Those sites leave at step 2.</li>
+          <li><b>The outlet can be in the wrong place.</b> Where a plant leads the water through a tunnel, SWORD often follows the old natural channel. Check the reach on satellite before sending a boat.</li>
+          <li><b>The flow is scaled.</b> Without a station at the plant the flow is scaled by catchment area, and the Q uncertainty rises accordingly (±10 % at a plant station, ±15–25 % on the same river, ±40 % regional).</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
 
-<footer>
-  <p>Generated <span id="generated"></span>. Data: JRC Hydropower Database, SWORD v17c (CC BY 4.0), SMHI hydrological observations (CC BY 4.0). Map © OpenStreetMap contributors.</p>
-</footer>
+
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="app.js?v=28"></script>
+<script src="app.js?v=54"></script>
 </body>
 </html>
