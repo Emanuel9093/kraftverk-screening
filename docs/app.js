@@ -138,8 +138,8 @@ function buildAnswer() {
   const n = DATA.sites.length;
   const fit = DATA.sites.filter(s => s.class === "suitable").length;
   const here = uncertainOn(CAMPAIGN_RIVER).length;
-  $("answer-head").textContent = here ? `Recommended starting area: the ${CAMPAIGN_RIVER}, ${here} uncertain plant${here > 1 ? "s" : ""} on one river`
-    : `Recommended starting area: none, no uncertain plants left on the ${CAMPAIGN_RIVER}`;
+  $("answer-head").textContent = here ? `Recommended starting point: ${CAMPAIGN_RIVER}, ${here} uncertain plant${here > 1 ? "s" : ""} on one river`
+    : `Recommended starting point: none, no uncertain plants left on the ${CAMPAIGN_RIVER}`;
 }
 
 
