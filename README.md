@@ -33,6 +33,7 @@ DATA_SOURCES.md           review and ranking of the data sources
 pip install numpy
 # SWORD v17c: download SWORD_v17c_gpkg.zip from https://zenodo.org/records/22259077 and unzip gpkg/sword_EU_v17c.gpkg
 python pipeline/build_sites.py <path>/sword_EU_v17c.gpkg   # all 147 plants, SWORD + SMHI (cached in data/smhi/)
+python pipeline/osm_channels.py                          # automatic channels from OpenStreetMap (cached in data/osm/)
 python pipeline/screening.py
 python -m http.server 8000 -d docs                         # open http://localhost:8000
 ```
