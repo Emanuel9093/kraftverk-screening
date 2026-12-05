@@ -11,6 +11,7 @@ const TIER = {
   promising:  { label: "Promising",       color: "var(--accent)" },
   open:       { label: "Open",            color: "var(--warn)" },
   needs_data: { label: "Needs head data", color: "var(--warn)" },
+  draw_outlet: { label: "Narrow river, draw the outlet", color: "var(--warn)" },
 };
 const classLabel = (s) => s.class === "uncertain" && s.tier ? `Uncertain – ${TIER[s.tier].label.toLowerCase()}` : CLASS[s.class].label;
 const classColor = (s) => s.class === "uncertain" && s.tier ? TIER[s.tier].color : CLASS[s.class].color;
@@ -143,24 +144,27 @@ function loadWayback() {
 }
 
 // capture date of the photo at a point, from the release's metadata service (finest layer that has one)
-async function captureDate(key, lat, lon) {
+async function captureDate(key, lat, lon, zoom) {
   const w = key === "live" ? WAYBACK[0] : WAYBACK.find(r => r.key === key);
   if (!w) return null;
-  const ck = `${key}|${lat.toFixed(3)}|${lon.toFixed(3)}`;
+  const z = Math.round(zoom);
+  const ck = `${key}|${lat.toFixed(3)}|${lon.toFixed(3)}|${z}`;
   if (ck in IMG_DATE_CACHE) return IMG_DATE_CACHE[ck];
   const d = 0.01, q = new URLSearchParams({
     geometry: `${lon},${lat}`, geometryType: "esriGeometryPoint", sr: "4326", layers: "all", tolerance: "0",
     mapExtent: `${lon - d},${lat - d},${lon + d},${lat + d}`, imageDisplay: "400,400,96", returnGeometry: "false", f: "json" });
   let out = null;
   try {
-    const r = await (await fetch(`${w.meta}/identify?${q}`, { signal: AbortSignal.timeout(15000) })).json();
-    const hit = (r.results || []).filter(x => x.attributes && /^\d{8}$/.test(x.attributes.SRC_DATE || ""))
-      .sort((a, b) => a.layerId - b.layerId)[0];
+    const r = await (await fetch(`${w.meta}/identify?${q}`, { signal: AbortSignal.timeout(40000) })).json();
+    const hits = (r.results || []).filter(x => x.attributes && /^\d{8}$/.test(x.attributes.SRC_DATE || ""))
+      .sort((a, b) => a.layerId - b.layerId);
+    // the photo drawn at this zoom (each source covers MinMapLevel..MaxMapLevel), else the finest one
+    const hit = hits.find(x => +x.attributes.MinMapLevel <= z && z <= +x.attributes.MaxMapLevel) || hits[0];
     if (hit) {
       const a = hit.attributes, t = a.SRC_DATE;
       out = { date: `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)}`, sensor: a.SRC_DESC || "", res: a.SRC_RES || "" };
     }
-  } catch (e) { return null; }   // not cached: try again next time
+  } catch (e) { return undefined; }   // failed (some archive years answer slowly): not cached, asked again later
   IMG_DATE_CACHE[ck] = out;
   return out;
 }
@@ -179,25 +183,40 @@ function imageryControl(group) {
     const c = map.getCenter(), k = imageryKey;
     info.textContent = "Photo date: looking up…";
     try { await loadWayback(); } catch (e) { info.textContent = "Photo date: unknown (archive not reachable)."; return; }
-    const d = await captureDate(k, c.lat, c.lng);
+    const d = await captureDate(k, c.lat, c.lng, map.getZoom());
     if (k !== imageryKey) return;
     info.textContent = d ? `Photo at the map centre taken ${niceDate(d.date)}${d.sensor ? ` (${d.sensor}${d.res ? `, ${d.res} m` : ""})` : ""}.`
-      : "Photo date: not given for this spot.";
+      : d === undefined ? "Photo date: the archive did not answer (try again by moving the map)." : "Photo date: not given for this spot.";
   };
   // write the photo date at the map centre into each year's option and mark years that reuse an older photo
   const labelOptions = async () => {
     try { await loadWayback(); } catch (e) { return; }
-    const c = map.getCenter(), at = `${c.lat.toFixed(3)},${c.lng.toFixed(3)}`;
+    const c = map.getCenter(), at = `${c.lat.toFixed(3)},${c.lng.toFixed(3)},${map.getZoom()}`;
     if (at === labelledAt) return;
     labelledAt = at;
-    const dates = WAYBACK.map(() => null);
-    const write = () => WAYBACK.forEach((w, i) => {   // rewritten as each answer arrives (one slow release must not block the rest)
-      const o = sel.querySelector(`option[value="${w.key}"]`);
-      if (!o) return;
-      const d = dates[i], older = d && dates.slice(i + 1).some(x => x && x.date === d.date);
-      o.textContent = `${w.year} archive` + (d ? ` – photo ${niceDate(d.date)}` : "") + (older ? " (same as an older year)" : "");
-    });
-    WAYBACK.forEach((w, i) => captureDate(w.key, c.lat, c.lng).then(d => { if (labelledAt === at) { dates[i] = d; write(); } }));
+    const z = map.getZoom(), dates = WAYBACK.map(() => undefined);   // undefined: still asking, null: no date
+    // one option per different photo (the newest release that has it), rebuilt as each answer arrives so one
+    // slow release does not hold up the rest; the selected release always stays in the list
+    const write = () => {
+      const grp = sel.querySelector("optgroup.wayback");
+      if (!grp) return;
+      const seen = new Set(), opts = [];
+      WAYBACK.forEach((w, i) => {
+        const d = dates[i];
+        if (d && seen.has(d.date) && w.key !== imageryKey) return;
+        if (d) seen.add(d.date);
+        opts.push([w.key, d ? `Photo ${niceDate(d.date)}${d.sensor ? ` (${d.sensor})` : ""}`
+                             : `${w.year} archive${d === null ? " – date unknown" : ""}`, d ? d.date : `${w.year}`]);
+      });
+      opts.sort((a, b) => b[2].localeCompare(a[2]));
+      grp.innerHTML = opts.map(([k, t]) => `<option value="${k}">${t}</option>`).join("");
+      sel.value = imageryKey;
+    };
+    WAYBACK.forEach((w, i) => captureDate(w.key, c.lat, c.lng, z).then(d => {
+      if (labelledAt !== at) return;
+      if (d === undefined) { labelledAt = ""; dates[i] = null; } else dates[i] = d;   // failed: retry on the next look
+      write();
+    }));
   };
   ctl.onAdd = () => {
     const div = L.DomUtil.create("div", "leaflet-bar imagery-ctl");
@@ -211,7 +230,7 @@ function imageryControl(group) {
       S2_YEARS.map(y => `<option value="s2-${y}">${y} Sentinel-2 summer (10 m)</option>`).join("") + `</optgroup>`;
     loadWayback().then(ws => {
       sel.innerHTML = `<option value="live">Latest (Esri)</option>
-        <optgroup label="Esri archive (sharp, newest release of each year)">${ws.map(w => `<option value="${w.key}">${w.year} archive</option>`).join("")}</optgroup>${s2}`;
+        <optgroup class="wayback" label="Esri archive (sharp; each different photo once)">${ws.map(w => `<option value="${w.key}">${w.year} archive</option>`).join("")}</optgroup>${s2}`;
       sel.value = imageryKey;
     }).catch(() => sel.insertAdjacentHTML("beforeend", s2));
     sel.addEventListener("focus", labelOptions);
@@ -223,10 +242,10 @@ function imageryControl(group) {
       group.addLayer(layer);
       setInfo();
     });
-    const show = () => { div.hidden = !map.hasLayer(group); if (!div.hidden) setInfo(); };
+    const show = () => { div.hidden = !map.hasLayer(group); if (!div.hidden) { setInfo(); labelOptions(); } };
     map.on("baselayerchange", show);
     map.on("layeradd", e => { if (e.layer === group) show(); });
-    map.on("moveend", () => { if (!div.hidden) setInfo(); });
+    map.on("moveend", () => { if (!div.hidden) { setInfo(); labelOptions(); } });
     setTimeout(show, 0);
     return div;
   };
@@ -304,9 +323,12 @@ function buildSoft() {
     const dep = s.deposits ? `Banks: ${s.deposits}${s.n_range ? ` · n ${s.n_range[0]}–${s.n_range[1]}` : ""}` : "Banks: no soil-map data";
     const tail = t ? `Tailrace depth ≈ ${fmt(t.h_nominal, 1)} m (${fmt(t.h_p05_p95[0], 1)}–${fmt(t.h_p05_p95[1], 1)}) · turbine flow ${fmt(t.Q_design, 0)} m³/s · head ${fmt(t.head_m, 0)} m (${t.head_source})${t.Q_capped ? ", capped at 2.5 × Q50" : ""}`
                      : "No tailrace estimate (no head)";
-    return `<li data-id="${s.id}"><b>${s.name}</b>
+    // the team's preference: 20–30 m at the placement, at most 70 m; the narrowest section is where a zone goes
+    const zw = (s.zones || []).map(z => z.width).filter(v => v), nw = zw.length ? Math.min(...zw) : null;
+    const ideal = nw !== null && nw >= 20 && nw <= 30;
+    return `<li data-id="${s.id}"><b>${s.name}</b>${ideal ? ` <span class="pill">ideal width</span>` : ""}
     <span class="pill">${s.soft_score === null ? "–" : Math.round(s.soft_score * 100) + " %"}</span>
-    <span class="meta">${classLabel(s)} · width ${fmt(s.B, 0)} m: P(width ≤ ${w} m) = ${fmt(s.P_width)} · P(depth × velocity) = ${fmt(s.P_best)} · P(velocity) = ${fmt(s.mc.P_velocity)}${s.bed_factor < 1 ? ` · soft bed ×${fmt(s.bed_factor)}` : ""}${s.warnings.length ? ` · ⚠ ${s.warnings.length}` : ""}</span>
+    <span class="meta">${classLabel(s)} · width ${fmt(s.B, 0)} m${nw !== null ? `, narrowest ${fmt(nw, 0)} m` : ""}: P(width ≤ ${w} m) = ${fmt(s.P_width)} · P(depth × velocity) = ${fmt(s.P_best)} · P(velocity) = ${fmt(s.mc.P_velocity)}${s.bed_factor < 1 ? ` · soft bed ×${fmt(s.bed_factor)}` : ""}${s.warnings.length ? ` · ⚠ ${s.warnings.length}` : ""}</span>
     <span class="meta">${tail}</span>
     <span class="meta">${dep}</span>
     <span class="meta">${s.next_measurement ? "Next: " + s.next_measurement.measurement : "Confirm on site"}</span></li>`;
@@ -401,7 +423,7 @@ function showFactsheet(id, opts = { scroll: "sheet" }) {
     <h2>${s.name} <span class="pill"><span class="dot ${s.class}" style="background:${classColor(s)}">${K.icon}</span>${classLabel(s)}</span></h2>
     <p class="sub">${s.river} · ${fmt(s.capacity_mw, 0)} MW · type ${s.type}${s.comment ? " · " + s.comment : ""}</p>
     <p><b>Relevance ${RELEVANCE[s.relevance]}.</b> ${s.relevance_reason}</p>
-    ${GEOM[s.id] ? `<p><button class="close show-reach" style="float:none">Show the outlet and 1 km downstream on the satellite map</button></p>` : `<p class="sub">No SWORD geometry for this site.</p>`}
+    ${GEOM[s.id] ? `<p><button class="close show-reach" style="float:none">Show the outlet and 1 km downstream on the satellite map</button></p>${GEOM[s.id].src === "osm" ? `<p class="sub">River too narrow for SWORD: the line is the OpenStreetMap waterway nearest the plant. Draw the outlet and banks on the satellite image (switch years to see low water).</p>` : ""}` : `<p class="sub">No river line for this site (no SWORD river and no waterway in OpenStreetMap near the plant).</p>`}
     ${s.next_measurement ? `<p class="next"><b>Recommended next measurement:</b> ${s.next_measurement.measurement}<br><span class="sub">${s.next_measurement.why}</span>
       ${s.next_measurement.then ? `<br><b>Then:</b> ${s.next_measurement.then.measurement}` : ""}</p>` : ""}
     ${(s.warnings || []).map(v => `<p class="next" style="border-color:var(--warn)">⚠ ${v}</p>`).join("")}
