@@ -52,7 +52,7 @@ NEXT_MEASUREMENT = {
     "kv": "ADCP survey of the velocity field in the deepest channel",
 }
 STEPS = [
-    {"nr": 1, "name": "Selection and data", "description": "All 147 Swedish hydropower plants in JRC. Removed: pumped storage, below 10 MW, river missing from SWORD (< 30 m wide) or no flow data."},
+    {"nr": 1, "name": "Selection and data", "description": "All 147 Swedish hydropower plants in JRC. Removed: pumped storage, river missing from SWORD (< 30 m wide) or no flow data. No capacity limit: the criteria depend on flow, and a low-head plant can be small in MW but large in flow."},
     {"nr": 2, "name": "Downstream impoundment", "description": "The next lake or dam downstream backs the water up over the 1 km zone: deep but slow, and Manning with terrain slope does not apply. It counts if it lies within the backwater length ≈ 10 m / slope (at least 1.5 km, at most 15 km), measured from the release point."},
     {"nr": 3, "name": "Depth criterion", "description": "Removed if P(depth ≥ 5 m) < 0.2. A local bed profile decides where one exists; otherwise the more favourable of two estimates: Manning (mean depth over the width at Q95) and the tailrace depth from the turbine flow (Q_design / (B·v)). Without a head there is no tailrace estimate, and Manning alone does not remove the plant (needs head data)."},
     {"nr": 4, "name": "Velocity criterion", "description": "Removed if P(v(Q50) > 1.3 m/s) < 0.2."},

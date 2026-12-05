@@ -4,7 +4,7 @@
   "seed": 42,
   "n_draws": 5000,
   "step1": {
-   "min_capacity_mw": 10,
+   "min_capacity_mw": 0,
    "allowed_types": [
     "HROR",
     "HDAM"
@@ -50,7 +50,7 @@
   {
    "nr": 1,
    "name": "Selection and data",
-   "description": "All 147 Swedish hydropower plants in JRC. Removed: pumped storage, below 10 MW, river missing from SWORD (< 30 m wide) or no flow data."
+   "description": "All 147 Swedish hydropower plants in JRC. Removed: pumped storage, river missing from SWORD (< 30 m wide) or no flow data. No capacity limit: the criteria depend on flow, and a low-head plant can be small in MW but large in flow."
   },
   {
    "nr": 2,
@@ -103,7 +103,7 @@
   {
    "warnings": [
     "SWORD shows a dam 6799 m downstream, backwater reaches about 1500 m (slope 0.02000) – too far/steep to impound the 1 km zone, check on the satellite image.",
-    "Lantmäteriet's ground model holds one level along the reach (lake or still water set flat) – no slope from it; the SWORD slope is used.",
+    "The channels have changed since the ground-model profile was read – run pipeline/fetch_dem.py again.",
     "Very steep reach in SWORD – the outlet may be in a tunnel/canal while SWORD follows a dried-up natural channel."
    ],
    "id": "h27",
@@ -116,14 +116,14 @@
    "impounded_downstream": false,
    "Q50": 216.3,
    "Q95": 108.2,
-   "B": 91.8,
+   "B": 89.1,
    "S": 0.02,
    "comment": "JRC coordinate moved to the SWORD outlet; check on aerial imagery",
    "jrc_id": "H27",
    "relevance": "C",
    "relevance_reason": "SWORD shows a lake/reservoir or dam just downstream",
    "depth_data": "",
-   "depth_basis": "P(depth) = 0.00 (Manning) / 0.19 (tailrace) – tailrace estimate decides",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.21 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI BODENS KRV (2131) × 0.40",
    "flow_level": "same river, large scaling",
    "S_source": "MERIT DEM (SWORD)",
@@ -135,13 +135,13 @@
    "jrc_lat": "66.8853089999999",
    "jrc_lon": "19.818399",
    "sword_status": "ok",
-   "outlet_source": "release point from the OpenStreetMap water areas, 2700 m along the river from the SWORD outlet",
+   "outlet_source": "release point set on the website, 2700 m along the river from the SWORD outlet",
    "sword_unreliable": "0",
    "sword_type": "1",
    "reservoir_flag": "",
-   "B_rel": 0.2,
+   "B_rel": 0.1,
    "B_sword": 11.2,
-   "B_source": "6 channels found automatically in OpenStreetMap (90, 75, 89, 80, 31, 46 m); widths of channels side by side added per cross-section, land between excluded – release point moved to the first mapped water, 2410 m below the SWORD outlet; not checked by hand",
+   "B_source": "5 channels set on the website (90, 75, 89, 80, 31 m); widths of channels side by side added per cross-section, land between excluded",
    "manual_widths": [
     [
      2700,
@@ -234,14 +234,10 @@
     {
      "B": 31.2,
      "share": null
-    },
-    {
-     "B": 46.0,
-     "share": null
     }
    ],
-   "edited_by": "",
-   "auto_channels": true,
+   "edited_by": "Emanuel9093",
+   "auto_channels": false,
    "zones": [
     {
      "channel": 1,
@@ -267,11 +263,6 @@
      "channel": 5,
      "d": 3170,
      "width": 29.8
-    },
-    {
-     "channel": 6,
-     "d": 3020,
-     "width": 27.5
     }
    ],
    "profile": [],
@@ -296,44 +287,52 @@
     "text": "Banks in the ground model: left 26° (moderate), right 18° (moderate); moderate banks on both sides: no clear hint. An indicator only, not a depth."
    },
    "mc_basis": "median width over the reach, one slope",
-   "edited_at": "",
-   "removed_at_step": 3,
-   "class": "unsuitable",
-   "reason": "P(depth) = 0.00 (Manning) / 0.19 (tailrace)",
-   "next_measurement": null,
-   "tier": null,
-   "P_best": 0.186,
+   "edited_at": "2026-12-05T12:24:30Z",
+   "removed_at_step": null,
+   "class": "uncertain",
+   "reason": "Open: possible but not likely on the open-data estimates; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.21 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.21",
+   "next_measurement": {
+    "parameter": "B",
+    "measurement": "Width bank to bank (satellite image or survey): the tailrace depth scales as 1/B",
+    "why": "Depth is possible but not likely; confirm width (it scales the tailrace depth as 1/B) before surveying.",
+    "then": {
+     "parameter": "kh",
+     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?"
+    }
+   },
+   "tier": "open",
+   "P_best": 0.21,
    "P_width": 0.0,
    "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
     "P_suitable": 0.0,
-    "h95_nominal": 0.49982962100340966,
-    "v50_nominal": 3.1040333565338107,
+    "h95_nominal": 0.5089708617210064,
+    "v50_nominal": 3.1403149730681434,
     "h95_p05_p95": [
-     0.48918597686554544,
-     1.3516682935180604
+     0.5039721369101495,
+     1.357206383263444
     ],
     "v50_p05_p95": [
-     2.791710745066962,
-     5.03838727049014
+     2.833808305867284,
+     5.027137829923062
     ],
     "sensitivity": {
-     "B": 0.061659153232635336,
-     "S": 0.03307037751750106,
-     "Q": 0.09042712268737735,
-     "n": 0.13812776912521443,
-     "kh": 0.6713454897547289,
-     "kv": 0.005370087682543049
+     "B": 0.01852552807266439,
+     "S": 0.03418789736313513,
+     "Q": 0.09363435014240037,
+     "n": 0.14708173139619746,
+     "kh": 0.7011315421727504,
+     "kv": 0.005438950852852278
     },
     "sensitivity_raw": {
-     "B": 0.06072643153257208,
-     "S": 0.03257011993816844,
-     "Q": 0.08905922619216312,
-     "n": 0.13603830209736975,
-     "kh": 0.6611900063641071,
-     "kv": 0.005288854044872864
+     "B": 0.01822315846096115,
+     "S": 0.03362988999027676,
+     "Q": 0.09210607078736167,
+     "n": 0.14468109559048828,
+     "kh": 0.6896878267046613,
+     "kv": 0.005350177488282087
     },
     "sensitivity_target": "the margin to the criteria"
    },
@@ -449,17 +448,21 @@
     "head_source": "JRC dam height",
     "Q_design": 541.0,
     "Q_capped": true,
-    "h_nominal": 3.93,
+    "h_nominal": 4.05,
     "h_p05_p95": [
-     2.79,
-     5.89
+     3.03,
+     5.8
     ],
-    "P_depth": 0.186
+    "P_depth": 0.21
    },
-   "promise": null
+   "promise": 0.21,
+   "soft_rank": 12,
+   "rank": 17
   },
   {
-   "warnings": [],
+   "warnings": [
+    "The channels have changed since the ground-model profile was read – run pipeline/fetch_dem.py again."
+   ],
    "id": "h48",
    "name": "Stornorrfors",
    "river": "Umeälven",
@@ -470,17 +473,17 @@
    "impounded_downstream": false,
    "Q50": 415.0,
    "Q95": 144.0,
-   "B": 58.6,
-   "S": 0.002247,
+   "B": 51.2,
+   "S": 0.001315450456018143,
    "comment": "JRC coordinate moved to the SWORD outlet; check on aerial imagery",
    "jrc_id": "H48",
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 391 m³/s)",
    "depth_data": "",
-   "depth_basis": "P(depth) = 0.00 (Manning) / 1.00 (tailrace) – tailrace estimate decides",
+   "depth_basis": "P(depth) = 0.08 (Manning) / 1.00 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI STORNORRFORS KRV (1734) 15-min values × 1.00, 2007–2021 (daily means gave Q50 392.8, Q95 197.4)",
    "flow_level": "station at the plant",
-   "S_source": "Lantmäteriet ground model 1 m (laser 2026-06-01): water-surface fall 1.59 m over 706 m",
+   "S_source": "MERIT DEM (SWORD)",
    "wse_range_swot_m": "3.03",
    "lake_within_m": "",
    "dam_within_m": "",
@@ -489,13 +492,13 @@
    "jrc_lat": "63.85198",
    "jrc_lon": "20.051344",
    "sword_status": "ok",
-   "outlet_source": "release point from the OpenStreetMap water areas, 2270 m along the river from the SWORD outlet",
+   "outlet_source": "release point set on the website, 2270 m along the river from the SWORD outlet",
    "sword_unreliable": "0",
    "sword_type": "1",
    "reservoir_flag": "",
-   "B_rel": 0.2,
+   "B_rel": null,
    "B_sword": 147.0,
-   "B_source": "5 channels found automatically in OpenStreetMap (51, 24, 34, 104, 8 m); widths of channels side by side added per cross-section, land between excluded – release point moved to the first mapped water, 2270 m below the SWORD outlet; not checked by hand",
+   "B_source": "3 channels set on the website (51, 34, 100 m); widths of channels side by side added per cross-section, land between excluded",
    "manual_widths": [
     [
      2270,
@@ -599,1691 +602,35 @@
      "share": null
     },
     {
-     "B": 24.5,
-     "share": null
-    },
-    {
      "B": 34.0,
      "share": null
     },
     {
-     "B": 104.1,
-     "share": null
-    },
-    {
-     "B": 8.1,
+     "B": 100.2,
      "share": null
     }
    ],
-   "edited_by": "",
-   "auto_channels": true,
+   "edited_by": "Emanuel9093",
+   "auto_channels": false,
    "zones": [
     {
      "channel": 1,
      "d": 2780,
-     "width": 24.8,
-     "S": 0.003235,
-     "bank_deg": [
-      0.0,
-      0.6
-     ],
-     "S_range": [
-      0.002588,
-      0.003882
-     ],
-     "h95": 0.96,
-     "v50": 2.09,
-     "basis": "fastest cross-section by Manning with the local slope"
+     "width": 24.8
     },
     {
      "channel": 2,
-     "d": 2780,
-     "width": 13.4,
-     "S": 0.002115,
-     "bank_deg": [
-      7.6,
-      0.0
-     ],
-     "S_range": [
-      0.00161,
-      0.00262
-     ],
-     "h95": 1.04,
-     "v50": 1.66,
-     "basis": "fastest cross-section by Manning with the local slope"
-    },
-    {
-     "channel": 3,
      "d": 2920,
      "width": 27.5
     },
     {
-     "channel": 4,
+     "channel": 3,
      "d": 2820,
-     "width": 98.3
+     "width": 95.7
     }
    ],
-   "profile": [
-    {
-     "bank": [
-      0.1,
-      null
-     ],
-     "v50_lo": 0.99,
-     "d": 2270,
-     "B": 116.8,
-     "z": 16.885,
-     "S": 0.002247,
-     "S_range": [
-      0.001798,
-      0.002696
-     ],
-     "S_local": false,
-     "h95": 0.41,
-     "v50": 1.06,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.99,
-     "d": 2280,
-     "B": 119.2,
-     "z": 16.841,
-     "S": 0.002292,
-     "S_range": [
-      0.001824,
-      0.00276
-     ],
-     "S_local": true,
-     "h95": 0.4,
-     "v50": 1.06,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.98,
-     "d": 2290,
-     "B": 121.5,
-     "z": 16.778,
-     "S": 0.002311,
-     "S_range": [
-      0.001849,
-      0.002773
-     ],
-     "S_local": true,
-     "h95": 0.4,
-     "v50": 1.05,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      11.2
-     ],
-     "v50_lo": 0.98,
-     "d": 2300,
-     "B": 123.9,
-     "z": 16.749,
-     "S": 0.002314,
-     "S_range": [
-      0.001851,
-      0.002777
-     ],
-     "S_local": true,
-     "h95": 0.39,
-     "v50": 1.04,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      13.9
-     ],
-     "v50_lo": 1.07,
-     "d": 2310,
-     "B": 97.8,
-     "z": 16.697,
-     "S": 0.002311,
-     "S_range": [
-      0.001849,
-      0.002773
-     ],
-     "S_local": true,
-     "h95": 0.45,
-     "v50": 1.14,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 1.18,
-     "d": 2320,
-     "B": 71.6,
-     "z": 16.638,
-     "S": 0.002169,
-     "S_range": [
-      0.001735,
-      0.002603
-     ],
-     "S_local": true,
-     "h95": 0.56,
-     "v50": 1.27,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      19.5
-     ],
-     "v50_lo": 1.37,
-     "d": 2330,
-     "B": 45.5,
-     "z": 16.572,
-     "S": 0.002039,
-     "S_range": [
-      0.001631,
-      0.002447
-     ],
-     "S_local": true,
-     "h95": 0.75,
-     "v50": 1.47,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      22.5
-     ],
-     "v50_lo": 1.39,
-     "d": 2340,
-     "B": 43.0,
-     "z": 16.52,
-     "S": 0.002006,
-     "S_range": [
-      0.001605,
-      0.002407
-     ],
-     "S_local": true,
-     "h95": 0.78,
-     "v50": 1.49,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      23.3
-     ],
-     "v50_lo": 1.43,
-     "d": 2350,
-     "B": 40.5,
-     "z": 16.49,
-     "S": 0.002058,
-     "S_range": [
-      0.001646,
-      0.00247
-     ],
-     "S_local": true,
-     "h95": 0.81,
-     "v50": 1.54,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      20.8
-     ],
-     "v50_lo": 1.49,
-     "d": 2360,
-     "B": 38.0,
-     "z": 16.48,
-     "S": 0.002178,
-     "S_range": [
-      0.001742,
-      0.002614
-     ],
-     "S_local": true,
-     "h95": 0.82,
-     "v50": 1.6,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      18.6
-     ],
-     "v50_lo": 1.49,
-     "d": 2370,
-     "B": 38.3,
-     "z": 16.47,
-     "S": 0.002196,
-     "S_range": [
-      0.001757,
-      0.002635
-     ],
-     "S_local": true,
-     "h95": 0.82,
-     "v50": 1.6,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      19.6
-     ],
-     "v50_lo": 1.49,
-     "d": 2380,
-     "B": 38.5,
-     "z": 16.44,
-     "S": 0.002187,
-     "S_range": [
-      0.00175,
-      0.002624
-     ],
-     "S_local": true,
-     "h95": 0.82,
-     "v50": 1.59,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      20.5
-     ],
-     "v50_lo": 1.46,
-     "d": 2390,
-     "B": 38.8,
-     "z": 16.42,
-     "S": 0.002063,
-     "S_range": [
-      0.00165,
-      0.002476
-     ],
-     "S_local": true,
-     "h95": 0.83,
-     "v50": 1.56,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      20.9
-     ],
-     "v50_lo": 1.43,
-     "d": 2400,
-     "B": 40.8,
-     "z": 16.395,
-     "S": 0.002039,
-     "S_range": [
-      0.001631,
-      0.002447
-     ],
-     "S_local": true,
-     "h95": 0.8,
-     "v50": 1.53,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      22.0
-     ],
-     "v50_lo": 1.4,
-     "d": 2410,
-     "B": 42.9,
-     "z": 16.377,
-     "S": 0.002015,
-     "S_range": [
-      0.001612,
-      0.002418
-     ],
-     "S_local": true,
-     "h95": 0.78,
-     "v50": 1.5,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      24.0
-     ],
-     "v50_lo": 1.39,
-     "d": 2420,
-     "B": 44.9,
-     "z": 16.321,
-     "S": 0.002081,
-     "S_range": [
-      0.001665,
-      0.002497
-     ],
-     "S_local": true,
-     "h95": 0.75,
-     "v50": 1.49,
-     "channel": 1
-    },
-    {
-     "bank": [
-      6.4,
-      28.2
-     ],
-     "v50_lo": 1.36,
-     "d": 2430,
-     "B": 47.3,
-     "z": 16.26,
-     "S": 0.00209,
-     "S_range": [
-      0.001672,
-      0.002508
-     ],
-     "S_local": true,
-     "h95": 0.73,
-     "v50": 1.46,
-     "channel": 1
-    },
-    {
-     "bank": [
-      0.1,
-      26.4
-     ],
-     "v50_lo": 1.35,
-     "d": 2440,
-     "B": 49.7,
-     "z": 16.25,
-     "S": 0.002124,
-     "S_range": [
-      0.001699,
-      0.002549
-     ],
-     "S_local": true,
-     "h95": 0.7,
-     "v50": 1.44,
-     "channel": 1
-    },
-    {
-     "bank": [
-      2.6,
-      25.9
-     ],
-     "v50_lo": 1.32,
-     "d": 2450,
-     "B": 52.1,
-     "z": 16.25,
-     "S": 0.002121,
-     "S_range": [
-      0.001697,
-      0.002545
-     ],
-     "S_local": true,
-     "h95": 0.68,
-     "v50": 1.42,
-     "channel": 1
-    },
-    {
-     "bank": [
-      0.5,
-      23.4
-     ],
-     "v50_lo": 1.29,
-     "d": 2460,
-     "B": 54.3,
-     "z": 16.241,
-     "S": 0.002075,
-     "S_range": [
-      0.00166,
-      0.00249
-     ],
-     "S_local": true,
-     "h95": 0.67,
-     "v50": 1.39,
-     "channel": 1
-    },
-    {
-     "bank": [
-      1.4,
-      22.7
-     ],
-     "v50_lo": 1.26,
-     "d": 2470,
-     "B": 56.4,
-     "z": 16.226,
-     "S": 0.002015,
-     "S_range": [
-      0.001612,
-      0.002418
-     ],
-     "S_local": true,
-     "h95": 0.66,
-     "v50": 1.35,
-     "channel": 1
-    },
-    {
-     "bank": [
-      1.4,
-      18.6
-     ],
-     "v50_lo": 1.24,
-     "d": 2480,
-     "B": 58.6,
-     "z": 16.208,
-     "S": 0.00197,
-     "S_range": [
-      0.001576,
-      0.002364
-     ],
-     "S_local": true,
-     "h95": 0.65,
-     "v50": 1.33,
-     "channel": 1
-    },
-    {
-     "bank": [
-      1.5,
-      10.5
-     ],
-     "v50_lo": 1.24,
-     "d": 2490,
-     "B": 56.3,
-     "z": 16.186,
-     "S": 0.001871,
-     "S_range": [
-      0.001497,
-      0.002245
-     ],
-     "S_local": true,
-     "h95": 0.68,
-     "v50": 1.32,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      12.2
-     ],
-     "v50_lo": 1.25,
-     "d": 2500,
-     "B": 54.0,
-     "z": 16.161,
-     "S": 0.001853,
-     "S_range": [
-      0.001482,
-      0.002224
-     ],
-     "S_local": true,
-     "h95": 0.7,
-     "v50": 1.34,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      6.0
-     ],
-     "v50_lo": 1.27,
-     "d": 2510,
-     "B": 51.7,
-     "z": 16.13,
-     "S": 0.001853,
-     "S_range": [
-      0.001482,
-      0.002224
-     ],
-     "S_local": true,
-     "h95": 0.71,
-     "v50": 1.36,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      8.5
-     ],
-     "v50_lo": 1.27,
-     "d": 2520,
-     "B": 51.5,
-     "z": 16.104,
-     "S": 0.001833,
-     "S_range": [
-      0.001466,
-      0.0022
-     ],
-     "S_local": true,
-     "h95": 0.72,
-     "v50": 1.36,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      5.5
-     ],
-     "v50_lo": 1.3,
-     "d": 2530,
-     "B": 51.3,
-     "z": 16.087,
-     "S": 0.001981,
-     "S_range": [
-      0.001585,
-      0.002377
-     ],
-     "S_local": true,
-     "h95": 0.7,
-     "v50": 1.39,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      2.5
-     ],
-     "v50_lo": 1.32,
-     "d": 2540,
-     "B": 51.1,
-     "z": 16.073,
-     "S": 0.002078,
-     "S_range": [
-      0.001662,
-      0.002494
-     ],
-     "S_local": true,
-     "h95": 0.7,
-     "v50": 1.42,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      1.1
-     ],
-     "v50_lo": 1.32,
-     "d": 2550,
-     "B": 52.3,
-     "z": 16.054,
-     "S": 0.002139,
-     "S_range": [
-      0.001711,
-      0.002567
-     ],
-     "S_local": true,
-     "h95": 0.68,
-     "v50": 1.42,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      1.8
-     ],
-     "v50_lo": 1.32,
-     "d": 2560,
-     "B": 53.5,
-     "z": 16.039,
-     "S": 0.002175,
-     "S_range": [
-      0.00174,
-      0.00261
-     ],
-     "S_local": true,
-     "h95": 0.67,
-     "v50": 1.41,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      3.0
-     ],
-     "v50_lo": 1.31,
-     "d": 2570,
-     "B": 54.7,
-     "z": 16.034,
-     "S": 0.002196,
-     "S_range": [
-      0.001757,
-      0.002635
-     ],
-     "S_local": true,
-     "h95": 0.66,
-     "v50": 1.41,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      0.0
-     ],
-     "v50_lo": 1.23,
-     "d": 2580,
-     "B": 65.8,
-     "z": 16.018,
-     "S": 0.0022,
-     "S_range": [
-      0.00176,
-      0.00264
-     ],
-     "S_local": true,
-     "h95": 0.58,
-     "v50": 1.31,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      0.2
-     ],
-     "v50_lo": 1.15,
-     "d": 2590,
-     "B": 76.8,
-     "z": 15.94,
-     "S": 0.002164,
-     "S_range": [
-      0.001731,
-      0.002597
-     ],
-     "S_local": true,
-     "h95": 0.53,
-     "v50": 1.23,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      0.5
-     ],
-     "v50_lo": 1.09,
-     "d": 2600,
-     "B": 87.9,
-     "z": 15.893,
-     "S": 0.002164,
-     "S_range": [
-      0.001731,
-      0.002597
-     ],
-     "S_local": true,
-     "h95": 0.49,
-     "v50": 1.17,
-     "channel": 1
-    },
-    {
-     "bank": [
-      2.3,
-      0.9
-     ],
-     "v50_lo": 1.03,
-     "d": 2610,
-     "B": 102.3,
-     "z": 15.875,
-     "S": 0.002187,
-     "S_range": [
-      0.00175,
-      0.002624
-     ],
-     "S_local": true,
-     "h95": 0.45,
-     "v50": 1.11,
-     "channel": 1
-    },
-    {
-     "bank": [
-      1.0,
-      1.3
-     ],
-     "v50_lo": 0.99,
-     "d": 2620,
-     "B": 116.6,
-     "z": 15.858,
-     "S": 0.002223,
-     "S_range": [
-      0.001778,
-      0.002668
-     ],
-     "S_local": true,
-     "h95": 0.41,
-     "v50": 1.06,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      1.7
-     ],
-     "v50_lo": 0.95,
-     "d": 2630,
-     "B": 131.0,
-     "z": 15.84,
-     "S": 0.0023,
-     "S_range": [
-      0.00184,
-      0.00276
-     ],
-     "S_local": true,
-     "h95": 0.38,
-     "v50": 1.02,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 1.07,
-     "d": 2640,
-     "B": 105.7,
-     "z": 15.785,
-     "S": 0.002553,
-     "S_range": [
-      0.002042,
-      0.003064
-     ],
-     "S_local": true,
-     "h95": 0.42,
-     "v50": 1.14,
-     "channel": 1
-    },
-    {
-     "bank": [
-      1.5,
-      null
-     ],
-     "v50_lo": 1.19,
-     "d": 2650,
-     "B": 80.5,
-     "z": 15.754,
-     "S": 0.002588,
-     "S_range": [
-      0.00207,
-      0.003106
-     ],
-     "S_local": true,
-     "h95": 0.49,
-     "v50": 1.28,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 1.39,
-     "d": 2660,
-     "B": 55.2,
-     "z": 15.722,
-     "S": 0.002705,
-     "S_range": [
-      0.002164,
-      0.003246
-     ],
-     "S_local": true,
-     "h95": 0.61,
-     "v50": 1.49,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 1.47,
-     "d": 2670,
-     "B": 50.9,
-     "z": 15.666,
-     "S": 0.002923,
-     "S_range": [
-      0.002338,
-      0.003508
-     ],
-     "S_local": true,
-     "h95": 0.63,
-     "v50": 1.58,
-     "channel": 1
-    },
-    {
-     "bank": [
-      2.5,
-      null
-     ],
-     "v50_lo": 1.57,
-     "d": 2680,
-     "B": 46.6,
-     "z": 15.599,
-     "S": 0.003263,
-     "S_range": [
-      0.00261,
-      0.003916
-     ],
-     "S_local": true,
-     "h95": 0.64,
-     "v50": 1.68,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.7,
-      null
-     ],
-     "v50_lo": 1.66,
-     "d": 2690,
-     "B": 42.3,
-     "z": 15.537,
-     "S": 0.003443,
-     "S_range": [
-      0.002754,
-      0.004132
-     ],
-     "S_local": true,
-     "h95": 0.67,
-     "v50": 1.77,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.2,
-      null
-     ],
-     "v50_lo": 1.67,
-     "d": 2700,
-     "B": 40.2,
-     "z": 15.499,
-     "S": 0.003358,
-     "S_range": [
-      0.002686,
-      0.00403
-     ],
-     "S_local": true,
-     "h95": 0.7,
-     "v50": 1.79,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 1.71,
-     "d": 2710,
-     "B": 38.0,
-     "z": 15.462,
-     "S": 0.003404,
-     "S_range": [
-      0.002723,
-      0.004085
-     ],
-     "S_local": true,
-     "h95": 0.72,
-     "v50": 1.84,
-     "channel": 1
-    },
-    {
-     "bank": [
-      1.4,
-      null
-     ],
-     "v50_lo": 1.75,
-     "d": 2720,
-     "B": 35.9,
-     "z": 15.45,
-     "S": 0.003404,
-     "S_range": [
-      0.002723,
-      0.004085
-     ],
-     "S_local": true,
-     "h95": 0.74,
-     "v50": 1.87,
-     "channel": 1
-    },
-    {
-     "bank": [
-      0.0,
-      null
-     ],
-     "v50_lo": 1.8,
-     "d": 2730,
-     "B": 33.2,
-     "z": 15.43,
-     "S": 0.003443,
-     "S_range": [
-      0.002754,
-      0.004132
-     ],
-     "S_local": true,
-     "h95": 0.78,
-     "v50": 1.93,
-     "channel": 1
-    },
-    {
-     "bank": [
-      2.0,
-      null
-     ],
-     "v50_lo": 1.84,
-     "d": 2740,
-     "B": 30.6,
-     "z": 15.354,
-     "S": 0.003341,
-     "S_range": [
-      0.002673,
-      0.004009
-     ],
-     "S_local": true,
-     "h95": 0.83,
-     "v50": 1.97,
-     "channel": 1
-    },
-    {
-     "bank": [
-      0.0,
-      null
-     ],
-     "v50_lo": 1.87,
-     "d": 2750,
-     "B": 27.9,
-     "z": 15.265,
-     "S": 0.003207,
-     "S_range": [
-      0.002566,
-      0.003848
-     ],
-     "S_local": true,
-     "h95": 0.89,
-     "v50": 2.0,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 1.89,
-     "d": 2760,
-     "B": 26.9,
-     "z": 15.24,
-     "S": 0.003207,
-     "S_range": [
-      0.002566,
-      0.003848
-     ],
-     "S_local": true,
-     "h95": 0.91,
-     "v50": 2.03,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 1.91,
-     "d": 2770,
-     "B": 25.8,
-     "z": 15.241,
-     "S": 0.003162,
-     "S_range": [
-      0.00253,
-      0.003794
-     ],
-     "S_local": true,
-     "h95": 0.94,
-     "v50": 2.05,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      0.6
-     ],
-     "v50_lo": 1.94,
-     "d": 2780,
-     "B": 24.8,
-     "z": 15.228,
-     "S": 0.003235,
-     "S_range": [
-      0.002588,
-      0.003882
-     ],
-     "S_local": true,
-     "h95": 0.96,
-     "v50": 2.09,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 1.38,
-     "d": 2790,
-     "B": 48.9,
-     "z": 15.18,
-     "S": 0.002247,
-     "S_range": [
-      0.001798,
-      0.002696
-     ],
-     "S_local": false,
-     "h95": 0.7,
-     "v50": 1.48,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      2.5
-     ],
-     "v50_lo": 1.41,
-     "d": 2570,
-     "B": 16.6,
-     "z": 15.839,
-     "S": 0.001873,
-     "S_range": [
-      0.001498,
-      0.002248
-     ],
-     "S_local": false,
-     "h95": 0.93,
-     "v50": 1.51,
-     "channel": 2
-    },
-    {
-     "bank": [
-      null,
-      4.2
-     ],
-     "v50_lo": 1.41,
-     "d": 2580,
-     "B": 16.6,
-     "z": 15.823,
-     "S": 0.001873,
-     "S_range": [
-      0.001498,
-      0.002248
-     ],
-     "S_local": false,
-     "h95": 0.93,
-     "v50": 1.51,
-     "channel": 2
-    },
-    {
-     "bank": [
-      0.0,
-      0.0
-     ],
-     "v50_lo": 1.35,
-     "d": 2590,
-     "B": 16.7,
-     "z": 15.865,
-     "S": 0.001777,
-     "S_range": [
-      0.001328,
-      0.002226
-     ],
-     "S_local": true,
-     "h95": 0.94,
-     "v50": 1.48,
-     "channel": 2
-    },
-    {
-     "bank": [
-      0.0,
-      5.0
-     ],
-     "v50_lo": 1.35,
-     "d": 2600,
-     "B": 16.7,
-     "z": 15.811,
-     "S": 0.001777,
-     "S_range": [
-      0.001328,
-      0.002226
-     ],
-     "S_local": true,
-     "h95": 0.94,
-     "v50": 1.48,
-     "channel": 2
-    },
-    {
-     "bank": [
-      0.0,
-      4.3
-     ],
-     "v50_lo": 1.33,
-     "d": 2610,
-     "B": 18.6,
-     "z": 15.753,
-     "S": 0.001792,
-     "S_range": [
-      0.001393,
-      0.002191
-     ],
-     "S_local": true,
-     "h95": 0.88,
-     "v50": 1.44,
-     "channel": 2
-    },
-    {
-     "bank": [
-      0.0,
-      4.6
-     ],
-     "v50_lo": 1.31,
-     "d": 2620,
-     "B": 20.6,
-     "z": 15.738,
-     "S": 0.001811,
-     "S_range": [
-      0.001449,
-      0.002173
-     ],
-     "S_local": true,
-     "h95": 0.82,
-     "v50": 1.4,
-     "channel": 2
-    },
-    {
-     "bank": [
-      0.0,
-      5.4
-     ],
-     "v50_lo": 1.3,
-     "d": 2630,
-     "B": 22.5,
-     "z": 15.73,
-     "S": 0.001934,
-     "S_range": [
-      0.001547,
-      0.002321
-     ],
-     "S_local": true,
-     "h95": 0.76,
-     "v50": 1.39,
-     "channel": 2
-    },
-    {
-     "bank": [
-      4.3,
-      4.8
-     ],
-     "v50_lo": 1.28,
-     "d": 2640,
-     "B": 23.3,
-     "z": 15.699,
-     "S": 0.001902,
-     "S_range": [
-      0.001522,
-      0.002282
-     ],
-     "S_local": true,
-     "h95": 0.74,
-     "v50": 1.37,
-     "channel": 2
-    },
-    {
-     "bank": [
-      0.0,
-      5.5
-     ],
-     "v50_lo": 1.25,
-     "d": 2650,
-     "B": 24.1,
-     "z": 15.67,
-     "S": 0.001839,
-     "S_range": [
-      0.001471,
-      0.002207
-     ],
-     "S_local": true,
-     "h95": 0.74,
-     "v50": 1.34,
-     "channel": 2
-    },
-    {
-     "bank": [
-      16.0,
-      8.1
-     ],
-     "v50_lo": 1.22,
-     "d": 2660,
-     "B": 24.9,
-     "z": 15.656,
-     "S": 0.001768,
-     "S_range": [
-      0.001414,
-      0.002122
-     ],
-     "S_local": true,
-     "h95": 0.73,
-     "v50": 1.31,
-     "channel": 2
-    },
-    {
-     "bank": [
-      3.3,
-      1.2
-     ],
-     "v50_lo": 1.13,
-     "d": 2670,
-     "B": 28.9,
-     "z": 15.613,
-     "S": 0.001615,
-     "S_range": [
-      0.001292,
-      0.001938
-     ],
-     "S_local": true,
-     "h95": 0.68,
-     "v50": 1.21,
-     "channel": 2
-    },
-    {
-     "bank": [
-      2.1,
-      null
-     ],
-     "v50_lo": 1.12,
-     "d": 2680,
-     "B": 32.9,
-     "z": 15.57,
-     "S": 0.001794,
-     "S_range": [
-      0.001435,
-      0.002153
-     ],
-     "S_local": true,
-     "h95": 0.61,
-     "v50": 1.19,
-     "channel": 2
-    },
-    {
-     "bank": [
-      0.1,
-      0.0
-     ],
-     "v50_lo": 1.07,
-     "d": 2690,
-     "B": 36.9,
-     "z": 15.53,
-     "S": 0.001808,
-     "S_range": [
-      0.001446,
-      0.00217
-     ],
-     "S_local": true,
-     "h95": 0.57,
-     "v50": 1.15,
-     "channel": 2
-    },
-    {
-     "bank": [
-      4.6,
-      0.0
-     ],
-     "v50_lo": 1.07,
-     "d": 2700,
-     "B": 38.8,
-     "z": 15.521,
-     "S": 0.001881,
-     "S_range": [
-      0.001505,
-      0.002257
-     ],
-     "S_local": true,
-     "h95": 0.54,
-     "v50": 1.14,
-     "channel": 2
-    },
-    {
-     "bank": [
-      3.7,
-      3.7
-     ],
-     "v50_lo": 1.07,
-     "d": 2710,
-     "B": 40.8,
-     "z": 15.52,
-     "S": 0.001998,
-     "S_range": [
-      0.001598,
-      0.002398
-     ],
-     "S_local": true,
-     "h95": 0.52,
-     "v50": 1.14,
-     "channel": 2
-    },
-    {
-     "bank": [
-      5.3,
-      4.4
-     ],
-     "v50_lo": 1.07,
-     "d": 2720,
-     "B": 42.7,
-     "z": 15.52,
-     "S": 0.002155,
-     "S_range": [
-      0.001724,
-      0.002586
-     ],
-     "S_local": true,
-     "h95": 0.49,
-     "v50": 1.15,
-     "channel": 2
-    },
-    {
-     "bank": [
-      3.8,
-      2.6
-     ],
-     "v50_lo": 1.15,
-     "d": 2730,
-     "B": 34.8,
-     "z": 15.519,
-     "S": 0.002123,
-     "S_range": [
-      0.001698,
-      0.002548
-     ],
-     "S_local": true,
-     "h95": 0.56,
-     "v50": 1.23,
-     "channel": 2
-    },
-    {
-     "bank": [
-      3.0,
-      0.0
-     ],
-     "v50_lo": 1.26,
-     "d": 2740,
-     "B": 26.8,
-     "z": 15.488,
-     "S": 0.002123,
-     "S_range": [
-      0.001698,
-      0.002548
-     ],
-     "S_local": true,
-     "h95": 0.66,
-     "v50": 1.35,
-     "channel": 2
-    },
-    {
-     "bank": [
-      7.6,
-      1.9
-     ],
-     "v50_lo": 1.41,
-     "d": 2750,
-     "B": 18.9,
-     "z": 15.454,
-     "S": 0.002139,
-     "S_range": [
-      0.001711,
-      0.002567
-     ],
-     "S_local": true,
-     "h95": 0.82,
-     "v50": 1.52,
-     "channel": 2
-    },
-    {
-     "bank": [
-      8.3,
-      0.0
-     ],
-     "v50_lo": 1.42,
-     "d": 2760,
-     "B": 17.1,
-     "z": 15.4,
-     "S": 0.002002,
-     "S_range": [
-      0.001602,
-      0.002402
-     ],
-     "S_local": true,
-     "h95": 0.9,
-     "v50": 1.53,
-     "channel": 2
-    },
-    {
-     "bank": [
-      0.1,
-      0.5
-     ],
-     "v50_lo": 1.47,
-     "d": 2770,
-     "B": 15.2,
-     "z": 15.386,
-     "S": 0.002002,
-     "S_range": [
-      0.001602,
-      0.002402
-     ],
-     "S_local": true,
-     "h95": 0.97,
-     "v50": 1.58,
-     "channel": 2
-    },
-    {
-     "bank": [
-      0.0,
-      0.0
-     ],
-     "v50_lo": 1.52,
-     "d": 2780,
-     "B": 13.4,
-     "z": 15.36,
-     "S": 0.002115,
-     "S_range": [
-      0.00161,
-      0.00262
-     ],
-     "S_local": true,
-     "h95": 1.04,
-     "v50": 1.66,
-     "channel": 2
-    },
-    {
-     "bank": [
-      5.5,
-      0.0
-     ],
-     "v50_lo": 1.47,
-     "d": 2790,
-     "B": 16.0,
-     "z": 15.326,
-     "S": 0.002081,
-     "S_range": [
-      0.001665,
-      0.002497
-     ],
-     "S_local": true,
-     "h95": 0.93,
-     "v50": 1.58,
-     "channel": 2
-    },
-    {
-     "bank": [
-      8.0,
-      0.2
-     ],
-     "v50_lo": 1.44,
-     "d": 2800,
-     "B": 18.5,
-     "z": 15.27,
-     "S": 0.002219,
-     "S_range": [
-      0.001766,
-      0.002672
-     ],
-     "S_local": true,
-     "h95": 0.82,
-     "v50": 1.55,
-     "channel": 2
-    },
-    {
-     "bank": [
-      12.5,
-      0.0
-     ],
-     "v50_lo": 1.39,
-     "d": 2810,
-     "B": 21.1,
-     "z": 15.253,
-     "S": 0.002278,
-     "S_range": [
-      0.001822,
-      0.002734
-     ],
-     "S_local": true,
-     "h95": 0.75,
-     "v50": 1.5,
-     "channel": 2
-    },
-    {
-     "bank": [
-      7.5,
-      0.0
-     ],
-     "v50_lo": 1.12,
-     "d": 2820,
-     "B": 37.5,
-     "z": 15.307,
-     "S": 0.002262,
-     "S_range": [
-      0.001705,
-      0.002819
-     ],
-     "S_local": true,
-     "h95": 0.52,
-     "v50": 1.22,
-     "channel": 2
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.87,
-     "d": 2830,
-     "B": 53.8,
-     "z": 15.308,
-     "S": 0.001912,
-     "S_range": [
-      0.001146,
-      0.002678
-     ],
-     "S_local": true,
-     "h95": 0.44,
-     "v50": 1.02,
-     "channel": 2
-    },
-    {
-     "bank": [
-      0.7,
-      null
-     ],
-     "v50_lo": 0.66,
-     "d": 2840,
-     "B": 70.2,
-     "z": 15.201,
-     "S": 0.001569,
-     "S_range": [
-      0.000631,
-      0.002507
-     ],
-     "S_local": true,
-     "h95": 0.4,
-     "v50": 0.86,
-     "channel": 2
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.63,
-     "d": 2850,
-     "B": 66.3,
-     "z": 15.285,
-     "S": 0.001349,
-     "S_range": [
-      0.000524,
-      0.002174
-     ],
-     "S_local": true,
-     "h95": 0.43,
-     "v50": 0.84,
-     "channel": 2
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.89,
-     "d": 2860,
-     "B": 62.4,
-     "z": 15.428,
-     "S": 0.001873,
-     "S_range": [
-      0.001498,
-      0.002248
-     ],
-     "S_local": false,
-     "h95": 0.41,
-     "v50": 0.95,
-     "channel": 2
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.91,
-     "d": 2870,
-     "B": 58.5,
-     "z": 15.23,
-     "S": 0.001873,
-     "S_range": [
-      0.001498,
-      0.002248
-     ],
-     "S_local": false,
-     "h95": 0.42,
-     "v50": 0.98,
-     "channel": 2
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.9,
-     "d": 2880,
-     "B": 60.7,
-     "z": 15.287,
-     "S": 0.001873,
-     "S_range": [
-      0.001498,
-      0.002248
-     ],
-     "S_local": false,
-     "h95": 0.41,
-     "v50": 0.96,
-     "channel": 2
-    }
-   ],
-   "S_range": [
-    0.0017976,
-    0.0026964
-   ],
+   "profile": [],
+   "S_range": null,
    "banks": {
     "sides": {
      "left": {
@@ -2304,10 +651,10 @@
     "text": "Banks in the ground model: left 1° (gentle), right 13° (moderate); the deeper water is more likely on the steeper side. An indicator only, not a depth."
    },
    "mc_basis": "median width over the reach, one slope",
-   "edited_at": "",
+   "edited_at": "2026-12-05T12:12:41Z",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "Promising: the best estimate says it can be deep and fast enough; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 1.00 (tailrace) – tailrace estimate decides; best-case P(suitable) = 1.00",
+   "reason": "Promising: the best estimate says it can be deep and fast enough; P(velocity) = 1.00; P(depth) = 0.08 (Manning) / 1.00 (tailrace) – tailrace estimate decides; best-case P(suitable) = 1.00",
    "next_measurement": {
     "parameter": "kh",
     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
@@ -2319,37 +666,37 @@
    },
    "tier": "promising",
    "P_best": 1.0,
-   "P_width": 0.986,
-   "soft_score": 0.986,
+   "P_width": 1.0,
+   "soft_score": 1.0,
    "mc": {
-    "P_depth": 0.0012,
+    "P_depth": 0.0752,
     "P_velocity": 1.0,
-    "P_suitable": 0.0012,
-    "h95_nominal": 1.520568446702597,
-    "v50_nominal": 2.4244520688854734,
+    "P_suitable": 0.0752,
+    "h95_nominal": 1.9540242954366116,
+    "v50_nominal": 2.1422423716328645,
     "h95_p05_p95": [
-     1.5165839685283187,
-     4.027363690486385
+     1.9453180194890272,
+     5.209024648975074
     ],
     "v50_p05_p95": [
-     2.222916228239532,
-     3.8937134067700456
+     1.9430101470294963,
+     3.453721122321065
     ],
     "sensitivity": {
-     "B": 0.17229729729729729,
-     "S": 0.17229729729729729,
-     "Q": 0.07094594594594596,
-     "n": 0.20608108108108109,
-     "kh": 0.30743243243243246,
-     "kv": 0.07094594594594596
+     "B": 0.10836530504776948,
+     "S": 0.0683066275483337,
+     "Q": 0.031006294039469397,
+     "n": 0.23142506080894704,
+     "kh": 0.5524586875297776,
+     "kv": 0.008438025025702747
     },
     "sensitivity_raw": {
-     "B": 0.006808169803764516,
-     "S": 0.006808169803764516,
-     "Q": 0.002803364036844213,
-     "n": 0.008143105059404618,
-     "kh": 0.012147910826324921,
-     "kv": 0.002803364036844213
+     "B": 0.039769380843701685,
+     "S": 0.0250680998306707,
+     "Q": 0.011379113597879706,
+     "n": 0.08493153206213651,
+     "kh": 0.20274884046234268,
+     "kv": 0.0030967017595523814
     },
     "sensitivity_target": "both criteria"
    },
@@ -2465,17 +812,17 @@
     "head_source": "JRC dam height",
     "Q_design": 868.0,
     "Q_capped": false,
-    "h_nominal": 9.88,
+    "h_nominal": 11.31,
     "h_p05_p95": [
-     6.88,
-     15.22
+     7.88,
+     17.42
     ],
     "P_depth": 1.0
    },
    "promise": 1.0,
    "promise_rank": 1,
-   "soft_rank": 2,
-   "rank": 3
+   "soft_rank": 1,
+   "rank": 2
   },
   {
    "warnings": [
@@ -2880,26 +1227,26 @@
   },
   {
    "warnings": [
-    "Lantmäteriet's ground model shows no water surface in the channel (levels across it spread more than 0.3 m: rock, rapids or bank) – check the channel on the satellite image; the SWORD slope is used."
+    "The channels have changed since the ground-model profile was read – run pipeline/fetch_dem.py again."
    ],
    "id": "h71",
    "name": "Messaure",
    "river": "Luleälven",
-   "lat": 66.67603,
-   "lon": 20.34196,
+   "lat": 66.67552,
+   "lon": 20.34485,
    "capacity_mw": 450.0,
    "type": "HDAM",
    "impounded_downstream": false,
    "Q50": 230.7,
    "Q95": 115.4,
-   "B": 146.1,
+   "B": 58.5,
    "S": 0.0030538323068486856,
    "comment": "JRC coordinate moved to the SWORD outlet; check on aerial imagery",
    "jrc_id": "H71",
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 231 m³/s)",
    "depth_data": "",
-   "depth_basis": "P(depth) = 0.00 (Manning) / 0.00 (tailrace) – tailrace estimate decides",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.73 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI BODENS KRV (2131) × 0.43",
    "flow_level": "same river, large scaling",
    "S_source": "MERIT DEM (SWORD)",
@@ -2911,70 +1258,61 @@
    "jrc_lat": "66.691226",
    "jrc_lon": "20.345341",
    "sword_status": "ok",
-   "outlet_source": "release point from the OpenStreetMap water areas, 830 m along the river from the SWORD outlet",
+   "outlet_source": "release point set on the website, 970 m along the river from the SWORD outlet",
    "sword_unreliable": "0",
    "sword_type": "1",
    "reservoir_flag": "",
-   "B_rel": 0.2,
+   "B_rel": 0.1,
    "B_sword": 42.0,
-   "B_source": "7 channels found automatically in OpenStreetMap (202, 58, 158, 34, 55, 33, 39 m); widths of channels side by side added per cross-section, land between excluded – release point moved to the first mapped water, 650 m below the SWORD outlet; not checked by hand",
+   "B_source": "3 channels set on the website (58, 158, 46 m); widths of channels side by side added per cross-section, land between excluded",
    "manual_widths": [
     [
-     830,
-     397.9,
-     -25.8
+     970,
+     47.8,
+     8.6
     ],
     [
-     860,
-     377.5,
-     -38.4
+     1000,
+     45.8,
+     8.7
     ],
     [
-     890,
-     350.8,
-     -45.5
+     1030,
+     48.5,
+     5.4
     ],
     [
-     920,
-     320.5,
-     -46.7
-    ],
-    [
-     950,
-     290.7,
-     -48.0
-    ],
-    [
-     980,
-     385.4,
-     -263.6
-    ],
-    [
-     1010,
-     313.3,
-     -213.5
-    ],
-    [
-     1040,
-     268.8,
-     -190.3
-    ],
-    [
-     1070,
-     248.9,
-     -174.6
+     1060,
+     52.5,
+     5.5
     ],
     [
      1090,
-     233.3,
-     -160.8
+     52.7,
+     5.6
+    ],
+    [
+     1120,
+     52.9,
+     5.7
+    ],
+    [
+     1150,
+     53.1,
+     10.7
+    ],
+    [
+     1180,
+     49.1,
+     19.8
+    ],
+    [
+     1210,
+     40.7,
+     28.4
     ]
    ],
    "channels": [
-    {
-     "B": 202.4,
-     "share": null
-    },
     {
      "B": 58.3,
      "share": null
@@ -2984,105 +1322,81 @@
      "share": null
     },
     {
-     "B": 33.7,
-     "share": null
-    },
-    {
-     "B": 54.8,
-     "share": null
-    },
-    {
-     "B": 33.4,
-     "share": null
-    },
-    {
-     "B": 39.3,
+     "B": 46.0,
      "share": null
     }
    ],
-   "edited_by": "",
-   "auto_channels": true,
+   "edited_by": "Emanuel9093",
+   "auto_channels": false,
    "zones": [
     {
      "channel": 1,
-     "d": 1080,
-     "width": 73.4
-    },
-    {
-     "channel": 2,
      "d": 1030,
      "width": 53.9
     },
     {
-     "channel": 3,
+     "channel": 2,
      "d": 1450,
      "width": 121.2
     },
     {
-     "channel": 4,
+     "channel": 3,
      "d": 660,
      "width": 22.9
-    },
-    {
-     "channel": 5,
-     "d": 1120,
-     "width": 41.3
-    },
-    {
-     "channel": 6,
-     "d": 690,
-     "width": 17.4
-    },
-    {
-     "channel": 7,
-     "d": 1440,
-     "width": 38.7
     }
    ],
    "profile": [],
    "S_range": null,
    "banks": null,
    "mc_basis": "median width over the reach, one slope",
-   "edited_at": "",
-   "removed_at_step": 3,
-   "class": "unsuitable",
-   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
-   "next_measurement": null,
-   "tier": null,
-   "P_best": 0.0,
-   "P_width": 0.0,
-   "soft_score": 0.0,
+   "edited_at": "2026-12-05T12:28:33Z",
+   "removed_at_step": null,
+   "class": "uncertain",
+   "reason": "Promising: the best estimate says it can be deep and fast enough; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.73 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.73",
+   "next_measurement": {
+    "parameter": "kh",
+    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
+    "why": "Depth looks possible and velocity is secure: only a bed profile can show a 5 m deep zone.",
+    "then": {
+     "parameter": "n",
+     "measurement": "ADCP survey of the velocity field (local velocity)"
+    }
+   },
+   "tier": "promising",
+   "P_best": 0.735,
+   "P_width": 1.0,
+   "soft_score": 0.735,
    "mc": {
     "P_depth": 0.0,
-    "P_velocity": 0.973,
+    "P_velocity": 1.0,
     "P_suitable": 0.0,
-    "h95_nominal": 0.6904508811357487,
-    "v50_nominal": 1.506324622421724,
+    "h95_nominal": 1.210711988042521,
+    "v50_nominal": 2.1317590224476706,
     "h95_p05_p95": [
-     0.6721783750416311,
-     1.8410676021657808
+     1.1844536483073222,
+     3.1977311501539676
     ],
     "v50_p05_p95": [
-     1.3551276179836707,
-     2.441240294297136
+     1.9243130922947516,
+     3.4322964823398827
     ],
     "sensitivity": {
-     "B": 0.08468078645714715,
-     "S": 0.1238518181128064,
-     "Q": 0.09743414560085023,
-     "n": 0.2996659834509983,
-     "kh": 0.016055568207697594,
-     "kv": 0.37831169817050037
+     "B": 0.016980897637240838,
+     "S": 0.03772790509672718,
+     "Q": 0.08790858287555965,
+     "n": 0.15503992736739688,
+     "kh": 0.6998766882643972,
+     "kv": 0.002465998758678182
     },
     "sensitivity_raw": {
-     "B": 0.01698450763198964,
-     "S": 0.024841079517338497,
-     "Q": 0.019542461269079978,
-     "n": 0.06010429751436948,
-     "kh": 0.0032202809181226515,
-     "kv": 0.07587834494309317
+     "B": 0.01665773275618699,
+     "S": 0.03700990218407457,
+     "Q": 0.08623558729337742,
+     "n": 0.15208934956187498,
+     "kh": 0.6865572765614906,
+     "kv": 0.0024190681303597216
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -3196,14 +1510,17 @@
     "head_source": "JRC dam height",
     "Q_design": 505.0,
     "Q_capped": false,
-    "h_nominal": 2.3,
+    "h_nominal": 5.75,
     "h_p05_p95": [
-     1.6,
-     3.53
+     4.16,
+     8.52
     ],
-    "P_depth": 0.0
+    "P_depth": 0.735
    },
-   "promise": null
+   "promise": 0.735,
+   "promise_rank": 4,
+   "soft_rank": 4,
+   "rank": 4
   },
   {
    "warnings": [
@@ -3430,8 +1747,8 @@
     "P_depth": 0.248
    },
    "promise": 0.248,
-   "soft_rank": 6,
-   "rank": 11
+   "soft_rank": 7,
+   "rank": 13
   },
   {
    "warnings": [
@@ -5359,8 +3676,8 @@
    },
    "promise": 0.671,
    "promise_rank": 5,
-   "soft_rank": 4,
-   "rank": 10
+   "soft_rank": 5,
+   "rank": 11
   },
   {
    "warnings": [
@@ -5908,26 +4225,26 @@
   },
   {
    "warnings": [
-    "Lantmäteriet's ground model holds one level along the reach (lake or still water set flat) – no slope from it; the SWORD slope is used."
+    "The channels have changed since the ground-model profile was read – run pipeline/fetch_dem.py again."
    ],
    "id": "h175",
    "name": "Porsi",
    "river": "Luleälven",
-   "lat": 66.42633,
-   "lon": 20.652,
+   "lat": 66.42634,
+   "lon": 20.65193,
    "capacity_mw": 274.0,
    "type": "HDAM",
    "impounded_downstream": false,
    "Q50": 505.8,
    "Q95": 252.9,
-   "B": 125.0,
+   "B": 115.1,
    "S": 0.0023051048842268828,
    "comment": "JRC coordinate moved to the SWORD outlet; check on aerial imagery",
    "jrc_id": "H175",
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 506 m³/s)",
    "depth_data": "",
-   "depth_basis": "P(depth) = 0.00 (Manning) / 0.53 (tailrace) – tailrace estimate decides",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.64 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI BODENS KRV (2131) × 0.93",
    "flow_level": "same river",
    "S_source": "MERIT DEM (SWORD)",
@@ -5939,13 +4256,13 @@
    "jrc_lat": "66.428961",
    "jrc_lon": "20.653796",
    "sword_status": "ok",
-   "outlet_source": "SWORD (below own dam)",
+   "outlet_source": "release point set on the website, 0 m along the river from the SWORD outlet and shifted 3 m",
    "sword_unreliable": "0",
    "sword_type": "1",
    "reservoir_flag": "",
-   "B_rel": 0.2,
+   "B_rel": 0.1,
    "B_sword": 84.0,
-   "B_source": "4 channels found automatically in OpenStreetMap (125, 123, 54, 124 m); widths of channels side by side added per cross-section, land between excluded – channels from the OpenStreetMap water edge; not checked by hand",
+   "B_source": "3 channels set on the website (111, 123, 114 m); widths of channels side by side added per cross-section, land between excluded",
    "manual_widths": [
     [
      0,
@@ -5954,12 +4271,12 @@
     ],
     [
      30,
-     50.7,
+     42.7,
      53.0
     ],
     [
      60,
-     43.4,
+     37.4,
      61.7
     ],
     [
@@ -5969,58 +4286,63 @@
     ],
     [
      120,
-     44.7,
+     37.3,
      69.2
     ],
     [
      150,
-     50.8,
+     38.6,
      68.3
     ],
     [
      180,
-     58.6,
+     47.9,
      67.5
     ],
     [
      210,
-     68.0,
+     52.4,
      61.4
     ],
     [
      240,
-     70.3,
+     55.3,
      53.8
     ],
     [
      270,
-     72.1,
+     60.2,
      52.3
     ],
     [
      300,
-     73.9,
+     59.9,
      50.8
     ],
     [
      330,
-     75.7,
+     60.9,
      49.2
     ],
     [
      360,
-     77.5,
+     64.6,
      47.7
     ],
     [
      390,
-     78.8,
+     72.1,
      46.2
     ],
     [
      420,
      80.2,
      44.7
+    ],
+    [
+     421,
+     73.1,
+     40.5
     ],
     [
      450,
@@ -6035,7 +4357,7 @@
    ],
    "channels": [
     {
-     "B": 124.7,
+     "B": 110.6,
      "share": null
     },
     {
@@ -6043,21 +4365,17 @@
      "share": null
     },
     {
-     "B": 53.5,
-     "share": null
-    },
-    {
-     "B": 124.4,
+     "B": 113.9,
      "share": null
     }
    ],
-   "edited_by": "",
-   "auto_channels": true,
+   "edited_by": "Emanuel9093",
+   "auto_channels": false,
    "zones": [
     {
      "channel": 1,
-     "d": 10,
-     "width": 100.5
+     "d": 30,
+     "width": 95.7
     },
     {
      "channel": 2,
@@ -6066,13 +4384,8 @@
     },
     {
      "channel": 3,
-     "d": 220,
-     "width": 21.7
-    },
-    {
-     "channel": 4,
-     "d": 580,
-     "width": 72.9
+     "d": 425,
+     "width": 109.5
     }
    ],
    "profile": [],
@@ -6097,10 +4410,10 @@
     "text": "Banks in the ground model: left 23° (moderate), right 26° (moderate); moderate banks on both sides: no clear hint. An indicator only, not a depth."
    },
    "mc_basis": "median width over the reach, one slope",
-   "edited_at": "",
+   "edited_at": "2026-12-05T12:15:17Z",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "Promising: the best estimate says it can be deep and fast enough; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.53 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.53",
+   "reason": "Promising: the best estimate says it can be deep and fast enough; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.64 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.64",
    "next_measurement": {
     "parameter": "kh",
     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
@@ -6111,38 +4424,38 @@
     }
    },
    "tier": "promising",
-   "P_best": 0.527,
+   "P_best": 0.635,
    "P_width": 0.0,
    "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
     "P_suitable": 0.0,
-    "h95_nominal": 1.3270421700413904,
-    "v50_nominal": 2.0030412349074003,
+    "h95_nominal": 1.3960449240431019,
+    "v50_nominal": 2.0665540284491053,
     "h95_p05_p95": [
-     1.3256801239316114,
-     3.5822026259293835
+     1.408510354642298,
+     3.7174609721653638
     ],
     "v50_p05_p95": [
-     1.8131752979828621,
-     3.2304852366165986
+     1.8829114730669425,
+     3.308312500835763
     ],
     "sensitivity": {
-     "B": 0.06902104467506634,
-     "S": 0.03950722576241812,
-     "Q": 0.03772569439574564,
-     "n": 0.14849630856923537,
-     "kh": 0.702414088937621,
-     "kv": 0.0028356376599134696
+     "B": 0.022882340814662103,
+     "S": 0.041756963384324795,
+     "Q": 0.038674315179651544,
+     "n": 0.15414866595543444,
+     "kh": 0.7395548169820565,
+     "kv": 0.002982897683870675
     },
     "sensitivity_raw": {
-     "B": 0.06818187780081933,
-     "S": 0.039026891752562194,
-     "Q": 0.037267020476886334,
-     "n": 0.14669087105831516,
-     "kh": 0.6938740467198338,
-     "kv": 0.002801161606953548
+     "B": 0.02259890410702949,
+     "S": 0.04123973237556345,
+     "Q": 0.038195268011651906,
+     "n": 0.15223927256258837,
+     "kh": 0.7303941727919778,
+     "kv": 0.0029459494229576344
     },
     "sensitivity_target": "the margin to the criteria"
    },
@@ -6258,41 +4571,43 @@
     "head_source": "Power Technology plant profile (net head 33 m)",
     "Q_design": 940.0,
     "Q_capped": false,
-    "h_nominal": 5.02,
+    "h_nominal": 5.45,
     "h_p05_p95": [
-     3.57,
-     7.52
+     4.07,
+     7.85
     ],
-    "P_depth": 0.527
+    "P_depth": 0.635
    },
-   "promise": 0.527,
+   "promise": 0.635,
    "promise_rank": 7,
    "soft_rank": 10,
-   "rank": 5
+   "rank": 3
   },
   {
-   "warnings": [],
+   "warnings": [
+    "The channels have changed since the ground-model profile was read – run pipeline/fetch_dem.py again."
+   ],
    "id": "h202",
    "name": "Krångede",
    "river": "Indalsälven",
-   "lat": 63.14075,
-   "lon": 16.10132,
+   "lat": 63.14068,
+   "lon": 16.10156,
    "capacity_mw": 250.0,
    "type": "HDAM",
    "impounded_downstream": false,
    "Q50": 411.2,
    "Q95": 131.7,
-   "B": 104.6,
-   "S": 0.000553,
+   "B": 153.7,
+   "S": 0.0074782136020922685,
    "comment": "JRC coordinate moved to the SWORD outlet; check on aerial imagery",
    "jrc_id": "H202",
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 388 m³/s)",
    "depth_data": "",
-   "depth_basis": "P(depth) = 0.01 (Manning) / 0.89 (tailrace) – tailrace estimate decides",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.34 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI HAMMARFORSEN (558) 15-min values × 0.89, 2006–2024 (daily means gave Q50 387.3, Q95 161.7)",
    "flow_level": "same river",
-   "S_source": "Lantmäteriet ground model 1 m (laser 2025-07-11): water-surface fall 0.21 m over 371 m (steps between levels the model sets flat)",
+   "S_source": "MERIT DEM (SWORD)",
    "wse_range_swot_m": "11.05",
    "lake_within_m": "",
    "dam_within_m": "",
@@ -6301,13 +4616,13 @@
    "jrc_lat": "63.14623",
    "jrc_lon": "16.0706",
    "sword_status": "ok",
-   "outlet_source": "release point from the OpenStreetMap water areas, 1820 m along the river from the SWORD outlet",
+   "outlet_source": "release point set on the website, 1852 m along the river from the SWORD outlet and shifted 18 m",
    "sword_unreliable": "0",
    "sword_type": "1",
    "reservoir_flag": "",
-   "B_rel": 0.2,
+   "B_rel": 0.1,
    "B_sword": 152.0,
-   "B_source": "4 channels found automatically in OpenStreetMap (171, 91, 15, 19 m); widths of channels side by side added per cross-section, land between excluded – reservoir above the dam skipped: water starts again 1400 m below the SWORD outlet; not checked by hand",
+   "B_source": "3 channels set on the website (170, 91, 19 m); widths of channels side by side added per cross-section, land between excluded",
    "manual_widths": [
     [
      1820,
@@ -6336,8 +4651,13 @@
     ],
     [
      1970,
-     96.4,
-     67.4
+     139.7,
+     24.1
+    ],
+    [
+     1972,
+     98.4,
+     51.1
     ],
     [
      2000,
@@ -6345,9 +4665,19 @@
      76.8
     ],
     [
+     2002,
+     99.3,
+     77.2
+    ],
+    [
      2030,
      91.2,
      82.7
+    ],
+    [
+     2032,
+     88.5,
+     82.9
     ],
     [
      2060,
@@ -6382,7 +4712,7 @@
    ],
    "channels": [
     {
-     "B": 171.3,
+     "B": 169.9,
      "share": null
     },
     {
@@ -6390,1322 +4720,31 @@
      "share": null
     },
     {
-     "B": 14.8,
-     "share": null
-    },
-    {
      "B": 18.9,
      "share": null
     }
    ],
-   "edited_by": "",
-   "auto_channels": true,
+   "edited_by": "Emanuel9093",
+   "auto_channels": false,
    "zones": [
     {
      "channel": 1,
-     "d": 1970,
-     "width": 163.8,
-     "S": 0.001763,
-     "bank_deg": [
-      4.0,
-      28.8
-     ],
-     "S_range": [
-      0.001281,
-      0.002245
-     ],
-     "h95": 0.59,
-     "v50": 1.24,
-     "basis": "fastest cross-section by Manning with the local slope"
+     "d": 1972,
+     "width": 149.5
     },
     {
      "channel": 2,
-     "d": 1600,
-     "width": 95.6,
-     "S": 0.000894,
-     "bank_deg": [
-      27.1,
-      9.7
-     ],
-     "S_range": [
-      0.000569,
-      0.001219
-     ],
-     "h95": 0.69,
-     "v50": 0.96,
-     "basis": "fastest cross-section by Manning with the local slope"
+     "d": 1780,
+     "width": 75.8
     },
     {
      "channel": 3,
-     "d": 1410,
-     "width": 13.3
-    },
-    {
-     "channel": 4,
      "d": 1460,
      "width": 15.1
     }
    ],
-   "profile": [
-    {
-     "bank": [
-      18.4,
-      null
-     ],
-     "v50_lo": 0.64,
-     "d": 1820,
-     "B": 219.4,
-     "z": 144.854,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.7,
-     "v50": 0.78,
-     "channel": 1
-    },
-    {
-     "bank": [
-      20.3,
-      14.6
-     ],
-     "v50_lo": 0.65,
-     "d": 1830,
-     "B": 210.3,
-     "z": 144.854,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.72,
-     "v50": 0.79,
-     "channel": 1
-    },
-    {
-     "bank": [
-      26.6,
-      24.7
-     ],
-     "v50_lo": 0.53,
-     "d": 1840,
-     "B": 201.1,
-     "z": 144.853,
-     "S": 0.000594,
-     "S_range": [
-      0.00014,
-      0.001047
-     ],
-     "S_local": true,
-     "h95": 0.73,
-     "v50": 0.82,
-     "channel": 1
-    },
-    {
-     "bank": [
-      25.2,
-      23.8
-     ],
-     "v50_lo": 0.67,
-     "d": 1850,
-     "B": 192.0,
-     "z": 144.851,
-     "S": 0.000702,
-     "S_range": [
-      0.000286,
-      0.001117
-     ],
-     "S_local": true,
-     "h95": 0.71,
-     "v50": 0.88,
-     "channel": 1
-    },
-    {
-     "bank": [
-      22.8,
-      20.4
-     ],
-     "v50_lo": 0.81,
-     "d": 1860,
-     "B": 183.4,
-     "z": 144.849,
-     "S": 0.000876,
-     "S_range": [
-      0.000493,
-      0.001259
-     ],
-     "S_local": true,
-     "h95": 0.68,
-     "v50": 0.96,
-     "channel": 1
-    },
-    {
-     "bank": [
-      24.5,
-      8.5
-     ],
-     "v50_lo": 0.89,
-     "d": 1870,
-     "B": 174.7,
-     "z": 144.847,
-     "S": 0.001035,
-     "S_range": [
-      0.000641,
-      0.001428
-     ],
-     "S_local": true,
-     "h95": 0.67,
-     "v50": 1.03,
-     "channel": 1
-    },
-    {
-     "bank": [
-      20.7,
-      10.2
-     ],
-     "v50_lo": 0.95,
-     "d": 1880,
-     "B": 166.1,
-     "z": 144.846,
-     "S": 0.001121,
-     "S_range": [
-      0.000755,
-      0.001488
-     ],
-     "S_local": true,
-     "h95": 0.67,
-     "v50": 1.07,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 1.02,
-     "d": 1890,
-     "B": 161.8,
-     "z": 144.84,
-     "S": 0.001221,
-     "S_range": [
-      0.000911,
-      0.001532
-     ],
-     "S_local": true,
-     "h95": 0.67,
-     "v50": 1.11,
-     "channel": 1
-    },
-    {
-     "bank": [
-      18.7,
-      8.0
-     ],
-     "v50_lo": 1.03,
-     "d": 1900,
-     "B": 157.6,
-     "z": 144.833,
-     "S": 0.001221,
-     "S_range": [
-      0.000911,
-      0.001532
-     ],
-     "S_local": true,
-     "h95": 0.68,
-     "v50": 1.12,
-     "channel": 1
-    },
-    {
-     "bank": [
-      7.0,
-      20.2
-     ],
-     "v50_lo": 1.04,
-     "d": 1910,
-     "B": 153.3,
-     "z": 144.809,
-     "S": 0.001221,
-     "S_range": [
-      0.000911,
-      0.001532
-     ],
-     "S_local": true,
-     "h95": 0.69,
-     "v50": 1.14,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.1,
-      3.3
-     ],
-     "v50_lo": 1.06,
-     "d": 1920,
-     "B": 155.1,
-     "z": 144.788,
-     "S": 0.001327,
-     "S_range": [
-      0.000979,
-      0.001675
-     ],
-     "S_local": true,
-     "h95": 0.67,
-     "v50": 1.16,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.2,
-      2.2
-     ],
-     "v50_lo": 1.05,
-     "d": 1930,
-     "B": 156.8,
-     "z": 144.784,
-     "S": 0.001327,
-     "S_range": [
-      0.000979,
-      0.001675
-     ],
-     "S_local": true,
-     "h95": 0.66,
-     "v50": 1.15,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.6,
-      13.3
-     ],
-     "v50_lo": 1.08,
-     "d": 1940,
-     "B": 158.6,
-     "z": 144.74,
-     "S": 0.001423,
-     "S_range": [
-      0.001066,
-      0.00178
-     ],
-     "S_local": true,
-     "h95": 0.64,
-     "v50": 1.17,
-     "channel": 1
-    },
-    {
-     "bank": [
-      5.1,
-      null
-     ],
-     "v50_lo": 1.11,
-     "d": 1950,
-     "B": 160.3,
-     "z": 144.728,
-     "S": 0.001584,
-     "S_range": [
-      0.001193,
-      0.001975
-     ],
-     "S_local": true,
-     "h95": 0.62,
-     "v50": 1.21,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.8,
-      null
-     ],
-     "v50_lo": 1.1,
-     "d": 1960,
-     "B": 162.1,
-     "z": 144.712,
-     "S": 0.001605,
-     "S_range": [
-      0.001174,
-      0.002037
-     ],
-     "S_local": true,
-     "h95": 0.61,
-     "v50": 1.21,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.0,
-      null
-     ],
-     "v50_lo": 1.12,
-     "d": 1970,
-     "B": 163.8,
-     "z": 144.696,
-     "S": 0.001763,
-     "S_range": [
-      0.001281,
-      0.002245
-     ],
-     "S_local": true,
-     "h95": 0.59,
-     "v50": 1.24,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.2,
-      null
-     ],
-     "v50_lo": 0.71,
-     "d": 1980,
-     "B": 167.6,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.83,
-     "v50": 0.86,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.4,
-      null
-     ],
-     "v50_lo": 0.7,
-     "d": 1990,
-     "B": 171.5,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.82,
-     "v50": 0.86,
-     "channel": 1
-    },
-    {
-     "bank": [
-      6.2,
-      44.3
-     ],
-     "v50_lo": 0.69,
-     "d": 2000,
-     "B": 175.3,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.81,
-     "v50": 0.85,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.8,
-      34.3
-     ],
-     "v50_lo": 0.69,
-     "d": 2010,
-     "B": 174.8,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.81,
-     "v50": 0.85,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.0,
-      null
-     ],
-     "v50_lo": 0.69,
-     "d": 2020,
-     "B": 174.4,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.81,
-     "v50": 0.85,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.8,
-      null
-     ],
-     "v50_lo": 0.7,
-     "d": 2030,
-     "B": 173.9,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.81,
-     "v50": 0.85,
-     "channel": 1
-    },
-    {
-     "bank": [
-      2.7,
-      null
-     ],
-     "v50_lo": 0.7,
-     "d": 2040,
-     "B": 172.5,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.81,
-     "v50": 0.85,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.4,
-      null
-     ],
-     "v50_lo": 0.7,
-     "d": 2050,
-     "B": 171.2,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.82,
-     "v50": 0.86,
-     "channel": 1
-    },
-    {
-     "bank": [
-      8.6,
-      null
-     ],
-     "v50_lo": 0.7,
-     "d": 2060,
-     "B": 169.8,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.82,
-     "v50": 0.86,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.8,
-      null
-     ],
-     "v50_lo": 0.7,
-     "d": 2070,
-     "B": 168.5,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.83,
-     "v50": 0.86,
-     "channel": 1
-    },
-    {
-     "bank": [
-      6.6,
-      null
-     ],
-     "v50_lo": 0.71,
-     "d": 2080,
-     "B": 167.1,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.83,
-     "v50": 0.86,
-     "channel": 1
-    },
-    {
-     "bank": [
-      6.2,
-      null
-     ],
-     "v50_lo": 0.71,
-     "d": 2090,
-     "B": 165.8,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.83,
-     "v50": 0.87,
-     "channel": 1
-    },
-    {
-     "bank": [
-      10.4,
-      null
-     ],
-     "v50_lo": 0.71,
-     "d": 2100,
-     "B": 166.1,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.83,
-     "v50": 0.87,
-     "channel": 1
-    },
-    {
-     "bank": [
-      12.8,
-      null
-     ],
-     "v50_lo": 0.71,
-     "d": 2110,
-     "B": 166.5,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.83,
-     "v50": 0.87,
-     "channel": 1
-    },
-    {
-     "bank": [
-      13.9,
-      null
-     ],
-     "v50_lo": 0.71,
-     "d": 2120,
-     "B": 166.8,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.83,
-     "v50": 0.86,
-     "channel": 1
-    },
-    {
-     "bank": [
-      8.0,
-      null
-     ],
-     "v50_lo": 0.7,
-     "d": 2130,
-     "B": 171.6,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.82,
-     "v50": 0.86,
-     "channel": 1
-    },
-    {
-     "bank": [
-      5.8,
-      null
-     ],
-     "v50_lo": 0.69,
-     "d": 2140,
-     "B": 176.4,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.8,
-     "v50": 0.85,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.4,
-      null
-     ],
-     "v50_lo": 0.68,
-     "d": 2150,
-     "B": 181.2,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.79,
-     "v50": 0.84,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.9,
-      null
-     ],
-     "v50_lo": 0.68,
-     "d": 2160,
-     "B": 186.0,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.78,
-     "v50": 0.83,
-     "channel": 1
-    },
-    {
-     "bank": [
-      2.9,
-      32.7
-     ],
-     "v50_lo": 0.67,
-     "d": 2170,
-     "B": 190.9,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.77,
-     "v50": 0.82,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.9,
-      15.8
-     ],
-     "v50_lo": 0.66,
-     "d": 2180,
-     "B": 195.7,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.75,
-     "v50": 0.81,
-     "channel": 1
-    },
-    {
-     "bank": [
-      5.0,
-      9.4
-     ],
-     "v50_lo": 0.66,
-     "d": 2190,
-     "B": 203.0,
-     "z": 144.68,
-     "S": 0.000553,
-     "S_range": [
-      0.000284,
-      0.000823
-     ],
-     "S_local": false,
-     "h95": 0.74,
-     "v50": 0.8,
-     "channel": 1
-    },
-    {
-     "bank": [
-      23.3,
-      22.4
-     ],
-     "v50_lo": 0.62,
-     "d": 1540,
-     "B": 100.7,
-     "z": 145.114,
-     "S": 0.000586,
-     "S_range": [
-      0.000222,
-      0.00095
-     ],
-     "S_local": false,
-     "h95": 0.76,
-     "v50": 0.83,
-     "channel": 2
-    },
-    {
-     "bank": [
-      21.6,
-      11.9
-     ],
-     "v50_lo": 0.46,
-     "d": 1550,
-     "B": 98.7,
-     "z": 145.044,
-     "S": 0.000566,
-     "S_range": [
-      8.4e-05,
-      0.001048
-     ],
-     "S_local": true,
-     "h95": 0.77,
-     "v50": 0.83,
-     "channel": 2
-    },
-    {
-     "bank": [
-      25.7,
-      null
-     ],
-     "v50_lo": 0.69,
-     "d": 1560,
-     "B": 96.8,
-     "z": 144.96,
-     "S": 0.000744,
-     "S_range": [
-      0.000305,
-      0.001184
-     ],
-     "S_local": true,
-     "h95": 0.72,
-     "v50": 0.91,
-     "channel": 2
-    },
-    {
-     "bank": [
-      27.8,
-      9.3
-     ],
-     "v50_lo": 0.78,
-     "d": 1570,
-     "B": 94.8,
-     "z": 144.96,
-     "S": 0.00084,
-     "S_range": [
-      0.000437,
-      0.001244
-     ],
-     "S_local": true,
-     "h95": 0.7,
-     "v50": 0.95,
-     "channel": 2
-    },
-    {
-     "bank": [
-      23.1,
-      14.8
-     ],
-     "v50_lo": 0.81,
-     "d": 1580,
-     "B": 95.1,
-     "z": 144.96,
-     "S": 0.000883,
-     "S_range": [
-      0.000509,
-      0.001256
-     ],
-     "S_local": true,
-     "h95": 0.69,
-     "v50": 0.96,
-     "channel": 2
-    },
-    {
-     "bank": [
-      27.1,
-      10.8
-     ],
-     "v50_lo": 0.83,
-     "d": 1590,
-     "B": 95.3,
-     "z": 144.957,
-     "S": 0.000896,
-     "S_range": [
-      0.000549,
-      0.001243
-     ],
-     "S_local": true,
-     "h95": 0.69,
-     "v50": 0.97,
-     "channel": 2
-    },
-    {
-     "bank": [
-      28.7,
-      8.4
-     ],
-     "v50_lo": 0.84,
-     "d": 1600,
-     "B": 95.6,
-     "z": 144.95,
-     "S": 0.000894,
-     "S_range": [
-      0.000569,
-      0.001219
-     ],
-     "S_local": true,
-     "h95": 0.69,
-     "v50": 0.96,
-     "channel": 2
-    },
-    {
-     "bank": [
-      27.0,
-      9.7
-     ],
-     "v50_lo": 0.84,
-     "d": 1610,
-     "B": 94.5,
-     "z": 144.945,
-     "S": 0.000862,
-     "S_range": [
-      0.000557,
-      0.001167
-     ],
-     "S_local": true,
-     "h95": 0.7,
-     "v50": 0.96,
-     "channel": 2
-    },
-    {
-     "bank": [
-      28.2,
-      11.3
-     ],
-     "v50_lo": 0.84,
-     "d": 1620,
-     "B": 93.4,
-     "z": 144.94,
-     "S": 0.000828,
-     "S_range": [
-      0.000541,
-      0.001115
-     ],
-     "S_local": true,
-     "h95": 0.71,
-     "v50": 0.95,
-     "channel": 2
-    },
-    {
-     "bank": [
-      26.7,
-      8.1
-     ],
-     "v50_lo": 0.84,
-     "d": 1630,
-     "B": 92.3,
-     "z": 144.936,
-     "S": 0.000805,
-     "S_range": [
-      0.000534,
-      0.001077
-     ],
-     "S_local": true,
-     "h95": 0.72,
-     "v50": 0.95,
-     "channel": 2
-    },
-    {
-     "bank": [
-      27.3,
-      9.6
-     ],
-     "v50_lo": 0.81,
-     "d": 1640,
-     "B": 91.2,
-     "z": 144.92,
-     "S": 0.000744,
-     "S_range": [
-      0.000472,
-      0.001017
-     ],
-     "S_local": true,
-     "h95": 0.75,
-     "v50": 0.93,
-     "channel": 2
-    },
-    {
-     "bank": [
-      29.5,
-      11.6
-     ],
-     "v50_lo": 0.79,
-     "d": 1650,
-     "B": 90.1,
-     "z": 144.902,
-     "S": 0.000697,
-     "S_range": [
-      0.000423,
-      0.00097
-     ],
-     "S_local": true,
-     "h95": 0.77,
-     "v50": 0.91,
-     "channel": 2
-    },
-    {
-     "bank": [
-      31.9,
-      7.7
-     ],
-     "v50_lo": 0.79,
-     "d": 1660,
-     "B": 89.0,
-     "z": 144.896,
-     "S": 0.000704,
-     "S_range": [
-      0.00043,
-      0.000979
-     ],
-     "S_local": true,
-     "h95": 0.77,
-     "v50": 0.92,
-     "channel": 2
-    },
-    {
-     "bank": [
-      32.4,
-      5.2
-     ],
-     "v50_lo": 0.8,
-     "d": 1670,
-     "B": 87.9,
-     "z": 144.886,
-     "S": 0.000704,
-     "S_range": [
-      0.000429,
-      0.000978
-     ],
-     "S_local": true,
-     "h95": 0.78,
-     "v50": 0.93,
-     "channel": 2
-    },
-    {
-     "bank": [
-      29.5,
-      2.2
-     ],
-     "v50_lo": 0.78,
-     "d": 1680,
-     "B": 86.9,
-     "z": 144.875,
-     "S": 0.000672,
-     "S_range": [
-      0.000397,
-      0.000946
-     ],
-     "S_local": true,
-     "h95": 0.79,
-     "v50": 0.92,
-     "channel": 2
-    },
-    {
-     "bank": [
-      30.8,
-      9.0
-     ],
-     "v50_lo": 0.73,
-     "d": 1690,
-     "B": 85.8,
-     "z": 144.875,
-     "S": 0.000586,
-     "S_range": [
-      0.00031,
-      0.000862
-     ],
-     "S_local": true,
-     "h95": 0.83,
-     "v50": 0.88,
-     "channel": 2
-    },
-    {
-     "bank": [
-      30.0,
-      7.7
-     ],
-     "v50_lo": 0.69,
-     "d": 1700,
-     "B": 84.7,
-     "z": 144.869,
-     "S": 0.00053,
-     "S_range": [
-      0.000257,
-      0.000803
-     ],
-     "S_local": true,
-     "h95": 0.87,
-     "v50": 0.86,
-     "channel": 2
-    },
-    {
-     "bank": [
-      29.3,
-      8.1
-     ],
-     "v50_lo": 0.64,
-     "d": 1710,
-     "B": 83.5,
-     "z": 144.865,
-     "S": 0.000469,
-     "S_range": [
-      0.000195,
-      0.000742
-     ],
-     "S_local": true,
-     "h95": 0.91,
-     "v50": 0.83,
-     "channel": 2
-    },
-    {
-     "bank": [
-      27.0,
-      8.2
-     ],
-     "v50_lo": 0.53,
-     "d": 1720,
-     "B": 82.4,
-     "z": 144.86,
-     "S": 0.000378,
-     "S_range": [
-      0.000102,
-      0.000654
-     ],
-     "S_local": true,
-     "h95": 0.98,
-     "v50": 0.78,
-     "channel": 2
-    },
-    {
-     "bank": [
-      29.8,
-      9.0
-     ],
-     "v50_lo": 0.29,
-     "d": 1730,
-     "B": 81.3,
-     "z": 144.86,
-     "S": 0.000308,
-     "S_range": [
-      1.5e-05,
-      0.0006
-     ],
-     "S_local": true,
-     "h95": 1.05,
-     "v50": 0.74,
-     "channel": 2
-    },
-    {
-     "bank": [
-      29.5,
-      null
-     ],
-     "v50_lo": 0.26,
-     "d": 1740,
-     "B": 80.2,
-     "z": 144.85,
-     "S": 0.000267,
-     "S_range": [
-      1e-05,
-      0.000534
-     ],
-     "S_local": true,
-     "h95": 1.1,
-     "v50": 0.71,
-     "channel": 2
-    },
-    {
-     "bank": [
-      28.1,
-      null
-     ],
-     "v50_lo": 0.26,
-     "d": 1750,
-     "B": 79.1,
-     "z": 144.843,
-     "S": 0.000253,
-     "S_range": [
-      1e-05,
-      0.000506
-     ],
-     "S_local": true,
-     "h95": 1.13,
-     "v50": 0.7,
-     "channel": 2
-    },
-    {
-     "bank": [
-      27.5,
-      null
-     ],
-     "v50_lo": 0.26,
-     "d": 1760,
-     "B": 78.0,
-     "z": 144.842,
-     "S": 0.000216,
-     "S_range": [
-      1e-05,
-      0.000432
-     ],
-     "S_local": true,
-     "h95": 1.2,
-     "v50": 0.67,
-     "channel": 2
-    },
-    {
-     "bank": [
-      27.7,
-      null
-     ],
-     "v50_lo": 0.26,
-     "d": 1770,
-     "B": 76.9,
-     "z": 144.859,
-     "S": 0.000211,
-     "S_range": [
-      1e-05,
-      0.000423
-     ],
-     "S_local": true,
-     "h95": 1.22,
-     "v50": 0.67,
-     "channel": 2
-    },
-    {
-     "bank": [
-      24.8,
-      null
-     ],
-     "v50_lo": 0.26,
-     "d": 1780,
-     "B": 75.8,
-     "z": 144.87,
-     "S": 0.000207,
-     "S_range": [
-      1e-05,
-      0.000414
-     ],
-     "S_local": true,
-     "h95": 1.23,
-     "v50": 0.67,
-     "channel": 2
-    },
-    {
-     "bank": [
-      25.2,
-      3.1
-     ],
-     "v50_lo": 0.25,
-     "d": 1790,
-     "B": 92.1,
-     "z": 144.87,
-     "S": 0.000226,
-     "S_range": [
-      1e-05,
-      0.000451
-     ],
-     "S_local": true,
-     "h95": 1.07,
-     "v50": 0.64,
-     "channel": 2
-    },
-    {
-     "bank": [
-      23.1,
-      3.3
-     ],
-     "v50_lo": 0.23,
-     "d": 1800,
-     "B": 108.5,
-     "z": 144.87,
-     "S": 0.000248,
-     "S_range": [
-      1e-05,
-      0.000497
-     ],
-     "S_local": true,
-     "h95": 0.94,
-     "v50": 0.62,
-     "channel": 2
-    },
-    {
-     "bank": [
-      25.4,
-      4.1
-     ],
-     "v50_lo": 0.57,
-     "d": 1810,
-     "B": 124.8,
-     "z": 144.87,
-     "S": 0.000586,
-     "S_range": [
-      0.000222,
-      0.00095
-     ],
-     "S_local": false,
-     "h95": 0.66,
-     "v50": 0.77,
-     "channel": 2
-    }
-   ],
-   "S_range": [
-    0.000284,
-    0.000823
-   ],
+   "profile": [],
+   "S_range": null,
    "banks": {
     "sides": {
      "left": {
@@ -7726,54 +4765,54 @@
     "text": "Banks in the ground model: left 5° (gentle), right 15° (moderate); the deeper water is more likely on the steeper side. An indicator only, not a depth."
    },
    "mc_basis": "median width over the reach, one slope",
-   "edited_at": "",
+   "edited_at": "2026-12-05T12:14:28Z",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "Promising: the best estimate says it can be deep and fast enough; P(velocity) = 0.79; P(depth) = 0.01 (Manning) / 0.89 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.70",
+   "reason": "Open: possible but not likely on the open-data estimates; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.34 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.34",
    "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "Depth looks possible and velocity is secure: only a bed profile can show a 5 m deep zone.",
+    "parameter": "B",
+    "measurement": "Width bank to bank (satellite image or survey): the tailrace depth scales as 1/B",
+    "why": "Depth is possible but not likely; confirm width (it scales the tailrace depth as 1/B) before surveying.",
     "then": {
-     "parameter": "Q",
-     "measurement": "Release data from the power company"
+     "parameter": "kh",
+     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?"
     }
    },
-   "tier": "promising",
-   "P_best": 0.7,
+   "tier": "open",
+   "P_best": 0.341,
    "P_width": 0.0,
    "soft_score": 0.0,
    "mc": {
-    "P_depth": 0.0064,
-    "P_velocity": 0.7878,
-    "P_suitable": 0.0026,
-    "h95_nominal": 1.5369694740454185,
-    "v50_nominal": 1.2772431373948967,
+    "P_depth": 0.0,
+    "P_velocity": 1.0,
+    "P_suitable": 0.0,
+    "h95_nominal": 0.5536989279256068,
+    "v50_nominal": 2.4333502581192192,
     "h95_p05_p95": [
-     1.5312585557844127,
-     4.253277042502668
+     0.5585878645586351,
+     1.4628134993349768
     ],
     "v50_p05_p95": [
-     1.1143452716218254,
-     2.09711091406997
+     2.2167126030904374,
+     3.8856067327516692
     ],
     "sensitivity": {
-     "B": 0.12431941923774956,
-     "S": 0.1364186327888687,
-     "Q": 0.1969147005444646,
-     "n": 0.1485178463399879,
-     "kh": 0.2816091954022989,
-     "kv": 0.11222020568663038
+     "B": 0.022906887365962563,
+     "S": 0.03297922059568178,
+     "Q": 0.04132916380047209,
+     "n": 0.16409108881760495,
+     "kh": 0.7361795632344552,
+     "kv": 0.002514076185823496
     },
     "sensitivity_raw": {
-     "B": 0.006339559778501027,
-     "S": 0.006956548564729836,
-     "Q": 0.01004149249587389,
-     "n": 0.0075735373509586475,
-     "kh": 0.014360413999475564,
-     "kv": 0.005722570992272217
+     "B": 0.02275577049272173,
+     "S": 0.032761656479758094,
+     "Q": 0.041056515059182785,
+     "n": 0.16300857892123002,
+     "kh": 0.7313229822436612,
+     "kv": 0.0024974908101580355
     },
-    "sensitivity_target": "both criteria"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -7887,17 +4926,17 @@
     "head_source": "JRC dam height",
     "Q_design": 1028.0,
     "Q_capped": true,
-    "h_nominal": 6.55,
+    "h_nominal": 4.46,
     "h_p05_p95": [
-     4.66,
-     9.83
+     3.34,
+     6.39
     ],
-    "P_depth": 0.888
+    "P_depth": 0.341
    },
-   "promise": 0.7,
-   "promise_rank": 4,
-   "soft_rank": 9,
-   "rank": 2
+   "promise": 0.341,
+   "promise_rank": 9,
+   "soft_rank": 11,
+   "rank": 8
   },
   {
    "warnings": [
@@ -8119,8 +5158,8 @@
    },
    "promise": 1.0,
    "promise_rank": 2,
-   "soft_rank": 1,
-   "rank": 12
+   "soft_rank": 2,
+   "rank": 14
   },
   {
    "warnings": [],
@@ -18256,8 +15295,8 @@
    },
    "promise": 0.644,
    "promise_rank": 6,
-   "soft_rank": 8,
-   "rank": 7
+   "soft_rank": 9,
+   "rank": 6
   },
   {
    "warnings": [],
@@ -22826,7 +19865,7 @@
   },
   {
    "warnings": [
-    "Lantmäteriet's ground model holds one level along the reach (lake or still water set flat) – no slope from it; the SWORD slope is used."
+    "The channels have changed since the ground-model profile was read – run pipeline/fetch_dem.py again."
    ],
    "id": "h378",
    "name": "Kvistforsen",
@@ -22838,14 +19877,14 @@
    "impounded_downstream": false,
    "Q50": 163.0,
    "Q95": 41.3,
-   "B": 64.6,
+   "B": 58.2,
    "S": 0.0019072306257515242,
    "comment": "JRC coordinate moved to the SWORD outlet; check on aerial imagery",
    "jrc_id": "H378",
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 166 m³/s)",
    "depth_data": "",
-   "depth_basis": "P(depth) = 0.00 (Manning) / 0.28 (tailrace) – tailrace estimate decides",
+   "depth_basis": "P(depth) = 0.00 (Manning) / 0.40 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI KVISTFORSENS KRV (1870) 15-min values × 1.00, 2006–2024 (daily means gave Q50 168.9, Q95 68.1)",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -22857,13 +19896,13 @@
    "jrc_lat": "64.744883",
    "jrc_lon": "20.863433",
    "sword_status": "ok",
-   "outlet_source": "release point from the OpenStreetMap water areas, 340 m along the river from the SWORD outlet",
+   "outlet_source": "release point set on the website, 340 m along the river from the SWORD outlet",
    "sword_unreliable": "0",
    "sword_type": "1",
    "reservoir_flag": "",
-   "B_rel": 0.2,
+   "B_rel": 0.1,
    "B_sword": 64.2,
-   "B_source": "3 channels found automatically in OpenStreetMap (58, 116, 18 m); widths of channels side by side added per cross-section, land between excluded – channels from the OpenStreetMap water edge; not checked by hand",
+   "B_source": "SWORD + 22 bank positions set on the website (median over the reach)",
    "manual_widths": [
     [
      340,
@@ -22980,33 +20019,15 @@
     {
      "B": 58.2,
      "share": null
-    },
-    {
-     "B": 115.7,
-     "share": null
-    },
-    {
-     "B": 17.8,
-     "share": null
     }
    ],
-   "edited_by": "",
-   "auto_channels": true,
+   "edited_by": "Emanuel9093",
+   "auto_channels": false,
    "zones": [
     {
      "channel": 1,
      "d": 640,
      "width": 50.9
-    },
-    {
-     "channel": 2,
-     "d": 300,
-     "width": 64.8
-    },
-    {
-     "channel": 3,
-     "d": 350,
-     "width": 14.0
     }
    ],
    "profile": [],
@@ -23031,10 +20052,10 @@
     "text": "Banks in the ground model: left 25° (moderate), right 27° (moderate); moderate banks on both sides: no clear hint. An indicator only, not a depth."
    },
    "mc_basis": "median width over the reach, one slope",
-   "edited_at": "",
+   "edited_at": "2026-12-05T12:16:02Z",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "Open: possible but not likely on the open-data estimates; P(velocity) = 0.99; P(depth) = 0.00 (Manning) / 0.28 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.27",
+   "reason": "Open: possible but not likely on the open-data estimates; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.40 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.40",
    "next_measurement": {
     "parameter": "B",
     "measurement": "Width bank to bank (satellite image or survey): the tailrace depth scales as 1/B",
@@ -23045,38 +20066,38 @@
     }
    },
    "tier": "open",
-   "P_best": 0.274,
-   "P_width": 0.709,
-   "soft_score": 0.194,
+   "P_best": 0.4,
+   "P_width": 1.0,
+   "soft_score": 0.4,
    "mc": {
     "P_depth": 0.0,
-    "P_velocity": 0.9886,
+    "P_velocity": 0.9958,
     "P_suitable": 0.0,
-    "h95_nominal": 0.7038386153527817,
-    "v50_nominal": 1.5558724856621042,
+    "h95_nominal": 0.7504769388202054,
+    "v50_nominal": 1.6164455096649393,
     "h95_p05_p95": [
-     0.7096297157559639,
-     1.8817960790411474
+     0.7658070840199898,
+     1.9765518127265118
     ],
     "v50_p05_p95": [
-     1.41340426647899,
-     2.5069197265931544
+     1.4810490057513006,
+     2.5887552564486
     ],
     "sensitivity": {
-     "B": 0.08551430310407798,
-     "S": 0.19064350135561356,
-     "Q": 0.055635478337852116,
-     "n": 0.25482764344602427,
-     "kh": 0.030183146129585597,
-     "kv": 0.38319592762684646
+     "B": 0.052977355325691915,
+     "S": 0.28781101481688565,
+     "Q": 0.09770757618115741,
+     "n": 0.19275929549902152,
+     "kh": 0.04179480011182555,
+     "kv": 0.326949958065418
     },
     "sensitivity_raw": {
-     "B": 0.01097067978463255,
-     "S": 0.024457765899677426,
-     "Q": 0.007137507941409274,
-     "n": 0.032691986896231075,
-     "kh": 0.003872213408293145,
-     "kv": 0.04916042888933848
+     "B": 0.003624747750074126,
+     "S": 0.019692231180481863,
+     "Q": 0.006685220784437507,
+     "n": 0.013188725982459683,
+     "kh": 0.0028596294914832814,
+     "kv": 0.02237014508554982
     },
     "sensitivity_target": "the velocity criterion"
    },
@@ -23192,16 +20213,17 @@
     "head_source": "JRC dam height",
     "Q_design": 408.0,
     "Q_capped": true,
-    "h_nominal": 4.21,
+    "h_nominal": 4.67,
     "h_p05_p95": [
-     2.99,
-     6.31
+     3.49,
+     6.69
     ],
-    "P_depth": 0.277
+    "P_depth": 0.402
    },
-   "promise": 0.274,
-   "soft_rank": 5,
-   "rank": 8
+   "promise": 0.4,
+   "promise_rank": 8,
+   "soft_rank": 6,
+   "rank": 7
   },
   {
    "warnings": [
@@ -41127,7 +38149,8 @@
   },
   {
    "warnings": [
-    "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more."
+    "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more.",
+    "The channels have changed since the ground-model profile was read – run pipeline/fetch_dem.py again."
    ],
    "id": "h577",
    "name": "Järkvissle",
@@ -41139,17 +38162,17 @@
    "impounded_downstream": false,
    "Q50": 440.4,
    "Q95": 153.3,
-   "B": 118.5,
-   "S": 0.00044,
+   "B": 141.8,
+   "S": 0.0008371306111798226,
    "comment": "JRC coordinate moved to the SWORD outlet; check on aerial imagery",
    "jrc_id": "H577",
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 440 m³/s)",
    "depth_data": "",
-   "depth_basis": "P(depth) = 0.08 (Manning); no head, so no tailrace estimate – needs head data",
+   "depth_basis": "P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "flow_source": "SMHI BERGEFORSENS KRV (2185) 15-min values × 0.97, 2007–2015 (daily means gave Q50 435.5, Q95 195.6)",
    "flow_level": "same river",
-   "S_source": "Lantmäteriet ground model 1 m (laser 2025-07-01): water-surface fall 0.1 m over 904 m",
+   "S_source": "MERIT DEM (SWORD)",
    "wse_range_swot_m": "1.04",
    "lake_within_m": "",
    "dam_within_m": "",
@@ -41162,9 +38185,9 @@
    "sword_unreliable": "1",
    "sword_type": "5",
    "reservoir_flag": "",
-   "B_rel": 0.35,
+   "B_rel": 0.1,
    "B_sword": 203.0,
-   "B_source": "SWORD + 28 bank positions found automatically in OpenStreetMap (median over the reach) – channels from the OpenStreetMap water edge; not checked by hand",
+   "B_source": "SWORD + 28 bank positions set on the website (median over the reach)",
    "manual_widths": [
     [
      0,
@@ -41233,7 +38256,7 @@
     ],
     [
      390,
-     193.1,
+     172.2,
      -20.4
     ],
     [
@@ -41309,1557 +38332,21 @@
    ],
    "channels": [
     {
-     "B": 143.4,
+     "B": 141.8,
      "share": null
     }
    ],
-   "edited_by": "",
-   "auto_channels": true,
+   "edited_by": "Emanuel9093",
+   "auto_channels": false,
    "zones": [
     {
      "channel": 1,
-     "d": 630,
-     "width": 118.5,
-     "S": 0.00044,
-     "bank_deg": [
-      5.5,
-      34.5
-     ],
-     "S_range": [
-      6.2e-05,
-      0.000818
-     ],
-     "h95": 1.67,
-     "v50": 1.17,
-     "basis": "fastest cross-section by Manning with the local slope"
-    }
-   ],
-   "profile": [
-    {
-     "bank": [
-      34.0,
-      3.8
-     ],
-     "v50_lo": 0.26,
-     "d": 0,
-     "B": 289.2,
-     "z": 24.647,
-     "S": 0.000112,
-     "S_range": [
-      1e-05,
-      0.000223
-     ],
-     "S_local": false,
-     "h95": 1.47,
-     "v50": 0.55,
-     "channel": 1
-    },
-    {
-     "bank": [
-      30.8,
-      10.9
-     ],
-     "v50_lo": 0.26,
-     "d": 10,
-     "B": 289.5,
-     "z": 24.646,
-     "S": 0.000112,
-     "S_range": [
-      1e-05,
-      0.000223
-     ],
-     "S_local": false,
-     "h95": 1.46,
-     "v50": 0.55,
-     "channel": 1
-    },
-    {
-     "bank": [
-      33.3,
-      0.2
-     ],
-     "v50_lo": 0.26,
-     "d": 20,
-     "B": 289.8,
-     "z": 24.647,
-     "S": 0.000248,
-     "S_range": [
-      1e-05,
-      0.000497
-     ],
-     "S_local": true,
-     "h95": 1.15,
-     "v50": 0.7,
-     "channel": 1
-    },
-    {
-     "bank": [
-      30.9,
-      11.0
-     ],
-     "v50_lo": 0.26,
-     "d": 30,
-     "B": 290.1,
-     "z": 24.647,
-     "S": 0.000229,
-     "S_range": [
-      1e-05,
-      0.000458
-     ],
-     "S_local": true,
-     "h95": 1.18,
-     "v50": 0.68,
-     "channel": 1
-    },
-    {
-     "bank": [
-      32.0,
-      10.6
-     ],
-     "v50_lo": 0.27,
-     "d": 40,
-     "B": 281.0,
-     "z": 24.647,
-     "S": 0.000229,
-     "S_range": [
-      1e-05,
-      0.000458
-     ],
-     "S_local": true,
-     "h95": 1.2,
-     "v50": 0.69,
-     "channel": 1
-    },
-    {
-     "bank": [
-      32.8,
-      11.3
-     ],
-     "v50_lo": 0.27,
-     "d": 50,
-     "B": 272.0,
-     "z": 24.647,
-     "S": 0.000217,
-     "S_range": [
-      1e-05,
-      0.000434
-     ],
-     "S_local": true,
-     "h95": 1.25,
-     "v50": 0.69,
-     "channel": 1
-    },
-    {
-     "bank": [
-      31.4,
-      10.4
-     ],
-     "v50_lo": 0.27,
-     "d": 60,
-     "B": 262.9,
-     "z": 24.647,
-     "S": 0.000212,
-     "S_range": [
-      1e-05,
-      0.000424
-     ],
-     "S_local": true,
-     "h95": 1.28,
-     "v50": 0.69,
-     "channel": 1
-    },
-    {
-     "bank": [
-      30.5,
-      6.1
-     ],
-     "v50_lo": 0.28,
-     "d": 70,
-     "B": 250.0,
-     "z": 24.646,
-     "S": 0.00021,
-     "S_range": [
-      1e-05,
-      0.00042
-     ],
-     "S_local": true,
-     "h95": 1.32,
-     "v50": 0.7,
-     "channel": 1
-    },
-    {
-     "bank": [
-      28.8,
-      10.5
-     ],
-     "v50_lo": 0.28,
-     "d": 80,
-     "B": 237.1,
-     "z": 24.644,
-     "S": 0.000188,
-     "S_range": [
-      1e-05,
-      0.000377
-     ],
-     "S_local": true,
-     "h95": 1.41,
-     "v50": 0.69,
-     "channel": 1
-    },
-    {
-     "bank": [
-      29.4,
-      10.6
-     ],
-     "v50_lo": 0.29,
-     "d": 90,
-     "B": 224.2,
-     "z": 24.643,
-     "S": 0.000163,
-     "S_range": [
-      1e-05,
-      0.000327
-     ],
-     "S_local": true,
-     "h95": 1.53,
-     "v50": 0.68,
-     "channel": 1
-    },
-    {
-     "bank": [
-      29.0,
-      12.3
-     ],
-     "v50_lo": 0.29,
-     "d": 100,
-     "B": 220.8,
-     "z": 24.642,
-     "S": 0.000142,
-     "S_range": [
-      1e-05,
-      0.000283
-     ],
-     "S_local": true,
-     "h95": 1.61,
-     "v50": 0.66,
-     "channel": 1
-    },
-    {
-     "bank": [
-      30.1,
-      15.1
-     ],
-     "v50_lo": 0.29,
-     "d": 110,
-     "B": 217.5,
-     "z": 24.63,
-     "S": 0.000127,
-     "S_range": [
-      1e-05,
-      0.000254
-     ],
-     "S_local": true,
-     "h95": 1.68,
-     "v50": 0.64,
-     "channel": 1
-    },
-    {
-     "bank": [
-      29.2,
-      15.7
-     ],
-     "v50_lo": 0.3,
-     "d": 120,
-     "B": 214.1,
-     "z": 24.62,
-     "S": 0.000134,
-     "S_range": [
-      1e-05,
-      0.000269
-     ],
-     "S_local": true,
-     "h95": 1.67,
-     "v50": 0.65,
-     "channel": 1
-    },
-    {
-     "bank": [
-      30.2,
-      19.8
-     ],
-     "v50_lo": 0.29,
-     "d": 130,
-     "B": 214.8,
-     "z": 24.622,
-     "S": 0.000132,
-     "S_range": [
-      1e-05,
-      0.000265
-     ],
-     "S_local": true,
-     "h95": 1.67,
-     "v50": 0.65,
-     "channel": 1
-    },
-    {
-     "bank": [
-      29.1,
-      16.8
-     ],
-     "v50_lo": 0.29,
-     "d": 140,
-     "B": 215.4,
-     "z": 24.628,
-     "S": 0.000143,
-     "S_range": [
-      1e-05,
-      0.000285
-     ],
-     "S_local": true,
-     "h95": 1.63,
-     "v50": 0.66,
-     "channel": 1
-    },
-    {
-     "bank": [
-      27.1,
-      16.2
-     ],
-     "v50_lo": 0.29,
-     "d": 150,
-     "B": 216.1,
-     "z": 24.629,
-     "S": 0.000132,
-     "S_range": [
-      1e-05,
-      0.000264
-     ],
-     "S_local": true,
-     "h95": 1.67,
-     "v50": 0.65,
-     "channel": 1
-    },
-    {
-     "bank": [
-      24.0,
-      12.6
-     ],
-     "v50_lo": 0.29,
-     "d": 160,
-     "B": 217.5,
-     "z": 24.643,
-     "S": 0.000134,
-     "S_range": [
-      1e-05,
-      0.000269
-     ],
-     "S_local": true,
-     "h95": 1.65,
-     "v50": 0.65,
-     "channel": 1
-    },
-    {
-     "bank": [
-      21.6,
-      14.7
-     ],
-     "v50_lo": 0.29,
-     "d": 170,
-     "B": 218.9,
-     "z": 24.652,
-     "S": 0.000135,
-     "S_range": [
-      1e-05,
-      0.00027
-     ],
-     "S_local": true,
-     "h95": 1.64,
-     "v50": 0.65,
-     "channel": 1
-    },
-    {
-     "bank": [
-      17.8,
-      14.8
-     ],
-     "v50_lo": 0.29,
-     "d": 180,
-     "B": 220.3,
-     "z": 24.657,
-     "S": 0.000135,
-     "S_range": [
-      1e-05,
-      0.000271
-     ],
-     "S_local": true,
-     "h95": 1.63,
-     "v50": 0.65,
-     "channel": 1
-    },
-    {
-     "bank": [
-      14.9,
-      10.6
-     ],
-     "v50_lo": 0.29,
-     "d": 190,
-     "B": 226.4,
-     "z": 24.658,
-     "S": 0.000127,
-     "S_range": [
-      1e-05,
-      0.000254
-     ],
-     "S_local": true,
-     "h95": 1.64,
-     "v50": 0.63,
-     "channel": 1
-    },
-    {
-     "bank": [
-      16.8,
-      9.7
-     ],
-     "v50_lo": 0.29,
-     "d": 200,
-     "B": 232.4,
-     "z": 24.655,
-     "S": 0.000126,
-     "S_range": [
-      1e-05,
-      0.000253
-     ],
-     "S_local": true,
-     "h95": 1.62,
-     "v50": 0.62,
-     "channel": 1
-    },
-    {
-     "bank": [
-      9.6,
-      13.1
-     ],
-     "v50_lo": 0.28,
-     "d": 210,
-     "B": 238.5,
-     "z": 24.653,
-     "S": 0.000135,
-     "S_range": [
-      1e-05,
-      0.00027
-     ],
-     "S_local": true,
-     "h95": 1.56,
-     "v50": 0.63,
-     "channel": 1
-    },
-    {
-     "bank": [
-      12.8,
-      null
-     ],
-     "v50_lo": 0.28,
-     "d": 220,
-     "B": 235.8,
-     "z": 24.651,
-     "S": 0.000133,
-     "S_range": [
-      1e-05,
-      0.000266
-     ],
-     "S_local": true,
-     "h95": 1.58,
-     "v50": 0.63,
-     "channel": 1
-    },
-    {
-     "bank": [
-      23.9,
-      null
-     ],
-     "v50_lo": 0.29,
-     "d": 230,
-     "B": 233.0,
-     "z": 24.648,
-     "S": 0.000177,
-     "S_range": [
-      1e-05,
-      0.000354
-     ],
-     "S_local": true,
-     "h95": 1.46,
-     "v50": 0.69,
-     "channel": 1
-    },
-    {
-     "bank": [
-      20.4,
-      15.4
-     ],
-     "v50_lo": 0.29,
-     "d": 240,
-     "B": 230.3,
-     "z": 24.646,
-     "S": 0.00018,
-     "S_range": [
-      1e-05,
-      0.000359
-     ],
-     "S_local": true,
-     "h95": 1.46,
-     "v50": 0.69,
-     "channel": 1
-    },
-    {
-     "bank": [
-      16.9,
-      19.3
-     ],
-     "v50_lo": 0.29,
-     "d": 250,
-     "B": 217.4,
-     "z": 24.643,
-     "S": 0.000182,
-     "S_range": [
-      1e-05,
-      0.000364
-     ],
-     "S_local": true,
-     "h95": 1.51,
-     "v50": 0.71,
-     "channel": 1
-    },
-    {
-     "bank": [
-      13.1,
-      17.0
-     ],
-     "v50_lo": 0.3,
-     "d": 260,
-     "B": 204.6,
-     "z": 24.642,
-     "S": 0.000196,
-     "S_range": [
-      1e-05,
-      0.000391
-     ],
-     "S_local": true,
-     "h95": 1.53,
-     "v50": 0.74,
-     "channel": 1
-    },
-    {
-     "bank": [
-      13.9,
-      15.9
-     ],
-     "v50_lo": 0.31,
-     "d": 270,
-     "B": 191.7,
-     "z": 24.643,
-     "S": 0.000191,
-     "S_range": [
-      1e-05,
-      0.000382
-     ],
-     "S_local": true,
-     "h95": 1.6,
-     "v50": 0.76,
-     "channel": 1
-    },
-    {
-     "bank": [
-      8.0,
-      19.8
-     ],
-     "v50_lo": 0.31,
-     "d": 280,
-     "B": 183.8,
-     "z": 24.645,
-     "S": 0.000188,
-     "S_range": [
-      1e-05,
-      0.000377
-     ],
-     "S_local": true,
-     "h95": 1.65,
-     "v50": 0.77,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.9,
-      20.4
-     ],
-     "v50_lo": 0.32,
-     "d": 290,
-     "B": 175.9,
-     "z": 24.646,
-     "S": 0.00019,
-     "S_range": [
-      1e-05,
-      0.00038
-     ],
-     "S_local": true,
-     "h95": 1.69,
-     "v50": 0.78,
-     "channel": 1
-    },
-    {
-     "bank": [
-      2.5,
-      18.5
-     ],
-     "v50_lo": 0.32,
-     "d": 300,
-     "B": 168.0,
-     "z": 24.64,
-     "S": 0.000196,
-     "S_range": [
-      1e-05,
-      0.000391
-     ],
-     "S_local": true,
-     "h95": 1.72,
-     "v50": 0.8,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.6,
-      4.5
-     ],
-     "v50_lo": 0.33,
-     "d": 310,
-     "B": 156.8,
-     "z": 24.64,
-     "S": 0.000207,
-     "S_range": [
-      1e-05,
-      0.000414
-     ],
-     "S_local": true,
-     "h95": 1.77,
-     "v50": 0.84,
-     "channel": 1
-    },
-    {
-     "bank": [
-      1.7,
-      5.4
-     ],
-     "v50_lo": 0.34,
-     "d": 320,
-     "B": 145.7,
-     "z": 24.635,
-     "S": 0.000214,
-     "S_range": [
-      1e-05,
-      0.000428
-     ],
-     "S_local": true,
-     "h95": 1.83,
-     "v50": 0.87,
-     "channel": 1
-    },
-    {
-     "bank": [
-      2.7,
-      0.0
-     ],
-     "v50_lo": 0.35,
-     "d": 330,
-     "B": 134.5,
-     "z": 24.633,
-     "S": 0.000246,
-     "S_range": [
-      1e-05,
-      0.000492
-     ],
-     "S_local": true,
-     "h95": 1.84,
-     "v50": 0.93,
-     "channel": 1
-    },
-    {
-     "bank": [
-      0.6,
-      14.2
-     ],
-     "v50_lo": 0.34,
-     "d": 340,
-     "B": 142.4,
-     "z": 24.631,
-     "S": 0.000262,
-     "S_range": [
-      1e-05,
-      0.000523
-     ],
-     "S_local": true,
-     "h95": 1.75,
-     "v50": 0.93,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.7,
-      26.3
-     ],
-     "v50_lo": 0.33,
-     "d": 350,
-     "B": 150.2,
-     "z": 24.629,
-     "S": 0.000284,
-     "S_range": [
-      1e-05,
-      0.000568
-     ],
-     "S_local": true,
-     "h95": 1.65,
-     "v50": 0.94,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.5,
-      24.2
-     ],
-     "v50_lo": 0.33,
-     "d": 360,
-     "B": 158.1,
-     "z": 24.626,
-     "S": 0.000228,
-     "S_range": [
-      1e-05,
-      0.000455
-     ],
-     "S_local": true,
-     "h95": 1.71,
-     "v50": 0.86,
-     "channel": 1
-    },
-    {
-     "bank": [
-      5.0,
-      22.0
-     ],
-     "v50_lo": 0.32,
-     "d": 370,
-     "B": 163.0,
-     "z": 24.62,
-     "S": 0.000227,
-     "S_range": [
-      1e-05,
-      0.000454
-     ],
-     "S_local": true,
-     "h95": 1.68,
-     "v50": 0.85,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.8,
-      21.4
-     ],
-     "v50_lo": 0.32,
-     "d": 380,
-     "B": 167.8,
-     "z": 24.619,
-     "S": 0.000219,
-     "S_range": [
-      1e-05,
-      0.000438
-     ],
-     "S_local": true,
-     "h95": 1.67,
-     "v50": 0.83,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.0,
-      18.5
-     ],
-     "v50_lo": 0.32,
-     "d": 390,
-     "B": 172.7,
-     "z": 24.614,
-     "S": 0.000157,
-     "S_range": [
-      1e-05,
-      0.000314
-     ],
-     "S_local": true,
-     "h95": 1.81,
-     "v50": 0.74,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      null
-     ],
-     "v50_lo": 0.33,
-     "d": 400,
-     "B": 158.6,
-     "z": 24.613,
-     "S": 0.000154,
-     "S_range": [
-      1e-05,
-      0.000308
-     ],
-     "S_local": true,
-     "h95": 1.92,
-     "v50": 0.76,
-     "channel": 1
-    },
-    {
-     "bank": [
-      null,
-      26.4
-     ],
-     "v50_lo": 0.34,
-     "d": 410,
-     "B": 144.5,
-     "z": 24.63,
-     "S": 0.000172,
-     "S_range": [
-      1e-05,
-      0.000344
-     ],
-     "S_local": true,
-     "h95": 1.97,
-     "v50": 0.81,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.5,
-      21.9
-     ],
-     "v50_lo": 0.35,
-     "d": 420,
-     "B": 130.4,
-     "z": 24.631,
-     "S": 0.00018,
-     "S_range": [
-      1e-05,
-      0.000361
-     ],
-     "S_local": true,
-     "h95": 2.07,
-     "v50": 0.86,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.1,
-      34.7
-     ],
-     "v50_lo": 0.35,
-     "d": 430,
-     "B": 125.1,
-     "z": 24.629,
-     "S": 0.000251,
-     "S_range": [
-      1e-05,
-      0.000502
-     ],
-     "S_local": true,
-     "h95": 1.92,
-     "v50": 0.96,
-     "channel": 1
-    },
-    {
-     "bank": [
-      1.8,
-      30.5
-     ],
-     "v50_lo": 0.36,
-     "d": 440,
-     "B": 119.7,
-     "z": 24.626,
-     "S": 0.000267,
-     "S_range": [
-      1e-05,
-      0.000535
-     ],
-     "S_local": true,
-     "h95": 1.93,
-     "v50": 1.0,
-     "channel": 1
-    },
-    {
-     "bank": [
-      0.3,
-      34.5
-     ],
-     "v50_lo": 0.36,
-     "d": 450,
-     "B": 114.4,
-     "z": 24.62,
-     "S": 0.000285,
-     "S_range": [
-      1e-05,
-      0.00057
-     ],
-     "S_local": true,
-     "h95": 1.95,
-     "v50": 1.04,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.6,
-      27.1
-     ],
-     "v50_lo": 0.37,
-     "d": 460,
-     "B": 110.0,
-     "z": 24.619,
-     "S": 0.00036,
-     "S_range": [
-      1e-05,
-      0.00072
-     ],
-     "S_local": true,
-     "h95": 1.86,
-     "v50": 1.13,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.6,
-      26.2
-     ],
-     "v50_lo": 0.37,
-     "d": 470,
-     "B": 105.7,
-     "z": 24.611,
-     "S": 0.00036,
-     "S_range": [
-      1e-05,
-      0.00072
-     ],
-     "S_local": true,
-     "h95": 1.91,
-     "v50": 1.15,
-     "channel": 1
-    },
-    {
-     "bank": [
-      3.3,
-      26.9
-     ],
-     "v50_lo": 0.38,
      "d": 480,
-     "B": 101.3,
-     "z": 24.61,
-     "S": 0.00036,
-     "S_range": [
-      1e-05,
-      0.00072
-     ],
-     "S_local": true,
-     "h95": 1.96,
-     "v50": 1.16,
-     "channel": 1
-    },
-    {
-     "bank": [
-      6.4,
-      32.1
-     ],
-     "v50_lo": 0.37,
-     "d": 490,
-     "B": 102.3,
-     "z": 24.61,
-     "S": 0.00036,
-     "S_range": [
-      1e-05,
-      0.00072
-     ],
-     "S_local": true,
-     "h95": 1.95,
-     "v50": 1.16,
-     "channel": 1
-    },
-    {
-     "bank": [
-      5.4,
-      27.5
-     ],
-     "v50_lo": 0.37,
-     "d": 500,
-     "B": 103.3,
-     "z": 24.61,
-     "S": 0.000279,
-     "S_range": [
-      1e-05,
-      0.000559
-     ],
-     "S_local": true,
-     "h95": 2.09,
-     "v50": 1.07,
-     "channel": 1
-    },
-    {
-     "bank": [
-      5.4,
-      29.8
-     ],
-     "v50_lo": 0.37,
-     "d": 510,
-     "B": 104.3,
-     "z": 24.603,
-     "S": 0.000251,
-     "S_range": [
-      1e-05,
-      0.000502
-     ],
-     "S_local": true,
-     "h95": 2.15,
-     "v50": 1.03,
-     "channel": 1
-    },
-    {
-     "bank": [
-      5.1,
-      31.0
-     ],
-     "v50_lo": 0.37,
-     "d": 520,
-     "B": 108.3,
-     "z": 24.6,
-     "S": 0.000253,
-     "S_range": [
-      1e-05,
-      0.000505
-     ],
-     "S_local": true,
-     "h95": 2.09,
-     "v50": 1.02,
-     "channel": 1
-    },
-    {
-     "bank": [
-      5.9,
-      29.2
-     ],
-     "v50_lo": 0.37,
-     "d": 530,
-     "B": 112.2,
-     "z": 24.598,
-     "S": 0.000247,
-     "S_range": [
-      1e-05,
-      0.000494
-     ],
-     "S_local": true,
-     "h95": 2.06,
-     "v50": 1.0,
-     "channel": 1
-    },
-    {
-     "bank": [
-      2.6,
-      28.9
-     ],
-     "v50_lo": 0.36,
-     "d": 540,
-     "B": 116.2,
-     "z": 24.595,
-     "S": 0.000247,
-     "S_range": [
-      1e-05,
-      0.000494
-     ],
-     "S_local": true,
-     "h95": 2.02,
-     "v50": 0.99,
-     "channel": 1
-    },
-    {
-     "bank": [
-      5.1,
-      30.4
-     ],
-     "v50_lo": 0.36,
-     "d": 550,
-     "B": 118.0,
-     "z": 24.593,
-     "S": 0.000254,
-     "S_range": [
-      1e-05,
-      0.000508
-     ],
-     "S_local": true,
-     "h95": 1.98,
-     "v50": 0.99,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.7,
-      33.4
-     ],
-     "v50_lo": 0.36,
-     "d": 560,
-     "B": 119.9,
-     "z": 24.591,
-     "S": 0.000258,
-     "S_range": [
-      1e-05,
-      0.000515
-     ],
-     "S_local": true,
-     "h95": 1.95,
-     "v50": 0.99,
-     "channel": 1
-    },
-    {
-     "bank": [
-      2.5,
-      31.2
-     ],
-     "v50_lo": 0.36,
-     "d": 570,
-     "B": 121.7,
-     "z": 24.59,
-     "S": 0.000283,
-     "S_range": [
-      1e-05,
-      0.000556
-     ],
-     "S_local": true,
-     "h95": 1.88,
-     "v50": 1.01,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.7,
-      32.0
-     ],
-     "v50_lo": 0.39,
-     "d": 580,
-     "B": 121.7,
-     "z": 24.59,
-     "S": 0.000302,
-     "S_range": [
-      1.3e-05,
-      0.00059
-     ],
-     "S_local": true,
-     "h95": 1.84,
-     "v50": 1.03,
-     "channel": 1
-    },
-    {
-     "bank": [
-      6.2,
-      34.4
-     ],
-     "v50_lo": 0.36,
-     "d": 590,
-     "B": 121.6,
-     "z": 24.59,
-     "S": 0.000307,
-     "S_range": [
-      1e-05,
-      0.000614
-     ],
-     "S_local": true,
-     "h95": 1.84,
-     "v50": 1.04,
-     "channel": 1
-    },
-    {
-     "bank": [
-      5.5,
-      36.8
-     ],
-     "v50_lo": 0.36,
-     "d": 600,
-     "B": 121.6,
-     "z": 24.585,
-     "S": 0.000319,
-     "S_range": [
-      1e-05,
-      0.000639
-     ],
-     "S_local": true,
-     "h95": 1.81,
-     "v50": 1.05,
-     "channel": 1
-    },
-    {
-     "bank": [
-      5.7,
-      36.6
-     ],
-     "v50_lo": 0.36,
-     "d": 610,
-     "B": 120.6,
-     "z": 24.589,
-     "S": 0.000319,
-     "S_range": [
-      1e-05,
-      0.000639
-     ],
-     "S_local": true,
-     "h95": 1.82,
-     "v50": 1.05,
-     "channel": 1
-    },
-    {
-     "bank": [
-      5.9,
-      35.6
-     ],
-     "v50_lo": 0.36,
-     "d": 620,
-     "B": 119.5,
-     "z": 24.585,
-     "S": 0.000339,
-     "S_range": [
-      1e-05,
-      0.000678
-     ],
-     "S_local": true,
-     "h95": 1.8,
-     "v50": 1.08,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.1,
-      32.2
-     ],
-     "v50_lo": 0.64,
-     "d": 630,
-     "B": 118.5,
-     "z": 24.58,
-     "S": 0.00044,
-     "S_range": [
-      6.2e-05,
-      0.000818
-     ],
-     "S_local": true,
-     "h95": 1.67,
-     "v50": 1.17,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.5,
-      32.4
-     ],
-     "v50_lo": 0.64,
-     "d": 640,
-     "B": 118.5,
-     "z": 24.56,
-     "S": 0.00044,
-     "S_range": [
-      6.1e-05,
-      0.000819
-     ],
-     "S_local": true,
-     "h95": 1.67,
-     "v50": 1.17,
-     "channel": 1
-    },
-    {
-     "bank": [
-      2.6,
-      34.5
-     ],
-     "v50_lo": 0.36,
-     "d": 650,
-     "B": 118.5,
-     "z": 24.563,
-     "S": 0.000299,
-     "S_range": [
-      1e-05,
-      0.000598
-     ],
-     "S_local": true,
-     "h95": 1.88,
-     "v50": 1.04,
-     "channel": 1
-    },
-    {
-     "bank": [
-      6.2,
-      33.5
-     ],
-     "v50_lo": 0.36,
-     "d": 660,
-     "B": 118.5,
-     "z": 24.558,
-     "S": 0.000283,
-     "S_range": [
-      1e-05,
-      0.000566
-     ],
-     "S_local": true,
-     "h95": 1.91,
-     "v50": 1.02,
-     "channel": 1
-    },
-    {
-     "bank": [
-      8.2,
-      26.7
-     ],
-     "v50_lo": 0.36,
-     "d": 670,
-     "B": 119.7,
-     "z": 24.561,
-     "S": 0.000273,
-     "S_range": [
-      1e-05,
-      0.000545
-     ],
-     "S_local": true,
-     "h95": 1.92,
-     "v50": 1.01,
-     "channel": 1
-    },
-    {
-     "bank": [
-      6.6,
-      28.5
-     ],
-     "v50_lo": 0.36,
-     "d": 680,
-     "B": 120.8,
-     "z": 24.565,
-     "S": 0.00026,
-     "S_range": [
-      1e-05,
-      0.000519
-     ],
-     "S_local": true,
-     "h95": 1.94,
-     "v50": 0.99,
-     "channel": 1
-    },
-    {
-     "bank": [
-      6.2,
-      27.5
-     ],
-     "v50_lo": 0.36,
-     "d": 690,
-     "B": 122.0,
-     "z": 24.57,
-     "S": 0.000256,
-     "S_range": [
-      1e-05,
-      0.000513
-     ],
-     "S_local": true,
-     "h95": 1.94,
-     "v50": 0.98,
-     "channel": 1
-    },
-    {
-     "bank": [
-      7.7,
-      28.1
-     ],
-     "v50_lo": 0.35,
-     "d": 700,
-     "B": 124.7,
-     "z": 24.569,
-     "S": 0.000261,
-     "S_range": [
-      1e-05,
-      0.000522
-     ],
-     "S_local": true,
-     "h95": 1.9,
-     "v50": 0.98,
-     "channel": 1
-    },
-    {
-     "bank": [
-      5.9,
-      27.0
-     ],
-     "v50_lo": 0.35,
-     "d": 710,
-     "B": 127.5,
-     "z": 24.565,
-     "S": 0.000266,
-     "S_range": [
-      1e-05,
-      0.000533
-     ],
-     "S_local": true,
-     "h95": 1.86,
-     "v50": 0.97,
-     "channel": 1
-    },
-    {
-     "bank": [
-      5.2,
-      23.4
-     ],
-     "v50_lo": 0.35,
-     "d": 720,
-     "B": 130.2,
-     "z": 24.564,
-     "S": 0.000261,
-     "S_range": [
-      1e-05,
-      0.000522
-     ],
-     "S_local": true,
-     "h95": 1.85,
-     "v50": 0.96,
-     "channel": 1
-    },
-    {
-     "bank": [
-      7.0,
-      26.9
-     ],
-     "v50_lo": 0.35,
-     "d": 730,
-     "B": 129.6,
-     "z": 24.561,
-     "S": 0.000236,
-     "S_range": [
-      1e-05,
-      0.000471
-     ],
-     "S_local": true,
-     "h95": 1.91,
-     "v50": 0.93,
-     "channel": 1
-    },
-    {
-     "bank": [
-      6.2,
-      26.5
-     ],
-     "v50_lo": 0.35,
-     "d": 740,
-     "B": 129.1,
-     "z": 24.555,
-     "S": 0.000294,
-     "S_range": [
-      1e-05,
-      0.000588
-     ],
-     "S_local": true,
-     "h95": 1.79,
-     "v50": 1.0,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.3,
-      27.7
-     ],
-     "v50_lo": 0.35,
-     "d": 750,
-     "B": 128.5,
-     "z": 24.555,
-     "S": 0.00032,
-     "S_range": [
-      1e-05,
-      0.000639
-     ],
-     "S_local": true,
-     "h95": 1.75,
-     "v50": 1.03,
-     "channel": 1
-    },
-    {
-     "bank": [
-      4.2,
-      27.3
-     ],
-     "v50_lo": 0.35,
-     "d": 760,
-     "B": 132.1,
-     "z": 24.55,
-     "S": 0.000366,
-     "S_range": [
-      1e-05,
-      0.000731
-     ],
-     "S_local": true,
-     "h95": 1.65,
-     "v50": 1.06,
-     "channel": 1
-    },
-    {
-     "bank": [
-      7.7,
-      27.9
-     ],
-     "v50_lo": 0.34,
-     "d": 770,
-     "B": 135.8,
-     "z": 24.55,
-     "S": 0.000112,
-     "S_range": [
-      1e-05,
-      0.000223
-     ],
-     "S_local": false,
-     "h95": 2.33,
-     "v50": 0.73,
-     "channel": 1
-    },
-    {
-     "bank": [
-      6.6,
-      22.4
-     ],
-     "v50_lo": 0.34,
-     "d": 780,
-     "B": 139.4,
-     "z": 24.532,
-     "S": 0.000112,
-     "S_range": [
-      1e-05,
-      0.000223
-     ],
-     "S_local": false,
-     "h95": 2.29,
-     "v50": 0.72,
-     "channel": 1
-    },
-    {
-     "bank": [
-      7.9,
-      24.1
-     ],
-     "v50_lo": 0.34,
-     "d": 790,
-     "B": 141.3,
-     "z": 24.518,
-     "S": 0.000112,
-     "S_range": [
-      1e-05,
-      0.000223
-     ],
-     "S_local": false,
-     "h95": 2.27,
-     "v50": 0.72,
-     "channel": 1
+     "width": 101.3
     }
    ],
-   "S_range": [
-    6.2e-05,
-    0.000818
-   ],
+   "profile": [],
+   "S_range": null,
    "banks": {
     "sides": {
      "left": {
@@ -42879,18 +38366,18 @@
     },
     "text": "Banks in the ground model: left 6° (gentle), right 23° (moderate); the deeper water is more likely on the steeper side. An indicator only, not a depth."
    },
-   "mc_basis": "zone section 630 m along the river (its own width and slope)",
-   "edited_at": "",
+   "mc_basis": "median width over the reach, one slope",
+   "edited_at": "2026-12-05T12:16:40Z",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "Needs head data: no tailrace depth estimate; P(velocity) = 0.57; P(depth) = 0.08 (Manning); no head, so no tailrace estimate – needs head data",
+   "reason": "Needs head data: no tailrace depth estimate; P(velocity) = 0.88; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "next_measurement": {
-    "parameter": "B",
-    "measurement": "Width bank to bank (satellite image or survey): the tailrace depth scales as 1/B",
-    "why": "Velocity is the borderline criterion (P = 0.57); B carries the largest share of its uncertainty.",
+    "parameter": "head",
+    "measurement": "Ask the plant owner for head and design flow (desk task), so a tailrace depth can be estimated",
+    "why": "No head, so no tailrace depth estimate: the cheapest step is to get head and design flow.",
     "then": {
-     "parameter": "head",
-     "measurement": "Ask the plant owner for head and design flow (desk task), so a tailrace depth can be estimated"
+     "parameter": "n",
+     "measurement": "ADCP survey of the velocity field (local velocity)"
     }
    },
    "tier": "needs_data",
@@ -42898,36 +38385,36 @@
    "P_width": 0.0,
    "soft_score": null,
    "mc": {
-    "P_depth": 0.0812,
-    "P_velocity": 0.5726,
-    "P_suitable": 0.0122,
-    "h95_nominal": 1.6722930897534125,
-    "v50_nominal": 1.1683803323181636,
+    "P_depth": 0.0,
+    "P_velocity": 0.8836,
+    "P_suitable": 0.0,
+    "h95_nominal": 1.2328067013499706,
+    "v50_nominal": 1.329400211301315,
     "h95_p05_p95": [
-     1.613783172361385,
-     5.520241510198007
+     1.232613382370554,
+     3.2285193412955477
     ],
     "v50_p05_p95": [
-     0.8360171490319026,
-     1.9997176626187194
+     1.2131425581875186,
+     2.1164537564125805
     ],
     "sensitivity": {
-     "B": 0.43136170460499507,
-     "S": 0.08438609768876987,
-     "Q": 0.0925365314082785,
-     "n": 0.05644175350759738,
-     "kh": 0.26485998719217557,
-     "kv": 0.07041392559818362
+     "B": 0.02785700372864378,
+     "S": 0.11119497467861314,
+     "Q": 0.037839473537759495,
+     "n": 0.4232254159942123,
+     "kh": 0.008413795981968964,
+     "kv": 0.39146933607880235
     },
     "sensitivity_raw": {
-     "B": 0.04918696623395589,
-     "S": 0.009622310217439646,
-     "Q": 0.01055168133192157,
-     "n": 0.006435894967787333,
-     "kh": 0.030201242038110844,
-     "kv": 0.00802910259261349
+     "B": 0.012459183689343347,
+     "S": 0.04973250635093237,
+     "Q": 0.01692389303987593,
+     "n": 0.1892896756318653,
+     "kh": 0.003763112166877465,
+     "kv": 0.17508661069445675
     },
-    "sensitivity_target": "both criteria"
+    "sensitivity_target": "the velocity criterion"
    },
    "duration": {
     "exceedance_pct": [
@@ -43038,8 +38525,8 @@
    },
    "tailrace": null,
    "promise": null,
-   "soft_rank": 14,
-   "rank": 4
+   "soft_rank": 16,
+   "rank": 10
   },
   {
    "warnings": [],
@@ -44828,8 +40315,8 @@
    },
    "tailrace": null,
    "promise": null,
-   "soft_rank": 12,
-   "rank": 13
+   "soft_rank": 15,
+   "rank": 15
   },
   {
    "warnings": [
@@ -56805,7 +52292,7 @@
     "P_depth": 0.424
    },
    "promise": 0.25,
-   "soft_rank": 7,
+   "soft_rank": 8,
    "rank": 1
   },
   {
@@ -59665,8 +55152,8 @@
    },
    "tailrace": null,
    "promise": null,
-   "soft_rank": 11,
-   "rank": 6
+   "soft_rank": 13,
+   "rank": 5
   },
   {
    "warnings": [
@@ -61956,25 +57443,25 @@
    },
    "tailrace": null,
    "promise": null,
-   "soft_rank": 17,
-   "rank": 17
+   "soft_rank": 19,
+   "rank": 19
   },
   {
    "warnings": [
-    "Lantmäteriet's ground model holds one level along the reach (lake or still water set flat) – no slope from it; the SWORD slope is used.",
+    "The channels have changed since the ground-model profile was read – run pipeline/fetch_dem.py again.",
     "Q95 close to zero – the station may measure spill in the natural channel, not the release."
    ],
    "id": "h766",
    "name": "Stenkullafors",
    "river": "Ångermanälven",
-   "lat": 64.2845,
-   "lon": 17.24805,
+   "lat": 64.28452,
+   "lon": 17.24806,
    "capacity_mw": 58.0,
    "type": "HDAM",
    "impounded_downstream": false,
    "Q50": 155.4,
    "Q95": 0.01,
-   "B": 67.2,
+   "B": 64.0,
    "S": 0.0005284634823444247,
    "comment": "JRC coordinate moved to the SWORD outlet; check on aerial imagery",
    "jrc_id": "H766",
@@ -61993,13 +57480,13 @@
    "jrc_lat": "64.29432",
    "jrc_lon": "17.246873",
    "sword_status": "ok",
-   "outlet_source": "SWORD (below own dam)",
+   "outlet_source": "release point set on the website, 0 m along the river from the SWORD outlet and shifted 2 m",
    "sword_unreliable": "0",
    "sword_type": "1",
    "reservoir_flag": "",
-   "B_rel": 0.2,
+   "B_rel": 0.1,
    "B_sword": 87.0,
-   "B_source": "2 channels found automatically in OpenStreetMap (66, 23 m); widths of channels side by side added per cross-section, land between excluded – channels from the OpenStreetMap water edge; not checked by hand",
+   "B_source": "SWORD + 28 bank positions set on the website (median over the reach)",
    "manual_widths": [
     [
      0,
@@ -62059,57 +57546,57 @@
     [
      330,
      102.5,
-     -12.7
+     -13.7
     ],
     [
      360,
      106.0,
-     -12.3
+     -16.4
     ],
     [
      390,
      95.8,
-     -11.2
+     -10.4
     ],
     [
      420,
      82.8,
-     -10.5
+     -12.7
     ],
     [
      450,
      72.8,
-     -4.8
+     -7.2
     ],
     [
      480,
-     63.3,
-     4.1
+     62.0,
+     2.3
     ],
     [
      510,
-     53.5,
-     13.0
+     51.2,
+     12.7
     ],
     [
      540,
-     41.7,
-     24.7
+     39.0,
+     25.0
     ],
     [
      570,
-     29.9,
+     26.3,
      37.8
     ],
     [
      600,
-     18.8,
-     50.4
+     16.5,
+     44.3
     ],
     [
      630,
-     12.0,
-     57.1
+     13.8,
+     55.5
     ],
     [
      660,
@@ -62144,26 +57631,17 @@
    ],
    "channels": [
     {
-     "B": 66.5,
-     "share": null
-    },
-    {
-     "B": 22.6,
+     "B": 64.0,
      "share": null
     }
    ],
-   "edited_by": "",
-   "auto_channels": true,
+   "edited_by": "Emanuel9093",
+   "auto_channels": false,
    "zones": [
     {
      "channel": 1,
      "d": 10,
      "width": 37.9
-    },
-    {
-     "channel": 2,
-     "d": 100,
-     "width": 12.3
     }
    ],
    "profile": [],
@@ -62188,14 +57666,14 @@
     "text": "Banks in the ground model: left 26° (moderate), right 24° (moderate); moderate banks on both sides: no clear hint. An indicator only, not a depth."
    },
    "mc_basis": "median width over the reach, one slope",
-   "edited_at": "",
+   "edited_at": "2026-12-05T12:18:37Z",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "Needs head data: no tailrace depth estimate; P(velocity) = 0.36; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
+   "reason": "Needs head data: no tailrace depth estimate; P(velocity) = 0.39; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "next_measurement": {
     "parameter": "n",
     "measurement": "ADCP survey of the velocity field (local velocity)",
-    "why": "Velocity is the borderline criterion (P = 0.36); n carries the largest share of its uncertainty.",
+    "why": "Velocity is the borderline criterion (P = 0.39); n carries the largest share of its uncertainty.",
     "then": {
      "parameter": "head",
      "measurement": "Ask the plant owner for head and design flow (desk task), so a tailrace depth can be estimated"
@@ -62203,37 +57681,37 @@
    },
    "tier": "needs_data",
    "P_best": null,
-   "P_width": 0.604,
+   "P_width": 0.969,
    "soft_score": null,
    "mc": {
     "P_depth": 0.0,
-    "P_velocity": 0.3618,
+    "P_velocity": 0.3922,
     "P_suitable": 0.0,
-    "h95_nominal": 0.006778408595820901,
-    "v50_nominal": 1.015612242357952,
+    "h95_nominal": 0.006979819128008919,
+    "v50_nominal": 1.0334410373214211,
     "h95_p05_p95": [
-     0.006598011154746522,
-     0.018649641726104046
+     0.006822744139203423,
+     0.018980896047232045
     ],
     "v50_p05_p95": [
-     0.9109921225618111,
-     1.6565492049468242
+     0.9319648285891755,
+     1.6750209247846075
     ],
     "sensitivity": {
-     "B": 0.053826879495875044,
-     "S": 0.0863942984681886,
-     "Q": 0.08412964222067205,
-     "n": 0.5133027777878776,
-     "kh": 0.0037447337652455263,
-     "kv": 0.2586016682621412
+     "B": 0.018677798498124516,
+     "S": 0.08528245279568576,
+     "Q": 0.09274574218349287,
+     "n": 0.5286494171844963,
+     "kh": 0.004246790066986243,
+     "kv": 0.2703977992712143
     },
     "sensitivity_raw": {
-     "B": 0.03590442924484095,
-     "S": 0.05762804765129402,
-     "Q": 0.056117441969441774,
-     "n": 0.34239107744816444,
-     "kh": 0.0024978696475490172,
-     "kv": 0.1724964439268195
+     "B": 0.01264858891188307,
+     "S": 0.057753202922604475,
+     "Q": 0.062807336010413,
+     "n": 0.35800092591986643,
+     "kh": 0.0028759225428934307,
+     "kv": 0.18311315469020029
     },
     "sensitivity_target": "the velocity criterion"
    },
@@ -62346,8 +57824,8 @@
    },
    "tailrace": null,
    "promise": null,
-   "soft_rank": 13,
-   "rank": 15
+   "soft_rank": 14,
+   "rank": 16
   },
   {
    "warnings": [],
@@ -73944,7 +69422,7 @@
   {
    "warnings": [
     "SWORD shows a dam 7408 m downstream, backwater reaches about 2920 m (slope 0.00342) – too far/steep to impound the 1 km zone, check on the satellite image.",
-    "Lantmäteriet's ground model holds one level along the reach (lake or still water set flat) – no slope from it; the SWORD slope is used."
+    "The channels have changed since the ground-model profile was read – run pipeline/fetch_dem.py again."
    ],
    "id": "h972",
    "name": "Batfors",
@@ -73956,7 +69434,7 @@
    "impounded_downstream": false,
    "Q50": 146.0,
    "Q95": 60.7,
-   "B": 252.8,
+   "B": 106.9,
    "S": 0.003424832818902177,
    "comment": "JRC coordinate moved to the SWORD outlet; check on aerial imagery",
    "jrc_id": "H972",
@@ -73975,13 +69453,13 @@
    "jrc_lat": "64.832573",
    "jrc_lon": "20.223732",
    "sword_status": "ok",
-   "outlet_source": "release point from the OpenStreetMap water areas, 350 m along the river from the SWORD outlet",
+   "outlet_source": "release point set on the website, 350 m along the river from the SWORD outlet",
    "sword_unreliable": "0",
    "sword_type": "1",
    "reservoir_flag": "",
-   "B_rel": 0.2,
+   "B_rel": 0.1,
    "B_sword": 158.2,
-   "B_source": "6 channels found automatically in OpenStreetMap (113, 159, 16, 138, 37, 15 m); widths of channels side by side added per cross-section, land between excluded – reservoir above the dam skipped: water starts again 270 m below the SWORD outlet; not checked by hand",
+   "B_source": "2 channels set on the website (113, 37 m); widths of channels side by side added per cross-section, land between excluded",
    "manual_widths": [
     [
      350,
@@ -74145,28 +69623,12 @@
      "share": null
     },
     {
-     "B": 159.0,
-     "share": null
-    },
-    {
-     "B": 16.3,
-     "share": null
-    },
-    {
-     "B": 138.3,
-     "share": null
-    },
-    {
      "B": 36.7,
-     "share": null
-    },
-    {
-     "B": 15.4,
      "share": null
     }
    ],
-   "edited_by": "",
-   "auto_channels": true,
+   "edited_by": "Emanuel9093",
+   "auto_channels": false,
    "zones": [
     {
      "channel": 1,
@@ -74175,28 +69637,8 @@
     },
     {
      "channel": 2,
-     "d": 540,
-     "width": 28.8
-    },
-    {
-     "channel": 3,
-     "d": 900,
-     "width": 13.1
-    },
-    {
-     "channel": 4,
-     "d": 280,
-     "width": 58.0
-    },
-    {
-     "channel": 5,
      "d": 300,
      "width": 33.9
-    },
-    {
-     "channel": 6,
-     "d": 1190,
-     "width": 15.4
     }
    ],
    "profile": [],
@@ -74221,17 +69663,17 @@
     "text": "Banks in the ground model: left 19° (moderate), right 20° (moderate); moderate banks on both sides: no clear hint. An indicator only, not a depth."
    },
    "mc_basis": "median width over the reach, one slope",
-   "edited_at": "",
+   "edited_at": "2026-12-05T12:11:56Z",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "Needs head data: no tailrace depth estimate; P(velocity) = 0.44; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
+   "reason": "Needs head data: no tailrace depth estimate; P(velocity) = 0.97; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "next_measurement": {
-    "parameter": "n",
-    "measurement": "ADCP survey of the velocity field (local velocity)",
-    "why": "Velocity is the borderline criterion (P = 0.44); n carries the largest share of its uncertainty.",
+    "parameter": "head",
+    "measurement": "Ask the plant owner for head and design flow (desk task), so a tailrace depth can be estimated",
+    "why": "No head, so no tailrace depth estimate: the cheapest step is to get head and design flow.",
     "then": {
-     "parameter": "head",
-     "measurement": "Ask the plant owner for head and design flow (desk task), so a tailrace depth can be estimated"
+     "parameter": "kv",
+     "measurement": "ADCP survey of the velocity field in the deepest channel"
     }
    },
    "tier": "needs_data",
@@ -74240,33 +69682,33 @@
    "soft_score": null,
    "mc": {
     "P_depth": 0.0,
-    "P_velocity": 0.4414,
+    "P_velocity": 0.9744,
     "P_suitable": 0.0,
-    "h95_nominal": 0.3256273470227996,
-    "v50_nominal": 1.046759094241006,
+    "h95_nominal": 0.5474237955114027,
+    "v50_nominal": 1.4693597143400379,
     "h95_p05_p95": [
-     0.3281273181630009,
-     0.8739028396397817
+     0.5524571098579869,
+     1.445980158380495
     ],
     "v50_p05_p95": [
-     0.9548698600618084,
-     1.6883832671410937
+     1.347315640282459,
+     2.354250245482747
     ],
     "sensitivity": {
-     "B": 0.07989924237056795,
-     "S": 0.0895367654614445,
-     "Q": 0.03976322848577809,
-     "n": 0.5187209120644054,
-     "kh": 0.006899931636459865,
-     "kv": 0.26517991998134427
+     "B": 0.040985802303777186,
+     "S": 0.16655504955799616,
+     "Q": 0.05069649075810348,
+     "n": 0.3185775515671042,
+     "kh": 0.017881060809000836,
+     "kv": 0.4053040450040181
     },
     "sensitivity_raw": {
-     "B": 0.05525026885292071,
-     "S": 0.06191460916515509,
-     "Q": 0.027496244008298955,
-     "n": 0.35869513903861217,
-     "kh": 0.0047712977829388005,
-     "kv": 0.18337172467059937
+     "B": 0.00785098522167489,
+     "S": 0.03190424876847289,
+     "Q": 0.00971110426929394,
+     "n": 0.06102473316912972,
+     "kh": 0.003425184729064046,
+     "kv": 0.07763752052545154
     },
     "sensitivity_target": "the velocity criterion"
    },
@@ -74379,8 +69821,8 @@
    },
    "tailrace": null,
    "promise": null,
-   "soft_rank": 15,
-   "rank": 14
+   "soft_rank": 17,
+   "rank": 12
   },
   {
    "warnings": [],
@@ -95119,8 +90561,8 @@
    },
    "tailrace": null,
    "promise": null,
-   "soft_rank": 16,
-   "rank": 16
+   "soft_rank": 18,
+   "rank": 18
   },
   {
    "warnings": [],
@@ -114228,7 +109670,7 @@
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
-   "reason": "Type HDAM, 9 MW outside the selection",
+   "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
    "tier": null,
    "P_best": null,
@@ -114293,7 +109735,7 @@
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
-   "reason": "Type HDAM, 9 MW outside the selection",
+   "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
    "tier": null,
    "P_best": null,
@@ -114358,7 +109800,7 @@
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
-   "reason": "Type HDAM, 8 MW outside the selection",
+   "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
    "tier": null,
    "P_best": null,
@@ -114423,7 +109865,7 @@
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
-   "reason": "Type HDAM, 8 MW outside the selection",
+   "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
    "tier": null,
    "P_best": null,
@@ -116578,9 +112020,9 @@
    },
    "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 1,
-   "class": "not_assessed",
-   "reason": "Type HDAM, 7 MW outside the selection",
+   "removed_at_step": 3,
+   "class": "unsuitable",
+   "reason": "P(depth) = 0.05 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
    "tier": null,
    "P_best": 0.0,
@@ -116789,7 +112231,7 @@
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
-   "reason": "Type HDAM, 5 MW outside the selection",
+   "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
    "tier": null,
    "P_best": null,
@@ -116854,7 +112296,7 @@
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
-   "reason": "Type HDAM, 5 MW outside the selection",
+   "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
    "tier": null,
    "P_best": null,
@@ -116919,7 +112361,7 @@
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
-   "reason": "Type HDAM, 5 MW outside the selection",
+   "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
    "tier": null,
    "P_best": null,
@@ -116984,7 +112426,7 @@
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
-   "reason": "Type HDAM, 3 MW outside the selection",
+   "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
    "tier": null,
    "P_best": null,
@@ -117049,7 +112491,7 @@
    "edited_at": "",
    "removed_at_step": 1,
    "class": "not_assessed",
-   "reason": "Type HDAM, 3 MW outside the selection",
+   "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
    "tier": null,
    "P_best": null,

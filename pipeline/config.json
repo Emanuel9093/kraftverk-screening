@@ -2,7 +2,7 @@
   "seed": 42,
   "n_draws": 5000,
   "step1": {
-    "min_capacity_mw": 10,
+    "min_capacity_mw": 0,
     "allowed_types": ["HROR", "HDAM"]
   },
   "impoundment": {

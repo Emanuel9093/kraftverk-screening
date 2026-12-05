@@ -60,7 +60,7 @@ python -m http.server 8000 -d docs                         # open http://localho
 
 ## Steps
 
-1. Selection and data (type, capacity ≥ 10 MW, river in SWORD, flow available)
+1. Selection and data (type, river in SWORD, flow available; no capacity limit – the criteria depend on flow, not MW)
 2. Downstream impoundment: a lake/dam within the backwater length ≈ 10 m / slope (1.5–15 km, from the release point; `impoundment` in config.json) removes the plant
 3. Depth criterion: removed if P(depth ≥ 5 m) < 0.2 – local bed profile if any, else the more favourable of Manning and the tailrace estimate (no head: not removed, needs head data)
 4. Velocity criterion: removed if P(v(Q50) > 1.3 m/s) < 0.2
