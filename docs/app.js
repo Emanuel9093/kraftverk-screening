@@ -634,7 +634,7 @@ function buildPlanLists() {
       <span class="link">See on the map</span></button></li>`).join("");
   buildSoft();
   $("field").querySelectorAll("[data-id]").forEach(b => b.onclick = () => showSummary(b.dataset.id));
-  $("others").querySelectorAll("[data-river]").forEach(b => b.onclick = () => goRiver(b.dataset.river));
+  $("others").querySelectorAll("[data-river]").forEach(b => b.onclick = () => goToRiverSites(b.dataset.river));
 }
 // the team's scoreboard: remaining plants ranked by depth x velocity x width x bed factor
 function buildSoft() {
@@ -2229,6 +2229,17 @@ function goSweden() {
   map.fitBounds(L.latLngBounds(DATA.sites.map(s => [s.lat, s.lon])).pad(0.05));
   buildRiverLayer(); buildPlanLists(); syncUrl();
   announce("Sweden overview.");
+}
+// "Other rivers for future campaigns": go straight to the uncertain plants of that river on the map. One plant:
+// open it (its reach on the satellite map). Several: zoom to them, not out to the whole river.
+function goToRiverSites(r) {
+  const unc = uncertainOn(r);
+  if (unc.length === 1) { showSummary(unc[0].id); }
+  else {
+    goRiver(r);
+    if (unc.length) map.fitBounds(L.latLngBounds(unc.map(s => [s.lat, s.lon])).pad(0.3), { maxZoom: 12 });
+  }
+  map.getContainer().scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 function goRiver(r) {
   leaveSite();
