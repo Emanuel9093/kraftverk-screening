@@ -126,3 +126,24 @@ Because the website commits to `main`, run `git pull` before pushing local chang
 
 GitHub Pages is built by the Action `.github/workflows/pages.yml` on every push to `main` (it reruns
 `screening.py` and publishes `docs/`).
+
+## Bed survey and flow model (`pipeline/flow_model.py`)
+
+Echo-sounder soundings go in `data/soundings/<site_id>.csv` as `lat,lon,depth_m[,wl_m]` (depth below the water
+surface at the survey). Until real surveys exist, `synth` makes a **made-up bed** in that format (deeper where the
+channel is narrow, pools and riffles, a thalweg swinging across, a scour hole below the release point);
+`--max-depth` scales it for scenarios.
+
+`run` grids the soundings onto a channel-aligned grid and solves the 2D depth-averaged shallow-water equations
+with finite volumes/differences (Rusanov fluxes, well-balanced bed, Manning friction) to steady state at Q95 and
+Q50, adds a log-law vertical velocity profile, and searches every 10 × 20 m position for depth ≥ 5 m at Q95 and
+velocity > 1.3 m/s at Q50. Output `docs/data/flow/<site_id>.json` is shown in 3D on `flow.html`: bed coloured by
+depth or velocity, water surface, particles carried by the steady flow, and the five best positions.
+
+```
+python pipeline/flow_model.py synth h48 --max-depth 14
+python pipeline/flow_model.py run h48
+```
+
+Limits: bends are straightened, so secondary currents are missing; with a made-up bed the result only shows the
+method.

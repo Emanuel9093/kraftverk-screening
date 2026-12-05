@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D flow model – outlet screening</title>
+<style>
+  html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, sans-serif; background: #0f1418; color: #e8eef2; }
+  #view { position: absolute; inset: 0; }
+  #panel { position: absolute; top: 12px; left: 12px; width: 330px; max-height: calc(100% - 24px); overflow: auto;
+    background: rgba(15, 20, 24, .88); border: 1px solid #2b3640; border-radius: 8px; padding: 12px 14px; }
+  #panel h1 { font-size: 16px; margin: 0 0 6px; }
+  #panel .sub { color: #9fb0bd; font-size: 12px; }
+  #panel label { display: block; margin: 6px 0; }
+  select, input[type=range] { width: 100%; }
+  .warn { background: #4a3a10; border: 1px solid #a07a1a; color: #ffd98a; padding: 6px 8px; border-radius: 6px; font-size: 12px; margin: 8px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; margin-top: 6px; }
+  td, th { padding: 2px 4px; text-align: right; border-bottom: 1px solid #2b3640; }
+  th:first-child, td:first-child { text-align: left; }
+  tr.sel { background: #12323a; }
+  tbody tr { cursor: pointer; }
+  .legend { display: flex; align-items: center; gap: 6px; font-size: 12px; margin-top: 4px; }
+  .bar { flex: 1; height: 10px; border-radius: 3px; }
+  a { color: #7fd3ff; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="panel">
+  <h1>3D flow model</h1>
+  <div class="sub"><a href="./">← back to the map</a></div>
+  <label>Site <select id="site"></select></label>
+  <div id="synthetic" class="warn" hidden>Made-up bed (synthetic soundings) – shows how the model works, not the real river.
+    Replace with a real echo-sounder survey in <code>data/soundings/&lt;id&gt;.csv</code>.</div>
+  <label>Flow <select id="flow"><option value="Q50">Q50 (velocity criterion)</option><option value="Q95">Q95 (depth criterion)</option></select></label>
+  <label>Colour bed by <select id="colour"><option value="depth">water depth</option><option value="speed">depth-averaged velocity</option></select></label>
+  <div class="legend"><span id="lmin"></span><div class="bar" id="lbar"></div><span id="lmax"></span></div>
+  <label>Vertical exaggeration <input type="range" id="vex" min="1" max="15" step="1" value="4"></label>
+  <label><input type="checkbox" id="water" checked> Water surface</label>
+  <label><input type="checkbox" id="particles" checked> Moving particles (flow at equilibrium)</label>
+  <div id="info" class="sub"></div>
+  <h1 style="margin-top:10px">Best 10 × 20 m positions</h1>
+  <div class="sub">Margin = lowest of depth(Q95) / 5 m and velocity(Q50) / 1.3 m/s over the zone; ≥ 1 meets both.</div>
+  <table><thead><tr><th>#</th><th>depth Q95</th><th>vel. Q50</th><th>margin</th></tr></thead><tbody id="best"></tbody></table>
+  <div class="sub" style="margin-top:8px">Straightened channel (bends removed). Shallow-water model with a log-law vertical profile; see
+    <code>pipeline/flow_model.py</code>. Drag to rotate, scroll to zoom, right-drag to pan.</div>
+</div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const $ = id => document.getElementById(id);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(devicePixelRatio);
+$("view").appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0f1418);
+const camera = new THREE.PerspectiveCamera(45, 1, 1, 20000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xdfefff, 0x303030, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(300, 800, 400); scene.add(sun);
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+
+let D = null, group = null, parts = null, sel = 0;
+const ramp = t => new THREE.Color().setHSL(0.66 * (1 - Math.min(1, Math.max(0, t))), 0.85, 0.5);   // blue (low) -> red (high)
+
+async function loadIndex() {
+  const idx = await fetch("data/flow/index.json", { cache: "no-cache" }).then(r => r.json());
+  const want = new URLSearchParams(location.search).get("site");
+  $("site").innerHTML = Object.entries(idx).map(([id, v]) => `<option value="${id}">${v.name} (channel ${v.channel})${v.synthetic ? " – synthetic bed" : ""}</option>`).join("");
+  if (want && idx[want]) $("site").value = want;
+  await loadSite($("site").value);
+}
+async function loadSite(id) {
+  D = await fetch(`data/flow/${id}.json`, { cache: "no-cache" }).then(r => r.json());
+  $("synthetic").hidden = !D.synthetic;
+  sel = 0; build(true);
+}
+
+function build(resetCam) {
+  if (group) scene.remove(group);
+  group = new THREE.Group(); scene.add(group);
+  const g = D.grid, ns = g.ns, nn = g.nn, dx = g.dx, vex = +$("vex").value, F = g[$("flow").value];
+  const at = (a, i, j) => a[i * nn + j];
+  const wet = (i, j) => i >= 0 && j >= 0 && i < ns && j < nn && at(g.wet, i, j);
+  // x = along the flow, z = across (left positive), y = up
+  const X = i => i * dx, Z = j => -(g.n0 + j * dx);
+  const bedTop = Math.max(...g.bed.filter((v, k) => g.wet[k]));
+  const depth = (i, j) => Math.max(0, at(F.wl, i, j) - at(g.bed, i, j));
+  const speed = (i, j) => Math.hypot(at(F.u, i, j), at(F.v, i, j));
+  const byDepth = $("colour").value === "depth";
+  const vals = []; for (let i = 0; i < ns; i++) for (let j = 0; j < nn; j++) if (wet(i, j)) vals.push(byDepth ? depth(i, j) : speed(i, j));
+  const vmax = Math.max(...vals) || 1;
+  $("lmin").textContent = "0"; $("lmax").textContent = `${vmax.toFixed(1)} ${byDepth ? "m" : "m/s"}`;
+  $("lbar").style.background = `linear-gradient(90deg, ${[0, .25, .5, .75, 1].map(t => "#" + ramp(t).getHexString()).join(",")})`;
+
+  // bed: wet cells coloured, dry cells (banks) raised to the bank top
+  const pos = [], col = [], idxs = [];
+  for (let i = 0; i < ns; i++) for (let j = 0; j < nn; j++) {
+    const w = wet(i, j);
+    const y = (w ? at(g.bed, i, j) : bedTop + 1.5) * vex;
+    pos.push(X(i), y, Z(j));
+    const c = w ? ramp((byDepth ? depth(i, j) : speed(i, j)) / vmax) : new THREE.Color(0x5c6b4a);
+    col.push(c.r, c.g, c.b);
+  }
+  for (let i = 0; i < ns - 1; i++) for (let j = 0; j < nn - 1; j++) {
+    const a = i * nn + j, b = a + 1, c = a + nn, d = c + 1;
+    if (!(wet(i, j) || wet(i, j + 1) || wet(i + 1, j) || wet(i + 1, j + 1))) continue;   // only the banks next to the water
+    idxs.push(a, c, b, b, c, d);
+  }
+  const bg = new THREE.BufferGeometry();
+  bg.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  bg.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  bg.setIndex(idxs); bg.computeVertexNormals();
+  group.add(new THREE.Mesh(bg, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })));
+
+  // water surface over the wet cells
+  if ($("water").checked) {
+    const wp = [], wi = [], map = new Map();
+    for (let i = 0; i < ns; i++) for (let j = 0; j < nn; j++) if (wet(i, j)) { map.set(i * nn + j, wp.length / 3); wp.push(X(i), at(F.wl, i, j) * vex, Z(j)); }
+    for (let i = 0; i < ns - 1; i++) for (let j = 0; j < nn - 1; j++) {
+      const k = [i * nn + j, i * nn + j + 1, (i + 1) * nn + j, (i + 1) * nn + j + 1].map(q => map.get(q));
+      if (k.every(v => v !== undefined)) wi.push(k[0], k[2], k[1], k[1], k[2], k[3]);
+    }
+    const wg = new THREE.BufferGeometry();
+    wg.setAttribute("position", new THREE.Float32BufferAttribute(wp, 3)); wg.setIndex(wi); wg.computeVertexNormals();
+    group.add(new THREE.Mesh(wg, new THREE.MeshPhongMaterial({ color: 0x3fa9ff, transparent: true, opacity: 0.35, shininess: 80, side: THREE.DoubleSide, depthWrite: false })));
+  }
+
+  // best 10 x 20 m positions as boxes from the bed to the surface
+  $("best").innerHTML = (D.best || []).map((b, k) => `<tr data-k="${k}" class="${k === sel ? "sel" : ""}"><td>${k + 1}${b.ok ? " ✓" : ""}</td>
+    <td>${b.min_depth_Q95.toFixed(1)} m</td><td>${b.min_U_Q50.toFixed(2)} m/s</td><td>${b.margin.toFixed(2)}</td></tr>`).join("")
+    || `<tr><td colspan="4">No position with water.</td></tr>`;
+  $("best").querySelectorAll("tr[data-k]").forEach(tr => tr.onclick = () => { sel = +tr.dataset.k; build(false); focus(); });
+  (D.best || []).forEach((b, k) => {
+    let top = -1e9, low = 1e9;
+    for (let i = b.i; i < b.i + b.li; i++) for (let j = b.j; j < b.j + b.lj; j++) { top = Math.max(top, at(F.wl, i, j)); low = Math.min(low, at(g.bed, i, j)); }
+    const h = (top - low) * vex;
+    const box = new THREE.Mesh(new THREE.BoxGeometry(b.li * dx, h, b.lj * dx),
+      new THREE.MeshBasicMaterial({ color: b.ok ? 0x00e5ff : 0xffb000, transparent: true, opacity: k === sel ? 0.45 : 0.2, depthWrite: false }));
+    box.position.set(X(b.i) + (b.li - 1) * dx / 2, low * vex + h / 2, Z(b.j) - (b.lj - 1) * dx / 2);
+    group.add(box);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(box.geometry), new THREE.LineBasicMaterial({ color: k === sel ? 0xffffff : (b.ok ? 0x00e5ff : 0xffb000) }));
+    edges.position.copy(box.position); group.add(edges);
+  });
+
+  // particles carried by the steady velocity field, near the surface
+  parts = null;
+  if ($("particles").checked) {
+    const N = 1500, pp = new Float32Array(N * 3), st = [];
+    const seed = () => { for (;;) { const i = Math.random() * (ns - 1), j = Math.random() * (nn - 1); if (wet(Math.round(i), Math.round(j))) return [i, j, Math.random() * 200]; } };
+    for (let k = 0; k < N; k++) st.push(seed());
+    const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(pp, 3));
+    const pts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffffff, size: Math.max(1.5, dx * 0.4), transparent: true, opacity: 0.85 }));
+    group.add(pts);
+    parts = { st, pp, pg, seed, F, ns, nn, dx, vex, X, Z, at, wet };
+  }
+  const sp = vals.length ? Math.max(...(D.best || []).map(b => b.min_U_Q50), 0) : 0;
+  $("info").innerHTML = `${D.name}, channel ${D.channel}: Q95 ${D.Q95} m³/s, Q50 ${D.Q50} m³/s in this channel, slope ${(D.S * 1000).toFixed(2)} ‰,
+    grid ${ns} × ${nn} cells of ${dx} m. Max depth ${Math.max(...vals.map((v, k) => v)).toFixed(1)} ${byDepth ? "m" : "m/s"} (${$("flow").value}).`;
+  if (resetCam) {
+    const L = ns * dx;
+    controls.target.set(L / 2, 0, -(g.n0 + nn * dx / 2));
+    camera.position.set(L * 0.1, L * 0.7, -(g.n0 + nn * dx / 2) + L * 0.8);
+  }
+}
+function focus() {
+  const b = D.best[sel], dx = D.grid.dx;
+  controls.target.set(b.i * dx + b.li * dx / 2, 0, -(D.grid.n0 + b.j * dx + b.lj * dx / 2));
+}
+
+let last = performance.now();
+function tick(now) {
+  const dt = Math.min(0.05, (now - last) / 1000) * 20;   // 20 x faster than real time
+  last = now;
+  if (parts) {
+    const { st, pp, pg, seed, F, nn, dx, vex, X, Z, at, wet } = parts;
+    for (let k = 0; k < st.length; k++) {
+      let [i, j, age] = st[k];
+      const ii = Math.round(i), jj = Math.round(j);
+      if (!wet(ii, jj) || age <= 0) { st[k] = seed(); continue; }
+      i += at(F.u, ii, jj) * dt / dx; j += at(F.v, ii, jj) * dt / dx;
+      st[k] = [i, j, age - dt];
+      const i2 = Math.round(i), j2 = Math.round(j);
+      const y = wet(i2, j2) ? at(F.wl, i2, j2) : at(F.wl, ii, jj);
+      pp.set([i * dx, y * vex + 0.2, -(D.grid.n0 + j * dx)], k * 3);
+    }
+    pg.attributes.position.needsUpdate = true;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+["flow", "colour", "vex", "water", "particles"].forEach(id => $(id).addEventListener("input", () => build(false)));
+$("site").addEventListener("change", e => { history.replaceState(null, "", `?site=${e.target.value}`); loadSite(e.target.value); });
+loadIndex().catch(e => { $("info").textContent = "No flow model run yet (python pipeline/flow_model.py synth/run <site_id>). " + e.message; });
+</script>
+</body>
+</html>
