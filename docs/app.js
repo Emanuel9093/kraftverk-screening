@@ -6,7 +6,15 @@ const CLASS = {
   unsuitable:   { label: "Unsuitable",   icon: "✕", color: "var(--crit)" },
   not_assessed: { label: "Not assessed", icon: "–", color: "var(--out)" },
 };
-const PARAM_NAME = { B: "Width (B)", S: "Slope (S)", Q: "Flow (Q)", n: "Roughness (n)",
+// Uncertain plants are split in step 5: how likely the best open-data estimate says "suitable".
+const TIER = {
+  promising:  { label: "Promising",       color: "var(--accent)" },
+  open:       { label: "Open",            color: "var(--warn)" },
+  needs_data: { label: "Needs head data", color: "var(--warn)" },
+};
+const classLabel = (s) => s.class === "uncertain" && s.tier ? `Uncertain – ${TIER[s.tier].label.toLowerCase()}` : CLASS[s.class].label;
+const classColor = (s) => s.class === "uncertain" && s.tier ? TIER[s.tier].color : CLASS[s.class].color;
+const PARAM_NAME = { head: "Head and design flow",  B: "Width (B)", S: "Slope (S)", Q: "Flow (Q)", n: "Roughness (n)",
   kh: "Local depth (deep channel)", kv: "Local velocity" };
 const RELEVANCE = { A: "A – investigate first", B: "B – next", C: "C – impounded downstream", D: "D – outside the selection" };
 const fmt = (x, d = 2) => (x === null || x === undefined || x === "" || isNaN(Number(x))) ? "–"
@@ -69,6 +77,7 @@ function setStep(k) {
   buildLegend();
   buildRanking();
   buildPromising();
+  buildSoft();
 }
 
 function remainingAfter(k) {
@@ -90,7 +99,7 @@ function buildFunnel() {
 // ------------------------------------------------------------------ map
 function siteStyle(s, k) {
   if (isOut(s, k)) return { color: resolve("var(--out)"), fillColor: resolve("var(--out)"), fillOpacity: 0.15, radius: 6, weight: 2 };
-  const c = k >= 5 ? resolve(CLASS[s.class].color) : resolve("var(--accent)");
+  const c = k >= 5 ? resolve(classColor(s)) : resolve("var(--accent)");
   return { color: resolve("var(--surface)"), fillColor: c, fillOpacity: 1, radius: 9, weight: 2 };
 }
 
@@ -122,7 +131,7 @@ function updateMarkers() {
     m.setStyle(siteStyle(s, currentStep));
     const out = isOut(s, currentStep);
     const status = out ? `Removed at step ${outStep(s)}: ${s.reason}`
-      : currentStep >= 5 ? `${CLASS[s.class].label} – ${s.reason}` : "Remaining";
+      : currentStep >= 5 ? `${classLabel(s)} – ${s.reason}` : "Remaining";
     m.bindTooltip(`<b>${s.name}</b> (${s.river})<br>${status}`);
     if (!out) m.bringToFront();
   });
@@ -130,7 +139,10 @@ function updateMarkers() {
 
 function buildLegend() {
   const items = currentStep >= 5
-    ? ["suitable", "uncertain", "unsuitable"].map(k => `<div><span class="dot ${k}" style="background:${CLASS[k].color}">${CLASS[k].icon}</span>${CLASS[k].label}</div>`)
+    ? [`<div><span class="dot suitable" style="background:${CLASS.suitable.color}">${CLASS.suitable.icon}</span>Suitable</div>`,
+       `<div><span class="dot" style="background:${TIER.promising.color}">?</span>Uncertain – promising</div>`,
+       `<div><span class="dot uncertain" style="background:${CLASS.uncertain.color}">?</span>Uncertain – open / needs head data</div>`,
+       `<div><span class="dot unsuitable" style="background:${CLASS.unsuitable.color}">${CLASS.unsuitable.icon}</span>Unsuitable</div>`]
     : [`<div><span class="dot" style="background:var(--accent)"></span>Remaining</div>`];
   items.push(`<div><span class="dot out">–</span>Removed</div>`);
   document.getElementById("legend").innerHTML = items.join("");
@@ -144,7 +156,7 @@ function buildRanking() {
     el.innerHTML = `<li class="empty" style="list-style:none;margin-left:-22px">No site passes the screening with the current input. See the table for where they drop out.</li>`;
     return;
   }
-  el.innerHTML = ranked.map(s => `<li data-id="${s.id}"><b>${s.name}</b> <span class="pill">${CLASS[s.class].icon} ${CLASS[s.class].label}</span>
+  el.innerHTML = ranked.map(s => `<li data-id="${s.id}"><b>${s.name}</b> <span class="pill">${CLASS[s.class].icon} ${classLabel(s)}</span>
     <span class="meta">Relevance ${s.relevance} · ${s.river} · P(velocity) = ${fmt(s.mc.P_velocity)} · depth: ${s.depth_basis}${s.warnings.length ? ` · ⚠ ${s.warnings.length}` : ""}</span>
     <span class="meta">${s.next_measurement ? "Next: " + s.next_measurement.measurement : "Confirm on site"}</span></li>`).join("");
   el.querySelectorAll("li[data-id]").forEach(li => li.onclick = () => showFactsheet(li.dataset.id, { scroll: "map" }));
@@ -162,6 +174,20 @@ function buildPromising() {
       <span class="meta">Tailrace depth ≈ ${fmt(t.h_nominal, 1)} m (${fmt(t.h_p05_p95[0], 1)}–${fmt(t.h_p05_p95[1], 1)}) · turbine flow ${fmt(t.Q_design, 0)} m³/s · width ${fmt(s.B, 0)} m</span>
       <span class="meta">Head ${fmt(t.head_m, 0)} m (${t.head_source})${t.Q_capped ? " – capped at 2.5 × Q50" : ""} · P(velocity) = ${fmt(s.mc.P_velocity)}</span></li>`;
   }).join("");
+  el.querySelectorAll("li[data-id]").forEach(li => li.onclick = () => showFactsheet(li.dataset.id, { scroll: "map" }));
+}
+
+// Soft criterion: maximum width (config.soft.max_width_m). Remaining plants ranked by P(suitable at best) x P(width ok).
+function buildSoft() {
+  const el = document.getElementById("soft");
+  if (!el) return;
+  const w = DATA.config.soft ? DATA.config.soft.max_width_m : 70;
+  document.getElementById("soft-width").textContent = w;
+  document.getElementById("soft-width2").textContent = w;
+  const list = DATA.sites.filter(s => s.soft_rank).sort((a, b) => a.soft_rank - b.soft_rank);
+  el.innerHTML = list.map(s => `<li data-id="${s.id}"><b>${s.name}</b>
+    <span class="pill">${s.soft_score === null ? "–" : Math.round(s.soft_score * 100) + " %"}</span>
+    <span class="meta">Width ${fmt(s.B, 0)} m · P(width ≤ ${w} m) = ${fmt(s.P_width)} · P(depth × velocity, best case) = ${fmt(s.P_best)} · ${classLabel(s)}</span></li>`).join("");
   el.querySelectorAll("li[data-id]").forEach(li => li.onclick = () => showFactsheet(li.dataset.id, { scroll: "map" }));
 }
 
@@ -183,7 +209,9 @@ const TABLE_COLS = [
   { h: "P(velocity)", v: s => s.mc?.P_velocity, t: s => fmt(s.mc?.P_velocity), num: true, desc: true },
   { h: "P(suitable)", v: s => s.mc?.P_suitable, t: s => fmt(s.mc?.P_suitable), num: true, desc: true },
   { h: "Promise", v: s => s.promise, t: s => fmt(s.promise), num: true, desc: true },
-  { h: "Class", v: s => s.class, t: s => `${CLASS[s.class].icon} ${CLASS[s.class].label}` },
+  { h: "P(width ok)", v: s => s.P_width, t: s => fmt(s.P_width), num: true, desc: true },
+  { h: "Soft score", v: s => s.soft_score, t: s => fmt(s.soft_score), num: true, desc: true },
+  { h: "Class", v: s => s.class, t: s => `${CLASS[s.class].icon} ${classLabel(s)}` },
   { h: "Removed at step", v: s => outStep(s) ?? 99, t: s => outStep(s) ? outStep(s) + " – " + s.reason : "–", num: true },
   { h: "Next measurement", v: s => s.next_measurement ? PARAM_NAME[s.next_measurement.parameter] : "", t: s => s.next_measurement ? PARAM_NAME[s.next_measurement.parameter] : "–" },
 ];
@@ -245,7 +273,7 @@ function showFactsheet(id, opts = { scroll: "sheet" }) {
   el.hidden = false;
   el.innerHTML = `
     <button class="close" aria-label="Close fact sheet">Close</button>
-    <h2>${s.name} <span class="pill"><span class="dot ${s.class}" style="background:${K.color}">${K.icon}</span>${K.label}</span></h2>
+    <h2>${s.name} <span class="pill"><span class="dot ${s.class}" style="background:${classColor(s)}">${K.icon}</span>${classLabel(s)}</span></h2>
     <p class="sub">${s.river} · ${fmt(s.capacity_mw, 0)} MW · type ${s.type}${s.comment ? " · " + s.comment : ""}</p>
     <p><b>Relevance ${RELEVANCE[s.relevance]}.</b> ${s.relevance_reason}</p>
     ${GEOM[s.id] ? `<p><button class="close show-reach" style="float:none">Show the outlet and 1 km downstream on the satellite map</button></p>` : `<p class="sub">No SWORD geometry for this site.</p>`}

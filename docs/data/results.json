@@ -10,6 +10,14 @@
     "HDAM"
    ]
   },
+  "impoundment": {
+   "always_m": 1500,
+   "max_m": 15000,
+   "pool_head_m": 10
+  },
+  "soft": {
+   "max_width_m": 70
+  },
   "criteria": {
    "min_depth_m": 5.0,
    "min_velocity_ms": 1.3
@@ -47,7 +55,7 @@
   {
    "nr": 2,
    "name": "Downstream impoundment",
-   "description": "SWORD shows a lake/reservoir within 2 km or a dam within 15 km downstream of the outlet: deep but slow, and Manning with terrain slope does not apply."
+   "description": "The next lake or dam downstream backs the water up over the 1 km zone: deep but slow, and Manning with terrain slope does not apply. It counts if it lies within the backwater length ≈ 10 m / slope (at least 1.5 km, at most 15 km), measured from the release point."
   },
   {
    "nr": 3,
@@ -62,16 +70,17 @@
   {
    "nr": 5,
    "name": "Classification",
-   "description": "P(suitable) > 0.8 suitable, < 0.2 unsuitable, otherwise uncertain. Without local depth data the class is at best uncertain."
+   "description": "P(suitable) > 0.8 suitable, < 0.2 unsuitable, otherwise uncertain. Without a bed profile P(suitable) uses the same best-case depth as step 3 (so it can remove a plant that fails jointly) and the class is at best uncertain; uncertain plants are split into promising (≥ 0.5), open, and needs head data."
   },
   {
    "nr": 6,
    "name": "Next measurement",
-   "description": "Sensitivity analysis for uncertain sites points out the measurement to make."
+   "description": "For each uncertain plant: head and design flow first where there is no tailrace estimate; a velocity measurement where velocity is borderline (P < 0.6); an echo sounder where depth is promising; a width check where it is only open. The sensitivity analysis gives the follow-up."
   }
  ],
  "next_measurement_map": {
-  "B": "Echo sounder or ADCP survey of the bed profile (depth/width)",
+  "head": "Ask the plant owner for head and design flow (desk task), so a tailrace depth can be estimated",
+  "B": "Width bank to bank (satellite image or survey): the tailrace depth scales as 1/B",
   "S": "Water-surface slope with GNSS (or the SWOT satellite)",
   "Q": "Release data from the power company",
   "n": "ADCP survey of the velocity field (local velocity)",
@@ -93,6 +102,7 @@
  "sites": [
   {
    "warnings": [
+    "SWORD shows a dam 6799 m downstream, backwater reaches about 1500 m (slope 0.02000) – too far/steep to impound the 1 km zone, check on the satellite image.",
     "Very steep reach in SWORD – the outlet may be in a tunnel/canal while SWORD follows a dried-up natural channel."
    ],
    "id": "h27",
@@ -102,7 +112,7 @@
    "lon": 19.81454,
    "capacity_mw": 871.0,
    "type": "HDAM",
-   "impounded_downstream": true,
+   "impounded_downstream": false,
    "Q50": 216.3,
    "Q95": 108.2,
    "B": 91.8,
@@ -267,10 +277,14 @@
    "S_range": null,
    "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 2,
+   "removed_at_step": 3,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "P(depth) = 0.00 (Manning) / 0.19 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.186,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -286,22 +300,22 @@
      5.03838727049014
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.061659153232635336,
+     "S": 0.03307037751750106,
+     "Q": 0.09042712268737735,
+     "n": 0.13812776912521443,
+     "kh": 0.6713454897547289,
+     "kv": 0.005370087682543049
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06072643153257208,
+     "S": 0.03257011993816844,
+     "Q": 0.08905922619216312,
+     "n": 0.13603830209736975,
+     "kh": 0.6611900063641071,
+     "kv": 0.005288854044872864
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -611,16 +625,20 @@
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 1.00; P(depth) = 0.14 (Manning) / 1.00 (tailrace) – tailrace estimate decides; no local depth data (Manning gives a mean depth of 2.1 m at Q95 across the full width)",
+   "reason": "Promising: the best estimate says it can be deep and fast enough; P(velocity) = 1.00; P(depth) = 0.14 (Manning) / 1.00 (tailrace) – tailrace estimate decides; best-case P(suitable) = 1.00",
    "next_measurement": {
     "parameter": "kh",
     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
+    "why": "Depth looks possible and velocity is secure: only a bed profile can show a 5 m deep zone.",
     "then": {
      "parameter": "n",
      "measurement": "ADCP survey of the velocity field (local velocity)"
     }
    },
+   "tier": "promising",
+   "P_best": 1.0,
+   "P_width": 0.986,
+   "soft_score": 0.986,
    "mc": {
     "P_depth": 0.1354,
     "P_velocity": 1.0,
@@ -774,7 +792,8 @@
    },
    "promise": 1.0,
    "promise_rank": 1,
-   "rank": 1
+   "soft_rank": 2,
+   "rank": 2
   },
   {
    "warnings": [
@@ -998,8 +1017,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 679 m downstream, backwater reaches about 1500 m (slope 0.01460)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.137,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -1015,22 +1038,22 @@
      4.422167061262263
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.060764528780471755,
+     "S": 0.03846623821939346,
+     "Q": 0.016561852649019656,
+     "n": 0.16197987142570694,
+     "kh": 0.7170044734348062,
+     "kv": 0.005223035490601989
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06032518976803719,
+     "S": 0.03818812005653506,
+     "Q": 0.01644210732830476,
+     "n": 0.1608087263814732,
+     "kh": 0.7118203957567242,
+     "kv": 0.005185271958152952
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -1320,6 +1343,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.973,
@@ -1475,6 +1502,7 @@
   },
   {
    "warnings": [
+    "SWORD shows a dam 6745 m downstream, backwater reaches about 1500 m (slope 0.01342) – too far/steep to impound the 1 km zone, check on the satellite image.",
     "Very steep reach in SWORD – the outlet may be in a tunnel/canal while SWORD follows a dried-up natural channel."
    ],
    "id": "h78",
@@ -1484,7 +1512,7 @@
    "lon": 20.385,
    "capacity_mw": 435.0,
    "type": "HDAM",
-   "impounded_downstream": true,
+   "impounded_downstream": false,
    "Q50": 188.0,
    "Q95": 45.0,
    "B": 76.0,
@@ -1528,10 +1556,22 @@
    "S_range": null,
    "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 2,
-   "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
-   "next_measurement": null,
+   "removed_at_step": null,
+   "class": "uncertain",
+   "reason": "Open: possible but not likely on the open-data estimates; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.25 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.25",
+   "next_measurement": {
+    "parameter": "B",
+    "measurement": "Width bank to bank (satellite image or survey): the tailrace depth scales as 1/B",
+    "why": "Depth is possible but not likely; confirm width (it scales the tailrace depth as 1/B) before surveying.",
+    "then": {
+     "parameter": "kh",
+     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?"
+    }
+   },
+   "tier": "open",
+   "P_best": 0.248,
+   "P_width": 0.303,
+   "soft_score": 0.075,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -1547,22 +1587,22 @@
      4.5101577837879425
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.057788416958387476,
+     "S": 0.027765081834195404,
+     "Q": 0.015341944851642237,
+     "n": 0.17064364421525202,
+     "kh": 0.7254081728697462,
+     "kv": 0.0030527392707767145
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.05688816743016655,
+     "S": 0.02733254702639389,
+     "Q": 0.015102942308543888,
+     "n": 0.16798529383494482,
+     "kh": 0.7141074936027602,
+     "kv": 0.0030051825590177265
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -1683,10 +1723,14 @@
     ],
     "P_depth": 0.248
    },
-   "promise": null
+   "promise": 0.248,
+   "soft_rank": 7,
+   "rank": 16
   },
   {
-   "warnings": [],
+   "warnings": [
+    "SWORD shows a dam 11116 m downstream, backwater reaches about 2224 m (slope 0.00450) – too far/steep to impound the 1 km zone, check on the satellite image."
+   ],
    "id": "h126",
    "name": "Trängslet",
    "river": "Dalälven",
@@ -1694,7 +1738,7 @@
    "lon": 13.73153,
    "capacity_mw": 330.0,
    "type": "HDAM",
-   "impounded_downstream": true,
+   "impounded_downstream": false,
    "Q50": 72.0,
    "Q95": 31.3,
    "B": 27.2,
@@ -1884,10 +1928,22 @@
    "S_range": null,
    "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 2,
-   "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
-   "next_measurement": null,
+   "removed_at_step": null,
+   "class": "uncertain",
+   "reason": "Open: possible but not likely on the open-data estimates; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.34 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.34",
+   "next_measurement": {
+    "parameter": "B",
+    "measurement": "Width bank to bank (satellite image or survey): the tailrace depth scales as 1/B",
+    "why": "Depth is possible but not likely; confirm width (it scales the tailrace depth as 1/B) before surveying.",
+    "then": {
+     "parameter": "kh",
+     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?"
+    }
+   },
+   "tier": "open",
+   "P_best": 0.339,
+   "P_width": 1.0,
+   "soft_score": 0.339,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -1903,22 +1959,22 @@
      3.229556156588986
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06321259111758618,
+     "S": 0.047313954161134875,
+     "Q": 0.03575550422465338,
+     "n": 0.17087008850706878,
+     "kh": 0.6805043221556422,
+     "kv": 0.002343539833914731
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06385963264322564,
+     "S": 0.047798257882010815,
+     "Q": 0.036121496119535405,
+     "n": 0.17261910782108653,
+     "kh": 0.6874699368698496,
+     "kv": 0.0023675282128551283
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -2039,7 +2095,10 @@
     ],
     "P_depth": 0.339
    },
-   "promise": null
+   "promise": 0.339,
+   "promise_rank": 10,
+   "soft_rank": 4,
+   "rank": 10
   },
   {
    "warnings": [
@@ -2053,7 +2112,7 @@
    "lon": 18.33796,
    "capacity_mw": 330.0,
    "type": "HDAM",
-   "impounded_downstream": true,
+   "impounded_downstream": false,
    "Q50": null,
    "Q95": null,
    "B": 164.1,
@@ -2145,6 +2204,10 @@
    "class": "not_assessed",
    "reason": "No flow data (no usable SMHI station)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -2205,6 +2268,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -2379,6 +2446,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.17 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.166,
+   "P_width": 0.926,
+   "soft_score": 0.154,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -2394,22 +2465,22 @@
      2.9805061035664657
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06543543865885222,
+     "S": 0.03594283329232452,
+     "Q": 0.01709185060323216,
+     "n": 0.17264499176381295,
+     "kh": 0.7062710370921117,
+     "kv": 0.0026138485896664834
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06497426200341909,
+     "S": 0.03568951496842722,
+     "Q": 0.016971390457202484,
+     "n": 0.17142822235703914,
+     "kh": 0.7012933717567641,
+     "kv": 0.0025954266767841444
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -2705,12 +2776,20 @@
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.53 (tailrace) – tailrace estimate decides; no local depth data (Manning gives a mean depth of 1.3 m at Q95 across the full width)",
+   "reason": "Promising: the best estimate says it can be deep and fast enough; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.53 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.53",
    "next_measurement": {
     "parameter": "kh",
     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile."
+    "why": "Depth looks possible and velocity is secure: only a bed profile can show a 5 m deep zone.",
+    "then": {
+     "parameter": "n",
+     "measurement": "ADCP survey of the velocity field (local velocity)"
+    }
    },
+   "tier": "promising",
+   "P_best": 0.527,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -2726,22 +2805,22 @@
      3.2304852366165986
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06902104467506634,
+     "S": 0.03950722576241812,
+     "Q": 0.03772569439574564,
+     "n": 0.14849630856923537,
+     "kh": 0.702414088937621,
+     "kv": 0.0028356376599134696
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06818187780081933,
+     "S": 0.039026891752562194,
+     "Q": 0.037267020476886334,
+     "n": 0.14669087105831516,
+     "kh": 0.6938740467198338,
+     "kv": 0.002801161606953548
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -2863,8 +2942,9 @@
     "P_depth": 0.527
    },
    "promise": 0.527,
-   "promise_rank": 4,
-   "rank": 2
+   "promise_rank": 7,
+   "soft_rank": 10,
+   "rank": 3
   },
   {
    "warnings": [],
@@ -3024,12 +3104,20 @@
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.83 (tailrace) – tailrace estimate decides; no local depth data (Manning gives a mean depth of 0.8 m at Q95 across the full width)",
+   "reason": "Promising: the best estimate says it can be deep and fast enough; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.83 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.83",
    "next_measurement": {
     "parameter": "kh",
     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile."
+    "why": "Depth looks possible and velocity is secure: only a bed profile can show a 5 m deep zone.",
+    "then": {
+     "parameter": "n",
+     "measurement": "ADCP survey of the velocity field (local velocity)"
+    }
    },
+   "tier": "promising",
+   "P_best": 0.829,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -3045,22 +3133,22 @@
      4.472812268549657
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.0697590392195034,
+     "S": 0.03109329943145429,
+     "Q": 0.039823437493961875,
+     "n": 0.15644952795456707,
+     "kh": 0.7005007832274286,
+     "kv": 0.002373912673084824
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06935495667864655,
+     "S": 0.03091319002085375,
+     "Q": 0.03959275834487584,
+     "n": 0.15554328664908101,
+     "kh": 0.6964430992408691,
+     "kv": 0.0023601616714161514
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -3182,8 +3270,9 @@
     "P_depth": 0.829
    },
    "promise": 0.829,
-   "promise_rank": 3,
-   "rank": 4
+   "promise_rank": 4,
+   "soft_rank": 11,
+   "rank": 5
   },
   {
    "warnings": [
@@ -3237,12 +3326,20 @@
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 1.00 (tailrace) – tailrace estimate decides; no local depth data (Manning gives a mean depth of 0.0 m at Q95 across the full width)",
+   "reason": "Promising: the best estimate says it can be deep and fast enough; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 1.00 (tailrace) – tailrace estimate decides; best-case P(suitable) = 1.00",
    "next_measurement": {
     "parameter": "kh",
     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile."
+    "why": "Depth looks possible and velocity is secure: only a bed profile can show a 5 m deep zone.",
+    "then": {
+     "parameter": "n",
+     "measurement": "ADCP survey of the velocity field (local velocity)"
+    }
    },
+   "tier": "promising",
+   "P_best": 1.0,
+   "P_width": 1.0,
+   "soft_score": 1.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -3258,22 +3355,22 @@
      7.109131778708448
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.05645287290339445,
+     "S": 0.03999708157961297,
+     "Q": 0.018672771721804652,
+     "n": 0.1577480842557497,
+     "kh": 0.7237514816509708,
+     "kv": 0.0033777078884674083
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.05557579868444673,
+     "S": 0.039375671059963084,
+     "Q": 0.018382664135933566,
+     "n": 0.1552972474661699,
+     "kh": 0.7125069916394959,
+     "kv": 0.00332523047933394
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -3396,7 +3493,8 @@
    },
    "promise": 1.0,
    "promise_rank": 2,
-   "rank": 9
+   "soft_rank": 1,
+   "rank": 17
   },
   {
    "warnings": [],
@@ -3449,6 +3547,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -3634,6 +3736,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.8492,
@@ -3789,6 +3895,7 @@
   },
   {
    "warnings": [
+    "Impoundment rests on a SWORD outlet that is only the nearest point to the JRC coordinate – if the real outlet is further down, move the release point and the test is redone.",
     "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
     "SWORD classes this reach as a lake on the river – deep but probably slow."
    ],
@@ -3986,8 +4093,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 206 m downstream, backwater reaches about 10825 m (slope 0.00092)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0934,
@@ -4192,6 +4303,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -4203,6 +4318,7 @@
   },
   {
    "warnings": [
+    "SWORD shows a dam 4170 m downstream, backwater reaches about 3150 m (slope 0.00317) – too far/steep to impound the 1 km zone, check on the satellite image.",
     "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website."
    ],
    "id": "h3287",
@@ -4212,7 +4328,7 @@
    "lon": 17.09899,
    "capacity_mw": 178.0,
    "type": "HDAM",
-   "impounded_downstream": true,
+   "impounded_downstream": false,
    "Q50": 179.0,
    "Q95": 61.4,
    "B": 63.0,
@@ -4256,10 +4372,14 @@
    "S_range": null,
    "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 2,
+   "removed_at_step": 3,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "P(depth) = 0.00 (Manning) / 0.02 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.021,
+   "P_width": 0.659,
+   "soft_score": 0.014,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -4275,22 +4395,22 @@
      3.123063794423809
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.15780197211550603,
+     "S": 0.033636567982217376,
+     "Q": 0.01928235283875493,
+     "n": 0.1585794030285782,
+     "kh": 0.6262499760897394,
+     "kv": 0.004449727945203984
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.15609495394619977,
+     "S": 0.03327270540224453,
+     "Q": 0.01907376655683802,
+     "n": 0.1568639750233478,
+     "kh": 0.6194755354830637,
+     "kv": 0.0044015931446745385
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -4567,8 +4687,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 0 m downstream, backwater reaches about 15000 m (slope 0.00001)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.8488,
     "P_velocity": 0.0,
@@ -4584,22 +4708,22 @@
      0.44964521400211066
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.04546542144968145,
+     "S": 0.10453105718424996,
+     "Q": 0.10875404589172587,
+     "n": 0.4679964105570243,
+     "kh": 0.0028563623972442343,
+     "kv": 0.27039670252007414
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.04647603666637375,
+     "S": 0.10685459612085156,
+     "Q": 0.11117145433424237,
+     "n": 0.47839913594228783,
+     "kh": 0.002919854238098224,
+     "kv": 0.27640713887801366
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -4733,7 +4857,7 @@
    "lon": 12.27544,
    "capacity_mw": 172.0,
    "type": "HROR",
-   "impounded_downstream": true,
+   "impounded_downstream": false,
    "Q50": null,
    "Q95": null,
    "B": 85.6,
@@ -4916,6 +5040,10 @@
    "class": "not_assessed",
    "reason": "No flow data (no usable SMHI station)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -5082,6 +5210,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0002,
     "P_velocity": 0.4904,
@@ -5440,6 +5572,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.316,
@@ -5644,6 +5780,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -5856,8 +5996,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 227 m downstream, backwater reaches about 15000 m (slope 0.00001)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.4624,
     "P_velocity": 0.0,
@@ -5873,22 +6017,22 @@
      0.37512629325746066
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.07375863388917425,
+     "S": 0.10353737268643566,
+     "Q": 0.03794968008109564,
+     "n": 0.47763184020919774,
+     "kh": 0.004066479800276547,
+     "kv": 0.3030559933338201
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.07318005891384961,
+     "S": 0.10272520833782203,
+     "Q": 0.037651996487206296,
+     "n": 0.4738852167213154,
+     "kh": 0.004034581657292523,
+     "kv": 0.30067877178537666
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -6012,7 +6156,9 @@
    "promise": null
   },
   {
-   "warnings": [],
+   "warnings": [
+    "SWORD shows a dam 12019 m downstream, backwater reaches about 8891 m (slope 0.00112) – too far/steep to impound the 1 km zone, check on the satellite image."
+   ],
    "id": "h326",
    "name": "Forsmo",
    "river": "Ångermanälven",
@@ -6020,7 +6166,7 @@
    "lon": 17.19714,
    "capacity_mw": 155.0,
    "type": "HDAM",
-   "impounded_downstream": true,
+   "impounded_downstream": false,
    "Q50": 395.6,
    "Q95": 133.4,
    "B": 86.4,
@@ -6236,10 +6382,22 @@
    "S_range": null,
    "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 2,
-   "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
-   "next_measurement": null,
+   "removed_at_step": null,
+   "class": "uncertain",
+   "reason": "Promising: the best estimate says it can be deep and fast enough; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.64 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.64",
+   "next_measurement": {
+    "parameter": "kh",
+    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
+    "why": "Depth looks possible and velocity is secure: only a bed profile can show a 5 m deep zone.",
+    "then": {
+     "parameter": "Q",
+     "measurement": "Release data from the power company"
+    }
+   },
+   "tier": "promising",
+   "P_best": 0.642,
+   "P_width": 0.025,
+   "soft_score": 0.016,
    "mc": {
     "P_depth": 0.0008,
     "P_velocity": 0.9976,
@@ -6391,7 +6549,10 @@
     ],
     "P_depth": 0.644
    },
-   "promise": null
+   "promise": 0.642,
+   "promise_rank": 6,
+   "soft_rank": 8,
+   "rank": 7
   },
   {
    "warnings": [],
@@ -6444,6 +6605,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -6652,16 +6817,20 @@
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 0.26; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data; no local depth data (Manning gives a mean depth of 0.4 m at Q95 across the full width)",
+   "reason": "Needs head data: no tailrace depth estimate; P(velocity) = 0.26; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
+    "parameter": "n",
+    "measurement": "ADCP survey of the velocity field (local velocity)",
+    "why": "Velocity is the borderline criterion (P = 0.26); n carries the largest share of its uncertainty.",
     "then": {
-     "parameter": "n",
-     "measurement": "ADCP survey of the velocity field (local velocity)"
+     "parameter": "head",
+     "measurement": "Ask the plant owner for head and design flow (desk task), so a tailrace depth can be estimated"
     }
    },
+   "tier": "needs_data",
+   "P_best": null,
+   "P_width": 0.0,
+   "soft_score": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.258,
@@ -6803,7 +6972,8 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 10
+   "soft_rank": 18,
+   "rank": 18
   },
   {
    "warnings": [],
@@ -7006,12 +7176,20 @@
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.35 (tailrace) – tailrace estimate decides; no local depth data (Manning gives a mean depth of 0.5 m at Q95 across the full width)",
+   "reason": "Open: possible but not likely on the open-data estimates; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.35 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.35",
    "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile."
+    "parameter": "B",
+    "measurement": "Width bank to bank (satellite image or survey): the tailrace depth scales as 1/B",
+    "why": "Depth is possible but not likely; confirm width (it scales the tailrace depth as 1/B) before surveying.",
+    "then": {
+     "parameter": "kh",
+     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?"
+    }
    },
+   "tier": "open",
+   "P_best": 0.347,
+   "P_width": 0.544,
+   "soft_score": 0.189,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -7027,22 +7205,22 @@
      3.753922129703709
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06469791357163548,
+     "S": 0.03546176406670257,
+     "Q": 0.03373161566397791,
+     "n": 0.17026692894236312,
+     "kh": 0.6937065507449344,
+     "kv": 0.0021352270103866867
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06477291864698803,
+     "S": 0.03550287531958729,
+     "Q": 0.03377072113484968,
+     "n": 0.17046432145674814,
+     "kh": 0.6945107731570461,
+     "kv": 0.0021377024049391174
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -7164,8 +7342,9 @@
     "P_depth": 0.347
    },
    "promise": 0.347,
-   "promise_rank": 5,
-   "rank": 5
+   "promise_rank": 8,
+   "soft_rank": 6,
+   "rank": 6
   },
   {
    "warnings": [
@@ -7372,6 +7551,10 @@
    "class": "unsuitable",
    "reason": "P(velocity) = 0.01",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.01,
+   "P_width": 0.389,
+   "soft_score": 0.004,
    "mc": {
     "P_depth": 0.9234,
     "P_velocity": 0.0104,
@@ -7673,8 +7856,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 0 m downstream, backwater reaches about 4284 m (slope 0.00233)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.023,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.9716,
@@ -8017,16 +8204,20 @@
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 0.99; P(depth) = 0.00 (Manning) / 0.30 (tailrace) – tailrace estimate decides; no local depth data (Manning gives a mean depth of 1.0 m at Q95 across the full width)",
+   "reason": "Open: possible but not likely on the open-data estimates; P(velocity) = 0.99; P(depth) = 0.00 (Manning) / 0.30 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.30",
    "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
+    "parameter": "B",
+    "measurement": "Width bank to bank (satellite image or survey): the tailrace depth scales as 1/B",
+    "why": "Depth is possible but not likely; confirm width (it scales the tailrace depth as 1/B) before surveying.",
     "then": {
      "parameter": "kv",
      "measurement": "ADCP survey of the velocity field in the deepest channel"
     }
    },
+   "tier": "open",
+   "P_best": 0.297,
+   "P_width": 0.709,
+   "soft_score": 0.211,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.9908,
@@ -8179,7 +8370,8 @@
     "P_depth": 0.3
    },
    "promise": 0.297,
-   "rank": 3
+   "soft_rank": 5,
+   "rank": 4
   },
   {
    "warnings": [
@@ -8416,6 +8608,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.001,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.9622,
@@ -8571,6 +8767,7 @@
   },
   {
    "warnings": [
+    "SWORD shows a dam 2819 m downstream, backwater reaches about 1500 m (slope 0.01274) – too far/steep to impound the 1 km zone, check on the satellite image.",
     "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more.",
     "Very steep reach in SWORD – the outlet may be in a tunnel/canal while SWORD follows a dried-up natural channel."
    ],
@@ -8581,7 +8778,7 @@
    "lon": 16.65631,
    "capacity_mw": 132.0,
    "type": "HDAM",
-   "impounded_downstream": true,
+   "impounded_downstream": false,
    "Q50": 442.4,
    "Q95": 190.2,
    "B": 67.2,
@@ -8785,10 +8982,22 @@
    "S_range": null,
    "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 2,
-   "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
-   "next_measurement": null,
+   "removed_at_step": null,
+   "class": "uncertain",
+   "reason": "Promising: the best estimate says it can be deep and fast enough; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.86 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.86",
+   "next_measurement": {
+    "parameter": "kh",
+    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
+    "why": "Depth looks possible and velocity is secure: only a bed profile can show a 5 m deep zone.",
+    "then": {
+     "parameter": "B",
+     "measurement": "Width bank to bank (satellite image or survey): the tailrace depth scales as 1/B"
+    }
+   },
+   "tier": "promising",
+   "P_best": 0.856,
+   "P_width": 0.56,
+   "soft_score": 0.479,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -8804,22 +9013,22 @@
      6.650260684462529
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.16632507235510194,
+     "S": 0.04073066353192342,
+     "Q": 0.026736525143451848,
+     "n": 0.14918111669729608,
+     "kh": 0.6124624208948574,
+     "kv": 0.004564201377369358
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.1690784478238857,
+     "S": 0.04140492633673166,
+     "Q": 0.027179126438663267,
+     "n": 0.15165068800908937,
+     "kh": 0.6226012350938587,
+     "kv": 0.004639757996278909
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -8940,7 +9149,10 @@
     ],
     "P_depth": 0.856
    },
-   "promise": null
+   "promise": 0.856,
+   "promise_rank": 3,
+   "soft_rank": 3,
+   "rank": 19
   },
   {
    "warnings": [],
@@ -9156,6 +9368,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.15 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.147,
+   "P_width": 1.0,
+   "soft_score": 0.147,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.9956,
@@ -9559,6 +9775,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0008,
@@ -9932,6 +10152,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.9662,
@@ -10323,6 +10547,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.756,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.9182,
@@ -10636,6 +10864,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.13 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.116,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.887,
@@ -10840,6 +11072,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -10933,8 +11169,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 0 m downstream, backwater reaches about 15000 m (slope 0.00001)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.018,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0004,
     "P_velocity": 0.0,
@@ -10950,22 +11190,22 @@
      0.31846077948374896
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.05625583654541159,
+     "S": 0.0918238705015415,
+     "Q": 0.0941971159226377,
+     "n": 0.4660260833040438,
+     "kh": 0.0033530321978463714,
+     "kv": 0.28834406152851894
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.056724608379736384,
+     "S": 0.09258902567215324,
+     "Q": 0.09498204700767303,
+     "n": 0.46990941195630354,
+     "kh": 0.003380972535248798,
+     "kv": 0.29074679132403575
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -11139,6 +11379,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -11199,6 +11443,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -11392,8 +11640,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 0 m downstream, backwater reaches about 15000 m (slope 0.00009)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0,
@@ -11409,22 +11661,22 @@
      0.34939703382544124
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.19710925345805613,
+     "S": 0.010161306973398215,
+     "Q": 0.10143555766090231,
+     "n": 0.09358006776163554,
+     "kh": 0.5886978797151882,
+     "kv": 0.00901593443081963
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.19043020091034424,
+     "S": 0.009816990803365132,
+     "Q": 0.09799841096211583,
+     "n": 0.09040910455705212,
+     "kh": 0.5687498356514882,
+     "kv": 0.008710429241318299
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -11745,8 +11997,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: dam 11772 m downstream, backwater reaches about 15000 m (slope 0.00005)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0002,
     "P_velocity": 0.0,
@@ -11762,22 +12018,22 @@
      0.5455222490995021
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.2775093023090029,
+     "S": 0.03906144858774715,
+     "Q": 0.04747575876423802,
+     "n": 0.25118687444117915,
+     "kh": 0.1409581160045746,
+     "kv": 0.24380849989325823
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.22917961298488215,
+     "S": 0.03225869401668104,
+     "Q": 0.039207608282753825,
+     "n": 0.20744137292814654,
+     "kh": 0.11640952647070421,
+     "kv": 0.20134798070928986
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -12097,6 +12353,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0084,
@@ -12455,6 +12715,10 @@
    "class": "not_assessed",
    "reason": "No flow data (no usable SMHI station)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -12515,6 +12779,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -12575,6 +12843,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -12635,6 +12907,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -12695,6 +12971,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -12897,8 +13177,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 0 m downstream, backwater reaches about 1611 m (slope 0.00621)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0,
@@ -12914,22 +13198,22 @@
      0.505389931296536
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06718103126640139,
+     "S": 0.03819162736283182,
+     "Q": 0.019272158489717587,
+     "n": 0.16373262462531468,
+     "kh": 0.7049467376573314,
+     "kv": 0.006675820598403098
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06738262571285862,
+     "S": 0.03830623143830336,
+     "Q": 0.019329989696674866,
+     "n": 0.164223947655136,
+     "kh": 0.7070621167261093,
+     "kv": 0.006695853163143674
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -13103,6 +13387,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -13315,16 +13603,20 @@
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 0.87; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data; no local depth data (Manning gives a mean depth of 1.4 m at Q95 across the full width)",
+   "reason": "Needs head data: no tailrace depth estimate; P(velocity) = 0.87; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
+    "parameter": "head",
+    "measurement": "Ask the plant owner for head and design flow (desk task), so a tailrace depth can be estimated",
+    "why": "No head, so no tailrace depth estimate: the cheapest step is to get head and design flow.",
     "then": {
      "parameter": "B",
-     "measurement": "Echo sounder or ADCP survey of the bed profile (depth/width)"
+     "measurement": "Width bank to bank (satellite image or survey): the tailrace depth scales as 1/B"
     }
    },
+   "tier": "needs_data",
+   "P_best": null,
+   "P_width": 0.0,
+   "soft_score": null,
    "mc": {
     "P_depth": 0.002,
     "P_velocity": 0.8662,
@@ -13466,7 +13758,8 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 6
+   "soft_rank": 16,
+   "rank": 8
   },
   {
    "warnings": [],
@@ -13519,6 +13812,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -13731,6 +14028,10 @@
    "class": "unsuitable",
    "reason": "P(velocity) = 0.00",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": 0.91,
+   "soft_score": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0,
@@ -13746,22 +14047,22 @@
      0.8238203815057363
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.16000171789118123,
+     "S": 0.038476505543402595,
+     "Q": 0.032123958740059265,
+     "n": 0.1505446635458902,
+     "kh": 0.6151619099828619,
+     "kv": 0.003691244296604847
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.15803955966305466,
+     "S": 0.038004654409948574,
+     "Q": 0.03173001115754222,
+     "n": 0.14869848055379248,
+     "kh": 0.6076179597102539,
+     "kv": 0.00364597724907518
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -14094,8 +14395,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 318 m downstream, backwater reaches about 15000 m (slope 0.00015)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.091,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0,
@@ -14111,22 +14416,22 @@
      0.867053272696287
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06779703451046759,
+     "S": 0.024307634319622174,
+     "Q": 0.09819153210509793,
+     "n": 0.12788979442102502,
+     "kh": 0.6771806502001527,
+     "kv": 0.004633354443634566
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06523904796169655,
+     "S": 0.02339050568603218,
+     "Q": 0.09448675917304174,
+     "n": 0.12306450410831132,
+     "kh": 0.6516305799528682,
+     "kv": 0.004458537677265886
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -14251,6 +14556,7 @@
   },
   {
    "warnings": [
+    "SWORD shows a dam 11330 m downstream, backwater reaches about 10867 m (slope 0.00092) – too far/steep to impound the 1 km zone, check on the satellite image.",
     "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more."
    ],
    "id": "h594",
@@ -14260,7 +14566,7 @@
    "lon": 16.35921,
    "capacity_mw": 85.0,
    "type": "HDAM",
-   "impounded_downstream": true,
+   "impounded_downstream": false,
    "Q50": 435.0,
    "Q95": 187.0,
    "B": 197.8,
@@ -14450,10 +14756,14 @@
    "S_range": null,
    "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 2,
+   "removed_at_step": 3,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.7204,
@@ -14608,7 +14918,9 @@
    "promise": null
   },
   {
-   "warnings": [],
+   "warnings": [
+    "SWORD shows a dam 7212 m downstream, backwater reaches about 4331 m (slope 0.00231) – too far/steep to impound the 1 km zone, check on the satellite image."
+   ],
    "id": "h617",
    "name": "Hällby",
    "river": "Ångermanälven",
@@ -14616,7 +14928,7 @@
    "lon": 17.18357,
    "capacity_mw": 84.0,
    "type": "HDAM",
-   "impounded_downstream": true,
+   "impounded_downstream": false,
    "Q50": 163.2,
    "Q95": 46.1,
    "B": 99.2,
@@ -14811,10 +15123,14 @@
    "S_range": null,
    "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 2,
+   "removed_at_step": 3,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.001,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.9408,
@@ -14970,6 +15286,7 @@
   },
   {
    "warnings": [
+    "SWORD shows a dam 3312 m downstream, backwater reaches about 2183 m (slope 0.00458) – too far/steep to impound the 1 km zone, check on the satellite image.",
     "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more."
    ],
    "id": "h628",
@@ -14979,7 +15296,7 @@
    "lon": 16.57695,
    "capacity_mw": 80.0,
    "type": "HDAM",
-   "impounded_downstream": true,
+   "impounded_downstream": false,
    "Q50": 440.2,
    "Q95": 189.2,
    "B": 120.5,
@@ -15173,10 +15490,22 @@
    "S_range": null,
    "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 2,
-   "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
-   "next_measurement": null,
+   "removed_at_step": null,
+   "class": "uncertain",
+   "reason": "Promising: the best estimate says it can be deep and fast enough; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.73 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.73",
+   "next_measurement": {
+    "parameter": "kh",
+    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
+    "why": "Depth looks possible and velocity is secure: only a bed profile can show a 5 m deep zone.",
+    "then": {
+     "parameter": "B",
+     "measurement": "Width bank to bank (satellite image or survey): the tailrace depth scales as 1/B"
+    }
+   },
+   "tier": "promising",
+   "P_best": 0.734,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -15192,22 +15521,22 @@
      3.891994149062432
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.1865683653629109,
+     "S": 0.0290927999980173,
+     "Q": 0.025595235527434444,
+     "n": 0.14458295782219563,
+     "kh": 0.6089415578671885,
+     "kv": 0.005219083422253194
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.18921888758955338,
+     "S": 0.02950611290280699,
+     "Q": 0.025958859556243673,
+     "n": 0.14663700563762244,
+     "kh": 0.6175926125661656,
+     "kv": 0.0052932294147234335
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -15328,7 +15657,10 @@
     ],
     "P_depth": 0.734
    },
-   "promise": null
+   "promise": 0.734,
+   "promise_rank": 5,
+   "soft_rank": 12,
+   "rank": 13
   },
   {
    "warnings": [],
@@ -15381,6 +15713,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -15392,6 +15728,7 @@
   },
   {
    "warnings": [
+    "SWORD shows a dam 12889 m downstream, backwater reaches about 1500 m (slope 0.00748) – too far/steep to impound the 1 km zone, check on the satellite image.",
     "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website."
    ],
    "id": "h641",
@@ -15401,7 +15738,7 @@
    "lon": 16.1626,
    "capacity_mw": 78.0,
    "type": "HDAM",
-   "impounded_downstream": true,
+   "impounded_downstream": false,
    "Q50": 389.7,
    "Q95": 167.5,
    "B": 153.7,
@@ -15579,10 +15916,22 @@
    "S_range": null,
    "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 2,
-   "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
-   "next_measurement": null,
+   "removed_at_step": null,
+   "class": "uncertain",
+   "reason": "Open: possible but not likely on the open-data estimates; P(velocity) = 1.00; P(depth) = 0.00 (Manning) / 0.33 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.33",
+   "next_measurement": {
+    "parameter": "B",
+    "measurement": "Width bank to bank (satellite image or survey): the tailrace depth scales as 1/B",
+    "why": "Depth is possible but not likely; confirm width (it scales the tailrace depth as 1/B) before surveying.",
+    "then": {
+     "parameter": "kh",
+     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?"
+    }
+   },
+   "tier": "open",
+   "P_best": 0.325,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -15598,22 +15947,22 @@
      3.9102089430173694
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.15716028304994287,
+     "S": 0.024632526699695723,
+     "Q": 0.03450604430429699,
+     "n": 0.1605728274081706,
+     "kh": 0.6184978307875507,
+     "kv": 0.004630487750343108
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.1544297932285591,
+     "S": 0.024204563208391056,
+     "Q": 0.033906539130848304,
+     "n": 0.15778304832200357,
+     "kh": 0.6077521003858265,
+     "kv": 0.004550038037317736
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -15734,7 +16083,10 @@
     ],
     "P_depth": 0.325
    },
-   "promise": null
+   "promise": 0.325,
+   "promise_rank": 11,
+   "soft_rank": 13,
+   "rank": 14
   },
   {
    "warnings": [],
@@ -15787,6 +16139,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -15847,6 +16203,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -15857,7 +16217,9 @@
    "promise": null
   },
   {
-   "warnings": [],
+   "warnings": [
+    "SWORD shows a dam 10148 m downstream, backwater reaches about 1753 m (slope 0.00570) – too far/steep to impound the 1 km zone, check on the satellite image."
+   ],
    "id": "h697",
    "name": "Hallby Gulsele",
    "river": "Ångermanälven",
@@ -15865,7 +16227,7 @@
    "lon": 17.10607,
    "capacity_mw": 68.0,
    "type": "HDAM",
-   "impounded_downstream": true,
+   "impounded_downstream": false,
    "Q50": 165.4,
    "Q95": 46.7,
    "B": 87.7,
@@ -16055,10 +16417,14 @@
    "S_range": null,
    "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 2,
+   "removed_at_step": 3,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -16074,22 +16440,22 @@
      3.1292658885205693
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.07388581175708668,
+     "S": 0.05262679378639701,
+     "Q": 0.037339939307486705,
+     "n": 0.15255232795066115,
+     "kh": 0.6807317014055729,
+     "kv": 0.0028634257927955134
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.07531294763714817,
+     "S": 0.05364330269222169,
+     "Q": 0.03806117611706837,
+     "n": 0.15549894105035975,
+     "kh": 0.6938803237549513,
+     "kv": 0.0029187340798889423
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -16217,21 +16583,21 @@
    "id": "h706",
    "name": "Boden",
    "river": "Luleälven",
-   "lat": 65.80488,
-   "lon": 21.6702,
+   "lat": 65.80499,
+   "lon": 21.6701,
    "capacity_mw": 65.3668724132495,
    "type": "HDAM",
    "impounded_downstream": false,
    "Q50": 542.0,
    "Q95": 271.0,
-   "B": 96.7,
+   "B": 86.2,
    "S": 0.0008417630574462994,
    "comment": "JRC coordinate moved to the SWORD outlet; check on aerial imagery",
    "jrc_id": "H706",
    "relevance": "A",
    "relevance_reason": "Free-flowing reach downstream and large flow (Q50 ≈ 542 m³/s)",
    "depth_data": "",
-   "depth_basis": "P(depth) = 0.18 (Manning) / 0.19 (tailrace) – tailrace estimate decides",
+   "depth_basis": "P(depth) = 0.26 (Manning) / 0.34 (tailrace) – tailrace estimate decides",
    "flow_source": "SMHI BODENS KRV (2131) × 1.00",
    "flow_level": "station at the plant",
    "S_source": "MERIT DEM (SWORD)",
@@ -16243,207 +16609,84 @@
    "jrc_lat": "65.8173745",
    "jrc_lon": "21.682987",
    "sword_status": "ok",
-   "outlet_source": "SWORD (below own dam)",
+   "outlet_source": "release point set on the website, 0 m along the river from the SWORD outlet and shifted 13 m",
    "sword_unreliable": "0",
    "sword_type": "1",
    "reservoir_flag": "",
-   "B_rel": 0.2,
+   "B_rel": null,
    "B_sword": 84.0,
-   "B_source": "SWORD + 28 bank positions found automatically in OpenStreetMap (median over the reach) – channels from the OpenStreetMap water edge; not checked by hand",
+   "B_source": "SWORD + 1 bank position set on the website (median over the reach)",
    "manual_widths": [
     [
-     0,
-     36.9,
-     63.6
-    ],
-    [
-     30,
-     38.7,
-     61.9
-    ],
-    [
-     60,
-     40.4,
-     60.2
-    ],
-    [
-     90,
-     42.1,
-     58.7
-    ],
-    [
-     120,
-     42.6,
-     58.1
-    ],
-    [
-     150,
-     42.7,
-     58.7
-    ],
-    [
-     180,
-     42.7,
-     60.4
-    ],
-    [
-     210,
-     42.8,
-     59.1
-    ],
-    [
-     240,
-     39.0,
-     62.8
-    ],
-    [
-     270,
-     33.0,
-     66.4
-    ],
-    [
-     300,
-     26.8,
-     69.1
-    ],
-    [
-     330,
-     24.6,
-     67.6
-    ],
-    [
-     360,
-     29.1,
-     63.8
-    ],
-    [
-     390,
-     38.7,
-     56.2
-    ],
-    [
-     420,
-     37.1,
-     54.1
-    ],
-    [
-     450,
-     32.8,
-     57.7
-    ],
-    [
-     480,
-     33.0,
-     59.5
-    ],
-    [
-     510,
-     37.4,
-     58.9
-    ],
-    [
-     540,
-     46.0,
-     51.1
-    ],
-    [
-     570,
-     55.4,
-     41.1
-    ],
-    [
-     600,
-     62.3,
-     27.8
-    ],
-    [
-     630,
-     61.1,
-     25.5
-    ],
-    [
-     660,
-     63.8,
-     22.0
-    ],
-    [
-     690,
-     66.6,
-     23.0
-    ],
-    [
-     720,
-     66.8,
-     24.0
-    ],
-    [
-     750,
-     74.6,
-     25.0
-    ],
-    [
-     780,
-     135.3,
-     26.1
-    ],
-    [
-     810,
-     178.6,
-     27.2
+     812,
+     108.6,
+     18.7
     ]
    ],
    "channels": [
     {
-     "B": 96.7,
+     "B": 86.2,
      "share": null
     }
    ],
-   "edited_by": "",
-   "auto_channels": true,
+   "edited_by": "Emanuel9093",
+   "auto_channels": false,
    "zones": [
     {
      "channel": 1,
-     "d": 660,
-     "width": 85.8
+     "d": 400,
+     "width": 79.0
     }
    ],
    "profile": [],
    "S_range": null,
    "mc_basis": "median width over the reach, one slope",
-   "edited_at": "",
-   "removed_at_step": 3,
-   "class": "unsuitable",
-   "reason": "P(depth) = 0.18 (Manning) / 0.19 (tailrace)",
-   "next_measurement": null,
+   "edited_at": "2026-12-05T11:30:31Z",
+   "removed_at_step": null,
+   "class": "uncertain",
+   "reason": "Open: possible but not likely on the open-data estimates; P(velocity) = 1.00; P(depth) = 0.26 (Manning) / 0.34 (tailrace) – tailrace estimate decides; best-case P(suitable) = 0.34",
+   "next_measurement": {
+    "parameter": "B",
+    "measurement": "Width bank to bank (satellite image or survey): the tailrace depth scales as 1/B",
+    "why": "Depth is possible but not likely; confirm width (it scales the tailrace depth as 1/B) before surveying.",
+    "then": {
+     "parameter": "kh",
+     "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?"
+    }
+   },
+   "tier": "open",
+   "P_best": 0.34,
+   "P_width": 0.03,
+   "soft_score": 0.01,
    "mc": {
-    "P_depth": 0.181,
-    "P_velocity": 0.9978,
-    "P_suitable": 0.1798,
-    "h95_nominal": 2.203584364437189,
-    "v50_nominal": 1.662877878713061,
+    "P_depth": 0.2608,
+    "P_velocity": 1.0,
+    "P_suitable": 0.2608,
+    "h95_nominal": 2.3693855927333267,
+    "v50_nominal": 1.7317470855810633,
     "h95_p05_p95": [
-     2.22587185267537,
-     5.92018103305404
+     2.391285707211922,
+     6.3715005373578695
     ],
     "v50_p05_p95": [
-     1.507437693393436,
-     2.667603613533042
+     1.5690793959407388,
+     2.7782352499778415
     ],
     "sensitivity": {
-     "B": 0.08553973580947884,
-     "S": 0.045604642576998436,
-     "Q": 0.024589264922044305,
-     "n": 0.2036018947135455,
-     "kh": 0.6332322062131485,
-     "kv": 0.007432255764784452
+     "B": 0.0750740403684396,
+     "S": 0.04335372621633989,
+     "Q": 0.019787058322242614,
+     "n": 0.17737599882166658,
+     "kh": 0.6795617020605054,
+     "kv": 0.004847474210805947
     },
     "sensitivity_raw": {
-     "B": 0.047385007970328734,
-     "S": 0.025262836406324297,
-     "Q": 0.013621301296870269,
-     "n": 0.11278591536994562,
-     "kh": 0.35078098914532646,
-     "kv": 0.004117121654855608
+     "B": 0.0473783629458476,
+     "S": 0.02736003771279844,
+     "Q": 0.012487384803335718,
+     "n": 0.111939951663878,
+     "kh": 0.42886356996786446,
+     "kv": 0.0030591851910870306
     },
     "sensitivity_target": "both criteria"
    },
@@ -16559,14 +16802,17 @@
     "head_source": "Power Technology plant profile (gross head 13 m)",
     "Q_design": 570.0,
     "Q_capped": false,
-    "h_nominal": 3.93,
+    "h_nominal": 4.4,
     "h_p05_p95": [
-     2.79,
-     5.89
+     3.13,
+     6.6
     ],
-    "P_depth": 0.191
+    "P_depth": 0.34
    },
-   "promise": null
+   "promise": 0.34,
+   "promise_rank": 9,
+   "soft_rank": 9,
+   "rank": 1
   },
   {
    "warnings": [
@@ -16647,8 +16893,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 0 m downstream, backwater reaches about 15000 m (slope 0.00009)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.1498,
     "P_velocity": 0.0,
@@ -16664,22 +16914,22 @@
      0.9114513254853075
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.12572095979805645,
+     "S": 0.06575877944205684,
+     "Q": 0.0796644393175245,
+     "n": 0.25560832399377365,
+     "kh": 0.19765240583862104,
+     "kv": 0.2755950916099675
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.09914019091290513,
+     "S": 0.05185561706303423,
+     "Q": 0.06282124902319607,
+     "n": 0.20156589704990613,
+     "kh": 0.1558634079847267,
+     "kv": 0.21732692814912907
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -16853,6 +17103,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -17030,6 +17284,10 @@
    "class": "unsuitable",
    "reason": "P(velocity) = 0.00",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": 0.0,
+   "soft_score": null,
    "mc": {
     "P_depth": 0.0458,
     "P_velocity": 0.001,
@@ -17223,6 +17481,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -17283,6 +17545,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -17343,6 +17609,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -17555,16 +17825,20 @@
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 0.95; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data; no local depth data (Manning gives a mean depth of 0.9 m at Q95 across the full width)",
+   "reason": "Needs head data: no tailrace depth estimate; P(velocity) = 0.95; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
+    "parameter": "head",
+    "measurement": "Ask the plant owner for head and design flow (desk task), so a tailrace depth can be estimated",
+    "why": "No head, so no tailrace depth estimate: the cheapest step is to get head and design flow.",
     "then": {
      "parameter": "kv",
      "measurement": "ADCP survey of the velocity field in the deepest channel"
     }
    },
+   "tier": "needs_data",
+   "P_best": null,
+   "P_width": 0.591,
+   "soft_score": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.954,
@@ -17706,7 +17980,8 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 7
+   "soft_rank": 15,
+   "rank": 9
   },
   {
    "warnings": [
@@ -17944,6 +18219,10 @@
    "class": "unsuitable",
    "reason": "P(velocity) = 0.00",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": 0.0,
+   "soft_score": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.002,
@@ -18298,16 +18577,20 @@
    "edited_at": "",
    "removed_at_step": null,
    "class": "uncertain",
-   "reason": "P(velocity) = 0.36; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data; no local depth data (Manning gives a mean depth of 0.0 m at Q95 across the full width)",
+   "reason": "Needs head data: no tailrace depth estimate; P(velocity) = 0.36; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
    "next_measurement": {
-    "parameter": "kh",
-    "measurement": "Echo sounder/multibeam: is there a 10 × 20 m zone deeper than the mean depth?",
-    "why": "The depth criterion cannot be assessed without a bed profile.",
+    "parameter": "n",
+    "measurement": "ADCP survey of the velocity field (local velocity)",
+    "why": "Velocity is the borderline criterion (P = 0.36); n carries the largest share of its uncertainty.",
     "then": {
-     "parameter": "n",
-     "measurement": "ADCP survey of the velocity field (local velocity)"
+     "parameter": "head",
+     "measurement": "Ask the plant owner for head and design flow (desk task), so a tailrace depth can be estimated"
     }
    },
+   "tier": "needs_data",
+   "P_best": null,
+   "P_width": 0.604,
+   "soft_score": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.3618,
@@ -18449,7 +18732,8 @@
    },
    "tailrace": null,
    "promise": null,
-   "rank": 8
+   "soft_rank": 14,
+   "rank": 12
   },
   {
    "warnings": [],
@@ -18502,6 +18786,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -18562,6 +18850,10 @@
    "class": "not_assessed",
    "reason": "Type HPHS, 56 MW outside the selection",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -18628,8 +18920,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: dam 6503 m downstream, backwater reaches about 15000 m (slope 0.00002)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0958,
     "P_velocity": 0.0,
@@ -18645,22 +18941,22 @@
      0.5169935082894767
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.0663401311496001,
+     "S": 0.09798299341713858,
+     "Q": 0.04268327097166422,
+     "n": 0.48336752056489113,
+     "kh": 0.0038361407000017255,
+     "kv": 0.3057899431967042
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06630810393374818,
+     "S": 0.09793568988569225,
+     "Q": 0.04266266464621706,
+     "n": 0.48313416383724117,
+     "kh": 0.003834288715326563,
+     "kv": 0.3056423161066398
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -19005,6 +19301,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.9984,
@@ -19333,6 +19633,10 @@
    "class": "unsuitable",
    "reason": "P(velocity) = 0.00",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": 0.0,
+   "soft_score": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0044,
@@ -19526,6 +19830,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -19720,8 +20028,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: dam 4592 m downstream, backwater reaches about 15000 m (slope 0.00001)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0,
@@ -19737,22 +20049,22 @@
      0.24721317314980137
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.0766676086404321,
+     "S": 0.10448105658067951,
+     "Q": 0.039049865057177564,
+     "n": 0.46839881565004804,
+     "kh": 0.007327292508166247,
+     "kv": 0.3040753615634965
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.07777330004813804,
+     "S": 0.10598787032611792,
+     "Q": 0.039613037706376746,
+     "n": 0.4751540093365089,
+     "kh": 0.007432965875468263,
+     "kv": 0.3084607013508983
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -20080,8 +20392,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: dam 3545 m downstream, backwater reaches about 5347 m (slope 0.00187)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.5608,
@@ -20440,6 +20756,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.04 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.017,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0004,
     "P_velocity": 0.4052,
@@ -20721,6 +21041,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0046,
@@ -20925,6 +21249,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -21094,6 +21422,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.01 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.01,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.8948,
@@ -21248,7 +21580,9 @@
    "promise": null
   },
   {
-   "warnings": [],
+   "warnings": [
+    "SWORD shows a dam 7408 m downstream, backwater reaches about 2920 m (slope 0.00342) – too far/steep to impound the 1 km zone, check on the satellite image."
+   ],
    "id": "h972",
    "name": "Batfors",
    "river": "Skellefteälven",
@@ -21256,7 +21590,7 @@
    "lon": 20.22187,
    "capacity_mw": 42.0,
    "type": "HDAM",
-   "impounded_downstream": true,
+   "impounded_downstream": false,
    "Q50": 146.0,
    "Q95": 60.7,
    "B": 252.8,
@@ -21506,10 +21840,22 @@
    "S_range": null,
    "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 2,
-   "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
-   "next_measurement": null,
+   "removed_at_step": null,
+   "class": "uncertain",
+   "reason": "Needs head data: no tailrace depth estimate; P(velocity) = 0.44; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
+   "next_measurement": {
+    "parameter": "n",
+    "measurement": "ADCP survey of the velocity field (local velocity)",
+    "why": "Velocity is the borderline criterion (P = 0.44); n carries the largest share of its uncertainty.",
+    "then": {
+     "parameter": "head",
+     "measurement": "Ask the plant owner for head and design flow (desk task), so a tailrace depth can be estimated"
+    }
+   },
+   "tier": "needs_data",
+   "P_best": null,
+   "P_width": 0.0,
+   "soft_score": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.4414,
@@ -21650,7 +21996,9 @@
     "source": "approximation (lognormal through Q50 and Q95)"
    },
    "tailrace": null,
-   "promise": null
+   "promise": null,
+   "soft_rank": 17,
+   "rank": 11
   },
   {
    "warnings": [],
@@ -21703,6 +22051,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -21861,6 +22213,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0426,
@@ -22065,6 +22421,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -22235,6 +22595,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.424,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.312,
@@ -22609,8 +22973,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 1234 m downstream, backwater reaches about 2779 m (slope 0.00360)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.867,
@@ -23016,8 +23384,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 890 m downstream, backwater reaches about 1500 m (slope 0.01455)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.9998,
@@ -23397,8 +23769,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: dam 1376 m downstream, backwater reaches about 2352 m (slope 0.00425)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.115,
+   "P_width": 1.0,
+   "soft_score": 0.115,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -23414,22 +23790,22 @@
      3.597280265862459
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.07051286724753747,
+     "S": 0.037861438117119804,
+     "Q": 0.016092615749876263,
+     "n": 0.16789677699171301,
+     "kh": 0.7031093663770536,
+     "kv": 0.004526935516699838
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.07040151855347782,
+     "S": 0.037801650140057944,
+     "Q": 0.01606720348375096,
+     "n": 0.16763164684476803,
+     "kh": 0.7019990681749914,
+     "kv": 0.004519786915635195
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -23750,6 +24126,10 @@
    "class": "unsuitable",
    "reason": "P(velocity) = 0.00",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.6812,
     "P_velocity": 0.0,
@@ -23765,22 +24145,22 @@
      0.42574272714797967
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.056069310189395594,
+     "S": 0.10630588886345994,
+     "Q": 0.038405612809879766,
+     "n": 0.48406341797820435,
+     "kh": 0.006149569162933671,
+     "kv": 0.30900620099612663
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.05659543435717655,
+     "S": 0.10730340599216329,
+     "Q": 0.03876599036775344,
+     "n": 0.48860560802970876,
+     "kh": 0.006207273403401959,
+     "kv": 0.31190574853450515
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -23954,6 +24334,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -24014,6 +24398,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -24074,6 +24462,10 @@
    "class": "not_assessed",
    "reason": "Type HPHS, 36 MW outside the selection",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -24253,6 +24645,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0372,
@@ -24570,8 +24966,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 0 m downstream, backwater reaches about 5724 m (slope 0.00175)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0242,
@@ -24922,8 +25322,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: dam 10909 m downstream, backwater reaches about 15000 m (slope 0.00015)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.006,
     "P_velocity": 0.0014,
@@ -25285,6 +25689,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.01 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.004,
+   "P_width": 1.0,
+   "soft_score": 0.004,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.5384,
@@ -25440,6 +25848,7 @@
   },
   {
    "warnings": [
+    "SWORD shows a dam 14577 m downstream, backwater reaches about 4828 m (slope 0.00207) – too far/steep to impound the 1 km zone, check on the satellite image.",
     "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website."
    ],
    "id": "h1116",
@@ -25449,7 +25858,7 @@
    "lon": 15.52204,
    "capacity_mw": 32.0,
    "type": "HROR",
-   "impounded_downstream": true,
+   "impounded_downstream": false,
    "Q50": 128.9,
    "Q95": 49.0,
    "B": 105.2,
@@ -25648,10 +26057,14 @@
    "S_range": null,
    "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 2,
+   "removed_at_step": 3,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.022,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.718,
@@ -26012,8 +26425,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: dam 4176 m downstream, backwater reaches about 6912 m (slope 0.00145)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0,
@@ -26029,22 +26446,22 @@
      0.949310379318631
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.04639166844311598,
+     "S": 0.04053543738006674,
+     "Q": 0.04443721583123617,
+     "n": 0.1553074694918621,
+     "kh": 0.7088426517099116,
+     "kv": 0.004485557143807529
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.04667490190146081,
+     "S": 0.04078291699224655,
+     "Q": 0.0447085168372461,
+     "n": 0.15625566284569462,
+     "kh": 0.7131703243805397,
+     "kv": 0.004512942661618809
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -26218,6 +26635,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -26229,6 +26650,7 @@
   },
   {
    "warnings": [
+    "SWORD shows a dam 9102 m downstream, backwater reaches about 2592 m (slope 0.00386) – too far/steep to impound the 1 km zone, check on the satellite image.",
     "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more."
    ],
    "id": "h1198",
@@ -26238,7 +26660,7 @@
    "lon": 15.69585,
    "capacity_mw": 30.0,
    "type": "HROR",
-   "impounded_downstream": true,
+   "impounded_downstream": false,
    "Q50": 107.0,
    "Q95": 40.5,
    "B": 113.1,
@@ -26443,10 +26865,22 @@
    "S_range": null,
    "mc_basis": "median width over the reach, one slope",
    "edited_at": "",
-   "removed_at_step": 2,
-   "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
-   "next_measurement": null,
+   "removed_at_step": null,
+   "class": "uncertain",
+   "reason": "Needs head data: no tailrace depth estimate; P(velocity) = 0.86; P(depth) = 0.00 (Manning); no head, so no tailrace estimate – needs head data",
+   "next_measurement": {
+    "parameter": "head",
+    "measurement": "Ask the plant owner for head and design flow (desk task), so a tailrace depth can be estimated",
+    "why": "No head, so no tailrace depth estimate: the cheapest step is to get head and design flow.",
+    "then": {
+     "parameter": "n",
+     "measurement": "ADCP survey of the velocity field (local velocity)"
+    }
+   },
+   "tier": "needs_data",
+   "P_best": null,
+   "P_width": 0.0,
+   "soft_score": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.8598,
@@ -26587,7 +27021,9 @@
     "source": "approximation (lognormal through Q50 and Q95)"
    },
    "tailrace": null,
-   "promise": null
+   "promise": null,
+   "soft_rank": 19,
+   "rank": 15
   },
   {
    "warnings": [],
@@ -26640,6 +27076,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -26754,6 +27194,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0,
@@ -26769,22 +27213,22 @@
      0.5885521648076435
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.17611440515506033,
+     "S": 0.028437020172858127,
+     "Q": 0.02698599410774002,
+     "n": 0.14336800948931908,
+     "kh": 0.6194212287980524,
+     "kv": 0.0056733422769699796
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.17595081921689362,
+     "S": 0.028410606111955235,
+     "Q": 0.02696092784947688,
+     "n": 0.14323484042620493,
+     "kh": 0.6188458720988427,
+     "kv": 0.005668072526218462
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -27107,6 +27551,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0,
@@ -27122,22 +27570,22 @@
      0.9138733985466421
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.07403482685462405,
+     "S": 0.026614513262979037,
+     "Q": 0.03949151653053291,
+     "n": 0.12184660640944829,
+     "kh": 0.7305094392808614,
+     "kv": 0.007503097661554291
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.07207339869509108,
+     "S": 0.025909406518165864,
+     "Q": 0.03844525525220575,
+     "n": 0.11861848560321862,
+     "kh": 0.7111558209111761,
+     "kv": 0.0073043157144309905
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -27411,8 +27859,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 0 m downstream, backwater reaches about 3501 m (slope 0.00286)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0046,
@@ -27617,6 +28069,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -27677,6 +28133,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -27883,8 +28343,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: dam 7240 m downstream, backwater reaches about 15000 m (slope 0.00026)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": 0.0,
+   "soft_score": null,
    "mc": {
     "P_depth": 0.1332,
     "P_velocity": 0.1692,
@@ -28211,6 +28675,10 @@
    "class": "unsuitable",
    "reason": "P(velocity) = 0.00",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": 0.692,
+   "soft_score": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0,
@@ -28226,22 +28694,22 @@
      0.7367316354876338
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06787383741092552,
+     "S": 0.03599310240875628,
+     "Q": 0.04028527804156309,
+     "n": 0.14949692423993724,
+     "kh": 0.7028259233375685,
+     "kv": 0.003524934561249261
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06748929420016471,
+     "S": 0.03578918137388522,
+     "Q": 0.04005703943364844,
+     "n": 0.14864994063861167,
+     "kh": 0.6988440218056146,
+     "kv": 0.003504963837541714
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -28563,6 +29031,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0,
@@ -28578,22 +29050,22 @@
      0.7416488003490267
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.057728032041302786,
+     "S": 0.03054842639480031,
+     "Q": 0.030203155861338617,
+     "n": 0.16911398762986413,
+     "kh": 0.707730939497459,
+     "kv": 0.004675458575235127
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.05723015008347014,
+     "S": 0.030284958027625285,
+     "Q": 0.029942665319027926,
+     "n": 0.1676554448685623,
+     "kh": 0.7016270337636965,
+     "kv": 0.00463513455262618
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -28889,8 +29361,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 0 m downstream, backwater reaches about 15000 m (slope 0.00001)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.636,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.9996,
     "P_velocity": 0.0,
@@ -28906,22 +29382,22 @@
      0.6142969156870267
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.025756251485849486,
+     "S": 0.1062644088668012,
+     "Q": 0.03423949375436142,
+     "n": 0.5477755680567618,
+     "kh": 0.003998300312447557,
+     "kv": 0.2819659775237785
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.026250575676369618,
+     "S": 0.10830387753416694,
+     "Q": 0.03489663169398912,
+     "n": 0.5582886939444761,
+     "kh": 0.004075037277315791,
+     "kv": 0.2873775803600933
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -29202,6 +29678,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.01 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.001,
+   "P_width": 0.154,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.2016,
@@ -29357,6 +29837,7 @@
   },
   {
    "warnings": [
+    "Impoundment rests on a SWORD outlet that is only the nearest point to the JRC coordinate – if the real outlet is further down, move the release point and the test is redone.",
     "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
     "SWORD classes this reach as a lake on the river – deep but probably slow."
    ],
@@ -29413,8 +29894,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 207 m downstream, backwater reaches about 15000 m (slope 0.00028)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": 0.0,
+   "soft_score": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0,
@@ -29430,22 +29915,22 @@
      0.24288540020715085
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.15175708899925838,
+     "S": 0.032741806413664656,
+     "Q": 0.09004386067922594,
+     "n": 0.1206760187466569,
+     "kh": 0.6006883829488906,
+     "kv": 0.004092842212303624
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.14743856983501902,
+     "S": 0.03181007980107843,
+     "Q": 0.08748150171115668,
+     "n": 0.11724196697973027,
+     "kh": 0.5835947215548359,
+     "kv": 0.003976373073058818
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -29770,8 +30255,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 0 m downstream, backwater reaches about 1500 m (slope 0.01274)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 1.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 1.0,
@@ -29787,22 +30276,22 @@
      3.0598350147821956
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.07235995135151006,
+     "S": 0.029301365431616575,
+     "Q": 0.01235140577244889,
+     "n": 0.16599575372620878,
+     "kh": 0.7167902896821597,
+     "kv": 0.003201234036055877
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.0721505270336528,
+     "S": 0.02921656136039777,
+     "Q": 0.012315658308829023,
+     "n": 0.16551532847934206,
+     "kh": 0.714715753773005,
+     "kv": 0.0031919690180206143
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -30143,8 +30632,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 0 m downstream, backwater reaches about 15000 m (slope 0.00008)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0,
@@ -30160,22 +30653,22 @@
      0.568969631185519
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.07269907117184884,
+     "S": 0.011046949478674819,
+     "Q": 0.11294090170575398,
+     "n": 0.055498180358438044,
+     "kh": 0.7243367098445793,
+     "kv": 0.023478187440704977
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06348909872776691,
+     "S": 0.009647452914966893,
+     "Q": 0.09863284280276007,
+     "n": 0.04846732420637444,
+     "kh": 0.6325732109391243,
+     "kv": 0.02050382400138754
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -30349,6 +30842,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -30409,6 +30906,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -30469,6 +30970,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -30696,8 +31201,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: dam 1640 m downstream, backwater reaches about 15000 m (slope 0.00005)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0834,
     "P_velocity": 0.0,
@@ -30713,22 +31222,22 @@
      0.6982245968448227
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.09466779000214268,
+     "S": 0.08001491620432441,
+     "Q": 0.06071907039869834,
+     "n": 0.398643303049585,
+     "kh": 0.04015513737701222,
+     "kv": 0.3257997829682373
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.08688771977858714,
+     "S": 0.07343906113273707,
+     "Q": 0.05572900322167653,
+     "n": 0.3658816542162732,
+     "kh": 0.03685507313528223,
+     "kv": 0.29902462332571617
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -30902,6 +31411,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -31112,8 +31625,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: dam 12795 m downstream, backwater reaches about 13414 m (slope 0.00075)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.778,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.1628,
@@ -31318,6 +31835,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -31439,8 +31960,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 0 m downstream, backwater reaches about 15000 m (slope 0.00005)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0618,
     "P_velocity": 0.0,
@@ -31456,22 +31981,22 @@
      0.6817939889381341
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.09440785291287752,
+     "S": 0.08686123865066897,
+     "Q": 0.04243029084745107,
+     "n": 0.40647908088957413,
+     "kh": 0.054714853379230204,
+     "kv": 0.3151066833201981
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.08441888132494715,
+     "S": 0.07767074847211708,
+     "Q": 0.03794088708848688,
+     "n": 0.3634709214535049,
+     "kh": 0.048925662131047966,
+     "kv": 0.28176632433801546
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -31596,6 +32121,7 @@
   },
   {
    "warnings": [
+    "Impoundment rests on a SWORD outlet that is only the nearest point to the JRC coordinate – if the real outlet is further down, move the release point and the test is redone.",
     "SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.",
     "SWORD marks this reach as unreliable (type 5/6) – centreline and width can be off by 100 m or more."
    ],
@@ -31652,8 +32178,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 200 m downstream, backwater reaches about 15000 m (slope 0.00011)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0,
@@ -31669,22 +32199,22 @@
      0.18070445614971278
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.3029692225891065,
+     "S": 0.023999563859942126,
+     "Q": 0.012368256633225369,
+     "n": 0.135776132685273,
+     "kh": 0.521980126685349,
+     "kv": 0.00290669754710405
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.29823007681742225,
+     "S": 0.023624154666172747,
+     "Q": 0.012174788231961551,
+     "n": 0.13365227706848073,
+     "kh": 0.5138151392019865,
+     "kv": 0.002861230013233108
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -31858,6 +32388,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -32020,8 +32554,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: lake/reservoir 0 m downstream, backwater reaches about 15000 m (slope 0.00015)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0,
@@ -32037,22 +32575,22 @@
      0.5034374054508456
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.05813870526844075,
+     "S": 0.024264867375434644,
+     "Q": 0.01765858368471515,
+     "n": 0.14009125731989328,
+     "kh": 0.7505213766304767,
+     "kv": 0.00932520972103956
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.056478544601743896,
+     "S": 0.023571979939890405,
+     "Q": 0.017154339809183707,
+     "n": 0.13609092752106575,
+     "kh": 0.729090110432785,
+     "kv": 0.009058926763479915
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -32374,8 +32912,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: dam 1480 m downstream, backwater reaches about 5871 m (slope 0.00170)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.0,
@@ -32391,22 +32933,22 @@
      0.8254040126245985
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06695694664682746,
+     "S": 0.034693243495812376,
+     "Q": 0.03629621923349629,
+     "n": 0.15387738577240498,
+     "kh": 0.7030472205131056,
+     "kv": 0.005128984338353306
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06623042320250276,
+     "S": 0.03431680078117782,
+     "Q": 0.03590238326076928,
+     "n": 0.15220772289329065,
+     "kh": 0.6954187321523049,
+     "kv": 0.005073331750324721
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -32586,8 +33128,12 @@
    "edited_at": "",
    "removed_at_step": 2,
    "class": "unsuitable",
-   "reason": "Reservoir directly downstream (impoundment)",
+   "reason": "Impounded: dam 6503 m downstream, backwater reaches about 15000 m (slope 0.00002)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0964,
     "P_velocity": 0.0,
@@ -32603,22 +33149,22 @@
      0.5225392358178116
     ],
     "sensitivity": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.060050082121488886,
+     "S": 0.11344626722643558,
+     "Q": 0.05368852052893111,
+     "n": 0.4698674063411334,
+     "kh": 0.004177366918077484,
+     "kv": 0.29877035686393355
     },
     "sensitivity_raw": {
-     "B": 0.0,
-     "S": 0.0,
-     "Q": 0.0,
-     "n": 0.0,
-     "kh": 0.0,
-     "kv": 0.0
+     "B": 0.06075167778437729,
+     "S": 0.1147717176878674,
+     "Q": 0.05431579083097311,
+     "n": 0.47535710631780664,
+     "kh": 0.0042261732212243676,
+     "kv": 0.3022610429574393
     },
-    "sensitivity_target": "the velocity criterion"
+    "sensitivity_target": "the margin to the criteria"
    },
    "duration": {
     "exceedance_pct": [
@@ -32939,6 +33485,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.2118,
@@ -33228,6 +33778,10 @@
    "class": "unsuitable",
    "reason": "P(depth) = 0.00 (Manning) / 0.00 (tailrace)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.1,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.7418,
@@ -33432,6 +33986,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -33492,6 +34050,10 @@
    "class": "not_assessed",
    "reason": "No geometry: no SWORD river within 3 km (river < 30 m wide?)",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -33686,6 +34248,10 @@
    "class": "unsuitable",
    "reason": "P(velocity) = 0.16",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": 0.0,
+   "soft_score": null,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.1556,
@@ -33879,6 +34445,10 @@
    "class": "not_assessed",
    "reason": "Type HDAM, 9 MW outside the selection",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -33939,6 +34509,10 @@
    "class": "not_assessed",
    "reason": "Type HDAM, 9 MW outside the selection",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -33999,6 +34573,10 @@
    "class": "not_assessed",
    "reason": "Type HDAM, 8 MW outside the selection",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -34059,6 +34637,10 @@
    "class": "not_assessed",
    "reason": "Type HDAM, 8 MW outside the selection",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -34284,6 +34866,10 @@
    "class": "not_assessed",
    "reason": "Type HDAM, 7 MW outside the selection",
    "next_measurement": null,
+   "tier": null,
+   "P_best": 0.0,
+   "P_width": 0.0,
+   "soft_score": 0.0,
    "mc": {
     "P_depth": 0.0,
     "P_velocity": 0.7848,
@@ -34488,6 +35074,10 @@
    "class": "not_assessed",
    "reason": "Type HDAM, 5 MW outside the selection",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -34548,6 +35138,10 @@
    "class": "not_assessed",
    "reason": "Type HDAM, 5 MW outside the selection",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -34608,6 +35202,10 @@
    "class": "not_assessed",
    "reason": "Type HDAM, 5 MW outside the selection",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -34668,6 +35266,10 @@
    "class": "not_assessed",
    "reason": "Type HDAM, 3 MW outside the selection",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],
@@ -34728,6 +35330,10 @@
    "class": "not_assessed",
    "reason": "Type HDAM, 3 MW outside the selection",
    "next_measurement": null,
+   "tier": null,
+   "P_best": null,
+   "P_width": null,
+   "soft_score": null,
    "mc": null,
    "duration": {
     "exceedance_pct": [],

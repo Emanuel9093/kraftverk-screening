@@ -39,8 +39,11 @@ S_MIN, S_MAX = 1e-5, 0.02    # slope limits for Manning (same as build_sites.py)
 S_REL_DEM_MIN = 0.2          # the ground model holds the water surface at one unknown flow: at least +/- 20 %
 
 PARAMS = ["B", "S", "Q", "n", "kh", "kv"]
+PROMISING_P = 0.5            # step 5: best-case P(suitable) from here on is "promising" (still uncertain)
+VELOCITY_BORDERLINE = 0.6    # step 6: below this P(velocity) the velocity is what to measure first
 NEXT_MEASUREMENT = {
-    "B": "Echo sounder or ADCP survey of the bed profile (depth/width)",
+    "head": "Ask the plant owner for head and design flow (desk task), so a tailrace depth can be estimated",
+    "B": "Width bank to bank (satellite image or survey): the tailrace depth scales as 1/B",
     "S": "Water-surface slope with GNSS (or the SWOT satellite)",
     "Q": "Release data from the power company",
     "n": "ADCP survey of the velocity field (local velocity)",
@@ -49,11 +52,11 @@ NEXT_MEASUREMENT = {
 }
 STEPS = [
     {"nr": 1, "name": "Selection and data", "description": "All 147 Swedish hydropower plants in JRC. Removed: pumped storage, below 10 MW, river missing from SWORD (< 30 m wide) or no flow data."},
-    {"nr": 2, "name": "Downstream impoundment", "description": "SWORD shows a lake/reservoir within 2 km or a dam within 15 km downstream of the outlet: deep but slow, and Manning with terrain slope does not apply."},
+    {"nr": 2, "name": "Downstream impoundment", "description": "The next lake or dam downstream backs the water up over the 1 km zone: deep but slow, and Manning with terrain slope does not apply. It counts if it lies within the backwater length ≈ 10 m / slope (at least 1.5 km, at most 15 km), measured from the release point."},
     {"nr": 3, "name": "Depth criterion", "description": "Removed if P(depth ≥ 5 m) < 0.2. A local bed profile decides where one exists; otherwise the more favourable of two estimates: Manning (mean depth over the width at Q95) and the tailrace depth from the turbine flow (Q_design / (B·v)). Without a head there is no tailrace estimate, and Manning alone does not remove the plant (needs head data)."},
     {"nr": 4, "name": "Velocity criterion", "description": "Removed if P(v(Q50) > 1.3 m/s) < 0.2."},
-    {"nr": 5, "name": "Classification", "description": "P(suitable) > 0.8 suitable, < 0.2 unsuitable, otherwise uncertain. Without local depth data the class is at best uncertain."},
-    {"nr": 6, "name": "Next measurement", "description": "Sensitivity analysis for uncertain sites points out the measurement to make."},
+    {"nr": 5, "name": "Classification", "description": "P(suitable) > 0.8 suitable, < 0.2 unsuitable, otherwise uncertain. Without a bed profile P(suitable) uses the same best-case depth as step 3 (so it can remove a plant that fails jointly) and the class is at best uncertain; uncertain plants are split into promising (≥ 0.5), open, and needs head data."},
+    {"nr": 6, "name": "Next measurement", "description": "For each uncertain plant: head and design flow first where there is no tailrace estimate; a velocity measurement where velocity is borderline (P < 0.6); an echo sounder where depth is promising; a width check where it is only open. The sensitivity analysis gives the follow-up."},
 ]
 
 
@@ -144,7 +147,13 @@ def monte_carlo(site, rng):
     ok = (ok_h & ok_v).astype(float)
 
     # Sensitivity of "passes both"; if the outcome has no spread, the velocity criterion is used.
-    y = ok if ok.var() > 0 else ok_v.astype(float)
+    margin = np.minimum(h95 / c["min_depth_m"], v50 / c["min_velocity_ms"])   # distance to passing both
+    if ok.var() > 0:
+        y, target = ok, "both criteria"
+    elif ok_v.var() > 0:
+        y, target = ok_v.astype(float), "the velocity criterion"
+    else:
+        y, target = margin, "the margin to the criteria"   # every draw gives the same pass/fail
     sens = {p: first_order_index(draws[p], y) for p in PARAMS}
     tot = sum(sens.values())
     n_mid = sum(CONFIG["uncertainty"]["n"]) / 2
@@ -160,8 +169,71 @@ def monte_carlo(site, rng):
         "v50_p05_p95": [float(np.percentile(v50, 5)), float(np.percentile(v50, 95))],
         "sensitivity": {p: (sens[p] / tot if tot > 0 else 0.0) for p in PARAMS},
         "sensitivity_raw": sens,
-        "sensitivity_target": "both criteria" if ok.var() > 0 else "the velocity criterion",
+        "sensitivity_target": target,
     }
+
+
+def impoundment(site, shift_m=0.0):
+    """Does the next lake/dam downstream back the water up over the assessed 1 km zone?
+    A lake or dam at distance d (from the outlet, moved by shift_m if the release point was moved down the
+    river) impounds it if d is within the backwater length ~ pool_head / S (a flat river is backed up far,
+    a steep one hardly at all), kept between always_m (the 1 km zone plus margin) and max_m.
+    Returns (impounded, text)."""
+    c = CONFIG["impoundment"]
+    cands = []
+    for key, what in (("lake_within_m", "lake/reservoir"), ("dam_within_m", "dam")):
+        try:
+            cands.append((float(site.get(key) or "nan") - shift_m, what))
+        except ValueError:
+            pass
+    cands = [(d, w) for d, w in cands if d == d]
+    if not cands:
+        return False, ""
+    d, what = min(cands)
+    S = max(site["S"] or 1e-5, 1e-5)
+    reach = min(max(c["pool_head_m"] / S, c["always_m"]), c["max_m"])
+    txt = f"{what} {max(d, 0):.0f} m downstream, backwater reaches about {reach:.0f} m (slope {S:.5f})"
+    return d <= reach, txt
+
+
+TIER_TEXT = {
+    "promising": "Promising: the best estimate says it can be deep and fast enough",
+    "open": "Open: possible but not likely on the open-data estimates",
+    "needs_data": "Needs head data: no tailrace depth estimate",
+}
+
+
+def choose_next(mc, tier):
+    """Step 6: what to measure next for an uncertain plant, from what is actually uncertain for it."""
+    sens = mc["sensitivity"]
+    pv = mc["P_velocity"]
+
+    def dominant(exclude=()):
+        ranked = sorted((p for p in PARAMS if p not in exclude), key=lambda p: -sens[p])
+        return ranked[0] if ranked and sens[ranked[0]] > 0 else None
+
+    if pv < VELOCITY_BORDERLINE:
+        par = dominant(exclude=("kh",)) or "kv"
+        why = f"Velocity is the borderline criterion (P = {pv:.2f}); {par} carries the largest share of its uncertainty."
+    elif tier == "needs_data":
+        par, why = "head", "No head, so no tailrace depth estimate: the cheapest step is to get head and design flow."
+    elif tier == "promising":
+        par, why = "kh", "Depth looks possible and velocity is secure: only a bed profile can show a 5 m deep zone."
+    else:
+        par, why = "B", "Depth is possible but not likely; confirm width (it scales the tailrace depth as 1/B) before surveying."
+    nxt = {"parameter": par, "measurement": NEXT_MEASUREMENT[par], "why": why}
+    then = "head" if (tier == "needs_data" and par != "head") else (dominant(exclude=(par,)) if par != "head" else dominant())
+    if then:
+        nxt["then"] = {"parameter": then, "measurement": NEXT_MEASUREMENT[then]}
+    return nxt
+
+
+def p_width_ok(B, b_rel, max_width):
+    """P(width <= max_width) when the width is uniform in B * (1 +/- b_rel), the same spread as the Monte Carlo."""
+    lo, hi = B * (1 - b_rel), B * (1 + b_rel)
+    if hi <= lo:
+        return 1.0 if B <= max_width else 0.0
+    return float(min(1.0, max(0.0, (max_width - lo) / (hi - lo))))
 
 
 def classify(p):
@@ -550,6 +622,7 @@ def main():
         # step 3 for every plant: a local bed profile decides if there is one; otherwise the more favourable of
         # Manning (mean depth over the width) and the tailrace estimate, so Manning alone never removes a plant
         p_man = mc["P_depth"] if mc else None
+        tier = None
         if mc is None:
             p_depth_best, depth_basis = None, ""
         elif site["depth_data"]:
@@ -560,6 +633,13 @@ def main():
                            f"{'tailrace' if tr['P_depth'] >= p_man else 'Manning'} estimate decides")
         else:
             p_depth_best, depth_basis = None, f"P(depth) = {p_man:.2f} (Manning); no head, so no tailrace estimate – needs head data"
+        p_best = (p_depth_best * mc["P_velocity"]) if p_depth_best is not None else None
+        imp, imp_txt = impoundment(site, start if (moved or is_auto) else 0.0) if has_data else (False, "")
+        site["impounded_downstream"] = imp
+        if imp_txt and not imp:
+            warnings_imp = "SWORD shows a " + imp_txt + " – too far/steep to impound the 1 km zone, check on the satellite image."
+        else:
+            warnings_imp = ""
 
         if site["type"] not in s1["allowed_types"] or site["capacity_mw"] < s1["min_capacity_mw"]:
             step, k, reason = 1, "not_assessed", f"Type {site['type']}, {site['capacity_mw']:.0f} MW outside the selection"
@@ -567,8 +647,8 @@ def main():
             step, k, reason = 1, "not_assessed", f"No geometry: {site['sword_status']}"
         elif not has_data:
             step, k, reason = 1, "not_assessed", "No flow data (no usable SMHI station)"
-        elif site["impounded_downstream"]:
-            step, k, reason = 2, "unsuitable", "Reservoir directly downstream (impoundment)"
+        elif imp:
+            step, k, reason = 2, "unsuitable", "Impounded: " + imp_txt
         elif p_depth_best is not None and p_depth_best < cut:
             step, k = 3, "unsuitable"
             reason = (f"P(depth) = {mc['P_depth']:.2f} (local bed profile)" if site["depth_data"] else
@@ -576,34 +656,33 @@ def main():
         elif mc["P_velocity"] < cut:
             step, k, reason = 4, "unsuitable", f"P(velocity) = {mc['P_velocity']:.2f}"
         elif not site["depth_data"]:
-            # Without local depth data the depth criterion cannot be decided: classed as uncertain.
-            step, k = None, "uncertain"
-            reason = (f"P(velocity) = {mc['P_velocity']:.2f}; {depth_basis}; no local depth data "
-                      f"(Manning gives a mean depth of {mc['h95_nominal']:.1f} m at Q95 across the "
-                      f"{'zone section' if site['mc_basis'].startswith('zone') else 'full width'})")
+            # Step 5 without a bed profile: P(suitable) with the same best-case depth as step 3. It can say
+            # unsuitable (fails jointly), never suitable (an estimate is not a measurement).
+            if p_best is not None and p_best < cut:
+                step, k = None, "unsuitable"
+                reason = (f"P(suitable) at best {p_best:.2f} = P(depth) {p_depth_best:.2f} (best estimate) "
+                          f"x P(velocity) {mc['P_velocity']:.2f}")
+            else:
+                step, k = None, "uncertain"
+                tier = ("needs_data" if p_best is None else "promising" if p_best >= PROMISING_P else "open")
+                reason = (f"{TIER_TEXT[tier]}; P(velocity) = {mc['P_velocity']:.2f}; {depth_basis}"
+                          + (f"; best-case P(suitable) = {p_best:.2f}" if p_best is not None else ""))
         else:
             step, k = None, classify(mc["P_suitable"])
             reason = f"P(suitable) = {mc['P_suitable']:.2f}"
 
+        p_w = (p_width_ok(site["B"], site.get("B_rel") or CONFIG["uncertainty"]["B_rel"], CONFIG["soft"]["max_width_m"])
+               if mc is not None else None)
         nxt = None
-        if mc is None:
-            pass
-        elif k == "uncertain" and not site["depth_data"]:
-            nxt = {"parameter": "kh", "measurement": NEXT_MEASUREMENT["kh"],
-                   "why": "The depth criterion cannot be assessed without a bed profile."}
-        elif k == "uncertain":
-            dom = max(mc["sensitivity"], key=mc["sensitivity"].get)
-            nxt = {"parameter": dom, "measurement": NEXT_MEASUREMENT[dom],
-                   "why": "Largest share of the uncertainty in the sensitivity analysis."}
-        if nxt and mc:
-            ranked_par = sorted((p for p in PARAMS if p != nxt["parameter"]), key=lambda p: -mc["sensitivity"][p])
-            if mc["sensitivity"][ranked_par[0]] > 0:
-                nxt["then"] = {"parameter": ranked_par[0], "measurement": NEXT_MEASUREMENT[ranked_par[0]]}
+        if mc is not None and k == "uncertain":
+            nxt = choose_next(mc, tier)
 
         # "promising to measure" score
         promise = round(tr["P_depth"] * mc["P_velocity"], 3) if (tr and mc and k == "uncertain") else None
 
-        warnings = []
+        warnings = [warnings_imp] if warnings_imp else []
+        if imp and site.get("outlet_source", "").startswith("nearest"):
+            warnings.append("Impoundment rests on a SWORD outlet that is only the nearest point to the JRC coordinate – if the real outlet is further down, move the release point and the test is redone.")
         if site.get("outlet_source", "").startswith("nearest"):
             warnings.append("SWORD has no dam for this plant – the outlet is just the SWORD point nearest the JRC coordinate. Check on the satellite image and drag the reach into place on the website.")
         if site.get("sword_unreliable") == "1" and not (width_measured and outlet_checked):
@@ -654,6 +733,10 @@ def main():
             "class": k,
             "reason": reason,
             "next_measurement": nxt,
+            "tier": tier if k == "uncertain" else None,
+            "P_best": round(p_best, 3) if p_best is not None else None,
+            "P_width": round(p_w, 3) if p_w is not None else None,
+            "soft_score": round(p_best * p_w, 3) if (p_best is not None and p_w is not None) else None,
             "mc": mc,
             "duration": {"exceedance_pct": ps, "Q": qs, "source": dc_src},
             "tailrace": tr,
@@ -665,6 +748,13 @@ def main():
                        key=lambda s: (-s["promise"], len(s["warnings"])))
     for i, s in enumerate(promising, 1):
         s["promise_rank"] = i
+
+    # Soft criterion: width at most soft.max_width_m. Not a cut: remaining plants are ranked by
+    # P(suitable at best) x P(width <= max); plants without a tailrace estimate follow, ordered by P(width).
+    soft = [s for s in out_sites if s["class"] in ("suitable", "uncertain") and s["P_width"] is not None]
+    soft.sort(key=lambda s: (s["soft_score"] is None, -(s["soft_score"] or 0), -s["P_width"], len(s["warnings"])))
+    for i, s in enumerate(soft, 1):
+        s["soft_rank"] = i
 
     # Ranking "where do we go first?": remaining suitable and uncertain sites
     rank_order = {"suitable": 0, "uncertain": 1}
@@ -687,6 +777,10 @@ def main():
     print(f"{len(out_sites)} sites -> {OUT.relative_to(ROOT)}")
     for s in ranked:
         print(f"  {s['rank']:>2}. {s['name']:<24} {s['class']:<10} {s['reason']}")
+    print(f"Soft ranking, width <= {CONFIG['soft']['max_width_m']} m:")
+    for s in soft:
+        print(f"  {s['soft_rank']:>2}. {s['name']:<24} score {s['soft_score'] if s['soft_score'] is not None else '-':<6} "
+              f"P(depth x velocity) {s['P_best'] if s['P_best'] is not None else '-'}  P(width) {s['P_width']:.2f}  B {s['B']}")
     print("Promising to measure:")
     for s in promising:
         t = s["tailrace"]

@@ -5,6 +5,14 @@
     "min_capacity_mw": 10,
     "allowed_types": ["HROR", "HDAM"]
   },
+  "impoundment": {
+    "always_m": 1500,
+    "max_m": 15000,
+    "pool_head_m": 10
+  },
+  "soft": {
+    "max_width_m": 70
+  },
   "criteria": {
     "min_depth_m": 5.0,
     "min_velocity_ms": 1.3

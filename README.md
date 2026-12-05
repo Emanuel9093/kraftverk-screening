@@ -61,11 +61,19 @@ python -m http.server 8000 -d docs                         # open http://localho
 ## Steps
 
 1. Selection and data (type, capacity ≥ 10 MW, river in SWORD, flow available)
-2. Downstream impoundment
+2. Downstream impoundment: a lake/dam within the backwater length ≈ 10 m / slope (1.5–15 km, from the release point; `impoundment` in config.json) removes the plant
 3. Depth criterion: removed if P(depth ≥ 5 m) < 0.2 – local bed profile if any, else the more favourable of Manning and the tailrace estimate (no head: not removed, needs head data)
 4. Velocity criterion: removed if P(v(Q50) > 1.3 m/s) < 0.2
 5. Classification: P > 0.8 suitable, < 0.2 unsuitable, otherwise uncertain
 6. Next measurement: first-order sensitivity index per parameter (B, S, Q, n, local depth, local velocity)
+
+## Soft width criterion
+
+Not a step and nothing is removed. The remaining plants are ranked by score = best-case P(suitable)
+(P(depth) from step 3 × P(velocity)) × P(width ≤ 70 m), where the width is the one used in the Monte Carlo
+(the zone cross-section if one is set) with its uncertainty. Plants without a tailrace estimate come last,
+ordered by P(width). The limit is `soft.max_width_m` in `pipeline/config.json`. Shown in the sidebar panel
+"Ranked by width" and in the table columns "P(width ok)" and "Soft score".
 
 ## Promising to measure (second depth estimate)
 
