@@ -310,7 +310,7 @@ function clearReach() {
   reachLayer = editLayer = null;
   if (reachLegend) { map.removeControl(reachLegend); reachLegend = null; }
   const tools = document.getElementById("reach-tools");
-  if (tools) tools.innerHTML = `<h2>Reach tools</h2><p class="sub">Click a plant on the map or in the list – its outlet opens on the satellite map and the tools to move the release point, banks, channels and the 10 × 20 m zone appear here.</p>`;
+  if (tools) { tools.hidden = true; tools.innerHTML = ""; }
   if (edit) map.off("zoomend", edit.onZoom);
   edit = null;
 }
